@@ -1,7 +1,9 @@
 package io.github.ducklearnit.vaeloria.client;
 
 import io.github.ducklearnit.vaeloria.Vaeloria;
+import io.github.ducklearnit.vaeloria.client.music.Jukebox;
 import io.github.ducklearnit.vaeloria.npc.NpcData;
+import io.github.ducklearnit.vaeloria.story.Flags;
 import io.github.ducklearnit.vaeloria.world.WorldMap;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -19,7 +21,7 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-/** Âm thanh nền theo nơi đứng: gió, suối, dế đêm, chim ngày, nhạc của từng nơi. Mọi âm đều tự tổng hợp cho mod. */
+/** Âm thanh nền theo nơi đứng: gió, suối, dế đêm, chim ngày, cối xay, chợ. Nhạc nằm ở {@link Jukebox}. Mọi âm ở đây đều tự tổng hợp cho mod. */
 @Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID, value = Dist.CLIENT)
 final class Ambience {
     private static final Loop[] LOOPS = new Loop[7];
@@ -29,12 +31,10 @@ final class Ambience {
     /** Âm lượng của guồng nước và cối gió gần nhất, do phần vẽ bánh báo về. */
     private static final float[] WHEEL = new float[2];
     private static LocalPlayer listener;
-    private static SoundInstance music;
-    private static int silence = 200;
     private static int birds = 100;
     private static float water;
 
-    /** Có mod AmbientSounds thì gió, suối, dế và chim để mod đó lo. */
+    /** Có mod AmbientSounds thì gió, dế và chim để mod đó lo. Mod đó không có tiếng sông suối nên tiếng nước vẫn là của mình. */
     private static final boolean QUIET = net.minecraftforge.fml.ModList.get().isLoaded("ambientsounds");
 
     private Ambience() {}
@@ -78,14 +78,17 @@ final class Ambience {
             water *= Math.max(0, 1 - Math.abs(player.getY() - WorldMap.SEA_LEVEL) / 22f) * (0.35f + 0.65f * sky);
         }
         LEVEL[0] = sky * net.minecraft.util.Mth.clamp((float) (player.getY() - 82) / 80f, 0.06f, 0.8f);
-        LEVEL[1] = water * 0.6f;
+        LEVEL[1] = water * 0.24f;
         boolean hushed = ClientState.world("mist") || ClientState.world("den_roi");
         LEVEL[2] = day || hushed ? 0 : sky * 0.28f;
         if (QUIET) {
-            LEVEL[0] = LEVEL[1] = LEVEL[2] = 0;
+            LEVEL[0] = LEVEL[2] = 0;
+            if (player.tickCount % 20 == 0) {
+                Wilds.mute(hushed);
+            }
         }
-        LEVEL[3] = WHEEL[0] * 0.6f;
-        LEVEL[4] = WHEEL[1] * 0.5f;
+        LEVEL[3] = WHEEL[0] * 0.38f;
+        LEVEL[4] = WHEEL[1] * 0.42f;
         WHEEL[0] *= 0.97f;
         WHEEL[1] *= 0.97f;
         LEVEL[5] = 0;
@@ -99,7 +102,7 @@ final class Ambience {
             }
         }
         var deep = NpcData.position("ham3");
-        LEVEL[6] = deep != null && player.getY() < 64 && Math.hypot(player.getX() - deep.x, player.getZ() - deep.z) < 75 ? 0.55f : hushed ? 0.25f : 0;
+        LEVEL[6] = deep != null && player.getY() < 64 && Math.hypot(player.getX() - deep.x, player.getZ() - deep.z) < 75 ? 0.3f : hushed ? 0.25f : 0;
         for (int i = 0; i < LOOPS.length; i++) {
             if (LEVEL[i] > 0.02f && (LOOPS[i] == null || LOOPS[i].isStopped())) {
                 LOOPS[i] = new Loop(sound("ambient." + NAMES[i]), i, player);
@@ -111,21 +114,7 @@ final class Ambience {
             mc.getSoundManager().play(new SimpleSoundInstance(sound("ambient.bird"), SoundSource.AMBIENT, 0.35f, 0.85f + random.nextFloat() * 0.35f, random,
                     player.getX() + random.nextInt(25) - 12, player.getY() + 5 + random.nextInt(6), player.getZ() + random.nextInt(25) - 12));
         }
-        if (music != null && !mc.getSoundManager().isActive(music)) {
-            music = null;
-            silence = 1200 + random.nextInt(2400);
-        }
-        if (music != null && hushed) {
-            mc.getSoundManager().stop(music);
-            music = null;
-            silence = 1500;
-        }
-        if (music == null && !hushed && --silence <= 0) {
-            WorldMap.Town town = map.townAt(pos.getX(), pos.getZ(), 10);
-            String track = town == null ? "wild" : town.kind().equals("capital") ? "city" : "village";
-            music = SimpleSoundInstance.forMusic(sound("music." + track));
-            mc.getSoundManager().play(music);
-        }
+        Jukebox.tick(mc, player, Flags.world(mc.level, ClientState::world), hushed, mc.screen instanceof DialogueScreen);
     }
 
     /** Nhạc gốc của game nhường chỗ cho nhạc của từng nơi. */

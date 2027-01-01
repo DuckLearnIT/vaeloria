@@ -9,7 +9,7 @@ Không được phá các luật này nếu Hoa chưa đổi ý.
 - Mọi chữ người chơi thấy đều là tiếng Việt.
 - Không bao giờ gán phím K.
 - Máy đích có 8 GB RAM và card RTX 2050. Thêm thứ gì nặng thì phải đo.
-- Không lấy mã hay hình của Yes Steve Model. Hình và âm thanh trong mod đều tự làm bằng script, không lấy của ai.
+- Không lấy mã hay hình của Yes Steve Model. Hình và âm thanh trong jar đều tự làm bằng script, không lấy của ai. Nhạc của modpack nằm ở gói riêng, chỉ dùng bài có giấy phép cho dùng lại và phải ghi nguồn.
 - Phép và chiêu dùng hiệu ứng riêng trong `client/fx`. Hạt và khối của game gốc chỉ dùng khi chiêu đụng tới môi trường, ví dụ sét đánh làm cỏ cháy.
 - Cân bằng cẩn thận. Không có chiêu nào khóa cứng boss. Giết quá nhanh hay quá chậm so với Kiếm Sĩ đều phải chỉnh.
 - Không phá khối trong làng, thành và chỗ làm nhiệm vụ. Khối nào bị phép đổi thì phải tự trở lại.
@@ -35,7 +35,7 @@ Mỗi việc dưới đây tách được khỏi phần đang có người làm.
 1. **Vương quốc Kazenori:** nhà cửa, địa danh, người dân và hồi 3. Địa hình và biome cả 4 vương quốc đã có, công trình mới có ở Aurelia. Viết trong file mới như `tools/world/kazenori.py` và `tools/story/act3.py`.
 2. **Vương quốc Qasir:** như trên, hồi 4.
 3. **Vương quốc Skjold:** như trên, hồi 5.
-4. **Âm thanh:** `tools/sound/synth.py` và `client/Ambience.java`. Chưa ai nghe thử âm thanh hiện có.
+4. **Nghe thử âm thanh:** nhạc chọn theo nơi bằng `tools/sound/nhac.json`, tiếng từng vùng ở `tools/sound/moi_truong.py`, mã phát ở `client/music`. Phim cắt cảnh đổi nhạc bằng `Jukebox.film("film_sad")`, hết phim gọi `Jukebox.film(null)`.
 5. **Hình vẽ:** skin ở `tools/art/skins.py`, nội thất ở `tools/art/furniture.py`, thú ở `tools/art/beasts.py`.
 6. **Chơi nhiều người:** chưa thử lần nào.
 7. **Hiệu năng:** đo FPS và RAM trên máy có card. RAM đang khoảng 3,5 GB, mức mong muốn là 2,4 GB.
@@ -111,6 +111,7 @@ Mã Java ở `src/main/java/io/github/ducklearnit/vaeloria`. Đầu mỗi file c
 | `tools/art/swords.py` | model, tên và mô tả 5 loại kiếm, đá mài. Chạy sau `items.py` |
 | `tools/art/spells.py`, `tools/art/fx.py` | hình phép, hình hiệu ứng và `client/fx/Sprite.java` |
 | `tools/sound/synth.py` | `sounds/`, `sounds.json` |
+| `tools/sound/nhac.py` với `nhac.json`, `moi_truong.py` | `Vaeloria-am-thanh.zip`, gói nhạc và tiếng từng vùng của modpack. Nhạc không nằm trong repo, script tự tải và ghi nguồn từng bài |
 
 **Sửa tay được:** `combat.json`, phần còn lại của `lang/vi_vn.json` (phím, thông báo), `mods.toml`, shader, blockstate của khối đặc biệt như `spell_ice.json`, và model cỏ trong `assets/minecraft`. Tiếng Anh tự chép từ `vi_vn.json` lúc build.
 
