@@ -438,7 +438,7 @@ final class Walk {
             } else if (land < WorldMap.SEA_LEVEL - 1) {
                 step += 5;
             } else if (top > land + 1) {
-                step += 4;
+                step += blocked(x, land, z) ? 22 : 0.5f; // tường nhà, tường thành thì vòng; cổng, mái hiên thì đi dưới được
             } else if (top == land + 1) {
                 if (kind(x, top, z) == RAIL) { // hàng rào, tường thấp
                     step += 14;
@@ -468,6 +468,11 @@ final class Walk {
 
     private static final int ROAD = WorldMap.get().biomes().indexOf("vaeloria:road");
 
+    /** Ngay trên mặt đất của cột này có khối chắn người không. */
+    private boolean blocked(int x, int land, int z) {
+        return !open(kind(x, land + 1, z)) && !(kind(x, land + 1, z) == SOLID && open(kind(x, land + 2, z)) && open(kind(x, land + 3, z))) || !open(kind(x, land + 2, z)) && !open(kind(x, land + 3, z));
+    }
+
     private final Long2IntOpenHashMap middles = new Long2IntOpenHashMap();
 
     /** Cột đại diện cho một ô lưới thô: giữa ô, hoặc chỗ có sàn cầu nếu giữa ô là nước. Trả về chỉ số 0..15 trong ô. */
@@ -481,6 +486,16 @@ final class Walk {
             for (int i = 0, near = 99; i < CELL * CELL; i++) {
                 int dx = i / CELL, dz = i % CELL, off = (dx - half) * (dx - half) + (dz - half) * (dz - half);
                 if (off < near && BakedWorld.top(x + dx, z + dz) >= WorldMap.SEA_LEVEL - 1 && kind(x + dx, BakedWorld.top(x + dx, z + dz), z + dz) == SOLID) {
+                    near = off;
+                    best = i;
+                }
+            }
+        }
+        int mid = map.height(x + half, z + half);
+        if (mid >= WorldMap.SEA_LEVEL - 1 && BakedWorld.top(x + half, z + half) > mid + 1 && blocked(x + half, mid, z + half)) { // giữa ô là tường: lấy cột trống gần nhất, có thể là lối cổng
+            for (int i = 0, near = 99; i < CELL * CELL; i++) {
+                int dx = i / CELL, dz = i % CELL, off = (dx - half) * (dx - half) + (dz - half) * (dz - half), land = map.height(x + dx, z + dz);
+                if (off < near && Math.abs(land - mid) < 3 && !blocked(x + dx, land, z + dz)) {
                     near = off;
                     best = i;
                 }
