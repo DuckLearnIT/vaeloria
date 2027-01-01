@@ -1,0 +1,92 @@
+[
+ {
+  "item": "vaeloria:whitestone_ingot*3",
+  "start": 40,
+  "worth": 78,
+  "note": "Lấy từ mái một nhà thờ sập."
+ },
+ {
+  "item": "vaeloria:iron_feather",
+  "start": 60,
+  "worth": 128,
+  "note": "Người bán không nói ai nhổ."
+ },
+ {
+  "item": "vaeloria:thorn_antler",
+  "start": 40,
+  "worth": 84,
+  "note": "Treo trong quán rượu mười năm."
+ },
+ {
+  "item": "vaeloria:stone_back",
+  "start": 38,
+  "worth": 82,
+  "note": "Nặng. Người mua tự khiêng."
+ },
+ {
+  "item": "vaeloria:mist_sac",
+  "start": 50,
+  "worth": 104,
+  "note": "Đừng bóp."
+ },
+ {
+  "item": "vaeloria:elena_tonic*3",
+  "start": 45,
+  "worth": 98,
+  "note": "Nhãn viết tay, chữ rất đẹp."
+ },
+ {
+  "item": "vaeloria:solbrook_mail",
+  "start": 80,
+  "worth": 168,
+  "note": "Chủ cũ bỏ lính, bỏ luôn giáp."
+ },
+ {
+  "item": "vaeloria:whitestone_shortbow",
+  "start": 130,
+  "worth": 300,
+  "note": "Chưa ai bắn."
+ },
+ {
+  "item": "vaeloria:whitestone_rapier",
+  "start": 130,
+  "worth": 300,
+  "note": "Đồ thừa của một đám cưới hụt."
+ },
+ {
+  "item": "vaeloria:whitestone_sword",
+  "start": 150,
+  "worth": 330,
+  "note": "Khắc tên người khác ở chuôi."
+ },
+ {
+  "item": "vaeloria:solbrook_iron*10",
+  "start": 45,
+  "worth": 92,
+  "note": "Cả thùng, không tách lẻ."
+ },
+ {
+  "item": "vaeloria:maple_resin*8",
+  "start": 34,
+  "worth": 70,
+  "note": "Mùa này hiếm."
+ },
+ {
+  "item": "vaeloria:willow_tonic*5",
+  "start": 45,
+  "worth": 82,
+  "note": "Hạn còn tới mùa đông."
+ },
+ {
+  "item": "minecraft:spyglass",
+  "start": 20,
+  "worth": 48,
+  "note": "Của một lính gác tháp đã nghỉ."
+ },
+ {
+  "item": "minecraft:saddle",
+  "start": 15,
+  "worth": 40,
+  "note": "Ngồi hơi lệch trái."
+ }
+]

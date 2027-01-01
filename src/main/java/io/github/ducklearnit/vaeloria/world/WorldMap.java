@@ -15,7 +15,7 @@ import javax.imageio.ImageIO;
 
 /** Bản đồ vẽ sẵn, đọc một lần từ các ảnh trong {@code data/vaeloria/world}. Tâm ảnh là (0, 0). */
 public final class WorldMap {
-    public static final int SIZE = 3072;
+    public static final int SIZE = 4608;
     public static final int HALF = SIZE / 2;
     public static final int SEA_LEVEL = 63;
     private static final int OCEAN_FLOOR = 44;

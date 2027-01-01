@@ -3,10 +3,23 @@ import gzip, io, os, re, shutil, struct, zlib
 import numpy as np
 from functools import lru_cache
 from paths import WORK
-HALF = 1536
+from regions import HALF
 DIRS = ['north', 'east', 'south', 'west']; VEC = dict(north=(0, -1), east=(1, 0), south=(0, 1), west=(-1, 0))
 opp = lambda d: DIRS[(DIRS.index(d)+2) % 4]; cw = lambda d: DIRS[(DIRS.index(d)+1) % 4]; ccw = lambda d: DIRS[(DIRS.index(d)+3) % 4]
-_m = np.load(WORK+'/map.npz'); HM = _m['H']; BM = _m['bm']; RIVER = _m['river']; ROADD = _m['road']
+_m = np.load(WORK+'/map.npz')
+class Khung:
+    """Một lớp của bản đồ, đọc bằng tọa độ viết trong file công trình. Mỗi cụm công trình đã được dời đi một đoạn (gian.py),
+    nên lúc dựng cụm nào thì doi(cụm) đặt độ lệch OFF, tọa độ viết tay trong file không phải đổi."""
+    OFF = (0, 0)      # (dx, dz)
+    def __init__(s, a): s.a = a
+    @staticmethod
+    def _k(k):
+        mv = lambda q, d: slice(None if q.start is None else q.start+d, None if q.stop is None else q.stop+d, q.step) if isinstance(q, slice) else q+d
+        return mv(k[0], Khung.OFF[1]), mv(k[1], Khung.OFF[0])
+    def __getitem__(s, k): return s.a[s._k(k)]
+    def __setitem__(s, k, v): s.a[s._k(k)] = v
+    dtype = property(lambda s: s.a.dtype)
+HM, BM, RIVER, ROADD = (Khung(_m[k]) for k in ('H', 'bm', 'river', 'road'))
 
 @lru_cache(None)
 def parse(s):
@@ -51,8 +64,15 @@ class Patch(Mix):
         return self.items[-1][0]
 
 class World:
-    def __init__(self): self.dry = False; self.sites = {}; self.pads = []; self.lines = []; self.clear()
+    def __init__(self): self.dry = False; self.sites = {}; self.pads = []; self.lines = []; self.phang = []; self.giu_duong = False; self.clear()
     def clear(self): self.b = {}; self.data = {}; self.ent = []; self.vars = {}
+    def gop(self, o, dx, dz):
+        """Nhập một cụm đã dựng ở tọa độ riêng vào thế giới chung, dời đi (dx, dz)."""
+        m = lambda k: (k[0]+dx, k[1], k[2]+dz); self.b.update((m(k), v) for k, v in o.b.items()); self.data.update((m(k), v) for k, v in o.data.items())
+        tile = lambda d: re.sub(r'Tile([XZ]):(-?\d+)', lambda q: f'Tile{q[1]}:{int(q[2])+(dx if q[1] == "X" else dz)}', d)
+        self.ent += [(x+dx, y, z+dz, tile(d)) for x, y, z, d in o.ent]
+        for g, (wh, d) in o.vars.items(): self.vars.setdefault(g, (wh, {}))[1].update((m(k), v) for k, v in d.items())
+        self.pads += [(a+dx, b+dz, c+dx, e+dz, *t) for a, b, c, e, *t in o.pads]
     def sw(self, group, when, x, y, z, off, on):
         """Khối đổi theo cốt truyện: bình thường là off, khi điều kiện when đúng thì thành on."""
         if self.dry: return
@@ -87,6 +107,7 @@ class World:
         for a, b, c, d, y, bl, rd in self.pads:
             D = np.hypot(np.maximum(np.maximum(a-X, X-c), 0), np.maximum(np.maximum(b-Z, Z-d), 0)) if not rd else np.maximum(np.hypot(X-(a+c)/2, Z-(b+d)/2)-(c-a)/2, 0)
             k = np.clip(1-D/(bl+1), 0, 1); k = k*k*(3-2*k); k = np.where(D == 0, 1e6, k**2); num += k*y; den += k; top = np.maximum(top, np.minimum(k, 1)**.5); lock |= D == 0
+        if self.giu_duong: top = top*np.where(lock, 1, np.clip((ROADD[s]-3.5)/4, 0, 1))      # mặt đường cái để yên, kẻo thành bậc cao
         wet = RIVER[s] < 3.5; g = np.where(wet, N, N*(1-top)+num/den*top)
         for P, w in self.lines:      # lối đi: dốc đều theo chiều dài
             ix = np.clip(np.round(P[:, 0]).astype(int)-x0, 0, g.shape[1]-1); iz = np.clip(np.round(P[:, 1]).astype(int)-z0, 0, g.shape[0]-1); e = gaussian_filter1d(g[iz, ix], 9, mode='nearest')
@@ -94,7 +115,13 @@ class World:
             for i in range(0, len(P), 2):
                 a, b = ix[i], iz[i]; r = int(w+4); u = (slice(max(0, b-r), b+r+1), slice(max(0, a-r), a+r+1)); D = np.hypot(X[u]-P[i, 0], Z[u]-P[i, 1]); m = D < q[u]; q[u] = np.where(m, D, q[u]); v[u] = np.where(m, e[i], v[u])
             k = np.clip(1-(q-w/2-.5)/3.5, 0, 1)*(~lock)*(~wet); g = g*(1-k)+v*k
-        HM[s] = np.round(g).astype(HM.dtype); self.lock = {(int(x)+x0, int(z)+z0) for z, x in np.argwhere(lock)}
+        g = np.round(g)
+        if self.phang:               # bãi cỏ trong thành: lấp hố và gạt mô một khối cho khỏi lỗ chỗ
+            from scipy.ndimage import grey_closing, grey_opening
+            f = grey_opening(grey_closing(g, 7), 7); m = np.zeros(g.shape, bool)
+            for a, b, c, d in self.phang: m |= (X >= a) & (X <= c) & (Z >= b) & (Z <= d)
+            g = np.where(m & ~lock & ~wet & (np.abs(f-g) <= 2), f, g)
+        HM[s] = g.astype(HM.dtype); self.lock = {(int(x)+x0, int(z)+z0) for z, x in np.argwhere(lock)}
     def ground(self, x, z): return int(HM[z+HALF, x+HALF])
     def put(self, x, y, z, s):
         if isinstance(s, Mix): s = s.at(x, y, z)

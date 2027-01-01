@@ -1,5 +1,6 @@
 """Đồng Vàng, Bến Liễu, Bạch Thành và đường cái Aurelia."""
 from halls import *
+import gian
 class Town:
     """Ghi điểm mốc của một khu dân cư, xếp nhà theo mặt tiền và tự tránh chồng lấn."""
     def __init__(s, w, key): s.w, s.key, s.A = w, key, {}; s.busy = w.__dict__.setdefault('busy', {})
@@ -123,7 +124,7 @@ def bachthanh(w):
 def roads(w):
     """Lát đường cái Aurelia, bắc cầu đá qua sông, đặt đèn và cột mốc."""
     R = [np.array(p) for a, b, p in json.load(open(WORK+'/roads.json')) if a in ('solbrook', 'dongvang', 'benlieu') or (a, b) in (('bachthanh', 'tramay'), ('bachthanh', 'deosuong'))]
-    T_ = [(1090, -480, 60), (787, -342, 52), (930, -40, 34), (716, 350, 100)]
+    T_ = [(x+gian.doi(k)[0], z+gian.doi(k)[1], r) for k, x, z, r in (('solbrook', 1090, -480, 60), ('dongvang', 787, -342, 52), ('benlieu', 930, -40, 34), ('bachthanh', 716, 350, 100))]
     if w.dry: return {}
     from scipy.ndimage import gaussian_filter1d
     seen = set()
@@ -161,6 +162,3 @@ def road_bridge(w, L, half=2):
         w.put(x, yy, z, slab('stone_brick', 'bottom') if y+.5-yy < .5 and not rail and yy == int(y) and 0 else ASHLAR if rail else PLAZA)
         for q in range(yy+1, yy+5): (w.put(x, q, z, 'air') if w.ground(x, z) >= q else None)
         if rail: w.put(x, yy+1, z, 'stone_brick_wall' if i % 14 else 'chiseled_stone_bricks'); (w.put(x, yy+2, z, 'lantern[hanging=false]') if i % 28 == 0 else None)
-class _M:
-    def __init__(s, fn): s.layout = fn
-SITES = [_M(dongvang), _M(benlieu), _M(bachthanh), _M(roads)]

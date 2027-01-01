@@ -181,7 +181,7 @@ def cottage(f, W=9, D=8, floors=2, trade='kitchen', seed=1, ridge='x', steep=Fal
     R = Room(f, 1, 1, W-2, D-2, 1, seed, 3); R.door(mid, 1, 'north'); fire = R.hearth([chimney])
     if floors == 2:   # cầu thang sát tường đối diện lò sưởi hoặc tường sau
         sx = 1 if chimney != 'west' else W-2; z0 = D-2; n = 4
-        f.box(sx, H1, z0-n, sx, H1, z0-1, 'air'); f.stairway(sx, 1, z0, 'north', n, s.trim, clear=3); R.rect(sx, z0-n, sx, z0)
+        f.box(sx, H1, z0-n+1, sx, H1, z0-1, 'air'); f.stairway(sx, 1, z0, 'north', n, s.trim, clear=3); R.rect(sx, z0-n, sx, z0)
         U = Room(f, 1, zf+1, W-2, D-2, H1+1, seed+1, 3); U.rect(sx, z0-n, sx, z0); rail = sx+1 if sx == 1 else sx-1
         for z in range(z0-n+1, z0+1): f.p(rail, H1+1, z, f'{s.trim}_fence'); U.used.add((rail, z))
         U.block((sx, z0-n), (sx, z0-n-1), (rail, z0-n)); U.bed(double=family > 1)

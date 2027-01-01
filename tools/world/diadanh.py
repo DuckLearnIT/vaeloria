@@ -323,8 +323,5 @@ def moda(w):
             if -24 <= z <= -16 and not e: f.p(x, -26, z, 'water[level=0]' if h(x, 3, z) < .7 else 'deepslate'); f.p(x, -27, z, 'deepslate')
     for x in range(3, 10): f.p(x, 0, -15, 'dark_oak_fence') if x != 6 or 1 else None
     f.p(6, 0, -28, F_('crate_ore')); f.p(7, 0, -29, 'chest[facing=south]'); f.nbt(7, 0, -29, '{Lock:"mach"}'); f.p(4, 0, -27, 'lantern[hanging=false]'); f.p(9, 0, -30, F_('royal_armor', 'south')); f.p(11, 2, -35, 'iron_ore'); f.p(3, 3, -35, 'iron_ore')
-    A.update(f.anchors); A['khe_nut'] = [X+6.5, 98, Z-13.5, 180]; A['mo_dong'] = [X+9.5, 99, Z+3.5, 0]; A['mo_da'] = [X+3.5, 98, Z+28.5, 90]; return A
-def layout(w):
-    A = {}
-    for fn in (trai, cuadap, phong, coigio, damsay, moda): A.update(fn(w))
+    A.update(f.anchors); A['khe_nut'] = [X+6.5, 98, Z-13.5, 180]; A['mo_dong'] = [X+9.5, 99, Z+3.5, 0]; A['mo_da'] = [X+3.5, 98, Z+28.5, 90]; A['enc_ung'] = yaw('enc_ung', w, QUARRY[0]-6, QUARRY[1]+4)['enc_ung']
     return A
