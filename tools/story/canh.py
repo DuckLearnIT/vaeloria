@@ -33,7 +33,7 @@ film('chan_cua', 'garrick_chan', 34.5, [
  shot(0, [(500.3, 70.6, 1049.6), (499.8, 70.5, 1049.7)], [(494.4, 69.9, 1050.3), (495.2, 69.8, 1050.3)], (58, 52)),
  shot(5.2, [(497.5, 70.2, 1051.5), (497.8, 70.1, 1051.6)], [(499.0, 69.9, 1050.4), (500.2, 69.5, 1051.0)], (72, 62), 'out', .9),
  shot(8.6, [(499.9, 69.8, 1051.5), (499.6, 69.9, 1051.4)], [(497.5, 70.5, 1050.1), (497.5, 70.55, 1050.1)], (52, 42)),
- shot(14.95, [(498.5, 69.9, 1051.5), (498.7, 69.9, 1051.5)], [(500.5, 69.7, 1051.2), (500.5, 69.75, 1051.2)], 50, hand=.8),
+ shot(14.95, [(498.4, 69.95, 1051.55), (498.65, 69.95, 1051.5)], [(500.2, 69.85, 1051.15), (500.25, 69.85, 1051.15)], 48, hand=.8),
  shot(17.9, [(499.5, 70.0, 1050.6), (497.7, 70.0, 1050.6)], [(494.2, 70.2, 1050.6), (493.6, 70.2, 1050.6)], (58, 50)),
  shot(24.5, [(497.9, 70.35, 1050.9), (497.5, 70.3, 1050.7)], [(494.7, 70.0, 1048.9), (494.8, 70.0, 1048.9)], (56, 50)),
  shot(28.9, [(484.9, 70.6, 1046.3), (486.6, 70.0, 1046.9)], [(481, 69.3, 1054), (486, 69, 1054)], (62, 58))],
@@ -43,10 +43,10 @@ film('chan_cua', 'garrick_chan', 34.5, [
    key(23.0, (494.3, 69, 1050.6), 'quy', 90), key(24.5, P('garrick_cot'), 'tua_cot', 90, cut=True), scale=1.05),
   vaelen=cast('npc:vaelen', key(0, NG, hide=True), key(24.5, (492.4, 69, 1050.2), None, cut=True), key(25.6, (494.0, 69, 1049.3), 'hai_tay_dua', yaw((494.0, 0, 1049.3), (495.2, 0, 1048.5)), who='garrick'), key(27.0, (494.0, 69, 1049.3), 'cui_dau', yaw((494.0, 0, 1049.3), (495.2, 0, 1048.5)), who='garrick'), scale=1.08),
   ban=cast(HERO, key(0, (490.6, 68, 1050.0)), key(2.5, (494.4, 69, 1051.2), None, who='garrick'), key(3.0, (494.4, 69, 1051.2)), key(4.4, (497.4, 69, 1051.1), 'sung_so', -90), key(5.2, (499.2, 69, 1051.0), 'sung_so', yaw(BT, NG), cut=True, who='garrick'), key(5.45, (499.2, 69, 1051.0), 'nga_ngua', yaw(BT, NG), who='garrick'), key(5.8, BT, 'nga_ngua', yaw(BT, NG), who='garrick'),
-   key(15.05, BT, 'bat', yaw(BT, NG), who='garrick'), key(15.3, BT, 'bat', yaw(BT, NG), who='garrick', hand=BUA), key(17.9, BT, hide=True), key(25.0, P('sau_be_than'), hide=True)),
-  bua=cast('item:'+BUA, key(0, NG, hide=True), key(14.78, (498.0, 70.7, 1050.5), 'xoay_nhanh'), key(15.3, (500.1, 69.9, 1051.2), 'xoay_nhanh'), key(15.31, NG, hide=True), scale=.5)),
+   key(14.95, BT, 'bat', yaw(BT, NG), who='garrick'), key(15.18, BT, 'bat', yaw(BT, NG), who='garrick', hand=BUA), key(17.9, BT, hide=True), key(25.0, P('sau_be_than'), hide=True)),
+  bua=cast('item:'+BUA, key(0, NG, hide=True), key(14.78, (497.9, 70.45, 1050.3), 'xoay_nhanh'), key(15.18, (499.95, 69.95, 1051.12), 'xoay_nhanh'), key(15.19, NG, hide=True), scale=.5)),
  hide=('garrick', 'vaelen', 'vaelen_dem'), music='none', fades=[(23.9, .5, .2, .5), (28.0, .7, .7, 1.1)],
- noises=[noise(5.45, 'entity.player.attack.knockback', .7), noise(5.95, 'entity.player.small_fall', .8, .8), noise(14.7, 'entity.player.attack.sweep', .5, .8), noise(15.05, 'item.armor.equip_iron', .9), noise(20.1, 'block.fire.ambient', .8), noise(23.0, 'item.armor.equip_leather', .7, .7)],
+ noises=[noise(5.45, 'entity.player.attack.knockback', .7), noise(5.95, 'entity.player.small_fall', .8, .8), noise(14.7, 'entity.player.attack.sweep', .5, .8), noise(15.18, 'item.armor.equip_iron', .9), noise(20.1, 'block.fire.ambient', .8), noise(23.0, 'item.armor.equip_leather', .7, .7)],
  mists=[mist(-5, 28.8, (481, 69.6, 1051), (24, 4, 30), (1.3, 0, 0), alpha=.6, count=110), mist(18.5, 24.9, (490.2, 70.2, 1050.6), (7, 4.5, 9), (1.2, .05, 0), alpha=.6, count=46), mist(22, 24.9, (495, 70, 1050.5), (6, 3, 6), (1.4, 0, 0), alpha=.5, count=26)])
 act('xoay_nhanh', (.1, dict(twist=0)), (.1, dict(twist=180)), loop=True)
 gio('chan_cua', _0=0, _1=(.9, dict(value=76)), _2=(15.7, dict(value=18)), _3=-1, _4=(8.9, dict(value=108)), _5=(15.6, dict(value=46)), _6=-1, _7=24.2, _8=-1, _9=-1, _10=28.75, _11=28.75, _12=28.75, _13=28.8, _14=28.8, _15=(30.0, dict(value=100)))
