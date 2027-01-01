@@ -201,7 +201,7 @@ final class Archery {
     static void render(GuiGraphics g, Font font, LocalPlayer player, int width, int height, float partial) {
         Footprints.render(g, font, player, width, height);
         String style = style(player);
-        if (style == null) {
+        if (style == null || Minecraft.getInstance().options.getCameraType().isMirrored()) { // quay mặt lại nhìn mình thì không ngắm
             return;
         }
         float cx = width / 2f, cy = height / 2f;
