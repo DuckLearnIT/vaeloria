@@ -654,6 +654,13 @@ final class Walk {
             }
             x = x / weight + 0.5;
             z = z / weight + 0.5;
+            for (int j = Math.max(0, i - 1); j <= Math.min(n - 1, i + 1); j++) { // ngay trước và sau cửa thì đi đúng giữa, kẻo quệt cánh
+                byte kind = kind(path.get(j)[0], path.get(j)[1], path.get(j)[2]);
+                if (kind == DOOR_X || kind == DOOR_Z) {
+                    x = p[0] + 0.5;
+                    z = p[2] + 0.5;
+                }
+            }
             for (int j = 0; j < 4; j++) { // cắt góc mà vướng tường thì giữ đúng giữa ô
                 if (!fits((int) Math.floor(x + (j % 2 == 0 ? 0.3 : -0.3)), p[1], (int) Math.floor(z + (j < 2 ? 0.3 : -0.3)))) {
                     x = p[0] + 0.5;
