@@ -16,8 +16,8 @@ import net.minecraft.world.phys.Vec3;
 /** Tờ bản đồ vẽ sẵn, dùng chung cho màn hình bản đồ lớn và bản đồ nhỏ ở góc. */
 final class MapArt {
     static final ResourceLocation SHEET = Vaeloria.id("textures/gui/map.png");
-    /** Ảnh 1536x1536, mỗi điểm ảnh là 2 khối. */
-    static final int PIXELS = 1536;
+    /** Cạnh ảnh bản đồ, mỗi điểm ảnh là 2 khối. Lấy theo cỡ thế giới để đổi cỡ map thì không phải sửa ở đây. */
+    static final int PIXELS = io.github.ducklearnit.vaeloria.world.WorldMap.SIZE / 2;
     private static final int RADIUS = 36;
     private static boolean smooth;
 

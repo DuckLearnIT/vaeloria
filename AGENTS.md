@@ -24,11 +24,11 @@ Các quyết định khác nằm ở `docs/quyet-dinh.md`.
 | Phần | Người làm | File đang bị giữ |
 |---|---|---|
 | Tiên Phong, rồi Trị Liệu Sư, theo đúng thứ tự. Kiếm Sĩ xong ở bản 0.5.0, Cung Thủ xong ở bản 0.6.0 | Claude của Hoa, nhánh `cung-thu` rồi nhánh của từng class | `combat/`, `item/`, `mob/`, `core/`, `network/`, `client/ClientInput`, `client/Fence`, `client/Archery`, `client/Footprints`, `client/fx`, `data/vaeloria/combat/`, `tools/art/items.py`, `tools/art/swords.py`, `tools/art/bows.py`, `tools/sword`, `tools/bow` |
-| Bản đồ, hội thoại, sổ tay, nhiệm vụ trên màn hình, phím F | Claude của Hoa, nhánh `giao-dien` | các màn hình trong `client/`, `tools/story` phần chỉ dẫn |
 | Cutscene: 10 cảnh còn lại theo `docs/CUTSCENE.md` ở nhánh `cutscene` | Một AI khác của Hoa | `Scenes`, `SceneScreen`, `Stage`, `plays.json`, `scenes.json` |
 | Mở rộng bản đồ và thêm công trình ở Aurelia | Claude của Hoa | `tools/world`, `data/vaeloria/world` |
 | Âm thanh nền và nhạc | Claude của Hoa | `tools/sound`, `client/Ambience.java` |
 | Viết lại toàn bộ thoại | Một AI khác của Hoa | chữ trong `tools/story/*.py` và `cot-truyen/` |
+| Giao diện và chỉ dẫn nhiệm vụ: bản đồ, khung thoại, sổ tay, việc đang ghim, vệt dẫn đường, phím F | Claude của Hoa, nhánh `giao-dien` | `client/`: `MapScreen`, `MapArt`, `DialogueScreen`, `JournalScreen`, `Sheet`, `Tabs`, `Icon`, `QuestHud`, `Goals`, `Guide`, `Walk`, `Use`, `Pins`, `GuideConfig`, `Curtain`, `Hud`, `RouteCheck`, `fx/Trail`; `tools/art/icons.py` |
 
 Đừng sửa file đang bị giữ. Cần đổi một dòng trong đó thì ghi vào pull request, đừng sửa luôn. Trước khi bắt đầu, xem các pull request đang mở để không làm trùng.
 
@@ -90,7 +90,7 @@ Mã Java ở `src/main/java/io/github/ducklearnit/vaeloria`. Đầu mỗi file c
 | `rpg`, `network` | Tiến trình người chơi, gói tin. Máy chủ quyết định, máy khách chỉ gửi ý định |
 | `rules` | Khóa khối, ngựa, biên giới, luật thay game gốc |
 | `world` | Đọc bản đồ vẽ sẵn, đặt công trình và cây |
-| `client`, `client/fx` | Giao diện, phím, âm nền, hiệu ứng riêng |
+| `client`, `client/fx` | Giao diện, phím, âm nền, hiệu ứng riêng. Chỉ dẫn nhiệm vụ: `Goals` biết bước này ở đâu, `Walk` tìm đường, `Guide` quyết định lúc nào hiện, `fx/Trail` vẽ vệt, `QuestHud` vẽ dấu và dòng đang ghim. `Use` là phím F |
 | `command` | Lệnh `/rpgdebug` |
 
 ## 7. File nào do script nào sinh ra
@@ -105,6 +105,7 @@ Mã Java ở `src/main/java/io/github/ducklearnit/vaeloria`. Đầu mỗi file c
 | `tools/world/build.py` | `data/vaeloria/world/baked/` và `height.png` bản cuối |
 | `tools/story/story.py` | cả `data/vaeloria/story/` |
 | `tools/art/mapsheet.py` | `textures/gui/map.png` |
+| `tools/art/icons.py` | `textures/gui/icons.png`: hình nhỏ của bản đồ, dấu nhiệm vụ, sổ tay. Thứ tự ô khớp với `client/Icon.java` |
 | `tools/magic/spells.py` | `data/vaeloria/combat/spells.json` |
 | `tools/sword/arts.py` (chạy từ gốc repo) | `data/vaeloria/combat/arts.json`: 40 chiêu và 5 tuyệt kỹ của Kiếm Sĩ |
 | `tools/art/skins.py` | `textures/entity/npc/` và lớp giáp |
@@ -147,6 +148,10 @@ python3 mapsheet.py
 - **Chỗ đứng:** mọi tọa độ có tên đều do `tools/world` đặt ra và ghi vào `baked/anchors.json`. Thêm điểm mới trong hàm `layout` của file địa danh, rồi chạy `build.py`.
 - **Nhiệm vụ:** `quest(...)` với các bước `st(loại, mục tiêu, chữ)`. Xem mẫu ở `act1.py`. Nhiệm vụ kiểm lại sự thật của thế giới, nên người chơi làm trước khi nhận vẫn tính.
 - **Thoại:** `talk('ma_nguoi', nut=(điều kiện, 'chữ', o('câu trả lời', 'nút kế', act='...')))`. Nút đầu tiên hợp điều kiện sẽ hiện, nút bắt đầu bằng `_` chỉ tới được qua lựa chọn. Điều kiện: dấu cách là và, `|` là hoặc, `!` là không.
+- **Việc bấm F được:** vật của cốt truyện thêm trong `cham(...)` như cũ là F tự nhận. Khối của mod khác: thêm một dòng vào bảng `KINDS` trong `client/Use.java` để nhãn có tên tiếng Việt.
+- **Sổ của nghề mới:** thêm một dòng `add("Tên sổ", lúc nào hiện, Màn hình::new)` trong `client/Tabs.java`.
+- **Cảnh diễn che màn hình:** đặt `Curtain.down = true` lúc diễn, xong thì trả lại `false`. Mọi chỉ dẫn và thanh máu tự ẩn.
+- **Màn hình mới:** kế thừa `client/Sheet.java` để chữ không phụ thuộc cỡ giao diện của game.
 - **Nhóm quái:** `nhom(...)` trong `act1.py`. Loài mới thêm ở `mob/MobKind.java`.
 - **Nhà cửa:** `tools/world/house.py` có `cottage()`, `garden`, `path`. File địa danh mới phải thêm vào `SITES` trong `build.py`. File truyện mới phải thêm vào danh sách ở `story.py`.
 
@@ -176,6 +181,8 @@ Lệnh hay dùng trong game:
 | `/rpgdebug tp <tên điểm>` | Tới một điểm trong `anchors.json` |
 | `/rpgdebug level 8` | Đổi cấp |
 | `/rpgdebug job phap_su` | Đổi nghề |
+| `/kiemduong` | Kiểm mọi bước nhiệm vụ có đường đi bộ tới không, kết quả ghi trong log. Chỉ có khi mở game với `-Dvaeloria.meter=true` |
+| `/diduong` | Nhân vật tự bước theo vệt dẫn đường. Cũng cần cờ trên |
 | `/rpgdebug quest <mã> <bước>` | Nhảy tới bước nhiệm vụ, `1000` là xong |
 | `/rpgdebug flag <tên> true` | Bật cờ cốt truyện |
 | `/rpgdebug phep <mã>` | Phóng thử một phép |
