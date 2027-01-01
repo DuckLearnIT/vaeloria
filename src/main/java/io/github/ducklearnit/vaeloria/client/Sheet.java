@@ -40,6 +40,23 @@ abstract class Sheet extends Screen {
         return (float) (px / mc.getWindow().getGuiScale());
     }
 
+    /** Hệ số để chữ to hơn hay nhỏ hơn đúng một bậc điểm ảnh, nhờ vậy vẫn sắc nét. Chữ đã nhỏ sẵn thì không nhỏ thêm. */
+    static float step(int by) {
+        int px = Math.round(scale() * (float) Minecraft.getInstance().getWindow().getGuiScale());
+        return Math.max(Math.min(px, 2), px + by) / (float) px;
+    }
+
+    /** Chữ lệch cỡ một bậc, trả về bề rộng. */
+    int text(GuiGraphics g, String text, int x, int y, int by, int color) {
+        float s = step(by);
+        g.pose().pushPose();
+        g.pose().translate(x, y, 0);
+        g.pose().scale(s, s, 1);
+        g.drawString(font, text, 0, 0, color);
+        g.pose().popPose();
+        return Math.round(font.width(text) * s);
+    }
+
     @Override
     protected void init() {
         k = scale();

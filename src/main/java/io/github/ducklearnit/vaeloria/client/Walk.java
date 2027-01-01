@@ -53,8 +53,19 @@ final class Walk {
     private final BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
     private final Long2ObjectOpenHashMap<LevelChunk> chunks = new Long2ObjectOpenHashMap<>();
 
+    /** @param level thế giới đang hiện, hoặc null để chỉ dùng bản đồ vẽ sẵn */
     Walk(ClientLevel level) {
         this.level = level;
+    }
+
+    /** Số ô dưới nước và số lần rơi quá hai khối trên đường vừa tìm, để kiểm tra. */
+    int[] rough(Route route) {
+        int wet = 0, drops = 0;
+        for (int i = 0; i < route.points.length; i += 3) {
+            wet += kind((int) Math.floor(route.points[i]), (int) Math.floor(route.points[i + 1] + 0.3), (int) Math.floor(route.points[i + 2])) == WATER ? 1 : 0;
+            drops += i > 0 && route.points[i - 2] - route.points[i + 1] > 2.2 ? 1 : 0;
+        }
+        return new int[] {wet, drops};
     }
 
     // ---- khối nào đi qua được
@@ -104,7 +115,7 @@ final class Walk {
         long key = ChunkPos.asLong(cx, cz);
         LevelChunk chunk = chunks.get(key);
         if (chunk == null && !chunks.containsKey(key)) {
-            chunk = level.getChunkSource().getChunk(cx, cz, ChunkStatus.FULL, false);
+            chunk = level == null ? null : level.getChunkSource().getChunk(cx, cz, ChunkStatus.FULL, false);
             chunks.put(key, chunk);
         }
         return chunk;
@@ -295,6 +306,11 @@ final class Walk {
                     if (stands(x + dx, b, z + dz)) {
                         float wet = kind(x + dx, b, z + dz) == WATER ? 3.5f : 0;
                         visit(id, base, x + dx, b, z + dz, step + (y - b) * 0.7f + wet, to);
+                    } else if (i < 4 && !roof && here != WATER && fits(x + 2 * dx, y, z + 2 * dz)) { // nhảy qua một ô hổng hoặc hàng rào thấp hơn chân
+                        int land = stands(x + 2 * dx, y, z + 2 * dz) ? y : y - 1;
+                        if (stands(x + 2 * dx, land, z + 2 * dz)) {
+                            visit(id, base, x + 2 * dx, land, z + 2 * dz, 6, to);
+                        }
                     }
                 } else if (i < 4 && !roof && kind(x + dx, y, z + dz) == SOLID && fits(x + dx, y + 1, z + dz)) {
                     visit(id, base, x + dx, y + 1, z + dz, 1.8f, to);
@@ -324,7 +340,7 @@ final class Walk {
     /** Ô đứng được gần nhất mà không bị vây kín, kẻo kẹt trong một góc chỉ vừa một người. */
     private int[] foot(Vec3 p, int reach) {
         List<int[]> feet = feet(p, reach);
-        for (int i = 0; i < feet.size() && i < 12; i++) {
+        for (int i = 0; i < feet.size() && i < 40; i++) {
             int[] here = feet.get(i);
             if (search(here, (x, y, z) -> Math.abs(x - here[0]) + Math.abs(z - here[2]) > 6, null, 3, 400) != null) {
                 return here;
@@ -337,8 +353,9 @@ final class Walk {
         return Math.max(map.height(x, z), WorldMap.SEA_LEVEL - 1);
     }
 
+    /** Ngoài trời và sát mặt đất: nóc tháp thì không tính, vì từ đó còn phải leo xuống. */
     private boolean outdoors(int x, int y, int z) {
-        return y > ground(x, z) - 1 && BakedWorld.top(x, z) <= y;
+        return y > ground(x, z) - 1 && BakedWorld.top(x, z) <= y && y - Math.max(ground(x, z), surface(x, z)) < 4;
     }
 
     /** Lối ra ngoài trời gần nhất từ một chỗ trong nhà hoặc dưới hầm. */
@@ -347,7 +364,25 @@ final class Walk {
             return start;
         }
         List<int[]> path = search(start, this::outdoors, null, drop, 160_000);
+        if (path == null) {
+            lost = "loi ra " + reach(start);
+        }
         return path == null ? null : path.get(path.size() - 1);
+    }
+
+    /** Vì sao lần tìm vừa rồi hỏng, chỉ để kiểm tra. */
+    String lost = "";
+
+    private String reach(int[] start) {
+        int[] low = start.clone(), high = start.clone();
+        for (int i = 0; i < count; i++) {
+            int[] p = {BlockPos.getX(nodes[i]), BlockPos.getY(nodes[i]), BlockPos.getZ(nodes[i])};
+            for (int k = 0; k < 3; k++) {
+                low[k] = Math.min(low[k], p[k]);
+                high[k] = Math.max(high[k], p[k]);
+            }
+        }
+        return Arrays.toString(start) + " " + count + " o, " + Arrays.toString(low) + " " + Arrays.toString(high);
     }
 
     // ---- tìm đường xa trên lưới thô
@@ -382,6 +417,10 @@ final class Walk {
             }
             if (map.barrier(x, z)) {
                 step += 30;
+            }
+            int land = map.height(x, z);
+            if (BakedWorld.top(x, z) > land && kind(x, land + 1, z) == RAIL) { // hàng rào, tường thấp
+                step += 14;
             }
             sum += step;
             before = now;
@@ -449,8 +488,8 @@ final class Walk {
     /** {@code points} là x, y, z nối tiếp. {@code whole}: đường đã tới tận đích. {@code far} là đường thô để lần sau khỏi tìm lại. */
     record Route(double[] points, boolean whole, List<int[]> far) {}
 
-    private List<int[]> near(int[] a, Vec3 to, double reach, int limit) {
-        return search(a, (x, y, z) -> Math.hypot(x + 0.5 - to.x, z + 0.5 - to.z) <= reach && Math.abs(y - to.y) < 2.6, to, 3, limit);
+    private List<int[]> near(int[] a, int[] b, int limit) {
+        return search(a, (x, y, z) -> Math.abs(x - b[0]) + Math.abs(z - b[2]) <= 1 && Math.abs(y - b[1]) < 2, far(b), 3, limit);
     }
 
     /** @param known đường thô của lần trước tới cùng đích, hoặc null */
@@ -459,8 +498,9 @@ final class Walk {
         if (a == null) {
             return null;
         }
-        if (me.distanceTo(to) < 110) {
-            List<int[]> path = near(a, to, 1.6, 70_000);
+        int[] b = known != null && me.distanceTo(to) >= 110 ? null : foot(to, 3);
+        if (me.distanceTo(to) < 110 && b != null) {
+            List<int[]> path = near(a, b, 70_000);
             if (path != null) {
                 return new Route(smooth(path), true, null);
             }
@@ -468,7 +508,8 @@ final class Walk {
         List<int[]> far = known;
         int i = far == null ? -1 : nearest(far, a);
         if (i < 0 || distance(far.get(i), a) > 26) {
-            int[] b = foot(to, 2), out = exit(a, 3), in = b == null ? null : exit(b, 1);
+            b = b == null ? foot(to, 3) : b;
+            int[] out = exit(a, 3), in = b == null ? null : exit(b, 1);
             if (out == null || in == null) {
                 return null;
             }
@@ -482,7 +523,7 @@ final class Walk {
         for (int ahead : new int[] {12, 8, 16, 5}) {
             int j = Math.min(far.size() - 1, i + ahead);
             int[] p = far.get(j);
-            while (j > i + 1 && chunk(p[0] >> 4, p[2] >> 4) == null) {
+            while (level != null && j > i + 1 && chunk(p[0] >> 4, p[2] >> 4) == null) {
                 p = far.get(--j);
             }
             if (j <= i && far.size() > 1) {
@@ -493,6 +534,7 @@ final class Walk {
             if (path != null) {
                 return new Route(smooth(path), false, far);
             }
+            lost = "toi " + Arrays.toString(p) + " tu " + reach(a);
         }
         return new Route(null, false, far);
     }

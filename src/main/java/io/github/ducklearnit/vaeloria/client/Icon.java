@@ -9,7 +9,7 @@ import net.minecraft.resources.ResourceLocation;
 
 /** Hình nhỏ dùng chung cho bản đồ, dấu nhiệm vụ và la bàn. Thứ tự ô do tools/art/icons.py đặt. */
 enum Icon {
-    TALK, USE, READ, FIGHT, GO, GIVER, SHRINE, TOWN, CAPITAL, LANDMARK, PIN, PLAYER, SHRINE_SHUT, CONE, MAIN, SIDE;
+    TALK, USE, READ, FIGHT, GO, GIVER, SHRINE, TOWN, CAPITAL, LANDMARK, PIN, PLAYER, SHRINE_SHUT, CONE, MAIN, SIDE, STAR, COIN, ALL, DONE;
 
     private static final ResourceLocation SHEET = Vaeloria.id("textures/gui/icons.png");
     private static final int CELL = 48;
@@ -34,7 +34,7 @@ enum Icon {
         g.pose().scale(k, k, 1);
         RenderSystem.enableBlend();
         g.setColor(1, 1, 1, alpha);
-        g.blit(SHEET, -CELL / 2, -CELL / 2, ordinal() % 8 * CELL, ordinal() / 8 * CELL, CELL, CELL, CELL * 8, CELL * 2);
+        g.blit(SHEET, -CELL / 2, -CELL / 2, ordinal() % 8 * CELL, ordinal() / 8 * CELL, CELL, CELL, CELL * 8, CELL * 3);
         g.setColor(1, 1, 1, 1);
         g.pose().popPose();
     }

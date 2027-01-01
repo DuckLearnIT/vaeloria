@@ -65,7 +65,7 @@ public final class GuideConfig {
             case 1 -> new String[] {"Vệt dẫn đường", new String[] {"Tắt", "Khi cần", "Luôn hiện"}[trail()], "Khi cần: hiện lúc sang bước mới hoặc khi bạn bấm phím thao tác vào chỗ trống."};
             case 2 -> new String[] {"Dấu nhiệm vụ", marks() ? "Bật" : "Tắt", "Dấu kèm số mét trên đầu người, đồ vật cần tới."};
             case 3 -> new String[] {"Vật phát sáng", glow() ? "Bật" : "Tắt", "Ánh sáng nhẹ ở đồ nhặt được và giấy tờ đọc được."};
-            case 4 -> new String[] {"Bảng nhiệm vụ", board() ? "Bật" : "Tắt", "Việc đang theo, ở góc phải màn hình."};
+            case 4 -> new String[] {"Việc đang ghim", board() ? "Bật" : "Tắt", "Một dòng nhỏ dưới bản đồ nhỏ, báo việc cần làm."};
             default -> new String[] {"Bản đồ nhỏ", minimap() ? "Bật" : "Tắt", "Ở góc phải phía trên."};
         };
     }

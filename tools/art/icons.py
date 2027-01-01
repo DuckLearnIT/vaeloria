@@ -1,4 +1,4 @@
-"""Hình nhỏ cho bản đồ, dấu nhiệm vụ và la bàn: một tờ 8x2 ô, mỗi ô 48x48. Chạy: python3 icons.py
+"""Hình nhỏ cho bản đồ, dấu nhiệm vụ và la bàn: một tờ 8x3 ô, mỗi ô 48x48. Chạy: python3 icons.py
 Thứ tự ô khớp với client/Icon.java."""
 import math, os
 from PIL import Image, ImageDraw, ImageFilter
@@ -56,9 +56,16 @@ def cone(d):
 def plate(c, l):
     def f(d): d.polygon(p(12, 2.4, 21.6, 12, 12, 21.6, 2.4, 12), fill=hx(c)); d.polygon(p(12, 2.4, 21.6, 12, 19, 12, 12, 5, 5, 12, 2.4, 12), fill=hx(l))
     return f
+def star(d): d.polygon([(12*K+r*K*math.sin(i*math.pi/4), 12*K-r*K*math.cos(i*math.pi/4)) for i in range(8) for r in ((9.6 if i % 2 == 0 else 3.9),)], fill=hx('8fd0f4')); d.polygon(p(12, 6.4, 13.6, 10.4, 12, 12, 10.4, 10.4), fill=hx('e4f6ff'))
+def coin(d):
+    for x, y in ((2.8, 8), (8.4, 3.4)): d.ellipse(box(x, y, x+12.6, y+12.6), fill=hx('8a4a24')); d.ellipse(box(x+.9, y+.7, x+11.7, y+11.5), fill=hx('d98a50')); d.ellipse(box(x+2.9, y+2.7, x+9.7, y+9.5), fill=hx('b8683a')); d.rectangle(box(x+5.6, y+4.2, x+7, y+8), fill=hx('f4c090'))
+def four(d):
+    for x, y in ((12, 6.6), (17.4, 12), (12, 17.4), (6.6, 12)): d.polygon(p(x, y-4.2, x+4.2, y, x, y+4.2, x-4.2, y), fill=hx('f0dfb4'))
+def tick(d): d.line(p(4.6, 12.6, 9.8, 17.8, 19.6, 6.4), fill=hx('9ac878'), width=int(3*K), joint='curve')
 for f in (talk, hand, read, fight, flag): cell(f)
 cell(giver, 2.5); cell(shrine((hx('3fb0b0'), hx('2f8088'), hx('d8fff8'))), 2.5); cell(town, 2.5); cell(capital, 2.5); cell(mark, 2.5); cell(pin, 2.5); cell(player, 3.5, PALE)
 cell(shrine((hx('5c5a54'), hx('5c5a54'), hx('96938a'))), 2.5); cell(cone); cell(plate('f0c060', 'ffe3a0'), 2.5); cell(plate('6fc3c0', 'b4ece8'), 2.5)
-im = Image.new('RGBA', (N*8, N*2))
+cell(star, 1.6); cell(coin, 1.4); cell(four, 2); cell(tick, 2)
+im = Image.new('RGBA', (N*8, N*3))
 for i, c in enumerate(cells): im.paste(c, (i % 8*N, i//8*N))
 im.save(O, optimize=True); print(len(cells), 'hình')

@@ -82,7 +82,7 @@ final class QuestHud {
                 y = MapArt.mini(g, mc, player, data, w, k, partial);
             }
             if (GuideConfig.board()) {
-                board(g, mc.font, data, w, y + 6);
+                board(g, mc.font, data, w, y + 4);
             }
         }
         if (mc.screen == null) {
@@ -213,40 +213,96 @@ final class QuestHud {
 
     // ---- việc đang theo
 
+    /**
+     * Việc đang ghim: một dòng nhỏ không khung ngay dưới bản đồ nhỏ. Khi sang bước mới thì hiện to, đủ chữ trong vài giây rồi
+     * thu lại. Lúc đánh nhau thì mờ đi.
+     */
     private static void board(GuiGraphics g, Font font, RpgData data, int w, int y) {
         Quests.Quest quest = Quests.ALL.get(data.tracked);
         Quests.Stage stage = Quests.stage(data, data.tracked);
-        if (quest == null || stage == null) {
+        Guide.Detour detour = Guide.detour();
+        if (stage == null && detour == null) {
+            pinned = null;
             return;
         }
-        int color = quest.main() ? Ui.GOLD : Ui.TEAL;
-        if (calm < 0.5f) { // đang đánh nhau: còn một dòng mờ sát mép
-            String name = font.plainSubstrByWidth(quest.name(), 130);
-            g.drawString(font, name, w - 8 - font.width(name), y, color & 0xFFFFFF | 0x70000000, false);
-            return;
+        long now = System.currentTimeMillis();
+        String step = detour != null ? "" : data.tracked + ":" + data.quests.get(data.tracked);
+        if (!step.equals(pinned)) {
+            fresh = step.isEmpty() ? 0 : now;
+            pinned = step;
         }
-        String text = stage.text() + (stage.amount() > 1 ? " (" + Math.min(stage.amount(), count(data, stage)) + "/" + stage.amount() + ")" : "");
-        int wide = 168, x = w - wide - 6;
-        List<FormattedCharSequence> lines = font.split(Component.literal(text), wide - 8);
+        boolean wide = now - fresh < 5500 && calm > 0.5f;
+        grown = Mth.clamp(grown + (wide ? 0.1f : -0.08f), 0, 1);
         Vec3 to = Guide.target();
-        String where = Guide.detour() != null ? Guide.detour().name() : Guide.goal() == null ? "" : Goals.place(Guide.goal().at());
-        int tall = 16 + lines.size() * 10 + (to == null ? 0 : 12);
-        g.fillGradient(x - 6, y - 4, w, y - 4 + tall, 0x90101218, 0x60101218);
-        g.fill(x - 6, y - 4, x - 4, y - 4 + tall, color);
-        g.drawString(font, font.plainSubstrByWidth(quest.name(), wide), x, y, color);
-        for (int i = 0; i < lines.size(); i++) {
-            g.drawString(font, lines.get(i), x, y + 12 + i * 10, Ui.INK);
-        }
-        if (to != null) {
-            String far = Goals.far(to);
-            int line = y + 13 + lines.size() * 10;
-            g.drawString(font, font.plainSubstrByWidth(where, wide - font.width(far) - 12), x, line, Ui.MUTED);
-            g.drawString(font, far, w - 6 - font.width(far), line, Guide.detour() != null ? 0xFF8CD0F4 : color);
-            if (Use.act() == null && GuideConfig.trail() == GuideConfig.ASKED && Goals.metres(to) > 14 && !io.github.ducklearnit.vaeloria.client.fx.Trail.showing()) {
-                key(g, font, Use.key(), x, y + tall + 1);
-                g.drawString(font, "chỉ đường", x + keyWide(font, Use.key()) + 5, y + tall + 3, Ui.MUTED);
+        String far = to == null || Goals.metres(to) < 5 ? "" : Goals.far(to);
+        float seen = 0.5f + 0.5f * calm;
+        if (grown < 1) {
+            String count = stage != null && detour == null && stage.amount() > 1 ? " " + Math.min(stage.amount(), count(data, stage)) + "/" + stage.amount() : "";
+            float small = Sheet.step(-1);
+            int right = (int) ((w - 7) / small), room = (int) (Math.min(190, w * 0.3f) / small), a = (int) (255 * seen * (1 - grown)) << 24;
+            String text = brief(font, detour != null ? detour.name() : stage.text(), room - font.width(count) - (far.isEmpty() ? 0 : font.width(far) + 6)) + count;
+            if ((a >>> 24) > 8) {
+                g.pose().pushPose();
+                g.pose().translate(0, y, 0);
+                g.pose().scale(small, small, 1);
+                int x = right;
+                if (!far.isEmpty()) {
+                    x -= font.width(far);
+                    g.drawString(font, far, x, 2, 0xB8B2A0 | (int) ((a >>> 24) * 0.7f) << 24);
+                    x -= 6;
+                }
+                x -= font.width(text);
+                g.drawString(font, text, x, 2, 0xFFF3DC | a);
+                sign(g, quest, detour, x - 9, 6, 13, seen * (1 - grown));
+                g.pose().popPose();
             }
         }
+        if (grown > 0.03f && stage != null && detour == null) {
+            int a = Math.max(8, (int) (255 * grown)) << 24, room = Math.min(180, w / 3), color = quest.main() ? Ui.GOLD : Ui.TEAL;
+            int shift = Math.round((1 - grown) * 14), line = y + 2;
+            String name = font.plainSubstrByWidth(quest.name(), room);
+            g.drawString(font, name, w - 7 - font.width(name) + shift, line, color & 0xFFFFFF | a);
+            sign(g, quest, null, w - 17 - font.width(name) + shift, line + 4, 15, grown);
+            for (FormattedCharSequence part : font.split(Component.literal(stage.text()), room)) {
+                line += 11;
+                g.drawString(font, part, w - 7 - font.width(part) + shift, line, 0xFFF3DC | a);
+            }
+            if (to != null && GuideConfig.trail() == GuideConfig.ASKED && Goals.metres(to) > 14 && grown >= 1) {
+                String ask = "chỉ đường";
+                int x = w - 7 - font.width(ask);
+                g.drawString(font, ask, x, line + 15, Ui.MUTED);
+                key(g, font, Use.key(), x - 5 - keyWide(font, Use.key()), line + 13);
+            }
+        }
+    }
+
+    private static String pinned;
+    private static long fresh;
+    private static float grown;
+
+    private static void sign(GuiGraphics g, Quests.Quest quest, Guide.Detour detour, float x, float y, float size, float alpha) {
+        if (detour != null) {
+            Icon.PIN.draw(g, x, y, size, alpha, 0);
+        } else {
+            Goals.Goal goal = Guide.goal();
+            Icon.quest(g, goal == null ? Goals.Kind.GO : goal.kind(), quest.main(), x, y, size, alpha);
+        }
+    }
+
+    /** Rút câu cho vừa một dòng: bỏ vế sau dấu chấm hay dấu phẩy trước, vẫn dài thì cắt ở chữ cuối cùng còn đủ chỗ. */
+    private static String brief(Font font, String text, int room) {
+        if (font.width(text) <= room) {
+            return text;
+        }
+        for (String mark : new String[] {". ", ", ", " rồi "}) {
+            int at = text.indexOf(mark);
+            if (at > 12 && font.width(text.substring(0, at)) <= room) {
+                return text.substring(0, at);
+            }
+        }
+        String cut = font.plainSubstrByWidth(text, room - font.width("..."));
+        int space = cut.lastIndexOf(' ');
+        return (space > 0 ? cut.substring(0, space) : cut) + "...";
     }
 
     /** Số đã làm của bước này. */

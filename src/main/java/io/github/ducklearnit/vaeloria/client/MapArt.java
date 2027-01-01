@@ -90,10 +90,7 @@ final class MapArt {
         Icon.CONE.draw(g, cx, cy, 44, 0.8f, player.getViewYRot(partial) + 180);
         Icon.PLAYER.draw(g, cx, cy, 11, 1, player.getViewYRot(partial) + 180);
         g.disableScissor();
-        Font font = mc.font;
-        String place = font.plainSubstrByWidth(Goals.place(at), 130);
-        g.drawString(font, place, w - 7 - font.width(place), y + size + 5, Ui.MUTED);
-        return y + size + 16;
+        return y + size + 2;
     }
 
     private static float[] edge(Vec3 at, float mu, float mv, float zoom, int cx, int cy) {
