@@ -35,6 +35,23 @@ final class RouteCheck {
         }
     }
 
+    private static String shown = "";
+
+    /** Ghi nhãn phím thao tác và màn hình đang mở mỗi khi đổi, để script chơi thử đọc được mà không phải nhìn ảnh. */
+    @SubscribeEvent
+    public static void onTick(net.minecraftforge.event.TickEvent.ClientTickEvent event) {
+        var mc = net.minecraft.client.Minecraft.getInstance();
+        if (event.phase != net.minecraftforge.event.TickEvent.Phase.END || mc.player == null || !Boolean.getBoolean("vaeloria.meter")) {
+            return;
+        }
+        Use.Act act = Use.act();
+        String now = mc.screen != null ? "MAN " + mc.screen.getClass().getSimpleName() : "NHAN " + (act == null ? "-" : act.verb() + " " + act.name()) + (mc.player.isPassenger() ? " (dang ngoi)" : "");
+        if (!now.equals(shown)) {
+            shown = now;
+            LOGGER.info(now);
+        }
+    }
+
     private static Vec3 place(Quests.Stage stage) {
         Vec3 at = NpcData.position(stage.at() != null ? stage.at() : stage.target());
         if (at == null && NpcData.NPCS.containsKey(stage.target())) {
