@@ -1,0 +1,552 @@
+package io.github.ducklearnit.vaeloria.client;
+
+import io.github.ducklearnit.vaeloria.world.BakedWorld;
+import io.github.ducklearnit.vaeloria.world.Variants;
+import io.github.ducklearnit.vaeloria.world.WorldMap;
+import it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap;
+import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
+import it.unimi.dsi.fastutil.objects.Reference2ByteOpenHashMap;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.core.BlockPos;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.EmptyBlockGetter;
+import net.minecraft.world.level.block.BaseFireBlock;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CampfireBlock;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.FenceGateBlock;
+import net.minecraft.world.level.block.LeavesBlock;
+import net.minecraft.world.level.block.TrapDoorBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.chunk.ChunkStatus;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+/**
+ * Tìm đường đi bộ. Chỗ gần dùng khối thật đang hiện trên máy, chỗ xa dùng bản đồ vẽ sẵn của mod (độ cao và công trình),
+ * nên dẫn được cả quãng đường dài lẫn lối xuống hầm. Chạy trong luồng riêng, mỗi lần tìm dùng một đối tượng mới.
+ */
+final class Walk {
+    private static final byte AIR = 0;
+    private static final byte SOLID = 1;
+    private static final byte WATER = 2;
+    private static final byte CLIMB = 3;
+    /** Chắn đường nhưng không đứng lên được: hàng rào, lá cây, cửa sắt. */
+    private static final byte RAIL = 4;
+    private static final byte HURT = 5;
+    /** Cạnh ô lưới thô, tính bằng khối. */
+    private static final int CELL = 4;
+    private static final int GRID = WorldMap.SIZE / CELL;
+    private static final Reference2ByteOpenHashMap<BlockState> KINDS = new Reference2ByteOpenHashMap<>();
+
+    private record Column(int low, byte[] kinds) {}
+
+    private final ClientLevel level;
+    private final WorldMap map = WorldMap.get();
+    private final Long2ObjectOpenHashMap<Column> columns = new Long2ObjectOpenHashMap<>();
+    private final BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+    private final Long2ObjectOpenHashMap<LevelChunk> chunks = new Long2ObjectOpenHashMap<>();
+
+    Walk(ClientLevel level) {
+        this.level = level;
+    }
+
+    // ---- khối nào đi qua được
+
+    private static byte kind(BlockState state) {
+        byte known = KINDS.getOrDefault(state, (byte) -1);
+        if (known < 0) {
+            known = classify(state);
+            KINDS.put(state, known);
+        }
+        return known;
+    }
+
+    private static byte classify(BlockState s) {
+        if (s.isAir()) {
+            return AIR;
+        }
+        if (s.getFluidState().is(FluidTags.LAVA) || s.getBlock() instanceof BaseFireBlock || s.getBlock() instanceof CampfireBlock || s.is(Blocks.MAGMA_BLOCK) || s.is(Blocks.CACTUS) || s.is(Blocks.SWEET_BERRY_BUSH)) {
+            return HURT;
+        }
+        if (s.getBlock() instanceof DoorBlock) {
+            return s.is(Blocks.IRON_DOOR) && !s.getValue(DoorBlock.OPEN) ? RAIL : AIR;
+        }
+        if (s.getBlock() instanceof FenceGateBlock || s.getBlock() instanceof TrapDoorBlock && s.getValue(TrapDoorBlock.OPEN)) {
+            return AIR;
+        }
+        if (s.is(BlockTags.CLIMBABLE)) {
+            return CLIMB;
+        }
+        if (s.getBlock() instanceof LeavesBlock) {
+            return RAIL;
+        }
+        VoxelShape shape;
+        try {
+            shape = s.getCollisionShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
+        } catch (RuntimeException e) { // khối của mod khác cần cả thế giới mới biết hình dạng
+            return SOLID;
+        }
+        if (shape.isEmpty() || shape.max(net.minecraft.core.Direction.Axis.Y) < 0.2) {
+            return s.getFluidState().isEmpty() ? AIR : WATER;
+        }
+        boolean thin = shape.max(net.minecraft.core.Direction.Axis.X) - shape.min(net.minecraft.core.Direction.Axis.X) < 0.45 || shape.max(net.minecraft.core.Direction.Axis.Z) - shape.min(net.minecraft.core.Direction.Axis.Z) < 0.45;
+        return thin || shape.max(net.minecraft.core.Direction.Axis.Y) > 1.01 ? RAIL : SOLID;
+    }
+
+    private LevelChunk chunk(int cx, int cz) {
+        long key = ChunkPos.asLong(cx, cz);
+        LevelChunk chunk = chunks.get(key);
+        if (chunk == null && !chunks.containsKey(key)) {
+            chunk = level.getChunkSource().getChunk(cx, cz, ChunkStatus.FULL, false);
+            chunks.put(key, chunk);
+        }
+        return chunk;
+    }
+
+    private byte kind(int x, int y, int z) {
+        LevelChunk chunk = chunk(x >> 4, z >> 4);
+        if (chunk != null) {
+            return kind(chunk.getBlockState(at.set(x, y, z)));
+        }
+        Column column = columns.computeIfAbsent(ChunkPos.asLong(x >> 4, z >> 4), this::read);
+        int i = (y - column.low) * 256 + ((x & 15) << 4 | z & 15);
+        byte built = i >= 0 && i < column.kinds.length ? column.kinds[i] : -1;
+        return built >= 0 ? built : y <= map.height(x, z) ? SOLID : y < WorldMap.SEA_LEVEL ? WATER : AIR;
+    }
+
+    /** Giải nén công trình của một chunk chưa hiện. */
+    private Column read(long key) {
+        int[] runs = BakedWorld.tile(ChunkPos.getX(key), ChunkPos.getZ(key)).runs();
+        int low = 400, high = -400;
+        for (int i = 0; i < runs.length; i += 3) {
+            low = Math.min(low, runs[i + 1] >> 9);
+            high = Math.max(high, (runs[i + 1] >> 9) + (runs[i + 1] & 511));
+        }
+        if (high < low) {
+            return new Column(0, new byte[0]);
+        }
+        byte[] kinds = new byte[(high - low) * 256];
+        Arrays.fill(kinds, (byte) -1);
+        for (int i = 0; i < runs.length; i += 3) {
+            byte kind = kind(BakedWorld.state(runs[i + 2]));
+            for (int y = runs[i + 1] >> 9, n = runs[i + 1] & 511; n > 0; n--, y++) {
+                kinds[(y - low) * 256 + runs[i]] = kind;
+            }
+        }
+        for (int[] cell : Variants.cells(key)) { // cửa đóng mở theo cốt truyện: coi như sẽ mở
+            int i = (cell[1] - low) * 256 + ((cell[0] & 15) << 4 | cell[2] & 15);
+            byte off = kind(BakedWorld.state(cell[3])), on = kind(BakedWorld.state(cell[4]));
+            if (i >= 0 && i < kinds.length && (off != SOLID && off != RAIL || on != SOLID && on != RAIL)) {
+                kinds[i] = off == SOLID || off == RAIL ? on : off;
+            }
+        }
+        return new Column(low, kinds);
+    }
+
+    private static boolean open(byte kind) {
+        return kind == AIR || kind == WATER || kind == CLIMB;
+    }
+
+    private boolean fits(int x, int y, int z) {
+        return open(kind(x, y, z)) && open(kind(x, y + 1, z));
+    }
+
+    private boolean stands(int x, int y, int z) {
+        if (!fits(x, y, z)) {
+            return false;
+        }
+        byte here = kind(x, y, z), below = kind(x, y - 1, z);
+        return below == SOLID || here == WATER || here == CLIMB || below == CLIMB;
+    }
+
+    // ---- tìm đường từng khối
+
+    private interface Goal {
+        boolean reached(int x, int y, int z);
+    }
+
+    private final Long2IntOpenHashMap index = new Long2IntOpenHashMap();
+    private long[] nodes = new long[4096];
+    private float[] cost = new float[4096];
+    private int[] from = new int[4096];
+    private int count;
+    private int[] heap = new int[4096];
+    private float[] rank = new float[4096];
+    private int heaped;
+
+    private void push(int node, float value) {
+        if (heaped == heap.length) {
+            heap = Arrays.copyOf(heap, heaped * 2);
+            rank = Arrays.copyOf(rank, heaped * 2);
+        }
+        int i = heaped++;
+        while (i > 0 && rank[(i - 1) / 2] > value) {
+            heap[i] = heap[(i - 1) / 2];
+            rank[i] = rank[(i - 1) / 2];
+            i = (i - 1) / 2;
+        }
+        heap[i] = node;
+        rank[i] = value;
+    }
+
+    private int pop() {
+        int top = heap[0], last = heap[--heaped];
+        float value = rank[heaped];
+        int i = 0;
+        while (i * 2 + 1 < heaped) {
+            int child = i * 2 + 1;
+            if (child + 1 < heaped && rank[child + 1] < rank[child]) {
+                child++;
+            }
+            if (rank[child] >= value) {
+                break;
+            }
+            heap[i] = heap[child];
+            rank[i] = rank[child];
+            i = child;
+        }
+        heap[i] = last;
+        rank[i] = value;
+        return top;
+    }
+
+    private float guess(int x, int y, int z, Vec3 to) {
+        return to == null ? 0 : (float) (Math.hypot(x + 0.5 - to.x, z + 0.5 - to.z) + Math.abs(y - to.y) * 0.6) * 1.15f;
+    }
+
+    private void visit(int parent, float base, int x, int y, int z, float step, Vec3 to) {
+        long key = BlockPos.asLong(x, y, z);
+        float now = base + step;
+        int id = index.getOrDefault(key, -1);
+        if (id < 0) {
+            if (count == nodes.length) {
+                nodes = Arrays.copyOf(nodes, count * 2);
+                cost = Arrays.copyOf(cost, count * 2);
+                from = Arrays.copyOf(from, count * 2);
+            }
+            id = count++;
+            index.put(key, id);
+            nodes[id] = key;
+        } else if (now >= cost[id] - 1e-4f) {
+            return;
+        }
+        cost[id] = now;
+        from[id] = parent;
+        push(id, now + guess(x, y, z, to));
+    }
+
+    private static final int[][] SIDES = {{1, 0}, {0, 1}, {-1, 0}, {0, -1}, {1, 1}, {-1, 1}, {-1, -1}, {1, -1}};
+
+    /** @param drop rơi xuống nhiều nhất mấy khối; tìm ngược từ đích ra thì để 1, vì lên lại không được */
+    private List<int[]> search(int[] start, Goal goal, Vec3 to, int drop, int limit) {
+        index.clear();
+        count = heaped = 0;
+        visit(-1, 0, start[0], start[1], start[2], 0, to);
+        boolean[] closed = new boolean[limit + 64];
+        int done = 0;
+        while (heaped > 0 && done < limit) {
+            int id = pop();
+            if (id < closed.length && closed[id]) {
+                continue;
+            }
+            if (id < closed.length) {
+                closed[id] = true;
+            }
+            done++;
+            int x = BlockPos.getX(nodes[id]), y = BlockPos.getY(nodes[id]), z = BlockPos.getZ(nodes[id]);
+            if (goal.reached(x, y, z)) {
+                List<int[]> path = new ArrayList<>();
+                for (int i = id; i >= 0; i = from[i]) {
+                    path.add(0, new int[] {BlockPos.getX(nodes[i]), BlockPos.getY(nodes[i]), BlockPos.getZ(nodes[i])});
+                }
+                return path;
+            }
+            float base = cost[id];
+            byte here = kind(x, y, z), below = kind(x, y - 1, z);
+            boolean roof = !open(kind(x, y + 2, z));
+            if ((here == CLIMB || here == WATER) && !roof) {
+                visit(id, base, x, y + 1, z, 1.3f, to);
+            }
+            if (below == CLIMB || below == WATER) {
+                visit(id, base, x, y - 1, z, 1.3f, to);
+            }
+            boolean[] side = new boolean[4];
+            for (int i = 0; i < 8; i++) {
+                int dx = SIDES[i][0], dz = SIDES[i][1];
+                float step = i < 4 ? 1 : 1.42f;
+                if (i >= 4 && !(side[i - 4] && side[(i - 3) % 4])) { // đi chéo thì hai góc bên phải trống
+                    continue;
+                }
+                if (fits(x + dx, y, z + dz)) {
+                    if (i < 4) {
+                        side[i] = true;
+                    }
+                    int b = y;
+                    while (b > y - drop && kind(x + dx, b, z + dz) == AIR && open(kind(x + dx, b - 1, z + dz))) {
+                        b--;
+                    }
+                    if (stands(x + dx, b, z + dz)) {
+                        float wet = kind(x + dx, b, z + dz) == WATER ? 3.5f : 0;
+                        visit(id, base, x + dx, b, z + dz, step + (y - b) * 0.7f + wet, to);
+                    }
+                } else if (i < 4 && !roof && kind(x + dx, y, z + dz) == SOLID && fits(x + dx, y + 1, z + dz)) {
+                    visit(id, base, x + dx, y + 1, z + dz, 1.8f, to);
+                }
+            }
+        }
+        return null;
+    }
+
+    /** Các ô đứng được quanh điểm này, gần trước. */
+    private List<int[]> feet(Vec3 p, int reach) {
+        int x = (int) Math.floor(p.x), y = (int) Math.floor(p.y + 0.2), z = (int) Math.floor(p.z);
+        List<int[]> out = new ArrayList<>();
+        for (int dx = -reach; dx <= reach; dx++) {
+            for (int dz = -reach; dz <= reach; dz++) {
+                for (int dy = 2; dy >= -4; dy--) {
+                    if (stands(x + dx, y + dy, z + dz)) {
+                        out.add(new int[] {x + dx, y + dy, z + dz, dx * dx + dz * dz + dy * dy * (dy > 0 ? 3 : 1)});
+                    }
+                }
+            }
+        }
+        out.sort(java.util.Comparator.comparingInt(q -> q[3]));
+        return out;
+    }
+
+    /** Ô đứng được gần nhất mà không bị vây kín, kẻo kẹt trong một góc chỉ vừa một người. */
+    private int[] foot(Vec3 p, int reach) {
+        List<int[]> feet = feet(p, reach);
+        for (int i = 0; i < feet.size() && i < 12; i++) {
+            int[] here = feet.get(i);
+            if (search(here, (x, y, z) -> Math.abs(x - here[0]) + Math.abs(z - here[2]) > 6, null, 3, 400) != null) {
+                return here;
+            }
+        }
+        return feet.isEmpty() ? null : feet.get(0);
+    }
+
+    private int ground(int x, int z) {
+        return Math.max(map.height(x, z), WorldMap.SEA_LEVEL - 1);
+    }
+
+    private boolean outdoors(int x, int y, int z) {
+        return y > ground(x, z) - 1 && BakedWorld.top(x, z) <= y;
+    }
+
+    /** Lối ra ngoài trời gần nhất từ một chỗ trong nhà hoặc dưới hầm. */
+    private int[] exit(int[] start, int drop) {
+        if (outdoors(start[0], start[1], start[2])) {
+            return start;
+        }
+        List<int[]> path = search(start, this::outdoors, null, drop, 160_000);
+        return path == null ? null : path.get(path.size() - 1);
+    }
+
+    // ---- tìm đường xa trên lưới thô
+
+    private int surface(int x, int z) {
+        int land = map.height(x, z), top = BakedWorld.top(x, z);
+        return top > land && (land < WorldMap.SEA_LEVEL || top <= land + 1) ? top : land;
+    }
+
+    private float leg(int x0, int z0, int dx, int dz) {
+        float sum = 0;
+        int before = surface(x0, z0);
+        for (int i = 1; i <= CELL; i++) {
+            int x = x0 + dx * i, z = z0 + dz * i, now = surface(x, z);
+            float step = 1;
+            if (now < WorldMap.SEA_LEVEL - 1) {
+                step += 3;
+            } else {
+                int biome = map.biomeIndex(x, z);
+                if (biome == ROAD) {
+                    step = 0.62f;
+                } else if (BakedWorld.top(x, z) > now + 1) {
+                    step += 4;
+                }
+            }
+            if (now - before > 1) {
+                step += (now - before - 1) * 9;
+            } else if (before - now > 3) {
+                step += (before - now - 3) * 7;
+            } else {
+                step += Math.abs(now - before) * 0.35f;
+            }
+            if (map.barrier(x, z)) {
+                step += 30;
+            }
+            sum += step;
+            before = now;
+        }
+        return dx != 0 && dz != 0 ? sum * 1.42f : sum;
+    }
+
+    private static final int ROAD = WorldMap.get().biomes().indexOf("vaeloria:road");
+
+    /** Các điểm giữa ô từ đầu tới cuối, hoặc null. */
+    private List<int[]> coarse(int[] a, int[] b) {
+        int sx = cell(a[0]), sz = cell(a[2]), gx = cell(b[0]), gz = cell(b[2]);
+        float[] best = new float[GRID * GRID];
+        int[] back = new int[GRID * GRID];
+        Arrays.fill(best, Float.MAX_VALUE);
+        heaped = 0;
+        int start = sz * GRID + sx, goal = gz * GRID + gx;
+        best[start] = 0;
+        back[start] = -1;
+        push(start, 0);
+        boolean[] closed = new boolean[GRID * GRID];
+        while (heaped > 0) {
+            int id = pop();
+            if (closed[id]) {
+                continue;
+            }
+            closed[id] = true;
+            int x = id % GRID, z = id / GRID;
+            if (id == goal) {
+                List<int[]> path = new ArrayList<>();
+                for (int i = id; i >= 0; i = back[i]) {
+                    int wx = middle(i % GRID), wz = middle(i / GRID);
+                    path.add(0, new int[] {wx, surface(wx, wz) + 1, wz});
+                }
+                path.set(0, a);
+                path.set(path.size() - 1, b);
+                return path;
+            }
+            for (int[] side : SIDES) {
+                int nx = x + side[0], nz = z + side[1], next = nz * GRID + nx;
+                if (nx < 0 || nz < 0 || nx >= GRID || nz >= GRID || closed[next]) {
+                    continue;
+                }
+                float now = best[id] + leg(middle(x), middle(z), side[0], side[1]);
+                if (now < best[next]) {
+                    best[next] = now;
+                    back[next] = id;
+                    push(next, now + (float) Math.hypot(nx - gx, nz - gz) * CELL * 0.68f);
+                }
+            }
+        }
+        return null;
+    }
+
+    private static int cell(int v) {
+        return Math.max(0, Math.min(GRID - 1, (v + WorldMap.HALF) / CELL));
+    }
+
+    private static int middle(int cell) {
+        return cell * CELL - WorldMap.HALF + CELL / 2;
+    }
+
+    // ---- ghép lại
+
+    /** {@code points} là x, y, z nối tiếp. {@code whole}: đường đã tới tận đích. {@code far} là đường thô để lần sau khỏi tìm lại. */
+    record Route(double[] points, boolean whole, List<int[]> far) {}
+
+    private List<int[]> near(int[] a, Vec3 to, double reach, int limit) {
+        return search(a, (x, y, z) -> Math.hypot(x + 0.5 - to.x, z + 0.5 - to.z) <= reach && Math.abs(y - to.y) < 2.6, to, 3, limit);
+    }
+
+    /** @param known đường thô của lần trước tới cùng đích, hoặc null */
+    Route find(Vec3 me, Vec3 to, List<int[]> known) {
+        int[] a = foot(me, 2);
+        if (a == null) {
+            return null;
+        }
+        if (me.distanceTo(to) < 110) {
+            List<int[]> path = near(a, to, 1.6, 70_000);
+            if (path != null) {
+                return new Route(smooth(path), true, null);
+            }
+        }
+        List<int[]> far = known;
+        int i = far == null ? -1 : nearest(far, a);
+        if (i < 0 || distance(far.get(i), a) > 26) {
+            int[] b = foot(to, 2), out = exit(a, 3), in = b == null ? null : exit(b, 1);
+            if (out == null || in == null) {
+                return null;
+            }
+            far = coarse(out, in);
+            if (far == null) {
+                return null;
+            }
+            i = nearest(far, a);
+        }
+        // Chọn một điểm phía trước, trong vùng đã hiện khối thật, rồi dò từng khối tới đó.
+        for (int ahead : new int[] {12, 8, 16, 5}) {
+            int j = Math.min(far.size() - 1, i + ahead);
+            int[] p = far.get(j);
+            while (j > i + 1 && chunk(p[0] >> 4, p[2] >> 4) == null) {
+                p = far.get(--j);
+            }
+            if (j <= i && far.size() > 1) {
+                continue;
+            }
+            Vec3 stop = far(p);
+            List<int[]> path = search(a, (x, y, z) -> close(x, y, z, stop), stop, 3, 45_000);
+            if (path != null) {
+                return new Route(smooth(path), false, far);
+            }
+        }
+        return new Route(null, false, far);
+    }
+
+    private static Vec3 far(int[] p) {
+        return new Vec3(p[0] + 0.5, p[1], p[2] + 0.5);
+    }
+
+    private static boolean close(int x, int y, int z, Vec3 to) {
+        return Math.hypot(x + 0.5 - to.x, z + 0.5 - to.z) < 3.2 && Math.abs(y - to.y) < 6;
+    }
+
+    private static double distance(int[] p, int[] q) {
+        return Math.hypot(p[0] - q[0], p[2] - q[2]);
+    }
+
+    private static int nearest(List<int[]> path, int[] p) {
+        int best = 0;
+        for (int i = 1; i < path.size(); i++) {
+            if (distance(path.get(i), p) < distance(path.get(best), p)) {
+                best = i;
+            }
+        }
+        return best;
+    }
+
+    /** Bớt góc gãy, rồi đặt từng điểm lên đúng mặt đất. */
+    private double[] smooth(List<int[]> path) {
+        int n = path.size();
+        double[] out = new double[n * 3];
+        for (int i = 0; i < n; i++) {
+            int[] p = path.get(i);
+            double x = 0, z = 0, weight = 0;
+            for (int j = Math.max(0, i - 2); j <= Math.min(n - 1, i + 2); j++) {
+                double k = 3 - Math.abs(i - j);
+                x += path.get(j)[0] * k;
+                z += path.get(j)[2] * k;
+                weight += k;
+            }
+            out[i * 3] = x / weight + 0.5;
+            out[i * 3 + 1] = p[1] + lift(p);
+            out[i * 3 + 2] = z / weight + 0.5;
+        }
+        return out;
+    }
+
+    /** Khối dưới chân là bậc nửa khối thì hạ xuống nửa khối. */
+    private double lift(int[] p) {
+        LevelChunk chunk = chunk(p[0] >> 4, p[2] >> 4);
+        if (chunk == null || kind(p[0], p[1], p[2]) != AIR) {
+            return 0;
+        }
+        BlockPos below = new BlockPos(p[0], p[1] - 1, p[2]);
+        VoxelShape shape = chunk.getBlockState(below).getCollisionShape(level, below);
+        return shape.isEmpty() ? 0 : Math.min(0, shape.max(net.minecraft.core.Direction.Axis.Y) - 1);
+    }
+}

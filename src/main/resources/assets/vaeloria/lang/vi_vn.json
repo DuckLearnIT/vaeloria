@@ -1,6 +1,6 @@
 {
   "command.vaeloria.no_place": "Không có nơi nào tên như vậy.",
-  "message.vaeloria.greeting": "Chào mừng %s tới Aurelia. Phím %s mở bản đồ, phím %s mở sổ tay.",
+  "message.vaeloria.greeting": "Chào mừng %s tới Aurelia. Phím %s mở bản đồ, phím %s mở sổ tay. Phím F để nói chuyện, nhặt đồ, mở cửa.",
   "command.vaeloria.where": "Bạn ở X %s, Y %s, Z %s. Thế giới: %s. Vùng: %s.",
   "itemGroup.vaeloria": "Vaeloria",
   "key.categories.vaeloria": "Vaeloria",
@@ -151,6 +151,7 @@
   "block.vaeloria.saddle_stand": "Giá yên",
   "block.vaeloria.altar_candles": "Cụm nến",
   "key.vaeloria.map": "Bản đồ",
+  "key.vaeloria.use": "Nói chuyện, nhặt, mở",
   "rule.vaeloria.locked": "Chỗ này thuộc về dân trong vùng, không đào hay xây được.",
   "rule.vaeloria.no_horse": "Bạn chưa có ngựa. Hỏi lão Bram ở Trạm Ngựa Solbrook.",
   "rule.vaeloria.horse_here": "Ngựa không tới được chỗ này.",

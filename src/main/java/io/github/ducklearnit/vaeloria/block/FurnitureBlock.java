@@ -46,6 +46,11 @@ public final class FurnitureBlock extends Block {
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
+    /** Món này ngồi lên được. */
+    public boolean seat() {
+        return spec.kind.equals("seat");
+    }
+
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING);

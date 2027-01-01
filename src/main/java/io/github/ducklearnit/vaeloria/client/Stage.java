@@ -10,8 +10,6 @@ import com.mojang.blaze3d.vertex.VertexFormat;
 import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
 import io.github.ducklearnit.vaeloria.npc.NpcData;
-import io.github.ducklearnit.vaeloria.story.Flags;
-import io.github.ducklearnit.vaeloria.story.Interacts;
 import io.github.ducklearnit.vaeloria.world.WorldMap;
 import java.util.ArrayList;
 import java.util.List;
@@ -28,11 +26,9 @@ import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
 import net.minecraftforge.client.event.ViewportEvent;
 import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.joml.Matrix4f;
@@ -63,7 +59,6 @@ final class Stage {
     private static float dark;
     private static boolean falling;
     private static int fallAge;
-    private static Interacts.Prompt prompt;
     private static Object world;
 
     private Stage() {}
@@ -89,7 +84,7 @@ final class Stage {
     }
 
     static boolean prompting() {
-        return prompt != null;
+        return Use.prompting();
     }
 
     @SubscribeEvent
@@ -119,50 +114,9 @@ final class Stage {
         if (fadeAge >= 0 && ++fadeAge > fadeLength) {
             fadeAge = -1;
         }
-        prompt = mc.screen != null || player.isSpectator() || player.isPassenger() ? null
-                : Interacts.aim(ClientState.DATA, Flags.world(mc.level, ClientState::world), player.getEyePosition(), player.getLookAngle());
         fog(mc, player);
         lanterns(player);
         motes(mc, player);
-    }
-
-    @SubscribeEvent(priority = EventPriority.HIGHEST)
-    public static void onUse(InputEvent.InteractionKeyMappingTriggered event) {
-        if (event.isUseItem() && prompt != null) {
-            event.setCanceled(true);
-            event.setSwingHand(true);
-            if (event.getHand() == net.minecraft.world.InteractionHand.MAIN_HAND) {
-                VaeloriaNetwork.sendToServer(new VaeloriaNetwork.Request("touch", prompt.id()));
-            }
-        } else if (event.isUseItem()) {
-            talkPastGrass(event);
-        }
-    }
-
-    /** Người ngồi thấp sau bụi cỏ hay mép bàn vẫn bắt chuyện được nếu nhìn gần trúng họ. */
-    private static void talkPastGrass(InputEvent.InteractionKeyMappingTriggered event) {
-        Minecraft mc = Minecraft.getInstance();
-        LocalPlayer player = mc.player;
-        if (player == null || mc.level == null || mc.gameMode == null || mc.hitResult instanceof net.minecraft.world.phys.EntityHitResult) {
-            return;
-        }
-        Vec3 eye = player.getEyePosition(), end = eye.add(player.getLookAngle().scale(4));
-        io.github.ducklearnit.vaeloria.npc.NpcEntity near = null;
-        double best = 4;
-        for (var npc : mc.level.getEntitiesOfClass(io.github.ducklearnit.vaeloria.npc.NpcEntity.class, player.getBoundingBox().inflate(4))) {
-            var hit = npc.getBoundingBox().inflate(0.35).clip(eye, end);
-            if (hit.isPresent() && hit.get().distanceTo(eye) < best && player.hasLineOfSight(npc)) {
-                near = npc;
-                best = hit.get().distanceTo(eye);
-            }
-        }
-        if (near != null) {
-            event.setCanceled(true);
-            event.setSwingHand(false);
-            if (event.getHand() == net.minecraft.world.InteractionHand.MAIN_HAND) {
-                mc.gameMode.interact(player, near, event.getHand());
-            }
-        }
     }
 
     // ---- sương ----
@@ -405,18 +359,6 @@ final class Stage {
             for (int i = 0; i < rows.size(); i++) {
                 g.drawString(font, rows.get(i), width / 2 - font.width(rows.get(i)) / 2, y + i * 11, 0xF6EEDD | alpha << 24);
             }
-        }
-        if (prompt != null) {
-            String text = prompt.text();
-            int wide = Math.min(260, font.width(text)), x = width / 2 + 14, y = height / 2 + 10;
-            text = font.plainSubstrByWidth(text, 260);
-            g.fillGradient(x, y - 4, x + wide + 24, y + 12, 0xD0191C24, 0xD0101218);
-            g.fill(x, y - 4, x + 1, y + 12, Ui.GOLD);
-            // hình con chuột, nút phải sáng
-            g.fill(x + 6, y - 1, x + 14, y + 9, 0xFFCFC6B2);
-            g.fill(x + 7, y, x + 13, y + 8, 0xFF23262E);
-            g.fill(x + 10, y, x + 13, y + 4, Ui.GOLD);
-            g.drawString(font, text, x + 19, y, Ui.INK);
         }
     }
 }

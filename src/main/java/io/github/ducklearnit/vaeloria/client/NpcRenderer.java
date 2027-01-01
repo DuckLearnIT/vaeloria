@@ -60,7 +60,8 @@ final class NpcRenderer extends LivingEntityRenderer<NpcEntity, PersonModel<NpcE
                 text(pose, buffers, entity.asleep() ? "Đang Tĩnh Miên" : entity.inBed() ? "Đang ngủ" : npc.title(), top - 0.05f, 0.015f, 0xFFB9AE98, 0);
             }
         }
-        if (marker > 0 && entity.bubble().isEmpty()) {
+        boolean goal = GuideConfig.marks() && Guide.goal() != null && Guide.goal().who() == entity; // đã có dấu nhiệm vụ rồi
+        if (marker > 0 && !goal && !Curtain.down && entity.bubble().isEmpty()) {
             float bob = Mth.sin((entity.tickCount + partial) * 0.12f) * 0.05f;
             text(pose, buffers, marker == 1 ? "!" : "?", top + 0.78f + bob, 0.06f, marker == 1 ? 0xFFFFC83D : 0xFF7FE0E8, 0);
         }

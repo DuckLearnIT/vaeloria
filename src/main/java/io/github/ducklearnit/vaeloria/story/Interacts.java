@@ -1,7 +1,6 @@
 package io.github.ducklearnit.vaeloria.story;
 
 import com.google.gson.reflect.TypeToken;
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
 import io.github.ducklearnit.vaeloria.npc.NpcData;
 import io.github.ducklearnit.vaeloria.rpg.PlayerRpg;
@@ -10,21 +9,16 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Predicate;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /** Vật chạm được: bia đọc, van xoay, đồ nhặt, và vật mốc của bước nhiệm vụ. Máy khách hiện lời nhắc, server xét lại rồi mới làm. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID)
 public final class Interacts {
     public static final double REACH = 3.6;
 
-    /** {@code act} viết như hành động hội thoại. {@code once}: mỗi người chơi chỉ dùng một lần. {@code spark}: có đốm sáng gọi mắt nhìn. */
+    /** {@code act} viết như hành động hội thoại. {@code once}: mỗi người chơi chỉ dùng một lần. {@code spark}: máy khách vẽ ánh sáng nhẹ gọi mắt nhìn. */
     public record Point(String at, String when, String prompt, String act, String sound, boolean once, boolean spark) {}
 
     /** {@code kind}: bia, thu, ghichep, so. */
@@ -124,32 +118,5 @@ public final class Interacts {
             PlayerRpg.addXp(player, 15);
         }
         Quests.check(player);
-    }
-
-    @SubscribeEvent
-    public static void onTick(TickEvent.PlayerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player) || player.tickCount % 14 != 0) {
-            return;
-        }
-        RpgData data = PlayerRpg.get(player);
-        for (String id : data.quests.keySet()) {
-            Quests.Stage stage = Quests.stage(data, id);
-            if (stage != null && stage.type().equals("use")) {
-                spark(player, stage.target(), 48);
-            }
-        }
-        Predicate<String> world = Flags.world(player.level(), WorldStory.get(player.serverLevel())::has);
-        POINTS.forEach((id, point) -> {
-            if (point.spark && open(data, world, id, point)) {
-                spark(player, point.at, 20);
-            }
-        });
-    }
-
-    private static void spark(ServerPlayer player, String anchor, double range) {
-        Vec3 at = NpcData.position(anchor);
-        if (at != null && at.distanceToSqr(player.position()) < range * range) {
-            player.serverLevel().sendParticles(player, ParticleTypes.WAX_ON, true, at.x, at.y + 0.9, at.z, 2, 0.3, 0.4, 0.3, 0.2);
-        }
     }
 }

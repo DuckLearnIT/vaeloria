@@ -31,6 +31,7 @@ public final class Vaeloria {
         ModItems.register(bus);
         ModEntities.register(bus);
         net.minecraftforge.fml.ModLoadingContext.get().registerConfig(net.minecraftforge.fml.config.ModConfig.Type.CLIENT, io.github.ducklearnit.vaeloria.client.fx.FxConfig.SPEC);
+        net.minecraftforge.fml.ModLoadingContext.get().registerConfig(net.minecraftforge.fml.config.ModConfig.Type.CLIENT, io.github.ducklearnit.vaeloria.client.GuideConfig.SPEC, io.github.ducklearnit.vaeloria.client.GuideConfig.FILE);
     }
 
     public static ResourceLocation id(String path) {

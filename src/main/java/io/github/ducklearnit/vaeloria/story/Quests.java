@@ -59,6 +59,19 @@ public final class Quests {
                 && (quest.requires == null || quest.requires.stream().allMatch(need -> need.startsWith("f:") ? world.test(need.substring(2)) : data.done(need)));
     }
 
+    private static java.util.Set<String> chained;
+
+    /** Người giao việc này đang chờ người chơi tới hỏi. Việc tự nối sau việc khác thì không tính, kẻo lộ trước cốt truyện. */
+    public static boolean offered(RpgData data, java.util.function.Predicate<String> world, String id) {
+        if (chained == null) {
+            java.util.Set<String> next = new java.util.HashSet<>();
+            ALL.values().forEach(quest -> next.add(quest.next));
+            chained = next;
+        }
+        Quest quest = ALL.get(id);
+        return quest != null && quest.giver != null && !quest.main && !chained.contains(id) && available(data, world, id);
+    }
+
     public static void accept(ServerPlayer player, String id) {
         RpgData data = PlayerRpg.get(player);
         if (data.quests.containsKey(id) || !ALL.containsKey(id)) {

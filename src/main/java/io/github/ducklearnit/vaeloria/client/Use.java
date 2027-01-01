@@ -1,0 +1,318 @@
+package io.github.ducklearnit.vaeloria.client;
+
+import com.mojang.blaze3d.platform.InputConstants;
+import io.github.ducklearnit.vaeloria.Vaeloria;
+import io.github.ducklearnit.vaeloria.block.FurnitureBlock;
+import io.github.ducklearnit.vaeloria.block.SeatEntity;
+import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
+import io.github.ducklearnit.vaeloria.npc.NpcEntity;
+import io.github.ducklearnit.vaeloria.story.Flags;
+import io.github.ducklearnit.vaeloria.story.Interacts;
+import java.util.HashMap;
+import java.util.Map;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.protocol.game.ServerboundPlayerInputPacket;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.animal.horse.AbstractHorse;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.vehicle.Boat;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BedBlock;
+import net.minecraft.world.level.block.BellBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ButtonBlock;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.EnderChestBlock;
+import net.minecraft.world.level.block.FenceBlock;
+import net.minecraft.world.level.block.FenceGateBlock;
+import net.minecraft.world.level.block.LecternBlock;
+import net.minecraft.world.level.block.LeverBlock;
+import net.minecraft.world.level.block.SignBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.TrapDoorBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.InputEvent;
+import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
+import net.minecraftforge.client.settings.KeyConflictContext;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
+import org.lwjgl.glfw.GLFW;
+
+/**
+ * Phím thao tác (mặc định F): một phím cho nói chuyện, nhặt, đọc, mở, ngồi, lên ngựa. Mỗi lúc chỉ có một việc được chọn, là việc người chơi
+ * đang nhìn vào; không có gì trước mặt thì phím này hỏi đường tới nhiệm vụ. Chuột phải vẫn dùng như cũ.
+ */
+@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID, value = Dist.CLIENT)
+final class Use {
+    static final KeyMapping KEY = new KeyMapping("key.vaeloria.use", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_F, "key.categories.vaeloria");
+
+    /** {@code verb} là việc, {@code name} là người hay vật, có thể rỗng. */
+    record Act(String verb, String name, Runnable run) {}
+
+    private static Act act;
+    /** Vật chạm được của cốt truyện đang ở trước mặt; chuột phải cũng dùng được nó. */
+    private static Interacts.Prompt point;
+    private static boolean down;
+    private static final Map<Block, Boolean> USABLE = new HashMap<>();
+
+    private Use() {}
+
+    static Act act() {
+        return act;
+    }
+
+    static boolean prompting() {
+        return point != null;
+    }
+
+    static String key() {
+        return KEY.getTranslatedKeyMessage().getString().toUpperCase(java.util.Locale.ROOT);
+    }
+
+    @Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
+    static final class Setup {
+        private Setup() {}
+
+        @SubscribeEvent
+        public static void onKeys(RegisterKeyMappingsEvent event) {
+            event.register(KEY);
+        }
+
+        /** Game gốc để F là đổi món sang tay trái. Còn trùng phím thì dời việc đó sang H, người chơi vẫn đổi lại được trong Cài đặt. */
+        @SubscribeEvent
+        public static void onSetup(FMLClientSetupEvent event) {
+            event.enqueueWork(() -> {
+                var options = Minecraft.getInstance().options;
+                if (options.keySwapOffhand.getKey().equals(KEY.getKey())) {
+                    options.keySwapOffhand.setKey(InputConstants.Type.KEYSYM.getOrCreate(GLFW.GLFW_KEY_H));
+                    KeyMapping.resetMapping();
+                    options.save();
+                }
+            });
+        }
+    }
+
+    // ---- chọn việc
+
+    @SubscribeEvent
+    public static void onTick(TickEvent.ClientTickEvent event) {
+        Minecraft mc = Minecraft.getInstance();
+        LocalPlayer player = mc.player;
+        if (event.phase != TickEvent.Phase.END || player == null || mc.level == null) {
+            return;
+        }
+        boolean free = mc.screen == null && !player.isSpectator() && player.isAlive() && !Curtain.down;
+        point = free && !(player.getVehicle() instanceof SeatEntity) ? Interacts.aim(ClientState.DATA, Flags.world(mc.level, ClientState::world), player.getEyePosition(), player.getLookAngle()) : null;
+        act = free ? choose(mc, player) : null;
+        int clicks = 0;
+        while (KEY.consumeClick()) { // giữ phím thì game đếm thêm lần bấm: chỉ nhận lần đầu
+            clicks++;
+        }
+        boolean pressed = clicks > 0 && !down;
+        down = KEY.isDown();
+        if (!pressed || !free || Pen.drawing()) {
+            return;
+        }
+        if (act != null) {
+            act.run.run();
+        } else if (!QuestHud.fighting()) {
+            Guide.ask();
+        }
+    }
+
+    private static Act choose(Minecraft mc, LocalPlayer player) {
+        if (player.getVehicle() instanceof SeatEntity) {
+            return new Act("Đứng dậy", "", () -> player.connection.send(new ServerboundPlayerInputPacket(0, 0, false, true)));
+        }
+        HitResult look = mc.hitResult;
+        Entity facing = look instanceof EntityHitResult hit ? hit.getEntity() : null;
+        NpcEntity npc = facing instanceof NpcEntity direct ? direct : facing == null ? beside(player) : null;
+        Act block = look instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK ? block(mc, player, hit) : null;
+        if (point != null) {
+            Vec3 eye = player.getEyePosition(), to = point.at().add(0, 0.7, 0).subtract(eye);
+            double aim = to.normalize().dot(player.getLookAngle());
+            // Nhìn thẳng vào người hay cánh cửa khác thì người, cửa đó được chọn; còn lại vật của cốt truyện được ưu tiên.
+            boolean other = npc != null && npc == facing && aim < 0.985 || block != null && aim < 0.93 && look.getLocation().distanceTo(point.at()) > 1.7;
+            if (!other) {
+                Interacts.Prompt now = point;
+                return new Act(now.text(), "", () -> touch(player, now));
+            }
+        }
+        if (npc != null) {
+            return new Act(npc.asleep() || npc.inBed() ? "Xem" : "Nói chuyện với", npc.npc() == null ? "" : npc.npc().name(), () -> interact(mc, player, npc));
+        }
+        if (facing instanceof AbstractHorse horse && !player.isPassenger() && horse.isTamed()) {
+            return new Act("Lên", horse.getName().getString(), () -> interact(mc, player, horse));
+        }
+        if (facing instanceof Boat && !player.isPassenger()) {
+            return new Act("Lên thuyền", "", () -> interact(mc, player, facing));
+        }
+        return block;
+    }
+
+    private static void touch(LocalPlayer player, Interacts.Prompt now) {
+        player.swing(InteractionHand.MAIN_HAND);
+        VaeloriaNetwork.sendToServer(new VaeloriaNetwork.Request("touch", now.id()));
+    }
+
+    private static void interact(Minecraft mc, LocalPlayer player, Entity who) {
+        mc.gameMode.interact(player, who, InteractionHand.MAIN_HAND);
+    }
+
+    /** Người ở ngay trước mặt dù tâm ngắm chưa trúng hẳn: đứng sau quầy, ngồi thấp sau bụi cỏ. */
+    private static NpcEntity beside(LocalPlayer player) {
+        Vec3 eye = player.getEyePosition(), look = player.getLookAngle();
+        NpcEntity best = null;
+        double score = 0.86;
+        for (NpcEntity npc : player.level().getEntitiesOfClass(NpcEntity.class, player.getBoundingBox().inflate(3.4))) {
+            Vec3 to = npc.getBoundingBox().getCenter().subtract(eye);
+            double now = new Vec3(to.x, 0, to.z).normalize().dot(new Vec3(look.x, 0, look.z).normalize());
+            if (now > score && player.distanceToSqr(npc) < 3.4 * 3.4 && Math.abs(look.y) < 0.9 && player.hasLineOfSight(npc)) {
+                best = npc;
+                score = now;
+            }
+        }
+        return best;
+    }
+
+    // ---- khối
+
+    private static Act block(Minecraft mc, LocalPlayer player, BlockHitResult hit) {
+        Level level = player.level();
+        BlockPos pos = hit.getBlockPos();
+        BlockState state = level.getBlockState(pos);
+        String[] words = words(level, pos, state);
+        return words == null ? null : new Act(words[0], words[1], () -> {
+            InteractionResult result = mc.gameMode.useItemOn(player, InteractionHand.MAIN_HAND, hit);
+            if (result.shouldSwing()) {
+                player.swing(InteractionHand.MAIN_HAND);
+            }
+        });
+    }
+
+    private static String[] of(String verb) {
+        return new String[] {verb, ""};
+    }
+
+    /** Việc và tên vật, hoặc null nếu khối này bấm vào không có gì. */
+    private static String[] words(Level level, BlockPos pos, BlockState state) {
+        Block block = state.getBlock();
+        if (block instanceof DoorBlock door) {
+            return door.type().canOpenByHand() ? of(state.getValue(DoorBlock.OPEN) ? "Đóng cửa" : "Mở cửa") : null;
+        }
+        if (block instanceof TrapDoorBlock) {
+            return state.is(Blocks.IRON_TRAPDOOR) ? null : of(state.getValue(TrapDoorBlock.OPEN) ? "Đóng cửa sập" : "Mở cửa sập");
+        }
+        if (block instanceof FenceGateBlock) {
+            return of(state.getValue(FenceGateBlock.OPEN) ? "Đóng cổng" : "Mở cổng");
+        }
+        if (state.is(BlockTags.ANVIL) || state.is(Blocks.SMITHING_TABLE)) {
+            return of("Dùng lò rèn");
+        }
+        if (block instanceof FurnitureBlock furniture) {
+            return furniture.seat() ? of("Ngồi") : null;
+        }
+        if (block instanceof BedBlock) {
+            return of("Nằm nghỉ");
+        }
+        if (block instanceof ButtonBlock) {
+            return of("Bấm nút");
+        }
+        if (block instanceof LeverBlock) {
+            return of("Gạt cần");
+        }
+        if (block instanceof BellBlock) {
+            return of("Rung chuông");
+        }
+        if (block instanceof LecternBlock) {
+            return state.getValue(LecternBlock.HAS_BOOK) ? of("Đọc sách") : null;
+        }
+        if (block instanceof SignBlock || block instanceof StairBlock || block instanceof FenceBlock) {
+            return null;
+        }
+        boolean opens = block instanceof EnderChestBlock || state.getMenuProvider(level, pos) != null;
+        if (!opens && (BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals("minecraft") || BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals(Vaeloria.MOD_ID))) {
+            return null; // khối gốc còn lại chỉ phản ứng khi cầm đúng món, để chuột phải lo
+        }
+        if (!opens && !USABLE.computeIfAbsent(block, Use::overrides)) {
+            return null;
+        }
+        String id = BuiltInRegistries.BLOCK.getKey(block).getPath();
+        if (id.matches(".*(chair|bench|stool|couch|sofa|seat).*")) {
+            return of("Ngồi");
+        }
+        if (id.endsWith("_bed")) {
+            return of("Nằm nghỉ");
+        }
+        return new String[] {opens ? "Mở" : "Dùng", block.getName().getString().toLowerCase(java.util.Locale.ROOT)};
+    }
+
+    /** Khối của mod khác: hỏi xem lớp của nó có tự viết việc xảy ra khi bấm vào hay không. */
+    private static boolean overrides(Block block) {
+        try {
+            String name = ObfuscationReflectionHelper.findMethod(BlockBehaviour.class, "m_6227_", BlockState.class, Level.class, BlockPos.class, Player.class, InteractionHand.class, BlockHitResult.class).getName();
+            return block.getClass().getMethod(name, BlockState.class, Level.class, BlockPos.class, Player.class, InteractionHand.class, BlockHitResult.class).getDeclaringClass() != BlockBehaviour.class;
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            return false;
+        }
+    }
+
+    // ---- chuột phải
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onUse(InputEvent.InteractionKeyMappingTriggered event) {
+        if (!event.isUseItem()) {
+            return;
+        }
+        Minecraft mc = Minecraft.getInstance();
+        LocalPlayer player = mc.player;
+        if (player == null || mc.level == null || mc.gameMode == null) {
+            return;
+        }
+        boolean main = event.getHand() == InteractionHand.MAIN_HAND;
+        if (point != null) {
+            event.setCanceled(true);
+            event.setSwingHand(true);
+            if (main) {
+                VaeloriaNetwork.sendToServer(new VaeloriaNetwork.Request("touch", point.id()));
+            }
+        } else if (!(mc.hitResult instanceof EntityHitResult)) {
+            // Người ngồi thấp sau bụi cỏ hay mép bàn vẫn bắt chuyện được nếu nhìn gần trúng họ.
+            Vec3 eye = player.getEyePosition(), end = eye.add(player.getLookAngle().scale(4));
+            NpcEntity near = null;
+            double best = 4;
+            for (NpcEntity npc : mc.level.getEntitiesOfClass(NpcEntity.class, player.getBoundingBox().inflate(4))) {
+                var hit = npc.getBoundingBox().inflate(0.35).clip(eye, end);
+                if (hit.isPresent() && hit.get().distanceTo(eye) < best && player.hasLineOfSight(npc)) {
+                    near = npc;
+                    best = hit.get().distanceTo(eye);
+                }
+            }
+            if (near != null) {
+                event.setCanceled(true);
+                event.setSwingHand(false);
+                if (main) {
+                    interact(mc, player, near);
+                }
+            }
+        }
+    }
+}
