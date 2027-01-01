@@ -296,7 +296,8 @@ final class QuestHud {
         }
         for (String mark : new String[] {". ", ", ", " rồi "}) {
             int at = text.indexOf(mark);
-            if (at > 12 && font.width(text.substring(0, at)) <= room) {
+            int wide = at < 0 ? 0 : font.width(text.substring(0, at));
+            if (wide > room * 0.7f && wide <= room) {
                 return text.substring(0, at);
             }
         }

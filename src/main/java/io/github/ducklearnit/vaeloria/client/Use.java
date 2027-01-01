@@ -150,8 +150,10 @@ final class Use {
         HitResult look = mc.hitResult;
         Entity facing = look instanceof EntityHitResult hit ? hit.getEntity() : null;
         Act block = look instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK ? block(mc, player, hit) : null;
-        // Đang ngắm đúng một khối dùng được thì khối đó được chọn, dù có người đứng cạnh.
-        NpcEntity npc = facing instanceof NpcEntity direct ? direct : facing == null && block == null ? beside(player) : null;
+        // Đang ngắm đúng một khối dùng được thì khối đó được chọn, trừ khi người đứng ngay đó là người nhiệm vụ bảo tìm.
+        NpcEntity near = facing == null ? beside(player) : null;
+        boolean wanted = near != null && Guide.goal() != null && Guide.goal().who() == near;
+        NpcEntity npc = facing instanceof NpcEntity direct ? direct : block == null || wanted ? near : null;
         if (point != null) {
             Vec3 eye = player.getEyePosition(), to = point.at().add(0, 0.7, 0).subtract(eye);
             double aim = to.normalize().dot(player.getLookAngle());
