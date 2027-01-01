@@ -30,10 +30,14 @@ DEEP = dict(
     ham=(['vaeloria:'], [loop('cave', cave, 'cave', .5, 400, 700), loop('drip', drip, 'cave', .3, 400, 700), loop('large', [A+'cave.cave-large1', A+'cave.cave-large2'], 'cave', .35, 400, 700, pause=dict(min=300, max=1200))]),
     cong=(['vaeloria:reedmarsh'], [loop('drip', drip, 'cave', .6, 400, 700), once('frog', [A+'animals.frog-cave1'], 'animal', .2, 600, 2000)]))
 
+TO = 1.5  # đo trong game: tiếng môi trường nhỏ hơn nhạc gần 15 dB nên nâng đều, chỉnh chung ở đây
+for sounds in [*OUT.values(), *(v for _, v in DEEP.values())]:
+    for x in sounds: x['volume'] = round(min(1, x['volume'] * TO), 2)
+
 def files():
     """Đường dẫn trong gói -> nội dung."""
-    f = {f'regions/vaeloria.{k}.json': {'name': 'vaeloria.' + k, 'regions': ['surface'], 'biomes': ['vaeloria:' + k], 'bad-regions': ['rain'], 'sounds': v} for k, v in OUT.items()}
-    f.update({f'regions/vaeloria.{k}.json': {'name': 'vaeloria.' + k, 'regions': ['cave'], 'biomes': b, 'sounds': v} for k, (b, v) in DEEP.items()})
+    f = {f'regions/vaeloria.{k}.json': {'name': 'vaeloria.' + k, 'regions': ['surface'], 'biomes': ['vaeloria:' + k], 'bad-regions': ['rain'], 'absolute-height': {'min': 52, 'fade': 6}, 'sounds': v} for k, v in OUT.items()}
+    f.update({f'regions/vaeloria.{k}.json': {'name': 'vaeloria.' + k, 'relative-height': {'max': -12, 'fade': 4}, 'variants': [{'absolute-height': {'max': 45, 'fade': 5}}, {'sky-light': {'max': 8, 'fade': 3}}], 'biome-type': 'underground', 'biomes': b, 'sounds': v} for k, (b, v) in DEEP.items()})
     # Lá trong map đặt persistent=true nên mod đó không nhận ra là cây, rừng nào cũng câm. Cho nó nhận mọi loại lá.
     f['blockgroups/leave.json'] = ['#minecraft:leaves']
     f['blockgroups/grass.json'] = ['minecraft:wheat', 'vaeloria:reed', '#minecraft:small_flowers']
