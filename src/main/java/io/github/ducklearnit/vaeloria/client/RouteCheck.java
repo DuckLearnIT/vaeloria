@@ -71,6 +71,9 @@ final class RouteCheck {
             LOGGER.info("DI {} {}", there ? "toi" : "thoi", player.position());
             walking = false;
             p = null;
+            if (to != null) {
+                player.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, to.add(0, Guide.goal() != null && Guide.goal().who() != null ? 1.4 : 0.6, 0));
+            }
         }
         keys.keyUp.setDown(p != null);
         keys.keySprint.setDown(p != null);
