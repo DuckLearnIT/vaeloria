@@ -32,7 +32,7 @@ quest('gieng_sau', 'Hầm Mộ Giếng Sâu', 'lyra', 'Hầm mộ sau nghĩa tra
  st('doc', 'nhiet_do', 'Tìm giấy tờ của Hội Tịch Mạch ở tầng mộ', at='doc_nhietdo'),
  st('reach', 'ham2', 'Tìm lối xuống tầng hai', radius=10),
  st('flag', 'van_xong', 'Mở 3 van đồng theo chiều nước chảy, ít khoanh đồng trước', at='van_1'),
- st('reach', 'ham3', 'Xuống đáy giếng', radius=13, play='gieng_day'),
+ st('reach', 'ham3', 'Xuống đáy giếng', radius=9, play='gieng_day'),
  st('talk', 'vaelen', 'Đối mặt Đội trưởng Vaelen'),
  st('flag', 'vaelen_down', 'Đánh bại Vaelen', at='vaelen'),
  st('talk', 'vaelen', 'Nghe Vaelen nói', give=['well_key', 'cassian_letter']),
