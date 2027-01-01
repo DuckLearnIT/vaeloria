@@ -144,8 +144,11 @@ final class Use {
         }
         HitResult look = mc.hitResult;
         Entity facing = look instanceof EntityHitResult hit ? hit.getEntity() : null;
-        NpcEntity npc = facing instanceof NpcEntity direct ? direct : facing == null ? beside(player) : null;
+        NpcEntity npc = facing instanceof NpcEntity direct ? direct : null;
         Act block = look instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK ? block(mc, player, hit) : null;
+        if (facing == null && block == null) { // đang ngắm đúng một khối dùng được thì khối đó được chọn, dù có người đứng cạnh
+            npc = beside(player);
+        }
         if (point != null) {
             Vec3 eye = player.getEyePosition(), to = point.at().add(0, 0.7, 0).subtract(eye);
             double aim = to.normalize().dot(player.getLookAngle());
@@ -249,21 +252,24 @@ final class Use {
             return null;
         }
         boolean opens = block instanceof EnderChestBlock || state.getMenuProvider(level, pos) != null;
-        if (!opens && (BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals("minecraft") || BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals(Vaeloria.MOD_ID))) {
-            return null; // khối gốc còn lại chỉ phản ứng khi cầm đúng món, để chuột phải lo
+        var key = BuiltInRegistries.BLOCK.getKey(block);
+        if (key.getNamespace().equals("minecraft") || key.getNamespace().equals(Vaeloria.MOD_ID)) {
+            // Khối gốc không mở ra được thì chỉ phản ứng khi cầm đúng món, để chuột phải lo.
+            return opens ? new String[] {"Mở", block.getName().getString().toLowerCase(java.util.Locale.ROOT)} : null;
         }
-        if (!opens && !USABLE.computeIfAbsent(block, Use::overrides)) {
-            return null;
+        // Khối của mod khác thường chưa có tên tiếng Việt, nên gọi theo loại.
+        String id = key.getPath();
+        for (String[] kind : KINDS) {
+            if (id.matches(".*(" + kind[0] + ").*")) {
+                return kind[1].isEmpty() ? null : of(kind[1]);
+            }
         }
-        String id = BuiltInRegistries.BLOCK.getKey(block).getPath();
-        if (id.matches(".*(chair|bench|stool|couch|sofa|seat).*")) {
-            return of("Ngồi");
-        }
-        if (id.endsWith("_bed")) {
-            return of("Nằm nghỉ");
-        }
-        return new String[] {opens ? "Mở" : "Dùng", block.getName().getString().toLowerCase(java.util.Locale.ROOT)};
+        return opens ? of("Mở") : state.hasBlockEntity() && USABLE.computeIfAbsent(block, Use::overrides) ? of("Dùng") : null;
     }
+
+    private static final String[][] KINDS = {
+        {"chair|bench|stool|couch|sofa|seat", "Ngồi"}, {"_bed$", "Nằm nghỉ"}, {"nightstand|drawer", "Mở ngăn kéo"}, {"counter", "Mở tủ bếp"}, {"desk", "Mở ngăn bàn"},
+        {"cupboard|cabinet|shelf|safe", "Mở tủ"}, {"crate|basket|sack|jar|urn", "Mở"}, {"table|trim|board|cushion|sheet|pillow|plate|cup|bowl|trophy|flag|sign|candle|lamp|lantern", ""}};
 
     /** Khối của mod khác: hỏi xem lớp của nó có tự viết việc xảy ra khi bấm vào hay không. */
     private static boolean overrides(Block block) {
