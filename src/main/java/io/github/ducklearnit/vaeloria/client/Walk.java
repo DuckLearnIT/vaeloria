@@ -255,6 +255,15 @@ final class Walk {
         push(id, now + guess(x, y, z, to));
     }
 
+    /** Sát tường, sát gốc cây thì đắt hơn chút, để vệt đi giữa lối cho dễ bước. */
+    private float tight(int x, int y, int z) {
+        float sum = 0;
+        for (int i = 0; i < 4; i++) {
+            sum += open(kind(x + SIDES[i][0], y + 1, z + SIDES[i][1])) ? 0 : 0.35f;
+        }
+        return sum;
+    }
+
     private static final int[][] SIDES = {{1, 0}, {0, 1}, {-1, 0}, {0, -1}, {1, 1}, {-1, 1}, {-1, -1}, {1, -1}};
 
     /** @param drop rơi xuống nhiều nhất mấy khối; tìm ngược từ đích ra thì để 1, vì lên lại không được */
@@ -307,7 +316,7 @@ final class Walk {
                     }
                     if (stands(x + dx, b, z + dz)) {
                         float wet = kind(x + dx, b, z + dz) == WATER ? 3.5f : open(kind(x + dx, b + 2, z + dz)) ? 0 : 2.5f; // tránh chỗ thấp phải chui
-                        visit(id, base, x + dx, b, z + dz, step + (y - b) * 0.7f + wet, to);
+                        visit(id, base, x + dx, b, z + dz, step + (y - b) * 0.7f + wet + tight(x + dx, b, z + dz), to);
                     } else if (i < 4 && !roof && here != WATER && fits(x + 2 * dx, y, z + 2 * dz)) { // nhảy qua một ô hổng hoặc hàng rào thấp hơn chân
                         int land = stands(x + 2 * dx, y, z + 2 * dz) ? y : y - 1;
                         if (stands(x + 2 * dx, land, z + 2 * dz)) {
@@ -315,7 +324,7 @@ final class Walk {
                         }
                     }
                 } else if (i < 4 && !roof && kind(x + dx, y, z + dz) == SOLID && fits(x + dx, y + 1, z + dz)) {
-                    visit(id, base, x + dx, y + 1, z + dz, 1.8f, to);
+                    visit(id, base, x + dx, y + 1, z + dz, 1.8f + tight(x + dx, y + 1, z + dz), to);
                 }
             }
         }

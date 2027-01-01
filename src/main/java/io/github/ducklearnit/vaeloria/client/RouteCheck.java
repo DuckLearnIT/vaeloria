@@ -52,7 +52,7 @@ final class RouteCheck {
         boolean there = to == null || to.distanceTo(player.position()) < 3.2 || mc.screen != null && !(mc.screen instanceof net.minecraft.client.gui.screens.ChatScreen);
         if (player.tickCount % 20 == 0) {
             Guide.ask();
-            boolean stuck = last.distanceTo(player.position()) < 0.6;
+            boolean stuck = Math.hypot(last.x - player.getX(), last.z - player.getZ()) < 0.6;
             last = player.position();
             still = stuck ? still + 1 : 0;
             if (still >= 6) {
@@ -90,7 +90,7 @@ final class RouteCheck {
                 near = i;
             }
         }
-        int next = Math.min(p.length - 3, near + 6);
+        int next = Math.min(p.length - 3, near + (player.horizontalCollision ? 3 : 6));
         double dx = p[next] - player.getX(), dz = p[next + 2] - player.getZ();
         player.setYRot((float) Math.toDegrees(Math.atan2(dz, dx)) - 90);
         player.setXRot(20);
