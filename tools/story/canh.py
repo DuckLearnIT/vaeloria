@@ -21,7 +21,7 @@ film('le', 'lantern_tree', 33, [
   orin=cast('npc:orin', key(0, M, hide=True), key(26.4, (489.0, 68, 1049.9), 'dung', 120, cut=True), key(27.6, (489.0, 68, 1049.9), 'khuyu', 120)),
   hilda=cast('npc:hilda', key(0, M, hide=True), key(26.4, (491.0, 68, 1049.3), 'sung_so', 150, cut=True), key(28.3, (491.0, 68, 1049.3), 'khuyu', 150), slim=True),
   garrick=cast('npc:garrick', key(0, M, hide=True), key(26.4, (494.8, 69, 1046.5), 'goi', 90, cut=True, who='ban'), key(31.2, (494.8, 69, 1046.5), 'vay', 90, who='ban'), scale=1.05)),
- hide=('maren', 'garrick', 'milo', 'mina', 'orin', 'hilda'), music='village', noises=[noise(17.4, 'nhac_tat')],
+ hide=('maren', 'garrick', 'milo', 'mina', 'orin', 'hilda'), music='solbrook', noises=[noise(17.4, 'nhac_tat')],
  mists=[mist(25.6, 36, (482, 69.0, 1052), (36, 2.6, 30), (1.5, 0, -.9), alpha=.62, count=130), mist(27.5, 36, (480, 71.5, 1054), (34, 5, 30), (1.1, 0, -.6), alpha=.42, count=60)])
 act('khuyu', (.7, dict(down=3.4, rlx=-46, rk=66, llx=-30, lk=62, lean=16, hx=26, rax=-10, lax=-6)), (.7, dict(down=6.2, rlx=-86, rk=92, llx=0, lk=90, lean=22, hx=38, rax=-16, re=16, lax=-16, le=16)), (.9, dict(down=8.6, rlx=-30, rk=118, llx=-24, lk=116, lean=36, hx=46, hy=8, rax=-26, re=10, lax=-22, le=10)))
 act('xoay', (4, dict(twist=0)), (4, dict(twist=180)), loop=True)
@@ -116,7 +116,7 @@ film('toi_bach_thanh', 'bt_plaza', 17, [
  shot(12.4, [(-329.2, 107.35, 711.4), (-328.9, 107.4, 711.1)], [(-327.2, 107.55, 710.3), (-327.2, 107.6, 710.3)], (46, 42))],
  dict(ban=cast(HERO, key(0, (-320.5, 106, 708.3)), key(3.8, B1, None, 90, look=(-372, 122, 716)), key(12.4, B1, None, 90, who='lyra')),
   lyra=cast('npc:lyra', key(0, (-320.8, 106, 710.5)), key(3.9, B2, None, 90, look=(-372, 122, 716)), key(12.4, B2, 'khoanh_tay', 90, look=(-342, 108.8, 712.5)), key(14.6, B2, 'khoanh_tay', 90, look=(-327.0, 107.65, 708.3)), slim=True)),
- hide=('lyra',), music='city')
+ hide=('lyra',), music='bachthanh')
 GIO['toi_bach_thanh'] = ({}, [])
 # ---------------------------------------------------------------- 8. Sàn trước ngai mở ra
 moc('regent', -396.5, 108, 716.5); AL = (-396.5, 108, 716.5); LO = lambda x, y, z: y < 106
