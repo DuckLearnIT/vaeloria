@@ -1,0 +1,255 @@
+{
+  "events": [
+    {
+      "id": "bong_ao_tro",
+      "kind": "actor",
+      "regions": ["solbrook", "wheat", "willow", "maple", "reedmarsh"],
+      "when": "t:night morning !seal_4",
+      "weight": 3,
+      "anomaly": true,
+      "actor": {
+        "name": "Người áo tro",
+        "title": "Bóng người ven đường",
+        "skin": "cultist",
+        "slim": false,
+        "scale": 1.0,
+        "pose": "lantern",
+        "hand": "minecraft:lantern"
+      },
+      "lines": [
+        {
+          "when": "!seal_1",
+          "text": "Đêm lạnh. Cậu đừng đứng xa lửa lâu quá."
+        },
+        {
+          "when": "seal_1",
+          "text": "Đất chỗ này đỡ lạnh hơn trước rồi. Đi đường cẩn thận."
+        },
+        {
+          "when": null,
+          "text": "Cậu không ngủ à? Vậy đi mau về chỗ có mái đi."
+        }
+      ],
+      "reward": {
+        "xp": 12
+      },
+      "fadeAfterInteract": true
+    },
+    {
+      "id": "linh_chan_xe_gach",
+      "kind": "actor",
+      "regions": ["wheat", "willow", "windhill"],
+      "when": "t:day|t:eve !seal_1",
+      "weight": 3,
+      "anomaly": false,
+      "actor": {
+        "name": "Lính bỏ ngũ",
+        "title": "Dừng bên đống gạch trắng",
+        "skin": "deserter",
+        "slim": false,
+        "scale": 1.0,
+        "pose": "read",
+        "hand": "minecraft:paper"
+      },
+      "lines": [
+        {
+          "when": "coi_quay",
+          "text": "Cối Đồng Vàng quay lại rồi nghe nói cũng nhờ cậu. Gạch bịt giếng thì tôi không chở, bỏ xuống đây cho nhẹ xe."
+        },
+        {
+          "when": null,
+          "text": "Đừng rút kiếm, tôi không chặn dân. Mỗi chuyến gạch trắng này là thêm một cái giếng cạn, thế thôi. Cầm ít bánh mà đi."
+        }
+      ],
+      "reward": {
+        "item": "vaeloria:tilda_bread",
+        "copper": 5,
+        "xp": 18
+      },
+      "fadeAfterInteract": false
+    },
+    {
+      "id": "lu_khach_hoi_duong",
+      "kind": "actor",
+      "regions": ["solbrook", "wheat", "willow", "maple", "windhill", "reedmarsh", "whitestone"],
+      "when": "t:day|t:eve",
+      "weight": 4,
+      "anomaly": false,
+      "actor": {
+        "name": "Người buôn qua đường",
+        "title": "Nghỉ chân bên lề",
+        "skin": "lin",
+        "slim": true,
+        "scale": 1.0,
+        "pose": "sit",
+        "hand": null
+      },
+      "lines": [
+        {
+          "when": "seal_1",
+          "text": "Mấy hôm nay dọc Bạch Thành thấy cỏ mọc lại sát chân tường. Chuyện hiếm đấy, cầm mấy đồng uống nước đi."
+        },
+        {
+          "when": "xuong_mo",
+          "text": "Xưởng Đúc lại nhả khói rồi, giá đinh sắt ngoài chợ hạ hẳn. Chúc cậu đi đường thuận."
+        },
+        {
+          "when": "dap_xong",
+          "text": "Bến Liễu khô ráo rồi, thuyền buôn ghé lại đông nghẹt. Nãy tôi phải đợi cả buổi mới qua đò."
+        },
+        {
+          "when": "coi_quay",
+          "text": "Đồng Vàng xay bột lại được rồi, sáng nay bánh rẻ hơn nửa. Ghé qua thì mua ít mang theo."
+        },
+        {
+          "when": null,
+          "text": "Đường phía bắc gió lạnh lắm, đừng đi lẻ lúc tối. Hôm qua tôi thấy mấy bóng áo xám đi men triền đồi."
+        }
+      ],
+      "reward": {
+        "copper": 6,
+        "xp": 15
+      },
+      "fadeAfterInteract": false
+    },
+    {
+      "id": "nguoi_hat_rong",
+      "kind": "actor",
+      "regions": ["solbrook", "wheat", "willow", "maple"],
+      "when": "t:day|t:eve !t:rain",
+      "weight": 3,
+      "anomaly": false,
+      "actor": {
+        "name": "Người hát rong",
+        "title": "Ngồi nghỉ ven đường",
+        "skin": "fenn",
+        "slim": false,
+        "scale": 1.0,
+        "pose": "play_lute",
+        "hand": null
+      },
+      "lines": [
+        {
+          "when": "morning !w1",
+          "text": "Nghe nói làng phía dưới ngủ cả đêm chưa dậy. Tôi dạo tạm khúc cũ này cho đỡ vắng."
+        },
+        {
+          "when": null,
+          "text": "Đi bộ mỏi rồi thì ngồi nghe chút đi. Khúc này nhẹ thôi, đỡ nặng chân hơn đấy."
+        }
+      ],
+      "reward": {
+        "healPercent": 20,
+        "buffSeconds": 60,
+        "xp": 10
+      },
+      "fadeAfterInteract": false
+    },
+    {
+      "id": "thuong_nhan_mac_mua",
+      "kind": "actor",
+      "regions": ["solbrook", "wheat", "willow", "maple", "windhill", "reedmarsh", "whitestone"],
+      "when": "t:rain",
+      "weight": 5,
+      "anomaly": false,
+      "actor": {
+        "name": "Người gánh hàng",
+        "title": "Đang trú mưa",
+        "skin": "villager_a",
+        "slim": false,
+        "scale": 1.0,
+        "pose": "folded",
+        "hand": null
+      },
+      "lines": [
+        {
+          "when": null,
+          "text": "Mưa ngang thế này áo nào chịu nổi. Hàng tôi ướt nửa gánh rồi, cậu cầm cái táo nướng đi cho đỡ lạnh."
+        }
+      ],
+      "reward": {
+        "item": "vaeloria:apple_tart",
+        "xp": 12
+      },
+      "fadeAfterInteract": false
+    },
+    {
+      "id": "tho_san_bep_trai",
+      "kind": "actor",
+      "regions": ["maple", "windhill", "reedmarsh", "whitestone"],
+      "when": "t:eve|t:night !t:rain",
+      "weight": 3,
+      "anomaly": false,
+      "actor": {
+        "name": "Thợ săn nghỉ trại",
+        "title": "Ngồi cạnh đống than",
+        "skin": "dan_san",
+        "slim": false,
+        "scale": 1.0,
+        "pose": "sit",
+        "hand": null
+      },
+      "lines": [
+        {
+          "when": null,
+          "text": "Thú trên đồi dạo này dạt xuống nhiều, mùi bùn lạ lắm. Tôi vừa nấu xong nồi súp, cầm một bát cho ấm."
+        }
+      ],
+      "reward": {
+        "item": "vaeloria:hunter_stew",
+        "xp": 15
+      },
+      "fadeAfterInteract": false
+    },
+    {
+      "id": "mach_ro_suong",
+      "kind": "anomaly",
+      "regions": ["wheat", "windhill", "reedmarsh", "whitestone"],
+      "when": "!seal_1",
+      "weight": 4,
+      "anomaly": true,
+      "lines": [
+        {
+          "when": null,
+          "text": "Khe đất lạnh buốt, có hơi sương xám rỉ nhẹ lên khỏi mặt cỏ."
+        }
+      ],
+      "reward": {
+        "xp": 20
+      }
+    },
+    {
+      "id": "mach_hoi_sinh",
+      "kind": "anomaly",
+      "regions": ["wheat", "windhill", "reedmarsh", "whitestone"],
+      "when": "seal_1",
+      "weight": 3,
+      "anomaly": false,
+      "lines": [
+        {
+          "when": null,
+          "text": "Đất chỗ này ấm lại rồi, quanh khe đá đã nhú mấy ngọn cỏ xanh."
+        }
+      ],
+      "reward": {
+        "healPercent": 15,
+        "xp": 12
+      }
+    },
+    {
+      "id": "dom_dom_dam_say",
+      "kind": "ambient",
+      "regions": ["willow", "maple", "reedmarsh"],
+      "when": "t:night !t:rain",
+      "weight": 4,
+      "anomaly": false,
+      "lines": [
+        {
+          "when": null,
+          "text": "Đom đóm bay là là trên mặt cỏ ẩm."
+        }
+      ],
+      "reward": {}
+    }
+  ]
+}
