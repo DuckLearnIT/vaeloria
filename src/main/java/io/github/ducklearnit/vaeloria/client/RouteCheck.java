@@ -94,7 +94,7 @@ final class RouteCheck {
         if (player.horizontalCollision && still > 1) { // vướng thì về giữa ô đang đứng trước đã
             next = near;
         }
-        next = Math.min(p.length - 3, next;
+        next = Math.min(p.length - 3, next);
         double dx = p[next] - player.getX(), dz = p[next + 2] - player.getZ();
         player.setYRot((float) Math.toDegrees(Math.atan2(dz, dx)) - 90);
         player.setXRot(20);
