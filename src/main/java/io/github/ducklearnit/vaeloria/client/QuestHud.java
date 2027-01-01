@@ -239,7 +239,7 @@ final class QuestHud {
         if (grown < 1) {
             String count = stage != null && detour == null && stage.amount() > 1 ? " " + Math.min(stage.amount(), count(data, stage)) + "/" + stage.amount() : "";
             float small = Sheet.step(-1);
-            int right = (int) ((w - 7) / small), room = (int) (Math.min(190, w * 0.3f) / small), a = (int) (255 * seen * (1 - grown)) << 24;
+            int right = (int) ((w - 7) / small), room = (int) (Math.min(224, w * 0.36f) / small), a = (int) (255 * seen * (1 - grown)) << 24;
             String text = brief(font, detour != null ? detour.name() : stage.text(), room - font.width(count) - (far.isEmpty() ? 0 : font.width(far) + 6)) + count;
             if ((a >>> 24) > 8) {
                 g.pose().pushPose();

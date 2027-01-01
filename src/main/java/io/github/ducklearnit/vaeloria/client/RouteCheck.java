@@ -56,7 +56,12 @@ final class RouteCheck {
             last = player.position();
             still = stuck ? still + 1 : 0;
             if (still >= 6) {
+                StringBuilder way = new StringBuilder();
+                for (int i = 0; Guide.points() != null && i < Math.min(24, Guide.points().length); i++) {
+                    way.append(Math.round(Guide.points()[i] * 10) / 10.0).append(i % 3 == 2 ? " ; " : " ");
+                }
                 LOGGER.info("DI ket {} toi {}", last, to);
+                LOGGER.info("VET {}", way);
                 still = 0;
                 tries++;
             }

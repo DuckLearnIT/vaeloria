@@ -306,7 +306,7 @@ final class Walk {
                         b--;
                     }
                     if (stands(x + dx, b, z + dz)) {
-                        float wet = kind(x + dx, b, z + dz) == WATER ? 3.5f : 0;
+                        float wet = kind(x + dx, b, z + dz) == WATER ? 3.5f : open(kind(x + dx, b + 2, z + dz)) ? 0 : 2.5f; // tránh chỗ thấp phải chui
                         visit(id, base, x + dx, b, z + dz, step + (y - b) * 0.7f + wet, to);
                     } else if (i < 4 && !roof && here != WATER && fits(x + 2 * dx, y, z + 2 * dz)) { // nhảy qua một ô hổng hoặc hàng rào thấp hơn chân
                         int land = stands(x + 2 * dx, y, z + 2 * dz) ? y : y - 1;
@@ -633,9 +633,18 @@ final class Walk {
                 z += path.get(j)[2] * k;
                 weight += k;
             }
-            out[i * 3] = x / weight + 0.5;
+            x = x / weight + 0.5;
+            z = z / weight + 0.5;
+            for (int j = 0; j < 4; j++) { // cắt góc mà vướng tường thì giữ đúng giữa ô
+                if (!fits((int) Math.floor(x + (j % 2 == 0 ? 0.3 : -0.3)), p[1], (int) Math.floor(z + (j < 2 ? 0.3 : -0.3)))) {
+                    x = p[0] + 0.5;
+                    z = p[2] + 0.5;
+                    break;
+                }
+            }
+            out[i * 3] = x;
             out[i * 3 + 1] = p[1] + lift(p);
-            out[i * 3 + 2] = z / weight + 0.5;
+            out[i * 3 + 2] = z;
         }
         return out;
     }
