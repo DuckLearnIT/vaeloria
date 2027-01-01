@@ -1,0 +1,2 @@
+T="${T:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}"; . "$T/env.sh"
+. "$T/mage.sh"; cmd "/gamerule sendCommandFeedback true" .2; n=$(wc -l </tmp/prod.log); for b in spell_ice burnt_plant spell_fire; do cmd "/clone 486 148 975 514 152 1022 486 200 975 filtered vaeloria:$b" .25; done; cmd "/clone 486 148 975 514 152 1022 486 200 975 filtered water" .25;cmd "/clone 486 148 975 514 152 1022 486 200 975 filtered grass" .25; cmd "/fill 486 200 975 514 204 1022 air" .3; tail -n +$((n+1)) /tmp/prod.log | grep CHAT | sed 's/.*CHAT\] //' | head -5 | paste -sd'|'

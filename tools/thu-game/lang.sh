@@ -1,0 +1,2 @@
+T="${T:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}"; . "$T/env.sh"
+. "$T/mage.sh"; cmd "/spreadplayers $1 $2 0 1 false @s" 2; cmd "/tp @s ~ ~ ~ ${3:-0} 30" .5; for s in thien_loi hoa_cau bao_lua bao_tuyet_lon; do cmd "/rpgdebug phep $s" 1.1; done; shot q$4 1000; n=$(wc -l </tmp/prod.log); for p in "air replace vaeloria:spell_fire" "air replace vaeloria:burnt_plant" "water replace vaeloria:spell_ice"; do cmd "/execute at @s run fill ~-15 ~-5 ~-15 ~15 ~6 ~15 $p" .4; done; sleep .5; tail -n +$((n+1)) /tmp/prod.log | grep -i "filled" | sed 's/.*CHAT\]//' | paste -sd'|'

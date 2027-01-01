@@ -1,0 +1,4 @@
+T="${T:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}"; . "$T/env.sh"
+# khac.sh quái nét giây: đứng trước một con quái pháp sư, hễ nó bắt đầu vẽ thì vẽ nét khắc
+. "$T/mage.sh"; cmd "/effect give @s resistance 999 4 true" .1; cmd "/kill @e[type=!player,distance=..60]" .3; cmd "/summon vaeloria:$1 500 150 1009 {PersistenceRequired:1b,rpgLevel:${4:-60}}" .3; look $1 6; cmd "/reload" 1.8
+e=$((SECONDS+$3)); k=0; n=$(grep -c "KHAC VE" /tmp/prod.log); while [ $SECONDS -lt $e ]; do m=$(grep -c "KHAC VE" /tmp/prod.log); if [ $m -gt $n ]; then n=$m; k=$((k+1)); import -window root -resize 900x /tmp/k${k}a.png & python3 "$T/draw.py" $2; import -window root -resize 900x /tmp/k${k}b.png; sleep .6; cmd "/function t:n" .05; n=$(grep -c "KHAC VE" /tmp/prod.log); fi; sleep .03; done; grep KHAC /tmp/prod.log | sed 's/.*KHAC/KHAC/' | tail -20
