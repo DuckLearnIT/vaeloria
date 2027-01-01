@@ -333,7 +333,7 @@ def layout(w):
     t.put('hoc', hoc_vien, 508, 372, 'east', 27); t.put('loren', lo_ren_hg, 556, 384, 'west', 27); t.put('hoi_tr', lambda f: tru_so(f, 'thoren'), 552, 414, 'west', 21)
     t.put('nhahat', nha_hat, 504, 420, 'east', 23); t.put('trai', doanh_trai, 458, 364, 'south', 19)
     f = Frame(w, 444, 0, 378, 0); san_tap(f); t.add(f); t.put('nguc', nha_nguc, 458, 412, 'north', 17); dau_truong(w, t, 478, 278)
-    vuon(w, t, 656, 474, 744, 508); path(w, [(758, 462), (754, 474), (748, 482)], 3, PAVE)
+    path(w, [(528, 270), (523, 270)], 4, PAVE); shrine_at(w, t, 515, 270); vuon(w, t, 656, 474, 744, 508); path(w, [(758, 462), (754, 474), (748, 482)], 3, PAVE)
     TR = ['weaver', 'kitchen', 'baker', 'scribe', 'miller', 'healer', 'hunter', 'kitchen', 'mason', 'study']; ins = lambda x, z: 440 < x < 604 and 250 < z < 456
     t.street('nt_d', [(604, 318), (604, 360), (592, 372), (588, 440)], ST, TR, 41, width=4, limit=10, ok=ins); t.street('nt_n', [(588, 444), (560, 446), (528, 444), (490, 448)], ST, TR[3:]+TR[:3], 42, width=4, limit=8, ok=ins); t.street('nt_b', [(546, 300), (546, 272), (560, 262)], ST, TR[6:]+TR[:6], 43, width=3, limit=3, ok=ins)
     if not w.dry:

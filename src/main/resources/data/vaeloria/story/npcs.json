@@ -3960,5 +3960,57 @@
     "pose": "work"
    }
   ]
+ },
+ "so_cung": {
+  "name": "Sơ Lene",
+  "title": "Người giữ đền",
+  "skin": "ilse",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "shrine_keeper_ngoaithanh",
+    "pose": "pray"
+   }
+  ]
+ },
+ "dorian": {
+  "name": "Ngài Dorian",
+  "title": "Coi việc đường sá",
+  "skin": "dell",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "hoi_dong",
+    "pose": "folded"
+   }
+  ]
+ },
+ "ingrid": {
+  "name": "Bà Ingrid",
+  "title": "Coi kho lúa",
+  "skin": "marn",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "hoi_dong_2",
+    "pose": "hips"
+   }
+  ]
+ },
+ "petra": {
+  "name": "Nadia",
+  "title": "Hầu phòng",
+  "skin": "odette",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "hoang_gia",
+    "pose": "work"
+   }
+  ]
  }
 }

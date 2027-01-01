@@ -16,6 +16,18 @@ def dung(w, fns):
     w.grade(); w.dry = False; w.clear()
     for f in fns: A.update(f(w) or {})
     return A
+def thoai():
+    """Chỗ nào mặt đường dựng thành bậc cao hơn một khối thì gọt thành dốc đi bộ được. Chừa sông và công trình."""
+    H = HM.a; G = H.astype(float); W = np.zeros(H.shape, np.float32); M = np.zeros(H.shape, np.float32); n = 0
+    for r in json.load(open(WORK+'/roads.json')):
+        P = np.array(next(a for a in r if isinstance(a, list)), float)[:, :2]; q = np.concatenate([a+(b-a)*np.arange(k)[:, None]/k for a, b in zip(P, P[1:]) for k in [max(1, int(np.hypot(*(b-a))/.9))]])
+        I = np.round(q).astype(int)+HALF; h = H[I[:, 1], I[:, 0]].astype(float); cao, thap = h.copy(), h.copy(); d = .6
+        for i in range(1, len(h)): cao[i] = max(cao[i], cao[i-1]-d); thap[i] = min(thap[i], thap[i-1]+d)
+        for i in range(len(h)-2, -1, -1): cao[i] = max(cao[i], cao[i+1]-d); thap[i] = min(thap[i], thap[i+1]+d)
+        m = (cao+thap)/2; xau = np.where(np.abs(np.diff(h)) > 1)[0]; chon = {j for i in xau for j in range(max(0, i-14), min(len(h), i+15))}
+        for i in sorted(chon):
+            x, z = I[i]; u = (slice(z-7, z+8), slice(x-7, x+8)); b, a = np.mgrid[-7:8, -7:8]; k = np.clip((7-np.hypot(a, b))/4, 0, 1); hon = k > W[u]; M[u] = np.where(hon, m[i], M[u]); W[u] = np.maximum(W[u], k); n += 1
+    W[(RIVER.a < 3.5) | wild.XAY] = 0; HM.a[:] = np.round(G*(1-W)+M*W).astype(H.dtype); print('  gọt dốc', n, 'điểm trên đường')
 w = World(); anchors = {}; CHI = os.environ.get('CHI')      # CHI=bachthanh: chỉ dựng một cụm để xem thử, nhớ đặt BAKED sang chỗ khác
 for k, fns in CUM.items():
     if CHI and k not in CHI.split(','): continue
@@ -25,7 +37,8 @@ for k, fns in CUM.items():
 if not CHI:
     from scipy.ndimage import maximum_filter
     X_ = np.zeros(HM.a.shape, bool); K_ = np.array([(z, x) for x, _, z in w.b])+HALF; X_[K_[:, 0], K_[:, 1]] = True; wild.XAY = maximum_filter(X_, 25)
-    wild.mo_dau(); c = World(); A = dung(c, (duongxa.layout, wild.layout)); w.gop(c, 0, 0); anchors.update(A); aurelia.roads(w)
+    thoai()
+    wild.mo_dau(); c = World(); c.giu_duong = True; A = dung(c, (duongxa.layout, wild.layout)); w.gop(c, 0, 0); anchors.update(A); aurelia.roads(w)
 PLANTS = ('grass', 'tall_grass', 'fern', 'large_fern')
 for v in anchors.values():       # chỗ người đứng thì cỏ bị giẫm rạp
     if isinstance(v, (list, tuple)) and len(v) >= 3:

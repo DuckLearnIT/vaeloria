@@ -130,12 +130,12 @@ final class Arena {
             person.set(CityData.today(player, "sinhton"), 1);
             person.set("sinhton", Math.max(best, beaten));
             City.fame(player, fame * 2);
-            title(player, "Trụ được " + beaten + " lượt", beaten > best ? "Kỷ lục mới của bạn" : "Kỷ lục của bạn: " + best);
+            City.toast(player, "Trụ được " + beaten + " lượt", beaten > best ? "Kỷ lục mới của bạn" : "Kỷ lục của bạn: " + best);
             Quests.event(player, "survive", "any", beaten);
             return;
         }
         if (!won) {
-            title(player, "Thua rồi", "Không mất đồng nào. Nghỉ rồi thử lại");
+            City.toast(player, "Thua rồi", "Không mất đồng nào. Nghỉ rồi thử lại");
             sound(player, SoundEvents.VILLAGER_NO, 0.8f);
             return;
         }
@@ -148,7 +148,7 @@ final class Arena {
             PlayerRpg.addXp(player, fight.cup.xp);
             City.fame(player, fight.cup.fame);
         }
-        title(player, "Thắng " + fight.cup.name, "Thưởng " + prize + " đồng");
+        City.toast(player, "Thắng " + fight.cup.name, "Thưởng " + prize + " đồng");
         sound(player, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 1);
         for (Map.Entry<String, Cup> entry : CUPS.entrySet()) {
             if (entry.getValue() == fight.cup) {

@@ -64,7 +64,7 @@ class Patch(Mix):
         return self.items[-1][0]
 
 class World:
-    def __init__(self): self.dry = False; self.sites = {}; self.pads = []; self.lines = []; self.phang = []; self.clear()
+    def __init__(self): self.dry = False; self.sites = {}; self.pads = []; self.lines = []; self.phang = []; self.giu_duong = False; self.clear()
     def clear(self): self.b = {}; self.data = {}; self.ent = []; self.vars = {}
     def gop(self, o, dx, dz):
         """Nhập một cụm đã dựng ở tọa độ riêng vào thế giới chung, dời đi (dx, dz)."""
@@ -107,6 +107,7 @@ class World:
         for a, b, c, d, y, bl, rd in self.pads:
             D = np.hypot(np.maximum(np.maximum(a-X, X-c), 0), np.maximum(np.maximum(b-Z, Z-d), 0)) if not rd else np.maximum(np.hypot(X-(a+c)/2, Z-(b+d)/2)-(c-a)/2, 0)
             k = np.clip(1-D/(bl+1), 0, 1); k = k*k*(3-2*k); k = np.where(D == 0, 1e6, k**2); num += k*y; den += k; top = np.maximum(top, np.minimum(k, 1)**.5); lock |= D == 0
+        if self.giu_duong: top = top*np.where(lock, 1, np.clip((ROADD[s]-3.5)/4, 0, 1))      # mặt đường cái để yên, kẻo thành bậc cao
         wet = RIVER[s] < 3.5; g = np.where(wet, N, N*(1-top)+num/den*top)
         for P, w in self.lines:      # lối đi: dốc đều theo chiều dài
             ix = np.clip(np.round(P[:, 0]).astype(int)-x0, 0, g.shape[1]-1); iz = np.clip(np.round(P[:, 1]).astype(int)-z0, 0, g.shape[0]-1); e = gaussian_filter1d(g[iz, ix], 9, mode='nearest')

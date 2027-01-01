@@ -344,5 +344,11 @@
   "prompt": "Xem mảnh giấy lót dưới đồ cổ",
   "act": "doc:bg_3",
   "spark": true
+ },
+ "so_chi": {
+  "at": "hoi_dong_so",
+  "prompt": "Xem sổ chi trên bàn",
+  "act": "doc:so_chi",
+  "spark": true
  }
 }

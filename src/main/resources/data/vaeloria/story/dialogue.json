@@ -3822,13 +3822,18 @@
     },
     {
      "say": "Thuê phòng tới sáng (12 đồng)",
-     "when": "gold:12",
+     "when": "gold:12 !p:hd_lua",
      "act": "rest:12"
     },
     {
      "say": "Có xe về Ngoại Thành không? (12 đồng)",
      "when": "gold:12",
      "act": "xe:xe_cho:12"
+    },
+    {
+     "say": "Thuê phòng tới sáng (6 đồng)",
+     "when": "gold:6 p:hd_lua",
+     "act": "rest:6"
     }
    ]
   },
@@ -3841,7 +3846,7 @@
     },
     {
      "say": "Thuê phòng tới sáng (12 đồng)",
-     "when": "gold:12",
+     "when": "gold:12 !p:hd_lua",
      "act": "rest:12"
     }
    ]
@@ -4292,13 +4297,18 @@
     },
     {
      "say": "Thuê phòng tới sáng (12 đồng)",
-     "when": "gold:12",
+     "when": "gold:12 !p:hd_lua",
      "act": "rest:12"
     },
     {
      "say": "Có xe về Ngoại Thành không? (12 đồng)",
      "when": "gold:12",
      "act": "xe:xe_cho:12"
+    },
+    {
+     "say": "Thuê phòng tới sáng (6 đồng)",
+     "when": "gold:6 p:hd_lua",
+     "act": "rest:6"
     }
    ]
   },
@@ -4311,7 +4321,7 @@
     },
     {
      "say": "Thuê phòng tới sáng (12 đồng)",
-     "when": "gold:12",
+     "when": "gold:12 !p:hd_lua",
      "act": "rest:12"
     }
    ]
@@ -5290,6 +5300,122 @@
      "act": "shop:tien_don"
     }
    ]
+  }
+ },
+ "so_cung": {
+  "idle": {
+   "text": "Đèn mới thắp mùa này thôi. Còn khói một chút.",
+   "options": [
+    {
+     "say": "Sao giờ mới có đền ở đây?",
+     "to": "_more"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Trước đây ngoài tường chẳng có ai ở. Giờ thì đông quá, phải có chỗ ngồi chứ."
+  }
+ },
+ "petra": {
+  "idle": {
+   "text": "Cậu đi nhầm phòng rồi. Mà thôi, đứng đó, đừng ngồi lên giường.",
+   "options": [
+    {
+     "say": "Ai ở phòng này?",
+     "to": "_more"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Không ai cả. Sáng nào tôi cũng thay hoa, tối nào cũng phủi bụi. Lệnh là giữ như có người."
+  }
+ },
+ "ingrid": {
+  "a": {
+   "when": "la_phieu:0",
+   "text": "Ngoài ruộng trắng cả, mà trong kho còn lúa. Để đó cho chuột à?\n\nMở kho thì mấy quán dọc đường có cái mà nấu. Người ta đi đường cũng đỡ.",
+   "options": [
+    {
+     "say": "Tôi hiểu rồi.",
+     "act": "next:la_phieu"
+    }
+   ]
+  },
+  "b": {
+   "when": "p:hd_lua",
+   "text": "Xe lúa đầu tiên đi từ sáng nay. Cảm ơn cậu đã giơ tay."
+  },
+  "c": {
+   "when": "p:hd_duong",
+   "text": "Đường thì đẹp đấy. Mong là có gạo mà chở trên đó."
+  },
+  "idle": {
+   "text": "Họp mười bốn lần rồi. Lần nào cũng hết trà trước khi hết chuyện.",
+   "options": [
+    {
+     "say": "Họp chuyện gì vậy?",
+     "to": "_more"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Chuyện tiền. Chuyện nào rồi cũng là chuyện tiền."
+  }
+ },
+ "dorian": {
+  "a": {
+   "when": "la_phieu:2",
+   "text": "Nghe cả hai bên rồi chứ? Vậy cậu giơ tay cho bên nào?",
+   "options": [
+    {
+     "say": "Sửa đường. Xe trạm sẽ rẻ đi.",
+     "act": "next:la_phieu flag:hd_duong danh:6",
+     "to": "_d"
+    },
+    {
+     "say": "Mở kho lúa. Quán nghỉ sẽ rẻ đi.",
+     "act": "next:la_phieu flag:hd_lua danh:6",
+     "to": "_l"
+    },
+    {
+     "say": "Để tôi nghĩ thêm."
+    }
+   ]
+  },
+  "_d": {
+   "text": "Hai trên ba. Xong!\n\nTừ nay xe ở Trạm Xe lấy của cậu hai phần ba tiền thôi, tôi dặn Hobb rồi."
+  },
+  "_l": {
+   "text": "Hai trên ba. Thôi được, tôi thua.\n\nMấy quán nghỉ dọc đường sẽ lấy cậu nửa tiền phòng. Đường thì… đi chậm thôi."
+  },
+  "b": {
+   "when": "la_phieu:0-1",
+   "text": "Cứ nghe bà ấy nói, rồi xem sổ. Sổ ở trên bàn."
+  },
+  "c": {
+   "when": "can:la_phieu",
+   "text": "Cậu không thuộc phe nào trong cung đúng không? Hay lắm.\n\nHội đồng giờ còn hai người. Tôi muốn sửa đường, bà Ingrid muốn mở kho lúa. Lần nào cũng một đều. Cậu bỏ giúp lá phiếu thứ ba đi.",
+   "options": [
+    {
+     "say": "Tôi bỏ phiếu được à?",
+     "to": "_duoc"
+    },
+    {
+     "say": "Việc này lớn quá."
+    }
+   ]
+  },
+  "_duoc": {
+   "text": "Ngài Tể tướng bảo ai cũng được, miễn là họp xong trước bữa tối.",
+   "options": [
+    {
+     "say": "Để tôi nghe cả hai bên.",
+     "act": "accept:la_phieu"
+    }
+   ]
+  },
+  "idle": {
+   "text": "Đường từ đây về Solbrook dài gấp rưỡi hồi tôi còn trẻ. Chắc do ổ gà."
   }
  }
 }

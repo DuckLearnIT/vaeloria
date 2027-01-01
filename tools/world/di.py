@@ -35,7 +35,7 @@ def khoi(x0, z0, x1, z1):
                     for _ in range(k): o += w; ln, = struct.unpack_from('>i', b, o); o += 4+ln
     return B
 def dat(x, z): return int(H[-x-1+HALF, z+HALF]) if 0 <= z+HALF < H.shape[0] and 0 <= -x-1+HALF < H.shape[1] else 200
-def di(moc, x0, z0, x1, z1, tren=4000000):
+def di(moc, x0, z0, x1, z1, tren=4000000, cho=None):
     B = khoi(x0, z0, x1, z1)
     def kind(x, y, z):
         s = B.get((x, y, z))
@@ -49,7 +49,7 @@ def di(moc, x0, z0, x1, z1, tren=4000000):
         elif kind(x, y-1, z) == 3: n.append((x, y-1, z))
         for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             c, d = x+dx, z+dz
-            if not (x0 <= c < x1 and z0 <= d < z1): continue
+            if not (x0 <= c < x1 and z0 <= d < z1) or cho is not None and not cho[c-x0, d-z0]: continue
             if ok(c, y, d):
                 b = y
                 while kind(c, b-1, d) == 0 and y-b < 5 and kind(c, b, d) != 2: b -= 1
@@ -60,6 +60,17 @@ def di(moc, x0, z0, x1, z1, tren=4000000):
     return seen
 def gan(seen, k, r=2):
     x, y, z = (math.floor(v) for v in A[k][:3]); return any((x+a, y+b, z+c) in seen for a in range(-r, r+1) for b in (-1, 0, 1, 2) for c in range(-r, r+1))
+def duong_cai():
+    """Đi bộ dọc đường cái từ Solbrook: tới được những làng, quán và tiền đồn nào."""
+    R = [next(a for a in r if isinstance(a, list)) for r in json.load(open(WORK+'/roads.json'))]; P = np.array([p for r in R for p in r]); x0, x1 = int(-P[:, 1].max())-120, int(-P[:, 1].min())+120; z0, z1 = int(P[:, 0].min())-120, int(P[:, 0].max())+120; M = np.zeros((x1-x0, z1-z0), bool)
+    for r in R:
+        q = np.array(r)[:, :2]
+        for a, b in zip(q, q[1:]):
+            for i in range(9): x, z = int(-(a+(b-a)*i/8)[1])-x0, int((a+(b-a)*i/8)[0])-z0; M[max(0, x-26):x+27, max(0, z-26):z+27] = True
+    dich = [k for k in A if k in ('start', 'dv_plaza', 'bl_plaza', 'nt_quang', 'bt_plaza', 'phao_dai', 'qn_1', 'qn_2') or k[:3] == 'td_' and len(k) == 4]
+    for k in dich: x, z = int(A[k][0])-x0, int(A[k][2])-z0; r = 190 if k in ('nt_quang', 'bt_plaza') else 90; M[max(0, x-r):x+r+1, max(0, z-r):z+r+1] = True
+    g = di('start', x0, z0, x1, z1, 9000000, M); print(len(g), 'ô dọc đường', {k: gan(g, k) for k in dich})
+if __name__ == '__main__' and sys.argv[1:] == ['duong']: duong_cai(); raise SystemExit
 if __name__ == '__main__':
     S = RES+'/story/'; J = lambda n: json.load(open(S+n+'.json'))
     can = {s['at'] for n in J('npcs').values() for s in n['stations']} | {u['at'] for u in J('interacts').values()} | {s.get('at') for v in J('quests').values() for s in v['stages']} | {e['at'] for e in J('encounters').values()}

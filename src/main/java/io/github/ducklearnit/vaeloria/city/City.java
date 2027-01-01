@@ -86,7 +86,11 @@ public final class City {
     private static void coach(ServerPlayer player, String arg) {
         String[] parts = arg.split(":");
         double[] at = NpcData.anchor(parts[0]);
-        if (at == null || !pay(player, Integer.parseInt(parts[1]))) {
+        int price = Integer.parseInt(parts[1]);
+        if (PlayerRpg.get(player).flags.contains("hd_duong")) { // hội đồng đã cho sửa đường
+            price = price * 2 / 3;
+        }
+        if (at == null || !pay(player, price)) {
             return;
         }
         player.stopRiding();

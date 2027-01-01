@@ -167,6 +167,18 @@
   "radius": 30,
   "low": 86
  },
+ "hoi_dong": {
+  "name": "Phòng Hội Đồng",
+  "note": "Hai người, ba cái ghế",
+  "at": "hoi_dong_so",
+  "radius": 7
+ },
+ "hoang_gia": {
+  "name": "Khu Hoàng Gia",
+  "note": "Hoa thay mỗi sáng",
+  "at": "hoang_gia",
+  "radius": 6
+ },
  "hoc_vien_mt": {
   "name": "Học Viện Mạch Thuật",
   "note": "Sân lát đá chịu lửa",

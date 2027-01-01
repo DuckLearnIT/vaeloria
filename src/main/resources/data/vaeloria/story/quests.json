@@ -1829,5 +1829,32 @@
   ],
   "xp": 620,
   "copper": 240
+ },
+ "la_phieu": {
+  "name": "Lá Phiếu Thứ Ba",
+  "main": false,
+  "level": 6,
+  "giver": "dorian",
+  "about": "Hội đồng còn hai người, mỗi người một ý. Họ cần một người ngoài bỏ lá phiếu thứ ba.",
+  "stages": [
+   {
+    "type": "talk",
+    "target": "ingrid",
+    "text": "Nghe bà Ingrid nói về kho lúa"
+   },
+   {
+    "type": "doc",
+    "target": "so_chi",
+    "text": "Đọc sổ chi trên bàn họp",
+    "at": "hoi_dong_so"
+   },
+   {
+    "type": "talk",
+    "target": "dorian",
+    "text": "Bỏ phiếu: sửa đường hay mở kho lúa"
+   }
+  ],
+  "xp": 380,
+  "copper": 90
  }
 }

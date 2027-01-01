@@ -317,6 +317,7 @@ def palace(f):
     suite(1, 12, 1, 4, 11, 601, ('study',), 'scribe', 'blue', ('scribe',), long=True); suite(1, 12, 1, 18, 26, 602, ('kitchen', 'baker'), 'kitchen', 'cream', ('tavern', 'store'), long=True); suite(1, 12, 7, 4, 11, 603, ('night',), 'night', 'plum', ('study',), 'blue'); suite(1, 12, 7, 18, 26, 604, ('books', 'scribe'), 'study', 'green', ('books',))
     suite(32, 43, 1, 4, 11, 605, ('hunter',), 'hunter', 'red', ('hunter',), long=True); suite(32, 43, 1, 18, 26, 606, ('study', 'books'), 'study', 'blue', ('scribe',), long=True); suite(32, 43, 7, 4, 11, 607, ('night',), 'night', 'red', ('night',), 'red'); suite(32, 43, 7, 18, 26, 608, ('night', 'child'), 'night', 'cream', ('books',), 'yellow')
     f.mark('regent', 22, 3, 26, 180); f.mark('steward', 18, 2, 25, 180); f.mark('throne_guard_l', 19, 1, 21, 180); f.mark('throne_guard_r', 25, 1, 21, 180); f.mark('cook', 7, 1, 20, 180); f.mark('palace_door', 22, 0, -8, 180); f.mark('palace_scribe', 37, 1, 21, 180)
+    f.mark('hoi_dong', 35, 1, 10, 180); f.mark('hoi_dong_2', 40, 1, 10, 180); f.mark('hoi_dong_so', 38, 1, 5, 180); f.mark('hoang_gia', 37, 7, 10, 180)
 def bathhouse_statue(w, x, z, face='south'):
     """Tượng người mang đèn trên bệ."""
     if w.dry: return
