@@ -73,8 +73,8 @@ film('vaelen_di', 'vaelen', 11, [
  dict(vaelen=cast('npc:vaelen', key(0, V, 'quy_kiem', 0, hand=KIEM, look=(565.5, 18, 1111)), key(1.0, V, 'quy_kiem', 0, hand=KIEM, look=(565.0, 19.5, 1113)), key(4.4, V, 'quy_kiem', 0, hand=KIEM, look=(569, 19.4, 1112)), key(6.5, V, hide=True), scale=1.08),
   ban=cast(HERO, key(0, (565.1, 18, 1113.2), hide=True), key(5.5, (565.1, 18, 1113.0), 'sung_so', 180, cut=True, who='vaelen'), key(7.2, (565.1, 18, 1113.0), None, 180, look=(565.5, 18, 1109.5)), key(8.6, (565.3, 18, 1111.2), 'cui_dau', 180, look=(565.5, 18, 1109.5)))),
  hide=('vaelen',), music='none', noises=[noise(4.3, 'block.amethyst_block.chime', .8, .6), noise(6.3, 'entity.illusioner.mirror_move', .7, .7)],
- sparks=[spark(5.9, 'CAST', 'ICE', (565.5, 18.8, 1109.5), 1.6), spark(6.4, 'BURST', 'ICE', (565.5, 18.9, 1109.5), 2.2)],
- mists=[mist(-5, 99, (565.5, 18.4, 1110), (24, 1.4, 24), (.25, 0, .1), alpha=.45, count=60), mist(4.2, 8.2, (565.5, 18.9, 1109.5), (2.6, 2.6, 2.6), (.1, .5, 0), 0xDCE8F2, .75, 26)])
+ sparks=[spark(5.85, 'CAST', 'ICE', (565.5, 18.8, 1109.5), 1.8), spark(6.35, 'BURST', 'ICE', (565.5, 18.9, 1109.5), 2.6)],
+ mists=[mist(-5, 99, (565.5, 18.4, 1110), (24, 1.4, 24), (.25, 0, .1), alpha=.45, count=60), mist(4.2, 8.2, (565.5, 18.9, 1109.5), (2.4, 2.6, 2.4), (.1, .5, 0), 0xDCE8F2, .9, 54), mist(5.4, 7.6, (565.5, 18.9, 1109.5), (1.8, 2.5, 1.8), (0, .35, 0), 0xE6EFF7, .96, 56)])
 gio('vaelen_di', _0=(.9, dict(value=78)), _1=-1, _2=5.6, _3=6.5, _4=-1)
 # ---------------------------------------------------------------- 5. Xả mạch: mạch sáng lên, người đầu tiên trong làng tỉnh
 moc('fx_vein', 565.5, 18, 1094.5); Q = (564.6, 18, 1096.5)
