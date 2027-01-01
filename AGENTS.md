@@ -23,7 +23,7 @@ Các quyết định khác nằm ở `docs/quyet-dinh.md`.
 
 | Phần | Người làm | File đang bị giữ |
 |---|---|---|
-| Kiếm Sĩ, rồi Cung Thủ, Tiên Phong, Trị Liệu Sư, theo đúng thứ tự | Claude của Hoa | `combat/`, `item/`, `mob/`, `core/CombatData`, `client/ClientInput`, `client/fx`, `data/vaeloria/combat/combat.json`, `tools/art/items.py`, `tools/sword` |
+| Cung Thủ, rồi Tiên Phong, Trị Liệu Sư, theo đúng thứ tự. Kiếm Sĩ đã xong ở bản 0.5.0 | Claude của Hoa | `combat/`, `item/`, `mob/`, `core/`, `network/`, `client/ClientInput`, `client/Fence`, `client/fx`, `data/vaeloria/combat/`, `tools/art/items.py`, `tools/art/swords.py`, `tools/sword`, `tools/bow` |
 | Viết lại toàn bộ thoại | Một AI khác của Hoa | chữ trong `tools/story/*.py` và `cot-truyen/` |
 
 Đừng sửa file đang bị giữ. Cần đổi một dòng trong đó thì ghi vào pull request, đừng sửa luôn. Trước khi bắt đầu, xem các pull request đang mở để không làm trùng.
@@ -78,7 +78,7 @@ Mã Java ở `src/main/java/io/github/ducklearnit/vaeloria`. Đầu mỗi file c
 | Thư mục | Việc |
 |---|---|
 | `core` | Công thức cân bằng, nét vẽ, hệ khắc nhau, đọc combat.json. Thuần Java, test chạy nhanh |
-| `combat` | Né, đỡ, đòn đánh, đạn, chiêu, công thức sát thương |
+| `combat` | Né, đỡ, đòn đánh, đạn, công thức sát thương. `Blade` là lối đánh của Kiếm Sĩ, `Forms` là các cách ra chiêu, `Edge` là độ sắc, `Training` là nghề chính và nghề học thêm, `Fencer` là máy đo |
 | `magic` | Pháp Sư. `Ops` là các cách ra phép, `Magic` nhận nét vẽ, `Scenery` là lửa cháy cỏ và băng trên sông, `Bench` là máy đo |
 | `mob` | Quái và boss. Danh sách và bộ đòn ở `MobKind` |
 | `item`, `block`, `registry` | Vật phẩm, khối, chỗ đăng ký |
@@ -102,11 +102,13 @@ Mã Java ở `src/main/java/io/github/ducklearnit/vaeloria`. Đầu mỗi file c
 | `tools/story/story.py` | cả `data/vaeloria/story/` |
 | `tools/art/mapsheet.py` | `textures/gui/map.png` |
 | `tools/magic/spells.py` | `data/vaeloria/combat/spells.json` |
+| `tools/sword/arts.py` (chạy từ gốc repo) | `data/vaeloria/combat/arts.json`: 40 chiêu và 5 tuyệt kỹ của Kiếm Sĩ |
 | `tools/art/skins.py` | `textures/entity/npc/` và lớp giáp |
 | `tools/art/beasts.py` | `textures/entity/mob/`, `models.json` |
 | `tools/art/furniture.py` | `furniture.json`, model, blockstate và hình nội thất, tên nội thất trong `vi_vn.json` |
 | `tools/art/items.py` | hình, model, tên và mô tả vật phẩm, vỉa quặng |
 | `tools/art/staffs.py` | hình và tên trượng. Luôn chạy sau `items.py`, vì `items.py` xóa tên trượng |
+| `tools/art/swords.py` | model, tên và mô tả 5 loại kiếm, đá mài. Chạy sau `items.py` |
 | `tools/art/spells.py`, `tools/art/fx.py` | hình phép, hình hiệu ứng và `client/fx/Sprite.java` |
 | `tools/sound/synth.py` | `sounds/`, `sounds.json` |
 
@@ -127,6 +129,7 @@ python3 mapsheet.py
 ```
 
 - Cần `gcc` cho phần xói mòn địa hình, và `ffmpeg` cho âm thanh. Trên Windows nên chạy trong WSL.
+- `bash tools/dung-het.sh` chạy gộp thế giới, cốt truyện, bản đồ rồi áp bản thoại đã sửa. Cần `.work/map.npz` có sẵn.
 - `worldmap.py` mất vài phút. Chỉ cần chạy một lần để có `.work/map.npz`, sau đó sửa nhà thì chạy từ `build.py`.
 - Với mã 0.4.1, mọi script ở trên ra lại đúng từng byte file trong repo, trừ âm thanh. Chạy mà `git diff` hiện file bạn không định đổi thì dừng lại xem.
 - `synth.py` mỗi máy nén ra hơi khác nhau. Chỉ chạy khi muốn đổi âm thanh.
@@ -134,7 +137,7 @@ python3 mapsheet.py
 ## 8. Cách thêm từng thứ
 
 - **Phép:** thêm một dòng `p(...)` trong `tools/magic/spells.py`, sửa con số ở dòng `assert len(spells)`, rồi chạy file đó. Ý nghĩa từng tham số ghi ở đầu file. Cách ra mới thì thêm một hàm trong `magic/Ops.java` và đăng ký bằng `OPS.put`. Hình ảnh thêm ở `client/fx`.
-- **Chiêu vũ khí:** đang làm lại cùng Kiếm Sĩ, đợi phần đó vào `main`. Hiện tại chiêu nằm ở `combat.json`, mục `skills`, và chạy bằng tên `run` đăng ký trong `combat/Skills.java`.
+- **Chiêu kiếm:** thêm một dòng `a(...)` trong `tools/sword/arts.py` rồi chạy file đó. Cách ra chiêu thêm trong `combat/Forms.java`. Động tác cả người ở `client/fx/Motion.java`, vệt kiếm ở `client/fx/Steel.java`. Chiêu của các nghề chưa làm vẫn nằm ở `combat.json`, mục `skills`.
 - **Vật phẩm:** đăng ký trong `registry/ModItems.java`, rồi thêm `add('ma_mon', hình, 'Tên', 'Mô tả')` trong `tools/art/items.py`. Chạy `items.py`, sau đó `staffs.py`. Hai file này đang bị giữ, xem mục 2.
 - **Người dân:** cách nhanh nhất là thêm một dòng vào bảng `FOLK` trong `tools/story/townsfolk.py`, gồm cả dáng vẻ lẫn ba câu thoại. Chạy `tools/art/skins.py` rồi `story.py`. Nhân vật có việc riêng thì dùng `npc(...)` như trong `people.py` và vẽ skin bằng `make(...)` trong `skins.py`.
 - **Chỗ đứng:** mọi tọa độ có tên đều do `tools/world` đặt ra và ghi vào `baked/anchors.json`. Thêm điểm mới trong hàm `layout` của file địa danh, rồi chạy `build.py`.
@@ -174,7 +177,7 @@ Lệnh hay dùng trong game:
 | `/rpgdebug phep <mã>` | Phóng thử một phép |
 | `/rpgdebug do <phép> <quái> <số>` | Máy đo sát thương, kết quả ghi trong log |
 
-Đổi sát thương thì đo trước và sau rồi ghi cả hai vào pull request. Mốc của 0.4.1 ở `docs/do-100-phep-0.4.1.txt`. Ở cấp 8, đánh như người thật thì kiếm hạ Vaelen trong 60 giây, phép vẽ bằng chuột trong 49 giây.
+Đổi sát thương thì đo trước và sau rồi ghi cả hai vào pull request. Mốc ở `docs/do-100-phep-0.4.1.txt` và `docs/do-40-chieu-kiem-0.5.0.md`. Ở cấp 8, đánh như người thật thì 5 loại kiếm hạ Vaelen trong 35 tới 56 giây, phép vẽ bằng chuột trong 49 giây.
 
 ## 10. Tài liệu
 

@@ -1,6 +1,6 @@
 # Lỗi và việc treo
 
-Chụp ngày 1/1/2027, theo jar 0.4.1. Bản sống là [bảng quản lý](https://claude.ai/artifact/NcqDFMFHamWKGvB5xu8HGm) của Hoa, có thể bạn không mở được. Sửa xong mục nào thì xóa dòng đó trong cùng pull request.
+Chụp ngày 1/1/2027, theo jar 0.4.1, sửa lại một phần theo 0.5.0. Bản sống là [bảng quản lý](https://claude.ai/artifact/NcqDFMFHamWKGvB5xu8HGm) của Hoa, có thể bạn không mở được. Sửa xong mục nào thì xóa dòng đó trong cùng pull request.
 
 ## Lỗi trong mã
 
@@ -11,7 +11,6 @@ Chụp ngày 1/1/2027, theo jar 0.4.1. Bản sống là [bảng quản lý](http
 | RAM cao hơn mức đặt ra | Hiệu năng | Khoảng 3,5 GB khi đặt giới hạn 3 GB cho Java | 2,4 GB | Xem lại sau mỗi class mới |
 | Phá phép của Vaelen chưa lần nào thành công khi thử | Pháp Sư |  |  | Mod đang sửa trong jar Kiếm Sĩ |
 | Đại Kiếm Của Vaelen không lấy được | Vật phẩm | Có món đồ nhưng chỉ nằm trên tay Vaelen |  | Cho rơi, hoặc ghi rõ là đồ trưng bày |
-| Mô tả trong mods.toml đã cũ | Jar | Ghi 61 người dân | Hiện có 88 nhân vật | Sửa ở jar tới |
 
 ## Chưa ai thử
 
