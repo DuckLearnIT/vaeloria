@@ -300,7 +300,8 @@ final class Walk {
             float base = cost[id];
             byte here = kind(x, y, z), below = kind(x, y - 1, z);
             boolean roof = !open(kind(x, y + 2, z));
-            if ((here == CLIMB || here == WATER) && !roof) {
+            byte over = kind(x, y + 1, z); // khỏi mặt nước thì không trèo tiếp vào không khí được, bờ cao hơn một khối là phải vòng
+            if ((here == CLIMB || here == WATER && (over == WATER || over == CLIMB)) && !roof) {
                 visit(id, base, x, y + 1, z, 1.3f, to);
             }
             if (below == CLIMB || below == WATER) {
@@ -449,7 +450,7 @@ final class Walk {
                 step = 0.62f;
             }
             if (now - before > 1) {
-                step += (now - before - 1) * 9;
+                step += (now - before - 1) * 9 + (before == WorldMap.SEA_LEVEL - 2 ? 25 : 0); // từ dưới nước thì không với tới bờ cao
             } else if (before - now > 3) {
                 step += (before - now - 3) * 7;
             } else {
