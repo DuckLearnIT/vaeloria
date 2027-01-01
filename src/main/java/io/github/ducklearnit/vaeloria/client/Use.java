@@ -191,10 +191,11 @@ final class Use {
         NpcEntity best = null;
         double score = 0.86;
         for (NpcEntity npc : player.level().getEntitiesOfClass(NpcEntity.class, player.getBoundingBox().inflate(4.6))) {
-            double reach = Guide.goal() != null && Guide.goal().who() == npc ? 4.6 : 3.4; // người của nhiệm vụ thường đứng sau đe, sau quầy
+            boolean wanted = Guide.goal() != null && Guide.goal().who() == npc; // người của nhiệm vụ thường đứng khuất sau đe, sau quầy
+            double reach = wanted ? 4.6 : 3.4;
             Vec3 to = npc.getBoundingBox().getCenter().subtract(eye);
             double now = new Vec3(to.x, 0, to.z).normalize().dot(new Vec3(look.x, 0, look.z).normalize());
-            if (now > score && player.distanceToSqr(npc) < reach * reach && Math.abs(look.y) < 0.9 && player.hasLineOfSight(npc)) {
+            if (now > score && player.distanceToSqr(npc) < reach * reach && Math.abs(look.y) < 0.9 && (player.hasLineOfSight(npc) || wanted && player.distanceToSqr(npc) < 9 && Math.abs(player.getY() - npc.getY()) < 1)) {
                 best = npc;
                 score = now;
             }
