@@ -1227,5 +1227,74 @@
   ],
   "xp": 140,
   "copper": 30
+ },
+ "khien_do": {
+  "name": "Chiếc Khiên Dở",
+  "main": false,
+  "level": 3,
+  "giver": "garrick",
+  "about": "Trong góc lò của Garrick có chiếc khiên bỏ dở nhiều năm. Rèn nốt nó, rồi mang xuống Cửa Đập Cổ nhờ ông Harek dạy cách đỡ.",
+  "requires": [
+   "sang"
+  ],
+  "stages": [
+   {
+    "type": "collect",
+    "target": "vaeloria:solbrook_iron",
+    "text": "Kiếm 3 thỏi sắt Solbrook",
+    "count": 3
+   },
+   {
+    "type": "talk",
+    "target": "garrick",
+    "text": "Đưa sắt cho Garrick",
+    "take": [
+     "vaeloria:solbrook_iron*3"
+    ]
+   },
+   {
+    "type": "use",
+    "target": "forge_anvil",
+    "text": "Quai búa lên đe cho tới khi khiên lành",
+    "count": 5,
+    "prompt": "Quai búa lên mặt khiên"
+   },
+   {
+    "type": "talk",
+    "target": "garrick",
+    "text": "Đưa Garrick xem chiếc khiên",
+    "give": [
+     "vaeloria:rough_bulwark"
+    ]
+   },
+   {
+    "type": "block",
+    "target": "any",
+    "text": "Giữ chuột phải giơ khiên, đỡ 3 đòn của quái",
+    "count": 3
+   },
+   {
+    "type": "talk",
+    "target": "harek",
+    "text": "Xuống Cửa Đập Cổ, mang khiên cho ông Harek xem",
+    "at": "harek"
+   },
+   {
+    "type": "sluice",
+    "target": "any",
+    "text": "Đứng chắn trước cửa đập, giữ con thuyền. Nói với ông Harek khi sẵn sàng",
+    "at": "harek"
+   },
+   {
+    "type": "talk",
+    "target": "harek",
+    "text": "Nói chuyện với ông Harek"
+   }
+  ],
+  "xp": 150,
+  "copper": 30,
+  "items": [
+   "vaeloria:willow_tower"
+  ]
  }
 }

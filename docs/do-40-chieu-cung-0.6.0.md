@@ -4,9 +4,15 @@
 
 ## Thời gian hạ quái, máy đánh như người
 
+Năm loại kiếm đo lại ngày 01/01 bằng cùng một cách, có ra chiêu. Cung, nỏ, dao và bẫy cũng bắn có chiêu theo tình huống.
+
 | Vũ khí | 1 lính | 3 lính | Rorik | Vaelen |
 |---|---|---|---|---|
-| Trường kiếm (bản 0.5.0, để so) | 4,2 giây | 13,3 giây | 13,6 giây | 60 giây |
+| Trường kiếm | 3,9 giây | 9,4 giây | 10,0 giây | 43,5 giây |
+| Liễu kiếm | 4,0 giây | 6,8 giây | 6,9 giây | 27,9 giây |
+| Kiếm rút vỏ | 2,5 giây | 7,6 giây | 7,0 giây | 33,3 giây |
+| Song kiếm | 3,9 giây | 7,1 giây | 11,1 giây | 38,3 giây |
+| Đại kiếm | 4,1 giây | 6,7 giây | 7,3 giây | 32,2 giây |
 | Trường cung | 6,4 giây | 14,2 giây | 11,2 giây | 51,0 giây |
 | Đoản cung | 4,8 giây | 12,7 giây | 12,7 giây | 49,2 giây |
 | Phi đao | 3,8 giây | 8,0 giây | 8,9 giây | 46,5 giây |

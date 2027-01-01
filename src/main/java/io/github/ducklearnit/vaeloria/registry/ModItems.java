@@ -55,7 +55,16 @@ public final class ModItems {
                 item(tip.item, () -> new LoreItem(new Item.Properties()));
             }
         }
-        item("bowstring", () -> new io.github.ducklearnit.vaeloria.item.WhetstoneItem(new Item.Properties().stacksTo(16), true));
+        item("bowstring", () -> new io.github.ducklearnit.vaeloria.item.WhetstoneItem(new Item.Properties().stacksTo(16), io.github.ducklearnit.vaeloria.item.WhetstoneItem.Use.STRING));
+        item("rough_bulwark", () -> new RpgWeapon("khien_bua", 1, 0, 1.4f));
+        item("solbrook_bulwark", () -> new RpgWeapon("khien_bua", 1, 4, 1.4f));
+        item("whitestone_bulwark", () -> new RpgWeapon("khien_bua", 2, 0, 1.4f));
+        item("willow_tower", () -> new RpgWeapon("khien_giao", 1, 3, 1.5f));
+        item("whitestone_tower", () -> new RpgWeapon("khien_giao", 2, 0, 1.5f));
+        item("yard_gauntlets", () -> new RpgWeapon("gang_sat", 1, 4, 2.5f));
+        item("yard_flail", () -> new RpgWeapon("xich_chuy", 1, 4, 1.3f));
+        item("yard_waraxe", () -> new RpgWeapon("riu_chien", 1, 4, 1.3f));
+        item("dent_hammer", () -> new io.github.ducklearnit.vaeloria.item.WhetstoneItem(new Item.Properties().stacksTo(16), io.github.ducklearnit.vaeloria.item.WhetstoneItem.Use.HAMMER));
         item("apprentice_staff", () -> new StaffItem(1, 0));
         item("solbrook_staff", () -> new StaffItem(1, 4));
         item("whitestone_staff", () -> new StaffItem(2, 0));

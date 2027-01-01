@@ -1,0 +1,634 @@
+{
+ "tieng_de": {
+  "name": "Tiếng Đe",
+  "style": "khien_bua",
+  "keys": "Đang thủ, đứng yên, bấm chuột trái",
+  "about": "Búa gõ vào khiên. Quái quanh đó quay sang bạn.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "load": 1.0,
+   "power": 0.7,
+   "radius": 10.0,
+   "near": 3.2,
+   "time": 140.0
+  }
+ },
+ "huc_khien": {
+  "name": "Húc Khiên",
+  "style": "khien_bua",
+  "keys": "Đang chạy nhanh thì thủ",
+  "about": "Xô ngã con đầu tiên.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 1.3,
+   "speed": 1.05,
+   "time": 9.0,
+   "stun": 26.0,
+   "rest": 70.0
+  }
+ },
+ "tra_bua": {
+  "name": "Trả Búa",
+  "style": "khien_bua",
+  "keys": "Đang thủ, giữ phím tiến, bấm chuột trái",
+  "about": "Nhát búa mạnh theo đòn vừa chặn.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "load": 2.0,
+   "power": 2.1,
+   "more": 0.9,
+   "push": 1.1
+  }
+ },
+ "doi_chuong": {
+  "name": "Dội Chuông",
+  "style": "khien_bua",
+  "keys": "Giữ chuột trái rồi thả",
+  "about": "Cả vùng quanh bạn chao đảo.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "load": 3.0,
+   "power": 1.9,
+   "radius": 5.0,
+   "daze": 70.0,
+   "hold": 14.0
+  }
+ },
+ "dong_coc": {
+  "name": "Đóng Cọc",
+  "style": "khien_bua",
+  "keys": "Nhảy lên rồi bấm chuột trái",
+  "about": "Nện quái lún chân.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 1.55,
+   "root": 30.0,
+   "radius": 2.2
+  }
+ },
+ "gat_cua": {
+  "name": "Gạt Cửa",
+  "style": "khien_bua",
+  "keys": "Đang thủ, giữ phím trái hoặc phải, bấm chuột trái",
+  "about": "Mở khiên quái ra, để hở sườn.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 1.1,
+   "open": 44.0,
+   "crack": 70.0
+  }
+ },
+ "che_lung": {
+  "name": "Che Lưng",
+  "style": "khien_bua",
+  "keys": "Nhìn vào đồng đội, dân làng hay con ngựa rồi né",
+  "about": "Lao tới đứng chắn trước họ.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "far": 12.0,
+   "time": 80.0,
+   "ward": 0.5
+  }
+ },
+ "ham_khien": {
+  "name": "Hâm Khiên",
+  "style": "khien_bua",
+  "keys": "Thủ, đứng yên hai giây",
+  "about": "Khiên nóng, quái đánh vào thì bỏng.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "hold": 40.0,
+   "time": 140.0,
+   "burn": 0.3
+  }
+ },
+ "lo_mo_cua": {
+  "name": "Lò Mở Cửa",
+  "style": "khien_bua",
+  "keys": "",
+  "about": "Xả hết lực thành một vòng lửa rèn, quái trong vòng bị đẩy ra ngoài.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 2.6,
+   "more": 0.9,
+   "radius": 6.5,
+   "push": 2.4
+  }
+ },
+ "dam_qua_khe": {
+  "name": "Đâm Qua Khe",
+  "style": "khien_giao",
+  "keys": "Đang thủ, đứng yên, bấm chuột trái",
+  "about": "Đâm mà không phải hạ khiên.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 0.85
+  }
+ },
+ "cam_khien": {
+  "name": "Cắm Khiên",
+  "style": "khien_giao",
+  "keys": "Ngồi xuống rồi thủ",
+  "about": "Khiên đứng thành tường, bạn rảnh tay.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "time": 160.0,
+   "half": 1.2,
+   "rest": 240.0
+  }
+ },
+ "chong_don": {
+  "name": "Chông Đón",
+  "style": "khien_giao",
+  "keys": "Thủ, đứng yên, chờ quái lao tới",
+  "about": "Quái tự lao vào mũi giáo.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 1.9,
+   "rest": 50.0
+  }
+ },
+ "ba_nhip": {
+  "name": "Ba Nhịp",
+  "style": "khien_giao",
+  "keys": "Đâm ba lần đều tay",
+  "about": "Nhát thứ ba đẩy lùi.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "load": 1.0,
+   "power": 1.55,
+   "push": 1.5
+  }
+ },
+ "mai_che": {
+  "name": "Mái Che",
+  "style": "khien_giao",
+  "keys": "Ngửa lên trời mà thủ",
+  "about": "Chặn tên và đá rơi cho cả nhóm.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "pitch": 35.0,
+   "radius": 4.0
+  }
+ },
+ "lan_buoc": {
+  "name": "Lấn Bước",
+  "style": "khien_giao",
+  "keys": "Thủ rồi đi tới liên tục",
+  "about": "Vừa đi vừa đẩy cả hàng quái.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "load": 2.0,
+   "power": 0.4,
+   "time": 36.0,
+   "hold": 12.0
+  }
+ },
+ "quet_chan": {
+  "name": "Quét Chân",
+  "style": "khien_giao",
+  "keys": "Đang thủ, giữ phím trái hoặc phải, bấm chuột trái",
+  "about": "Quét ngang, quái vấp.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 0.9,
+   "stun": 24.0,
+   "rest": 50.0
+  }
+ },
+ "phong_giao": {
+  "name": "Phóng Giáo",
+  "style": "khien_giao",
+  "keys": "Giữ chuột trái rồi thả",
+  "about": "Ném giáo đi, bấm chuột trái để giật về.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "load": 2.0,
+   "power": 2.3,
+   "back": 1.1,
+   "far": 22.0,
+   "hold": 12.0
+  }
+ },
+ "tuong_trang": {
+  "name": "Tường Trắng",
+  "style": "khien_giao",
+  "keys": "",
+  "about": "Dựng tường khiên dài bảy khối trong sáu giây. Đồng đội bắn xuyên qua được, quái thì không.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "time": 120.0,
+   "half": 3.5,
+   "power": 1.6
+  }
+ },
+ "muon_luc": {
+  "name": "Mượn Lực",
+  "style": "gang_sat",
+  "keys": "Thủ đúng lúc đòn vừa chạm",
+  "about": "Bắt tay quái và quật xuống.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 1.8,
+   "more": 0.5,
+   "stun": 26.0
+  }
+ },
+ "tom_nem": {
+  "name": "Tóm Ném",
+  "style": "gang_sat",
+  "keys": "Áp sát quái, giữ chuột trái rồi thả",
+  "about": "Nhấc lên rồi ném theo hướng nhìn.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 2.2,
+   "hit": 1.1,
+   "speed": 1.25,
+   "hold": 7.0,
+   "most": 60.0
+  }
+ },
+ "khien_song": {
+  "name": "Khiên Sống",
+  "style": "gang_sat",
+  "keys": "Đang tóm quái thì thủ",
+  "about": "Dùng con quái đỡ đòn.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "share": 0.6
+  }
+ },
+ "dam_don": {
+  "name": "Đấm Dồn",
+  "style": "gang_sat",
+  "keys": "Đánh liền bốn cái",
+  "about": "Cú cuối đẩy lùi.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 1.7,
+   "push": 1.2
+  }
+ },
+ "nen_dat": {
+  "name": "Nện Đất",
+  "style": "gang_sat",
+  "keys": "Nhảy lên rồi bấm chuột trái",
+  "about": "Đất rung, quái nhỏ nảy lên.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "load": 2.0,
+   "power": 1.7,
+   "radius": 4.0,
+   "lift": 16.0
+  }
+ },
+ "vat_nga": {
+  "name": "Vật Ngã",
+  "style": "gang_sat",
+  "keys": "Né tới rồi đánh",
+  "about": "Ôm chân quật ngã.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 1.5,
+   "stun": 28.0,
+   "rest": 60.0
+  }
+ },
+ "cho_sau": {
+  "name": "Chỏ Sau",
+  "style": "gang_sat",
+  "keys": "Quái ở sau lưng thì bấm chuột trái",
+  "about": "Đánh con đang tới sau lưng.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 1.3,
+   "push": 1.0
+  }
+ },
+ "xoay_coi": {
+  "name": "Xoay Cối",
+  "style": "gang_sat",
+  "keys": "Đang tóm quái thì bước ngang",
+  "about": "Quay quái đánh bật những con khác.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "load": 3.0,
+   "power": 0.55,
+   "time": 30.0,
+   "radius": 3.2
+  }
+ },
+ "nui_ngoi": {
+  "name": "Núi Ngồi",
+  "style": "gang_sat",
+  "keys": "",
+  "about": "Năm giây không gì đẩy được bạn, mọi đòn chặn được đều tự bị bắt và quật lại.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "time": 100.0
+  }
+ },
+ "vong_xich": {
+  "name": "Vòng Xích",
+  "style": "xich_chuy",
+  "keys": "Giữ chuột trái",
+  "about": "Ai bước vào vòng đều bị đánh bật. Quay càng lâu vòng càng rộng.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 0.62,
+   "small": 2.2,
+   "wide": 4.3,
+   "grow": 46.0,
+   "every": 8.0
+  }
+ },
+ "keo_ve": {
+  "name": "Kéo Về",
+  "style": "xich_chuy",
+  "keys": "Đang quay, nhắm vào quái ở xa rồi thả",
+  "about": "Quấn và kéo quái tới trước mặt.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 1.2,
+   "far": 13.0
+  }
+ },
+ "chuy_roi": {
+  "name": "Chùy Rơi",
+  "style": "xich_chuy",
+  "keys": "Nhảy lên rồi thả",
+  "about": "Nện từ trên xuống.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 2.1,
+   "radius": 2.6
+  }
+ },
+ "quan_tay": {
+  "name": "Quấn Tay",
+  "style": "xich_chuy",
+  "keys": "Thủ đúng lúc đòn vừa chạm",
+  "about": "Xích quấn vũ khí, giật nó đi.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 0.9
+  }
+ },
+ "cot_chan": {
+  "name": "Cột Chân",
+  "style": "xich_chuy",
+  "keys": "Ngồi xuống rồi thả",
+  "about": "Quấn chân, quái ngã.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 1.0,
+   "root": 46.0,
+   "far": 7.0
+  }
+ },
+ "bac_cau": {
+  "name": "Bắc Cầu",
+  "style": "xich_chuy",
+  "keys": "Đang quay, nhắm vào cột, cây hay vách rồi thả",
+  "about": "Đu qua khe và lao vào quái.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "far": 18.0,
+   "power": 1.3,
+   "rest": 40.0
+  }
+ },
+ "doi_chieu": {
+  "name": "Đổi Chiều",
+  "style": "xich_chuy",
+  "keys": "Đang quay thì bấm chuột phải",
+  "about": "Vòng xích đổi chiều, đánh lần nữa.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 1.1,
+   "rest": 34.0
+  }
+ },
+ "xich_nong": {
+  "name": "Xích Nóng",
+  "style": "xich_chuy",
+  "keys": "Quay khi đã dồn đủ ba nấc lực",
+  "about": "Xích đỏ rực, chạm là cháy.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "load": 3.0,
+   "time": 90.0,
+   "more": 0.2
+  }
+ },
+ "tam_bao_cat": {
+  "name": "Tâm Bão Cát",
+  "style": "xich_chuy",
+  "keys": "",
+  "about": "Kéo mọi quái trong vùng vào giữa rồi quật tung ra.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 3.6,
+   "pull": 0.3,
+   "radius": 8.0,
+   "time": 30.0
+  }
+ },
+ "chiu_mot_doi_mot": {
+  "name": "Chịu Một Đổi Một",
+  "style": "riu_chien",
+  "keys": "Đang giữ chuột trái thì để quái đánh trúng",
+  "about": "Nhận đòn nhẹ hơn và chém trả ngay.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 1.9,
+   "taken": 0.55,
+   "rest": 30.0
+  }
+ },
+ "che_cui": {
+  "name": "Chẻ Củi",
+  "style": "riu_chien",
+  "keys": "Giữ chuột trái rồi thả",
+  "about": "Bổ dọc, làm nứt giáp.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 2.5,
+   "crack": 100.0,
+   "hold": 14.0
+  }
+ },
+ "gam": {
+  "name": "Gầm",
+  "style": "riu_chien",
+  "keys": "Đang gồng thì bấm chuột trái",
+  "about": "Quái yếu chùn lại, bạn bớt đau.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "load": 1.0,
+   "radius": 7.0,
+   "time": 110.0,
+   "ward": 0.72,
+   "daze": 50.0
+  }
+ },
+ "quang_riu": {
+  "name": "Quăng Rìu",
+  "style": "riu_chien",
+  "keys": "Ngồi xuống, giữ chuột trái rồi thả",
+  "about": "Ném rìu, rìu quay về.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 1.5,
+   "far": 14.0
+  }
+ },
+ "liem_vet": {
+  "name": "Liếm Vết",
+  "style": "riu_chien",
+  "keys": "Hạ được một con",
+  "about": "Lấy lại một phần máu vừa mất.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "part": 0.35,
+   "most": 0.1,
+   "rest": 100.0
+  }
+ },
+ "cuong_buoc": {
+  "name": "Cuồng Bước",
+  "style": "riu_chien",
+  "keys": "Né khi máu còn dưới bốn phần mười",
+  "about": "Né tốn ít sức hơn.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "cost": 0.4,
+   "low": 0.4
+  }
+ },
+ "moc_khien": {
+  "name": "Móc Khiên",
+  "style": "riu_chien",
+  "keys": "Đang gồng, giữ phím trái hoặc phải, bấm chuột trái",
+  "about": "Móc rìu kéo khiên quái xuống.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 1.1,
+   "open": 44.0
+  }
+ },
+ "don_ca_hang": {
+  "name": "Đốn Cả Hàng",
+  "style": "riu_chien",
+  "keys": "Bước ngang mà bấm chuột trái khi đủ ba nấc lực",
+  "about": "Chém rộng, thêm mỗi con trúng là mạnh hơn.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "load": 3.0,
+   "power": 1.9,
+   "more": 0.16
+  }
+ },
+ "mau_nong": {
+  "name": "Máu Nóng",
+  "style": "riu_chien",
+  "keys": "",
+  "about": "Năm giây không thể gục. Hết giờ mà không hạ được con nào thì bạn còn rất ít máu.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "time": 100.0,
+   "left": 0.1,
+   "fast": 0.25
+  }
+ }
+}

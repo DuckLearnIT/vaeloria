@@ -69,6 +69,7 @@ final class Hud {
                 Pen.render(g, mc.font, player, width, height);
                 Fence.render(g, mc.font, player, width, height, partial);
                 Archery.render(g, mc.font, player, width, height, partial);
+                Brace.render(g, mc.font, player, width, height, partial);
             }
             compass(g, mc.font, player, data, width, partial);
         });

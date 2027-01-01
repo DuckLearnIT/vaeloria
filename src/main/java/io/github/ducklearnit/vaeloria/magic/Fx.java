@@ -64,7 +64,21 @@ public final class Fx {
         /** Dao bay vòng quanh người. */
         SWALLOWS,
         /** Lưới dây giăng khắp một vùng. */
-        NET
+        NET,
+        /** Đòn nặng chạm khiên: vòng lực lan ra từ chỗ chạm; {@code time} là nấc lực. */
+        CLANG,
+        /** Vật cùn nện trúng. */
+        THUD,
+        /** Vòng lửa lò rèn tỏa ra trên đất. */
+        FORGE,
+        /** Bức tường khiên: {@code size} nửa chiều dài, đứng {@code time} tick, quay mặt theo to. */
+        WALL,
+        /** Giáo hay rìu bay từ at tới to: {@code size} 0 giáo bay đi, 1 rìu bay đi, 2 giáo về, 3 rìu về. */
+        THROW,
+        /** Bão cát cuốn vào giữa. */
+        SANDEYE,
+        /** Một đợt nước chạy về phía to: {@code size} nửa bề ngang, {@code time} cao mấy phần mười khối. */
+        SWELL
     }
 
     private static final double RANGE = 72;

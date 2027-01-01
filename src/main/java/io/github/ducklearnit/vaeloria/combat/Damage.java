@@ -75,6 +75,15 @@ public final class Damage {
             return;
         }
         PlayerCombat.state(player).fightUntil = player.tickCount + 160;
+        int held = PlayerCombat.dodging(player) ? 0 : Bulwark.block(player, hit);
+        if (Boolean.getBoolean("vaeloria.meter") && Bulwark.held(player) != null) {
+            Bulwark.State st = Bulwark.state(player);
+            com.mojang.logging.LogUtils.getLogger().info("DO {} {} ket {} thu {} vo {} suc {} luc {} do {}", hit.mob().kind(), hit.move().id(), held, st.guardAt < 0 ? -1 : player.tickCount - st.guardAt, player.tickCount < st.brokenUntil, Math.round(PlayerCombat.state(player).stamina), st.load, hit.move().parry());
+        }
+        if (held > 0) {
+            event.setCanceled(held == 1);
+            return;
+        }
         int guard = PlayerCombat.dodging(player) ? 0 : Blade.parry(player, hit);
         if (guard > 0) {
             event.setCanceled(true);
@@ -112,7 +121,7 @@ public final class Damage {
         if (target instanceof Player player) {
             RpgMob.MobHit hit = RpgMob.MobHit.current;
             if (hit != null) {
-                event.setAmount((float) Balance.damage(hit.mob().attackValue() * hit.move().power(), playerDefense(player)) * PlayerCombat.shelter(player) * Blade.stance(player));
+                event.setAmount((float) Balance.damage(hit.mob().attackValue() * hit.move().power(), playerDefense(player)) * PlayerCombat.shelter(player) * Blade.stance(player) * Bulwark.sheltered(player, hit.mob()));
             } else {
                 // Ngã, lửa, chết đuối: giữ đúng tỉ lệ so với 20 máu của game gốc.
                 event.setAmount(event.getAmount() * player.getMaxHealth() / 20);
@@ -181,7 +190,7 @@ public final class Damage {
     /** Vết cháy, chảy máu và ánh đèn không xô quái đi. */
     @SubscribeEvent
     public static void onKnockback(LivingKnockBackEvent event) {
-        if (Strike.current != null && Strike.current.pulse() || event.getEntity() instanceof Player player && Blade.braced(player)) {
+        if (Strike.current != null && Strike.current.pulse() || event.getEntity() instanceof Player player && (Blade.braced(player) || Bulwark.rooted(player))) {
             event.setCanceled(true);
         } else if (Strike.current != null && Strike.current.poise() < 10) { // nhát nhẹ không xô quái ra khỏi tầm kiếm
             event.setStrength(event.getStrength() * 0.3f);

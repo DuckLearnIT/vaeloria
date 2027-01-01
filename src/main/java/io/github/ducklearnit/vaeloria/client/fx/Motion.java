@@ -50,6 +50,8 @@ public final class Motion {
         boolean staff;
         /** Loại vũ khí Cung Thủ, -1 là không cầm. */
         int hunt = -1;
+        /** Loại vũ khí Tiên Phong, -1 là không cầm. */
+        int hold = -1;
     }
 
     private static final Map<Integer, Actor> ACTORS = new HashMap<>();
@@ -120,7 +122,7 @@ public final class Motion {
     // ---- nhát chém
 
     /** Ba mốc của mỗi nhát: lấy đà, chạm, hết đà. {@code t} từ 0 tới 1. */
-    private static Frame sweep(Cut cut, float t, int style) {
+    static Frame sweep(Cut cut, float t, int style) {
         Frame a = new Frame().put(AIM, 1), b = new Frame().put(AIM, 1), c = new Frame().put(AIM, 1);
         switch (cut) {
             case LEFT -> {
@@ -276,6 +278,9 @@ public final class Motion {
         if (a.hunt >= 0) {
             return Draws.frame(who, a.hunt, partial, sprint, rate);
         }
+        if (a.hold >= 0) {
+            return Stands.frame(who, a.hold, partial, sprint, rate);
+        }
         if (f != null && now - f.castAt < 14) {
             rate[0] = 30;
             return cast(f.castHow, (now - f.castAt) / 14);
@@ -360,6 +365,7 @@ public final class Motion {
         a.style = style;
         a.staff = staff;
         a.hunt = Bows.style(held);
+        a.hold = Bulks.style(held);
         a.held = held;
         a.seen = Swings.ticks;
         float partial = age - who.tickCount;
@@ -370,7 +376,7 @@ public final class Motion {
         boolean fresh = a.at == 0 || nanos - a.at > 1_000_000_000L;
         a.at = nanos;
         if (want == null) { // trả dần về dáng của game
-            want = a.now.copy().put(AIM, 0).put(W_LEGS, 0).put(W_TORSO, 0).put(W_R, style >= 0 || staff || a.hunt >= 0 ? a.now.v[W_R] : 0).put(W_L, 0).put(SHEATH, 0).put(NOD, 0);
+            want = a.now.copy().put(AIM, 0).put(W_LEGS, 0).put(W_TORSO, 0).put(W_R, style >= 0 || staff || a.hunt >= 0 || a.hold >= 0 ? a.now.v[W_R] : 0).put(W_L, 0).put(SHEATH, 0).put(NOD, 0);
             if (still(who)) {
                 want.put(W_R, 0);
             }
@@ -383,7 +389,7 @@ public final class Motion {
             a.now.toward(want, 1 - (float) Math.exp(-passed * rate[0]));
         }
         pose(model, a, who, headYaw);
-        if (style >= 0 || staff || a.hunt >= 0) {
+        if (style >= 0 || staff || a.hunt >= 0 || a.hold >= 0) {
             live = a;
         }
     }

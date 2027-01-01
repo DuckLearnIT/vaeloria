@@ -38,7 +38,7 @@ public final class Yard {
     }
 
     private static boolean inside(ServerPlayer player) {
-        return near(player, "cuu_binh") || near(player, "thap_canh");
+        return near(player, "cuu_binh") || near(player, "thap_canh") || near(player, "harek");
     }
 
     private static boolean near(ServerPlayer player, String anchor) {
@@ -51,13 +51,18 @@ public final class Yard {
         return near(player, "thap_canh");
     }
 
+    /** Ở chỗ ông Harek thì là đồ của Tiên Phong. */
+    private static boolean dam(ServerPlayer player) {
+        return near(player, "harek");
+    }
+
     /** @param item mã thanh kiếm tập, rỗng là trả lại */
     static void borrow(ServerPlayer player, String item) {
         boolean had = collect(player);
         RpgData data = PlayerRpg.get(player);
         if (item.isEmpty()) {
             if (had) {
-                player.displayClientMessage(Component.literal(tower(player) ? "Đã trả đồ tập." : "Đã trả kiếm tập."), true);
+                player.displayClientMessage(Component.literal(tower(player) || dam(player) ? "Đã trả đồ tập." : "Đã trả kiếm tập."), true);
             }
             return;
         }
@@ -70,7 +75,7 @@ public final class Yard {
             player.drop(held, false);
         }
         player.level().playSound(null, player.blockPosition(), SoundEvents.ARMOR_EQUIP_IRON, SoundSource.PLAYERS, 1, 1);
-        player.displayClientMessage(Component.literal(tower(player) ? "Quanh tháp thì dùng được mọi chiêu của món này. Mở Sổ thợ săn để xem." : "Trong trại thì dùng được mọi chiêu của thanh này. Mở Sổ kiếm để xem."), true);
+        player.displayClientMessage(Component.literal(dam(player) ? "Quanh cửa đập thì dùng được mọi chiêu của món này. Mở Sổ khiên để xem." : tower(player) ? "Quanh tháp thì dùng được mọi chiêu của món này. Mở Sổ thợ săn để xem." : "Trong trại thì dùng được mọi chiêu của thanh này. Mở Sổ kiếm để xem."), true);
     }
 
     private static boolean collect(ServerPlayer player) {
@@ -90,7 +95,7 @@ public final class Yard {
     static void spar(ServerPlayer player, String kind) {
         player.serverLevel().getEntitiesOfClass(RpgMob.class, player.getBoundingBox().inflate(60), m -> SPAR.equals(m.encounter)).forEach(RpgMob::discard);
         RpgMob mob = new RpgMob(ModEntities.MOBS.get(MobKind.valueOf(kind.toUpperCase(java.util.Locale.ROOT))).get(), player.serverLevel(), MobKind.valueOf(kind.toUpperCase(java.util.Locale.ROOT)));
-        Vec3 at = tower(player) ? player.position().add(player.getLookAngle().multiply(8, 0, 8)) : NpcData.position("xe_gach");
+        Vec3 at = tower(player) || dam(player) ? player.position().add(player.getLookAngle().multiply(8, 0, 8)) : NpcData.position("xe_gach");
         at = at == null ? player.position().add(player.getLookAngle().multiply(4, 0, 4)) : at;
         BlockPos.MutableBlockPos pos = BlockPos.containing(at.x, at.y + 2, at.z - 2).mutable();
         while (pos.getY() > at.y - 4 && player.level().getBlockState(pos.below()).getCollisionShape(player.level(), pos.below()).isEmpty()) {

@@ -31,6 +31,18 @@
         "no",
         "tho_bay"
       ]
+    },
+    "tien_phong": {
+      "name": "Tiên Phong",
+      "color": "E8A060",
+      "styles": [
+        "khien_bua",
+        "khien_giao",
+        "gang_sat",
+        "xich_chuy",
+        "riu_chien"
+      ],
+      "about": "Chặn đòn để dồn lực, rồi trả lại. Con quái càng mạnh thì bạn càng có nhiều sức."
     }
   },
   "styles": {
@@ -215,6 +227,75 @@
         "Giữ chuột phải rồi thả: phóng lao.",
         "Ngồi xuống, chuột phải xuống đất: đặt bẫy. Lăn chuột: đổi loại bẫy.",
         "Chuột trái: giật dây cho mọi bẫy bật lên."
+      ]
+    },
+    "khien_bua": {
+      "name": "Khiên và búa",
+      "job": "tien_phong",
+      "kind": "hold",
+      "reach": 3,
+      "power": 1,
+      "poise": 12,
+      "right": "none",
+      "use": [
+        "Giữ chuột phải: thủ. Đứng yên, tiến, lùi hay bước ngang lúc đòn chạm là bốn thế khác nhau.",
+        "Chặn được đòn thì dồn lực, khiên nóng dần lên.",
+        "Chuột trái: nện búa. Vừa thủ vừa bấm: xả lực."
+      ]
+    },
+    "khien_giao": {
+      "name": "Khiên tháp và giáo",
+      "job": "tien_phong",
+      "kind": "hold",
+      "reach": 4,
+      "power": 1,
+      "poise": 12,
+      "right": "none",
+      "use": [
+        "Giữ chuột phải: thủ. Khiên tháp đỡ được nhiều nhất.",
+        "Chuột trái: đâm, kể cả khi đang thủ.",
+        "Giữ chuột trái rồi thả: phóng giáo."
+      ]
+    },
+    "gang_sat": {
+      "name": "Găng sắt",
+      "job": "tien_phong",
+      "kind": "hold",
+      "reach": 2.8,
+      "power": 1,
+      "poise": 12,
+      "right": "none",
+      "use": [
+        "Giữ chuột phải: thủ bằng tay. Bấm đúng lúc đòn chạm thì bắt được tay quái.",
+        "Chuột trái: đấm. Giữ: tóm, thả ra là ném."
+      ]
+    },
+    "xich_chuy": {
+      "name": "Xích chùy",
+      "job": "tien_phong",
+      "kind": "hold",
+      "reach": 3.4,
+      "power": 1,
+      "poise": 12,
+      "right": "none",
+      "use": [
+        "Giữ chuột trái: quay xích, vòng rộng dần.",
+        "Thả ra: quăng chùy vào chỗ đang nhìn.",
+        "Chuột phải: thủ. Đang quay thì đổi chiều."
+      ]
+    },
+    "riu_chien": {
+      "name": "Rìu chiến",
+      "job": "tien_phong",
+      "kind": "hold",
+      "reach": 3.2,
+      "power": 1,
+      "poise": 12,
+      "right": "none",
+      "use": [
+        "Giữ chuột phải: gồng mình chịu đòn, lực dồn lại.",
+        "Chuột trái: chém. Máu càng thấp chém càng nhanh.",
+        "Giữ rồi thả: bổ dọc."
       ]
     }
   },
