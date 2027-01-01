@@ -90,8 +90,8 @@ final class RouteCheck {
                 near = i;
             }
         }
-        int next = Math.min(p.length - 3, near + (player.horizontalCollision ? 3 : 6));
-        if (player.horizontalCollision && still > 1) { // vướng thì về giữa ô đang đứng trước đã
+        int next = Math.min(p.length - 3, near + (player.horizontalCollision || still > 0 || player.isInWater() ? 3 : 6));
+        if (still == 3) { // vướng thì về giữa ô đang đứng trước đã
             next = near;
         }
         next = Math.min(p.length - 3, next);
