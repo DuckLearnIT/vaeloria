@@ -22,3 +22,17 @@ description='''RPG phiêu lưu trên một lục địa vẽ sẵn. Bản này c
     versionRange="[${minecraft_version}]"
     ordering="NONE"
     side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="handcrafted"
+    mandatory=true
+    versionRange="[3.0.6,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="natures_spirit"
+    mandatory=true
+    versionRange="[2.2.5,)"
+    ordering="AFTER"
+    side="BOTH"
