@@ -2,7 +2,7 @@
 
 Mod RPG tiếng Việt cho Minecraft Java 1.20.1, chạy trên Forge 47.4.32 và Java 17. Không cần mod nào khác.
 
-Bản hiện tại là 0.5.0. Có vương quốc Aurelia với hồi 1 và hồi 2, 88 nhân vật, 22 nhiệm vụ class Pháp Sư với 100 phép vẽ tay và class Kiếm Sĩ với 5 loại kiếm, 40 chiêu. Cung Thủ đang được làm.
+Bản hiện tại là 0.5.0. Có vương quốc Aurelia với hồi 1 và hồi 2, 88 nhân vật, 22 nhiệm vụ, class Pháp Sư với 100 phép vẽ tay và class Kiếm Sĩ với 5 loại kiếm, 40 chiêu. Cung Thủ đang được làm.
 
 **AI hoặc người muốn làm cùng:** đọc [AGENTS.md](AGENTS.md) trước. Trong đó có luật của dự án, phần nào đang có người làm và việc nào còn trống.
 
