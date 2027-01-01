@@ -18,8 +18,9 @@ for v in anchors.values():       # chỗ người đứng thì cỏ bị giẫm 
                 if abs(x-X)+abs(z-Z) < 4 and w.ground(x, z) in (Y-2, Y-1, Y):
                     for y in (Y-1, Y, Y+1, Y+2):
                         if y > w.ground(x, z) and w.b.get((x, y, z), 'grass').split('[')[0] in PLANTS: w.b[x, y, z] = 'air'
-import orient
+import orient, modpack
 w.save(OUT); json.dump({k: orient.point(v) for k, v in anchors.items()}, open(OUT+'/anchors.json', 'w'), indent=0)
+modpack.run(OUT)       # đổi bàn ghế, cỏ hoa sang khối của các mod trong modpack
 from PIL import Image
 RES = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../src/main/resources/data/vaeloria/world'); Image.fromarray(orient.image(HM).clip(0, 255).astype(np.uint8)).save(RES+'/height.png', optimize=True)
 np.save(WORK+'/H_final.npy', HM)

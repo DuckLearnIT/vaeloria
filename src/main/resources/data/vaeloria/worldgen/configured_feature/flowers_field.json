@@ -1,7 +1,7 @@
 {
  "type": "minecraft:random_patch",
  "config": {
-  "tries": 24,
+  "tries": 28,
   "xz_spread": 5,
   "y_spread": 3,
   "feature": {
@@ -25,9 +25,24 @@
        },
        {
         "data": {
-         "Name": "minecraft:dandelion"
+         "Name": "natures_spirit:yellow_wildflower"
         },
-        "weight": 2
+        "weight": 3
+       },
+       {
+        "data": {
+         "Name": "natures_spirit:oat_grass"
+        },
+        "weight": 4
+       },
+       {
+        "data": {
+         "Name": "natures_spirit:tall_oat_grass",
+         "Properties": {
+          "half": "lower"
+         }
+        },
+        "weight": 3
        }
       ]
      }

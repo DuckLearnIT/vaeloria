@@ -143,13 +143,19 @@ public final class WorldRules {
             return;
         }
         boolean risky = item instanceof BucketItem || item instanceof FlintAndSteelItem || item instanceof HoeItem || item instanceof AxeItem || item instanceof ShovelItem
-                || state.getBlock() instanceof FlowerPotBlock || state.is(Blocks.CAKE);
+                || state.getBlock() instanceof FlowerPotBlock || state.is(Blocks.CAKE) || refit(state, event.getItemStack());
         if (risky && guarded(event.getLevel(), event.getEntity(), event.getPos())) {
             event.setUseItem(Event.Result.DENY);
             event.setUseBlock(Event.Result.DENY);
             event.setCanceled(true);
             event.setCancellationResult(InteractionResult.FAIL);
         }
+    }
+
+    /** Bàn ghế của Handcrafted cho thay mặt bàn, đệm và kiểu dáng bằng món đang cầm, nên trong làng chỉ dùng được bằng tay không hoặc vũ khí. */
+    private static boolean refit(BlockState state, net.minecraft.world.item.ItemStack held) {
+        return net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock()).getNamespace().equals("handcrafted")
+                && (held.getItem() instanceof net.minecraft.world.item.BlockItem || net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(held.getItem()).getNamespace().equals("handcrafted"));
     }
 
     @SubscribeEvent
