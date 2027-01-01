@@ -62,7 +62,7 @@ film('gieng_day', 'ham3', 17, [
  shot(6.6, [(567.6, 18.9, 1113.0), (566.8, 19.1, 1112.3)], [(565.4, 19.45, 1109.5), (565.4, 19.6, 1109.5)], (48, 40)),
  shot(11.4, [(567.2, 20.3, 1107.3), (567.0, 20.25, 1107.6)], [(565.0, 19.2, 1113.5), (565.0, 19.2, 1113.5)], 54)],
  dict(vaelen=cast('npc:vaelen', key(0, V, 'chong_kiem', 0, hand=KIEM, look=(565.5, 18.4, 1113)), key(8.2, V, 'chong_kiem', 0, hand=KIEM, look=(565.9, 19.4, 1116)), key(13.2, V, 'tay_kiem', 0, hand=KIEM, who='ban'), scale=1.08),
-  ban=cast(HERO, key(0, (565.3, 18, 1121.5), hide=True), key(11.4, (565.0, 18, 1119.6), None, 180, cut=True, hand='main', who='vaelen'), key(13.0, (565.0, 18, 1115.6), 'thu_the', 180, hand='main', who='vaelen'))),
+  ban=cast(HERO, key(0, (565.3, 18, 1122.0), hide=True), key(11.4, (565.0, 18, 1121.2), None, 180, cut=True, hand='main', who='vaelen'), key(13.2, (565.0, 18, 1115.6), 'thu_the', 180, hand='main', who='vaelen'))),
  hide=('vaelen',), music='none', noises=[noise(0.3, 'vaeloria:event.hush', .8), noise(3, 'block.pointed_dripstone.drip_water', .9), noise(5.2, 'block.pointed_dripstone.drip_water', .7), noise(9.4, 'block.pointed_dripstone.drip_water', .6), noise(13.2, 'item.armor.equip_chain', .5)],
  mists=[mist(-5, 99, (565.5, 18.6, 1110), (24, 1.8, 24), (.25, 0, .1), alpha=.5, count=70), mist(-5, 99, (565.5, 30, 1112), (8, 24, 8), (0, -.2, 0), alpha=.22, count=26)])
 GIO['gieng_day'] = ({}, [])
