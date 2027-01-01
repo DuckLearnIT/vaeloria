@@ -3,7 +3,6 @@ package io.github.ducklearnit.vaeloria.client;
 import com.mojang.blaze3d.platform.InputConstants;
 import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.block.FurnitureBlock;
-import io.github.ducklearnit.vaeloria.block.SeatEntity;
 import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
 import io.github.ducklearnit.vaeloria.npc.NpcEntity;
 import io.github.ducklearnit.vaeloria.story.Flags;
@@ -120,7 +119,7 @@ final class Use {
             return;
         }
         boolean free = mc.screen == null && !player.isSpectator() && player.isAlive() && !Curtain.down;
-        point = free && !(player.getVehicle() instanceof SeatEntity) ? Interacts.aim(ClientState.DATA, Flags.world(mc.level, ClientState::world), player.getEyePosition(), player.getLookAngle()) : null;
+        point = free && !sitting(player) ? Interacts.aim(ClientState.DATA, Flags.world(mc.level, ClientState::world), player.getEyePosition(), player.getLookAngle()) : null;
         act = free ? choose(mc, player) : null;
         int clicks = 0;
         while (KEY.consumeClick()) { // giữ phím thì game đếm thêm lần bấm: chỉ nhận lần đầu
@@ -138,13 +137,18 @@ final class Use {
         }
     }
 
+    /** Đang ngồi ghế, kể cả ghế của mod khác: thứ cưỡi được mà không phải con vật, thuyền hay xe. */
+    private static boolean sitting(LocalPlayer player) {
+        Entity on = player.getVehicle();
+        return on != null && !(on instanceof net.minecraft.world.entity.LivingEntity) && !(on instanceof Boat) && !(on instanceof net.minecraft.world.entity.vehicle.AbstractMinecart);
+    }
+
     private static Act choose(Minecraft mc, LocalPlayer player) {
-        if (player.getVehicle() instanceof SeatEntity) {
+        if (sitting(player)) {
             return new Act("Đứng dậy", "", () -> player.connection.send(new ServerboundPlayerInputPacket(0, 0, false, true)));
         }
         HitResult look = mc.hitResult;
         Entity facing = look instanceof EntityHitResult hit ? hit.getEntity() : null;
-        
         Act block = look instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK ? block(mc, player, hit) : null;
         // Đang ngắm đúng một khối dùng được thì khối đó được chọn, dù có người đứng cạnh.
         NpcEntity npc = facing instanceof NpcEntity direct ? direct : facing == null && block == null ? beside(player) : null;
@@ -221,7 +225,7 @@ final class Use {
             return door.type().canOpenByHand() ? of(state.getValue(DoorBlock.OPEN) ? "Đóng cửa" : "Mở cửa") : null;
         }
         if (block instanceof TrapDoorBlock) {
-            return state.is(Blocks.IRON_TRAPDOOR) ? null : of(state.getValue(TrapDoorBlock.OPEN) ? "Đóng cửa sập" : "Mở cửa sập");
+            return state.is(Blocks.IRON_TRAPDOOR) ? null : of(state.getValue(TrapDoorBlock.OPEN) ? "Đóng" : "Mở");
         }
         if (block instanceof FenceGateBlock) {
             return of(state.getValue(FenceGateBlock.OPEN) ? "Đóng cổng" : "Mở cổng");
