@@ -64,7 +64,7 @@ class Patch(Mix):
         return self.items[-1][0]
 
 class World:
-    def __init__(self): self.dry = False; self.sites = {}; self.pads = []; self.lines = []; self.clear()
+    def __init__(self): self.dry = False; self.sites = {}; self.pads = []; self.lines = []; self.phang = []; self.clear()
     def clear(self): self.b = {}; self.data = {}; self.ent = []; self.vars = {}
     def gop(self, o, dx, dz):
         """Nhập một cụm đã dựng ở tọa độ riêng vào thế giới chung, dời đi (dx, dz)."""
@@ -114,7 +114,13 @@ class World:
             for i in range(0, len(P), 2):
                 a, b = ix[i], iz[i]; r = int(w+4); u = (slice(max(0, b-r), b+r+1), slice(max(0, a-r), a+r+1)); D = np.hypot(X[u]-P[i, 0], Z[u]-P[i, 1]); m = D < q[u]; q[u] = np.where(m, D, q[u]); v[u] = np.where(m, e[i], v[u])
             k = np.clip(1-(q-w/2-.5)/3.5, 0, 1)*(~lock)*(~wet); g = g*(1-k)+v*k
-        HM[s] = np.round(g).astype(HM.dtype); self.lock = {(int(x)+x0, int(z)+z0) for z, x in np.argwhere(lock)}
+        g = np.round(g)
+        if self.phang:               # bãi cỏ trong thành: lấp hố và gạt mô một khối cho khỏi lỗ chỗ
+            from scipy.ndimage import grey_closing, grey_opening
+            f = grey_opening(grey_closing(g, 7), 7); m = np.zeros(g.shape, bool)
+            for a, b, c, d in self.phang: m |= (X >= a) & (X <= c) & (Z >= b) & (Z <= d)
+            g = np.where(m & ~lock & ~wet & (np.abs(f-g) <= 2), f, g)
+        HM[s] = g.astype(HM.dtype); self.lock = {(int(x)+x0, int(z)+z0) for z, x in np.argwhere(lock)}
     def ground(self, x, z): return int(HM[z+HALF, x+HALF])
     def put(self, x, y, z, s):
         if isinstance(s, Mix): s = s.at(x, y, z)

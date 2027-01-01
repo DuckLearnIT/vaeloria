@@ -1211,7 +1211,7 @@
    {
     "type": "track",
     "target": "enc_huou_benh",
-    "text": "Xuống dốc phía nam tháp, nhìn kỹ dấu chân hươu ở ba chỗ khác nhau",
+    "text": "Xuống dốc phía đông tháp, nhìn kỹ dấu chân hươu ở ba chỗ khác nhau",
     "count": 3
    },
    {
@@ -1227,5 +1227,607 @@
   ],
   "xp": 140,
   "copper": 30
+ },
+ "vao_hoi": {
+  "name": "Tờ Giấy Trên Bảng",
+  "main": false,
+  "level": 2,
+  "giver": "tarn",
+  "about": "Hội Mạo Hiểm nhận bạn rồi. Giờ phải làm xong một việc trên bảng.",
+  "stages": [
+   {
+    "type": "guild",
+    "target": "maohiem",
+    "text": "Nhận một việc trên bảng của hội, làm xong thì về nộp",
+    "at": "hoi_maohiem"
+   },
+   {
+    "type": "talk",
+    "target": "ysolt",
+    "text": "Lên lầu gặp trưởng hội"
+   }
+  ],
+  "xp": 130,
+  "copper": 30
+ },
+ "mh_2": {
+  "name": "Cuốn Sổ Việc Bị Cướp",
+  "main": false,
+  "level": 4,
+  "giver": "tarn",
+  "about": "Bọn cướp lấy mất sổ ghi công của hội. Chúng đang nghỉ ở Xóm Bỏ Hoang.",
+  "stages": [
+   {
+    "type": "clear",
+    "target": "enc_mh2",
+    "text": "Tới Xóm Bỏ Hoang, hạ bọn cướp",
+    "at": "xom_hoang"
+   },
+   {
+    "type": "use",
+    "target": "xom_hoang",
+    "text": "Tìm cuốn sổ trong xóm",
+    "prompt": "Nhặt cuốn sổ dính bùn"
+   },
+   {
+    "type": "talk",
+    "target": "tarn",
+    "text": "Mang sổ về cho Tarn"
+   }
+  ],
+  "xp": 260,
+  "copper": 70
+ },
+ "mh_3": {
+  "name": "Đèn Trong Mỏ Đá",
+  "main": false,
+  "level": 8,
+  "giver": "tarn",
+  "about": "Thợ đá thấy có đèn trong mỏ lúc nửa đêm. Không phải đèn của họ.",
+  "stages": [
+   {
+    "type": "talk",
+    "target": "tho_da_b",
+    "text": "Hỏi chị đốc công ở Mỏ Đá Trắng"
+   },
+   {
+    "type": "clear",
+    "target": "enc_mh3",
+    "text": "Hạ nhóm áo tro trong mỏ",
+    "at": "mo_da"
+   },
+   {
+    "type": "use",
+    "target": "cho_ao_tro",
+    "text": "Xem thứ họ để lại",
+    "prompt": "Xem tấm bản đồ đường hầm"
+   },
+   {
+    "type": "talk",
+    "target": "tarn",
+    "text": "Báo cho Tarn"
+   }
+  ],
+  "xp": 420,
+  "copper": 140
+ },
+ "mh_4": {
+  "name": "Mười Hai Lượt",
+  "main": false,
+  "level": 10,
+  "giver": "ysolt",
+  "about": "Hạng Vàng chỉ có một bài thử: trụ đủ mười hai lượt ở Sân Sinh Tồn của Đấu Trường. Cộng dồn cũng được.",
+  "stages": [
+   {
+    "type": "survive",
+    "target": "any",
+    "text": "Trụ cộng lại đủ 12 lượt ở Sân Sinh Tồn",
+    "count": 12,
+    "at": "giam_dau"
+   },
+   {
+    "type": "talk",
+    "target": "ysolt",
+    "text": "Lên gặp Ysolt"
+   }
+  ],
+  "xp": 700,
+  "copper": 260
+ },
+ "tn_2": {
+  "name": "Ba Chữ Ký",
+  "main": false,
+  "level": 3,
+  "giver": "merrow",
+  "about": "Muốn mở đường hàng mới thì phải có chữ ký của người bán ở hai nơi.",
+  "stages": [
+   {
+    "type": "talk",
+    "target": "oda",
+    "text": "Xin chữ ký của Oda ở chợ Đồng Vàng"
+   },
+   {
+    "type": "talk",
+    "target": "pella",
+    "text": "Xin chữ ký của Pella ở chợ Bến Liễu"
+   },
+   {
+    "type": "talk",
+    "target": "merrow",
+    "text": "Mang giấy về cho Merrow"
+   }
+  ],
+  "xp": 240,
+  "copper": 80
+ },
+ "tn_3": {
+  "name": "Xe Hàng Ở Quán Nửa Đường",
+  "main": false,
+  "level": 6,
+  "giver": "merrow",
+  "about": "Xe chở muối không về tới nơi. Người đánh xe đang ngồi ở Quán Nửa Đường.",
+  "stages": [
+   {
+    "type": "talk",
+    "target": "qn_1_chu",
+    "text": "Hỏi chủ Quán Nửa Đường"
+   },
+   {
+    "type": "clear",
+    "target": "enc_tn3",
+    "text": "Lấy lại xe hàng ở bãi săn gần quán",
+    "at": "san_1"
+   },
+   {
+    "type": "use",
+    "target": "xe_muoi",
+    "text": "Kiểm lại bao muối",
+    "prompt": "Đếm bao muối"
+   },
+   {
+    "type": "talk",
+    "target": "merrow",
+    "text": "Báo cho Merrow"
+   }
+  ],
+  "xp": 380,
+  "copper": 150
+ },
+ "tn_4": {
+  "name": "Mua Rẻ, Bán Đúng",
+  "main": false,
+  "level": 9,
+  "giver": "merrow",
+  "about": "Chủ kho phải mua được đá trắng với giá tốt, ở chợ, ở sàn đấu giá hay đâu cũng được.",
+  "stages": [
+   {
+    "type": "collect",
+    "target": "vaeloria:whitestone_ingot",
+    "text": "Gom 8 thỏi đá trắng",
+    "count": 8
+   },
+   {
+    "type": "talk",
+    "target": "merrow",
+    "text": "Nộp đá trắng cho Merrow",
+    "take": [
+     "vaeloria:whitestone_ingot*8"
+    ]
+   }
+  ],
+  "xp": 560,
+  "copper": 330
+ },
+ "tr_2": {
+  "name": "Món Đầu Tay",
+  "main": false,
+  "level": 3,
+  "giver": "hesk",
+  "about": "Thợ phụ phải đứng lò làm ra được một món hẳn hoi.",
+  "stages": [
+   {
+    "type": "forge",
+    "target": "vaeloria:apprentice_garb|vaeloria:apprentice_sword|vaeloria:hunter_shortbow|vaeloria:solbrook_blade|vaeloria:solbrook_longbow|vaeloria:solbrook_mail|vaeloria:solbrook_staff|vaeloria:whitestone_longbow|vaeloria:whitestone_plate|vaeloria:whitestone_rapier|vaeloria:whitestone_shortbow|vaeloria:whitestone_staff|vaeloria:whitestone_sword|vaeloria:willow_rapier",
+    "text": "Rèn một vũ khí hoặc bộ giáp ở lò bất kỳ"
+   },
+   {
+    "type": "talk",
+    "target": "hesk",
+    "text": "Mang cho Hesk xem"
+   }
+  ],
+  "xp": 240,
+  "copper": 60
+ },
+ "tr_3": {
+  "name": "Ba Lần Nung Lại",
+  "main": false,
+  "level": 6,
+  "giver": "hesk",
+  "about": "Thợ chính phải biết nung lại đồ cũ mà không làm nó giòn.",
+  "stages": [
+   {
+    "type": "upgrade",
+    "target": "any",
+    "text": "Nâng nấc đồ 3 lần ở lò rèn",
+    "count": 3
+   },
+   {
+    "type": "talk",
+    "target": "hesk",
+    "text": "Nói với Hesk"
+   }
+  ],
+  "xp": 380,
+  "copper": 120
+ },
+ "tr_4": {
+  "name": "Chữ Ký Dưới Chuôi",
+  "main": false,
+  "level": 9,
+  "giver": "hesk",
+  "about": "Thợ cả thì Dagny phải gật đầu. Bà ấy ít khi gật.",
+  "requires": [
+   "lua_hoang_gia"
+  ],
+  "stages": [
+   {
+    "type": "collect",
+    "target": "vaeloria:iron_feather",
+    "text": "Tìm một chiếc Lông Cánh Sắt"
+   },
+   {
+    "type": "talk",
+    "target": "dagny",
+    "text": "Đưa cho Dagny ở Lò Rèn Hoàng Gia",
+    "take": [
+     "vaeloria:iron_feather"
+    ]
+   },
+   {
+    "type": "talk",
+    "target": "hesk",
+    "text": "Về báo Hesk"
+   }
+  ],
+  "xp": 600,
+  "copper": 280
+ },
+ "vao_san": {
+  "name": "Ghi Tên Vào Sổ Đấu",
+  "main": false,
+  "level": 3,
+  "giver": "rowena",
+  "about": "Rowena ở cửa Đấu Trường cho người mới đấu thử. Ba lượt, hạ hết là thắng.",
+  "stages": [
+   {
+    "type": "cup",
+    "target": "1|2|3|4",
+    "text": "Ghi tên với Rowena, thắng một giải đấu",
+    "at": "giam_dau"
+   },
+   {
+    "type": "talk",
+    "target": "rowena",
+    "text": "Nói chuyện với Rowena"
+   }
+  ],
+  "xp": 180,
+  "copper": 40
+ },
+ "tap_ba": {
+  "name": "Ngã Ba Lần",
+  "main": false,
+  "level": 4,
+  "giver": "marcella",
+  "about": "Marcella ở sân tập Ngoại Thành chịu dạy, với điều kiện là bạn đấu với lính của chị trước.",
+  "stages": [
+   {
+    "type": "clear",
+    "target": "enc_tap",
+    "text": "Hạ hai người lính tập ở giữa sân",
+    "at": "san_dau_tap"
+   },
+   {
+    "type": "talk",
+    "target": "marcella",
+    "text": "Nói chuyện với Marcella"
+   }
+  ],
+  "xp": 220,
+  "copper": 0
+ },
+ "buong_ba": {
+  "name": "Người Tù Buồng Số Ba",
+  "main": false,
+  "level": 5,
+  "giver": "merrow",
+  "about": "Kế toán của hội bị bắt vì đếm đúng. Cậu ấy đang ngồi trong Ngục Muối.",
+  "stages": [
+   {
+    "type": "talk",
+    "target": "ivo",
+    "text": "Xuống Ngục Muối, gặp Ivo"
+   },
+   {
+    "type": "doc",
+    "target": "so_kho",
+    "text": "Tìm cuốn sổ kho Ivo giấu ở Trạm Xe",
+    "at": "yen_xe"
+   },
+   {
+    "type": "talk",
+    "target": "hobb",
+    "text": "Hỏi Hobb về mấy chuyến xe"
+   },
+   {
+    "type": "clear",
+    "target": "enc_nguc",
+    "text": "Có kẻ xuống hầm tìm Ivo. Chặn chúng lại",
+    "at": "linh_ham"
+   },
+   {
+    "type": "use",
+    "target": "cuoi_ham",
+    "text": "Mở lỗ muối ở cuối hầm cho Ivo ra",
+    "set": [
+     "ivo_thoat"
+    ],
+    "prompt": "Đẩy thùng, gạt tấm ván"
+   },
+   {
+    "type": "talk",
+    "target": "merrow",
+    "text": "Về gặp Merrow"
+   }
+  ],
+  "xp": 420,
+  "copper": 150
+ },
+ "den_nghieng": {
+  "name": "Chùm Đèn Rơi",
+  "main": false,
+  "level": 4,
+  "giver": "lisette",
+  "about": "Chùm đèn nhà hát rơi giữa buổi tập, suýt trúng kép chính. Lisette không tin là do dây cũ.",
+  "stages": [
+   {
+    "type": "use",
+    "target": "lo_ban_cong",
+    "text": "Lên ban công xem chỗ buộc dây đèn",
+    "prompt": "Xem đầu dây bị đứt"
+   },
+   {
+    "type": "talk",
+    "target": "nerine",
+    "text": "Hỏi bà Nerine ở hậu trường"
+   },
+   {
+    "type": "talk",
+    "target": "florian",
+    "text": "Hỏi Florian trên sân khấu"
+   },
+   {
+    "type": "talk",
+    "target": "lisette",
+    "text": "Nói với Lisette ai cắt dây"
+   },
+   {
+    "type": "clear",
+    "target": "enc_nha_hat",
+    "text": "Chặn người soi đèn và đồng bọn",
+    "at": "san_khau"
+   },
+   {
+    "type": "talk",
+    "target": "lisette",
+    "text": "Báo cho Lisette"
+   }
+  ],
+  "xp": 340,
+  "copper": 110
+ },
+ "tra_nguoi": {
+  "name": "Sáu Tuần Uống Trà",
+  "main": false,
+  "level": 6,
+  "giver": "hanae",
+  "about": "Sứ giả Kazenori chờ sáu tuần mà không ai trả lời chị một câu. Chị nhờ bạn hỏi cho ra.",
+  "stages": [
+   {
+    "type": "talk",
+    "target": "sybil",
+    "text": "Hỏi bà Sybil trong cung vì sao thư chưa được trả lời"
+   },
+   {
+    "type": "doc",
+    "target": "thu_deo",
+    "text": "Đọc bản thảo thư bỏ quên trên bàn ngoài vườn",
+    "at": "vuon_ban"
+   },
+   {
+    "type": "talk",
+    "target": "edmar",
+    "text": "Hỏi người làm vườn đã nghe được gì"
+   },
+   {
+    "type": "talk",
+    "target": "hanae",
+    "text": "Trả lời Hanae"
+   }
+  ],
+  "xp": 400,
+  "copper": 60
+ },
+ "chu_vien": {
+  "name": "Chữ Viết Bên Lề",
+  "main": false,
+  "level": 5,
+  "giver": "maelis",
+  "about": "Maelis đang ghép lại một bài giảng cũ bị xé làm ba. Ba mảnh vẫn nằm đâu đó trong Học Viện.",
+  "stages": [
+   {
+    "type": "doc",
+    "target": "bg_1",
+    "text": "Tìm mảnh thứ nhất ở phòng bản đồ tầng trệt",
+    "at": "ong_ban_do"
+   },
+   {
+    "type": "doc",
+    "target": "bg_2",
+    "text": "Tìm mảnh thứ hai trong phòng sách trên lầu",
+    "at": "sach_cam"
+   },
+   {
+    "type": "doc",
+    "target": "bg_3",
+    "text": "Tìm mảnh thứ ba ở bàn phục chế cổ vật",
+    "at": "giay_covat"
+   },
+   {
+    "type": "use",
+    "target": "hv_san",
+    "text": "Vẽ lại vòng tròn theo ba mảnh giấy",
+    "prompt": "Vẽ vòng tròn lên nền sân"
+   },
+   {
+    "type": "talk",
+    "target": "maelis",
+    "text": "Nói chuyện với Maelis"
+   }
+  ],
+  "xp": 420,
+  "copper": 80
+ },
+ "lua_hoang_gia": {
+  "name": "Lửa Của Người Trước",
+  "main": false,
+  "level": 7,
+  "giver": "dagny",
+  "about": "Lò cao hoàng gia cháy lại nhưng chưa đủ nóng. Dagny cần đá trắng và một tấm lưng đá để lót lòng lò.",
+  "requires": [
+   "con_moi"
+  ],
+  "stages": [
+   {
+    "type": "collect",
+    "target": "vaeloria:whitestone_ingot",
+    "text": "Gom 5 thỏi đá trắng",
+    "count": 5
+   },
+   {
+    "type": "collect",
+    "target": "vaeloria:stone_back",
+    "text": "Lấy một tấm lưng của Lợn Rừng Đá Cuội"
+   },
+   {
+    "type": "talk",
+    "target": "dagny",
+    "text": "Đưa cho Dagny",
+    "take": [
+     "vaeloria:whitestone_ingot*5",
+     "vaeloria:stone_back"
+    ]
+   },
+   {
+    "type": "use",
+    "target": "ren_lon",
+    "text": "Đập nhát búa đầu tiên",
+    "prompt": "Cầm búa, đập xuống đe"
+   },
+   {
+    "type": "talk",
+    "target": "dagny",
+    "text": "Nói chuyện với Dagny"
+   }
+  ],
+  "xp": 520,
+  "copper": 120
+ },
+ "lua_hieu": {
+  "name": "Bốn Đống Lửa",
+  "main": false,
+  "level": 4,
+  "giver": "brannoc",
+  "about": "Đường dài ra mà tiền đồn không đốt lửa hiệu thì đoàn xe đi đêm không biết đường. Brannoc nhờ bạn đi thắp lại.",
+  "stages": [
+   {
+    "type": "use",
+    "target": "td_1_lua",
+    "text": "Thắp lửa ở tiền đồn trên đường Bến Liễu, gần kinh đô",
+    "set": [
+     "lua_td_1"
+    ],
+    "prompt": "Châm lửa hiệu"
+   },
+   {
+    "type": "use",
+    "target": "td_4_lua",
+    "text": "Thắp lửa ở tiền đồn trên đường lên cối gió",
+    "set": [
+     "lua_td_4"
+    ],
+    "prompt": "Châm lửa hiệu"
+   },
+   {
+    "type": "use",
+    "target": "td_3_lua",
+    "text": "Thắp lửa ở tiền đồn giữa Đồng Vàng và Bến Liễu",
+    "set": [
+     "lua_td_3"
+    ],
+    "prompt": "Châm lửa hiệu"
+   },
+   {
+    "type": "use",
+    "target": "td_2_lua",
+    "text": "Thắp lửa ở tiền đồn dưới chân Đèo Sương",
+    "set": [
+     "lua_td_2"
+    ],
+    "prompt": "Châm lửa hiệu"
+   },
+   {
+    "type": "talk",
+    "target": "brannoc",
+    "text": "Về báo Brannoc"
+   }
+  ],
+  "xp": 520,
+  "copper": 160
+ },
+ "gio_mon": {
+  "name": "Cát Trong Giày",
+  "main": false,
+  "level": 8,
+  "giver": "pd_chi_huy",
+  "about": "Pháo Đài Gió Mòn bị quấy phá mỗi đêm. Torvald muốn đánh một trận cho xong.",
+  "requires": [
+   "lua_hieu"
+  ],
+  "stages": [
+   {
+    "type": "clear",
+    "target": "enc_pd",
+    "text": "Đánh lui bọn cướp trước cổng pháo đài",
+    "at": "phao_dai_xe"
+   },
+   {
+    "type": "use",
+    "target": "phao_dai_lua",
+    "text": "Lên mặt tường thắp lửa hiệu",
+    "set": [
+     "lua_phao_dai"
+    ],
+    "prompt": "Châm lửa hiệu"
+   },
+   {
+    "type": "talk",
+    "target": "pd_chi_huy",
+    "text": "Báo cho Đại úy Torvald"
+   }
+  ],
+  "xp": 620,
+  "copper": 240
  }
 }

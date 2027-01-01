@@ -183,6 +183,21 @@
   {
    "who": "kaelen",
    "a": "Giày cậu kể chuyện nhiều hơn miệng cậu đấy."
+  },
+  {
+   "town": "Ngoại Thành",
+   "when": "t:day",
+   "a": "Chợ bên kia kìa, mái xanh ấy."
+  },
+  {
+   "town": "Ngoại Thành",
+   "when": "t:day",
+   "a": "Coi chừng xe, họ không phanh đâu."
+  },
+  {
+   "town": "Ngoại Thành",
+   "when": "t:day",
+   "a": "Mới lên kinh đô hả? Ở trọ thì vào trong thành."
   }
  ],
  "pairs": [
@@ -325,6 +340,26 @@
    "when": "xuong_mo",
    "a": "Xưởng Đúc có khói lại rồi!",
    "b": "Phơi đồ đừng phơi phía đó nữa nhé."
+  },
+  {
+   "town": "Ngoại Thành",
+   "a": "Hôm nay ai đấu?",
+   "b": "Một ông thợ may. Tôi đặt cửa con lợn rừng."
+  },
+  {
+   "town": "Ngoại Thành",
+   "a": "Gạo lại lên giá.",
+   "b": "Lên thì ăn khoai."
+  },
+  {
+   "town": "Ngoại Thành",
+   "a": "Nhà hát diễn gì?",
+   "b": "Vẫn cái vở đèn đóm đó."
+  },
+  {
+   "town": "Ngoại Thành",
+   "a": "Nghe nói có ma dưới ngục.",
+   "b": "Ma nào. Ông say hát đấy."
   }
  ],
  "solo": [
@@ -418,6 +453,14 @@
   {
    "who": "kaelen",
    "a": "Gió đổi. Nó ở phía dưới gió."
+  },
+  {
+   "town": "Ngoại Thành",
+   "a": "Ba xe muối, hai xe lúa… hay hai xe muối?"
+  },
+  {
+   "town": "Ngoại Thành",
+   "a": "Hội bảo sáng mai có việc."
   }
  ]
 }

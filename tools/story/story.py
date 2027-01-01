@@ -19,7 +19,7 @@ def talk(who, **nodes):
     for k, v in nodes.items():
         when, text, *opts = v; D[who][k] = {q: w for q, w in dict(when=when, text=text, options=opts).items() if w}
 HERE = os.path.dirname(os.path.abspath(__file__))
-for part in ('people.py', 'act1.py', 'act2.py', 'mage.py', 'kiem.py', 'cung.py'): exec(open(os.path.join(HERE, part)).read())
+for part in ('people.py', 'act1.py', 'act2.py', 'mage.py', 'kiem.py', 'cung.py', 'congtrinh.py'): exec(open(os.path.join(HERE, part)).read())
 an = json.load(open(os.environ.get('BAKED', OUT+'/../world/baked')+'/anchors.json')); an.update(MOC)
 # thú dữ ngoài hoang dã: tên điểm enc_<vùng>_<loài>_<số> do tools/world/wild.py đặt
 LV = dict(solbrook=(1, 4), wheat=(3, 6), willow=(4, 7), maple=(5, 8), windhill=(6, 9), reedmarsh=(7, 10), whitestone=(8, 12))
@@ -33,8 +33,9 @@ PLACE = {k: {a: b for a, b in dict(name=n, note=d, at=at, radius=r, low=low).ite
  ('mo_co', 'Mộ Cổ Kỵ Sĩ Đời Đầu', 'Rừng Phong Lâm', 'mo_co', 15, None), ('phong_trang', 'Gốc Phong Trắng', 'Cây duy nhất không đỏ', 'phong_trang', 13, None), ('thap_canh', 'Tháp Canh Đổ', 'Ván cờ còn chín quân', 'ban_co', 17, None), ('trai_cuop', 'Trại Cướp Vách Đá', 'Sàn gỗ chìa ra vực', 'trai_cuop', 17, None),
  ('to_dai_bang', 'Tổ Đại Bàng Đá', 'Cột đá cô lập, chưa leo lên được', 'chan_cot', 16, None), ('coi_hong', 'Cối Gió Bị Cào', 'Vết móng sâu như đục sắt', 'coi_hong', 13, None), ('xom_hoang', 'Xóm Bỏ Hoang', 'Rìa Đầm Sậy', 'xom_hoang', 15, None), ('cong_ngam', 'Cửa Cống Ngầm Cổ', 'Mùi bùn sắt, tiếng nước nhỏ giọt', 'cong_ngam', 17, None),
  ('mo_da', 'Mỏ Đá Trắng', 'Nơi Bạch Thành được đẽo ra', 'mo_da', 30, None), ('mo_dong', 'Mỏ Sắt Bỏ Hoang', 'Lệnh đóng cửa của Xưởng Đúc Hoàng Gia', 'mo_dong', 9, None), ('cong_co', 'Cống Ngầm Cổ', 'Nước ngập mắt cá, tiếng nhỏ giọt đều đặn', 'cong_1', 34, 56), ('phong_elena', 'Phòng Khám Của Elena', 'Kệ thuốc vỡ, chiếc khăn sờn', 'phong_kham', 9, 56), ('ham_bach', 'Hầm Bạch Thành', 'Tượng kỵ sĩ quay lưng', 'enc_tuong', 15, 88), ('tru_an_nam', 'Trụ Ấn Phương Nam', 'Ba mươi thước dưới Sảnh Trắng', 'tru_an', 30, 80), ('xuong_duc', 'Xưởng Đúc Hoàng Gia', 'Nơi Garrick từng làm thợ rèn trưởng', 'xuong_duc', 16, None), ('cong_deo', 'Cổng Đèo Sương', 'Đóng chặt đã mấy chục năm', 'cong_deo', 22, None), ('cot_trang', 'Giếng Cạn Đồng Vàng', 'Cột đá trắng dựng ngay miệng giếng', 'cot_trang', 9, None))}
+PLACE.update({k: {a: b for a, b in dict(name=n, note=d, at=at, radius=r, low=low).items() if b is not None} for k, n, d, at, r, low in PLACE_MOI})
 assert all(v['at'] in an for v in PLACE.values()), [v['at'] for v in PLACE.values() if v['at'] not in an]
-for n, d in dict(landmarks=PLACE, npcs=NPC, quests=Q, dialogue=D, scenes=SC, encounters=ENC, trade=TRADE, shrines=SHRINE, plays=PLAYS, docs=DOCS, interacts=USE, critters=HERD, chatter=CHAT, anchors=MOC).items(): json.dump(d, open(f'{OUT}/{n}.json', 'w'), ensure_ascii=False, indent=1)
+for n, d in dict(landmarks=PLACE, npcs=NPC, quests=Q, dialogue=D, scenes=SC, encounters=ENC, trade=TRADE, shrines=SHRINE, plays=PLAYS, docs=DOCS, interacts=USE, critters=HERD, chatter=CHAT, guilds=GUILD, auction=AUCTION, anchors=MOC).items(): json.dump(d, open(f'{OUT}/{n}.json', 'w'), ensure_ascii=False, indent=1)
 # tự kiểm: tham chiếu nào cũng phải có thật
 err = []
 for w, ns in D.items():

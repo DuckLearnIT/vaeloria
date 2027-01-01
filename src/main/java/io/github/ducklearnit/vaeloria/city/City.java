@@ -17,7 +17,7 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-/** Dịch vụ của các công trình ở Aurelia. Hội thoại gọi vào bằng động từ: ket, doi, daugia, hoi, dau, xe, chua, covat, danh. */
+/** Dịch vụ của các công trình ở Aurelia. Hội thoại gọi vào bằng động từ: ket, doi, daugia, hoi, dau, xe, chua, covat, khac, tap, danh, tra. */
 @Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID)
 public final class City {
     private static final int[] FAME = {20, 60, 150};
@@ -37,6 +37,8 @@ public final class City {
             case "xe" -> coach(player, arg);
             case "chua" -> church(player, arg);
             case "covat" -> Relics.open(player);
+            case "khac" -> Masterwork.open(player);
+            case "tap" -> Masterwork.spar(player, arg);
             case "danh" -> fame(player, Integer.parseInt(arg));
             case "tra" -> pay(player, Integer.parseInt(arg));
             default -> {

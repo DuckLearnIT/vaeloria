@@ -1,7 +1,7 @@
 """Dựng mọi công trình rồi ghi ra data/vaeloria/world/baked. Chạy: python3 build.py"""
 import json, math, os, importlib
 from kit import *
-import solbrook, places, diadanh, aurelia, hoi2, kinhdo, wild
+import solbrook, places, diadanh, aurelia, hoi2, kinhdo, wild, duongxa
 OUT = os.environ.get('BAKED', os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../src/main/resources/data/vaeloria/world/baked'))
 import gian
 # Mỗi cụm dựng bằng tọa độ viết tay của riêng nó rồi dời cả cụm sang chỗ mới. Thứ tự trong cụm là thứ tự đè lên nhau.
@@ -20,12 +20,12 @@ w = World(); anchors = {}; CHI = os.environ.get('CHI')      # CHI=bachthanh: ch�
 for k, fns in CUM.items():
     if CHI and k not in CHI.split(','): continue
     Khung.OFF = d = gian.doi(k); c = World(); A = dung(c, fns); Khung.OFF = (0, 0)
-    trung = set(A) & set(anchors); assert not trung, ('tên điểm mốc trùng', trung)
+    trung = {k for k in set(A) & set(anchors) if not k.startswith('quantro_bed')}; assert not trung, ('tên điểm mốc trùng', trung)
     w.gop(c, *d); anchors.update({n: [v[0]+d[0], v[1], v[2]+d[1], *v[3:]] for n, v in A.items()}); print(' cụm', k, d, len(c.b))
 if not CHI:
     from scipy.ndimage import maximum_filter
     X_ = np.zeros(HM.a.shape, bool); K_ = np.array([(z, x) for x, _, z in w.b])+HALF; X_[K_[:, 0], K_[:, 1]] = True; wild.XAY = maximum_filter(X_, 25)
-    c = World(); A = dung(c, (wild.layout,)); w.gop(c, 0, 0); anchors.update(A); aurelia.roads(w)
+    wild.mo_dau(); c = World(); A = dung(c, (duongxa.layout, wild.layout)); w.gop(c, 0, 0); anchors.update(A); aurelia.roads(w)
 PLANTS = ('grass', 'tall_grass', 'fern', 'large_fern')
 for v in anchors.values():       # chỗ người đứng thì cỏ bị giẫm rạp
     if isinstance(v, (list, tuple)) and len(v) >= 3:

@@ -116,7 +116,7 @@ def ngan_hang(f):
     f.box(1, 0, 7, 1, 0, 11, 'air'); f.p(1, 0, 11, stairs('dark_oak', 'south'))
     for x in range(3, 13, 3):
         for z in (2, 12): f.p(x, -5, z, 'iron_block'); f.p(x, -4, z, 'chest[facing=%s]' % ('south' if z == 2 else 'north')); f.p(x+1, -5, z, 'chiseled_deepslate') if x < 12 else None
-    f.box(6, -5, 5, 8, -5, 7, 'polished_deepslate'); f.p(7, -4, 6, 'gold_block'); f.p(6, -4, 6, F_('notes')); [f.p(x, -2, z, 'soul_lantern[hanging=true]') for x, z in ((4, 4), (10, 4), (4, 10), (10, 10))]; f.mark('ham_ket', 7, -5, 9, 0)
+    f.box(6, -5, 5, 8, -5, 7, 'polished_deepslate'); f.p(7, -4, 6, 'gold_block'); f.p(6, -4, 6, F_('notes')); [f.p(x, -2, z, 'soul_lantern[hanging=true]') for x, z in ((4, 4), (10, 4), (4, 10), (10, 10))]; [f.p(x, -2, 7, 'lantern[hanging=true]') for x in (3, 7, 11)]; f.mark('ham_ket', 7, -5, 9, 0)
 
 def tru_so(f, kieu):
     """Trụ sở hội: sảnh bảng việc, quầy tiếp, phòng trưởng hội trên lầu. 21 x 15, cửa nhìn bắc."""
@@ -124,7 +124,7 @@ def tru_so(f, kieu):
     f.s = dict(maohiem=STN(), thuongnhan=BAN(), thoren=RED)[kieu]; s = f.s; f.foundation(0, 0, 20, 14, clear=26); f.storey(0, 1, 0, 20, 5, 14, wall=ASHLAR if kieu != 'thuongnhan' else None, every=5); f.box(1, 5, 1, 19, 5, 13, s.plank+'_planks'); f.storey(0, 6, 0, 20, 9, 14, wall=PLASTER2, every=5); f.gable(0, 0, 20, 14, 10, ridge='x', over=1)
     f.double(9, 1, 0, 'north'); steps_down(f, 8, 11, -1); [f.window(x, 2, 0, 'north', 2, 2) for x in (3, 6, 13, 16)]; [f.window(x, 7, z, d, 2, 2, shutters=False) for x in (3, 8, 13, 17) for z, d in ((0, 'north'), (14, 'south'))]; [f.window(x, 2, z, d, 2, 2) for z in (4, 9) for x, d in ((0, 'west'), (20, 'east'))]
     banner(f, 8, 4, -1, 'north', c); banner(f, 11, 4, -1, 'north', c)
-    R = Room(f, 1, 1, 19, 13, 1, sd, 4); R.door(9, 1, 'north'); R.door(10, 1, 'north'); f.stairway(19, 1, 12, 'north', 5, s.trim, clear=4); f.box(19, 5, 7, 19, 5, 11, 'air'); f.box(18, 6, 7, 18, 6, 12, s.trim+'_fence'); R.rect(17, 5, 19, 13)
+    R = Room(f, 1, 1, 19, 13, 1, sd, 4); R.door(9, 1, 'north'); R.door(10, 1, 'north'); f.stairway(19, 1, 12, 'north', 5, s.trim, clear=4); f.box(18, 6, 7, 18, 6, 12, s.trim+'_fence'); R.rect(17, 5, 19, 13)
     for x in range(6, 14): f.p(x, 1, 9, V('counter', s.trim, 'north'))      # quầy tiếp
     f.p(7, 2, 9, F_('notes')); f.p(9, 2, 9, F_('writing_set')); f.p(12, 2, 9, F_('candlestick')); R.rect(5, 7, 14, 13); f.mark(f'hoi_{kieu}', 10, 1, 11, 180); f.mark(f'khach_{kieu}', 10, 1, 6, 0)
     for x in range(7, 13): f.p(x, 1, 13, V('bookcase', s.trim, 'north')); f.p(x, 2, 13, V('bookcase', s.trim, 'north'))
@@ -228,7 +228,7 @@ def hoc_vien(f):
     for x0, x1, dx, side in ((1, 7, 8, 'east'), (19, 25, 18, 'west')):
         for z in (7, 19): f.door(dx, 1, z, side)
         for y in (1, 6): f.box(x0, y, 13, x1, y+3, 13, PLASTER2); f.door((x0+x1)//2, y, 13, 'south') if y == 6 else None
-        f.stairway(x1 if x0 < 9 else x0, 1, 25, 'north', 5, 'dark_oak', clear=4); f.box(x1 if x0 < 9 else x0, 5, 20, x1 if x0 < 9 else x0, 5, 24, 'air')
+        f.stairway(x1 if x0 < 9 else x0, 1, 25, 'north', 5, 'dark_oak', clear=4)
     def phong(x0, z0, x1, z1, y, sd, kits, wall, rug, dz=None):
         R = Room(f, x0, z0, x1, z1, y, sd, 4 if y == 1 else 3); ex = x1 if x0 < 9 else x0
         if z1 > 13: R.rect(min(ex, ex-1 if x0 < 9 else ex), 18, max(ex, ex+1 if x0 > 9 else ex), 25)
@@ -269,10 +269,10 @@ def nha_hat(f):
     f.box(10, 1, 6, 12, 1, 19, 'red_carpet')
     for x0, x1, fx in ((1, 4, 4), (18, 21, 18)): f.box(x0, 5, 6, x1, 5, 19, 'dark_oak_planks'); f.box(fx, 6, 6, fx, 6, 19, 'dark_oak_fence'); [f.p(x0+(1 if fx == 4 else 2), 6, z, V('bench', 'dark_oak', 'east' if fx == 4 else 'west')) for z in range(8, 19, 3)]
     f.box(1, 5, 1, 21, 5, 6, 'dark_oak_planks'); f.box(5, 6, 6, 17, 6, 6, 'dark_oak_fence')
-    f.box(17, 5, 1, 20, 5, 1, 'air'); f.stairway(15, 1, 1, 'east', 5, 'dark_oak', clear=4); f.box(16, 5, 1, 19, 5, 1, 'air')
+    f.stairway(15, 1, 1, 'east', 5, 'dark_oak', clear=4)
     # sân khấu
     f.box(2, 1, 20, 20, 2, 25, 'spruce_planks'); [f.p(x, 2, 19, 'dark_oak_trapdoor[facing=north,half=top,open=true]') for x in range(5, 18)]; f.box(1, 3, 20, 2, 9, 20, 'red_wool'); f.box(20, 3, 20, 21, 9, 20, 'red_wool'); f.box(1, 8, 20, 21, 9, 20, 'red_wool'); f.box(3, 3, 20, 3, 7, 20, 'red_wool'); f.box(19, 3, 20, 19, 7, 20, 'red_wool')
-    [f.p(x, 1, 19, stairs('dark_oak', 'south')) for x in (3, 19)]; f.box(1, 1, 26, 21, 8, 26, PLASTER); f.box(4, 3, 26, 18, 7, 26, 'light_blue_wool'); [f.p(x, 4+(x*7 % 3), 26, 'white_wool') for x in (6, 7, 8, 13, 14, 16)]
+    [f.p(x, 1, 18, stairs('dark_oak', 'south')) or f.p(x, 1, 19, 'dark_oak_planks') or f.p(x, 2, 19, stairs('dark_oak', 'south')) for x in (5, 17)]; f.box(1, 1, 26, 21, 8, 26, PLASTER); f.box(4, 3, 26, 18, 7, 26, 'light_blue_wool'); [f.p(x, 4+(x*7 % 3), 26, 'white_wool') for x in (6, 7, 8, 13, 14, 16)]
     for x in (4, 11, 18): f.p(x, 3, 20, 'lantern[hanging=false]')
     f.p(6, 3, 24, F_('toy_horse')); f.p(15, 3, 24, F_('armchair', 'north')); f.p(16, 3, 25, 'potted_azalea_bush'); [f.box(x, 8, 13, x, 10, 13, 'chain[axis=y]') or f.p(x, 7, 13, F_('chandelier')) for x in (8, 14)]
     f.door(3, 3, 26, 'north') ; f.box(2, 1, 27, 4, 2, 27, 'dark_oak_planks'); f.p(5, 2, 27, stairs('dark_oak', 'west')); f.p(5, 1, 27, 'dark_oak_planks'); f.p(6, 1, 27, stairs('dark_oak', 'west'))
@@ -318,7 +318,7 @@ def vuon(w, t, x0, z0, x1, z1):
 
 # ------------------------------------------------------------------ xếp tất cả vào Ngoại Thành
 def layout(w):
-    t = Town(w, 'ngoaithanh'); ST = [BAN(), RED, STN(), Style(wall=OCHRE, base=ASHLAR, trim='dark_oak', plank='oak', door='dark_oak', **SHINGLE)]
+    w.phang = [n[:4] for n in gian.NEN]; t = Town(w, 'ngoaithanh'); ST = [BAN(), RED, STN(), Style(wall=OCHRE, base=ASHLAR, trim='dark_oak', plank='oak', door='dark_oak', **SHINGLE)]
     thanh(w, t)
     # phố: đại lộ nối hai cổng, phố Bắc Môn xuống phía nam, phố thợ
     plaza(w, 530, 312, 15, PAVE, 'smooth_quartz')

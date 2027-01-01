@@ -361,5 +361,11 @@
   "item.vaeloria.tip_sap": "Đầu Tên Nhựa Cây",
   "item.vaeloria.tip_sap.about": "Dính chân quái xuống đất.",
   "item.vaeloria.bowstring": "Dây Cung Vuốt Sáp",
-  "item.vaeloria.bowstring.about": "Ngồi xuống, giữ chuột phải để thay dây cho cây cung mòn nhất trong thanh đồ. Dây vuốt sáp thì mưa không làm chùng."
+  "item.vaeloria.bowstring.about": "Ngồi xuống, giữ chuột phải để thay dây cho cây cung mòn nhất trong thanh đồ. Dây vuốt sáp thì mưa không làm chùng.",
+  "item.vaeloria.ember_charm": "Bùa Than Hồng",
+  "item.vaeloria.ember_charm.about": "Cục than bọc da, ba trăm năm vẫn ấm. Mang theo người: món ăn hồi thêm 8% máu.",
+  "item.vaeloria.river_ring": "Nhẫn Dòng Sông",
+  "item.vaeloria.river_ring.about": "Áp vào tai nghe tiếng nước. Mang theo người: gần nước thì Thể lực hồi nhanh hơn 15%.",
+  "item.vaeloria.north_feather": "Lông Gió Bắc",
+  "item.vaeloria.north_feather.about": "Thả ra thì nó bay ngược gió. Mang theo người: né đỡ tốn Thể lực hơn 10%."
 }

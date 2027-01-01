@@ -141,5 +141,78 @@
   "note": "Cột đá trắng dựng ngay miệng giếng",
   "at": "cot_trang",
   "radius": 9
+ },
+ "ngoai_thanh": {
+  "name": "Quảng Trường Ngoại Thành",
+  "note": "Chợ, hội, đấu trường",
+  "at": "nt_quang",
+  "radius": 26
+ },
+ "cho_da_trang": {
+  "name": "Khu Chợ Đá Trắng",
+  "note": "Sáu gian, mỗi gian một thứ",
+  "at": "cho_loi",
+  "radius": 22
+ },
+ "dau_truong": {
+  "name": "Đấu Trường Đá Trắng",
+  "note": "Mỏ đá cũ kê ghế lên xem",
+  "at": "dau_truong",
+  "radius": 28
+ },
+ "nguc_muoi": {
+  "name": "Ngục Muối",
+  "note": "Hầm muối bỏ không",
+  "at": "linh_ham",
+  "radius": 30,
+  "low": 86
+ },
+ "hoc_vien_mt": {
+  "name": "Học Viện Mạch Thuật",
+  "note": "Sân lát đá chịu lửa",
+  "at": "hv_san",
+  "radius": 16
+ },
+ "nha_hat": {
+  "name": "Nhà Hát Đèn Nghiêng",
+  "note": "Vở Người Đốt Đèn, ba tiếng rưỡi",
+  "at": "khan_gia1",
+  "radius": 16
+ },
+ "lo_ren_hg": {
+  "name": "Lò Rèn Hoàng Gia",
+  "note": "Lò cao ba tầng lửa",
+  "at": "tho_hoang_gia",
+  "radius": 15
+ },
+ "vuon_tu": {
+  "name": "Vườn Thượng Uyển",
+  "note": "Nói gì ở đây người làm vườn cũng nghe",
+  "at": "vuon_ho",
+  "radius": 40
+ },
+ "tram_xe": {
+  "name": "Trạm Xe Bốn Ngả",
+  "note": "Con ngựa nâu cắn",
+  "at": "xe_cho",
+  "radius": 14
+ },
+ "phao_dai": {
+  "name": "Pháo Đài Gió Mòn",
+  "note": "Giữ đường lên Đèo Cát",
+  "at": "phao_dai",
+  "radius": 32
+ },
+ "quan_1": {
+  "name": "Quán Nửa Đường",
+  "note": "Giữa Solbrook và Bến Liễu",
+  "at": "qn_1",
+  "radius": 18
+ },
+ "quan_2": {
+  "name": "Quán Ruben",
+  "note": "Trên đường lên kinh đô",
+  "at": "qn_2",
+  "radius": 18
  }
 }
