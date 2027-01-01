@@ -62,7 +62,9 @@ final class Walk {
     int[] rough(Route route) {
         int wet = 0, drops = 0;
         for (int i = 0; i < route.points.length; i += 3) {
-            wet += kind((int) Math.floor(route.points[i]), (int) Math.floor(route.points[i + 1] + 0.3), (int) Math.floor(route.points[i + 2])) == WATER ? 1 : 0;
+            if (kind((int) Math.floor(route.points[i]), (int) Math.floor(route.points[i + 1] + 0.3), (int) Math.floor(route.points[i + 2])) == WATER && wet++ % 6 == 0) {
+                lost += " " + (int) route.points[i] + "," + (int) route.points[i + 1] + "," + (int) route.points[i + 2];
+            }
             drops += i > 0 && route.points[i - 2] - route.points[i + 1] > 2.2 ? 1 : 0;
         }
         return new int[] {wet, drops};
@@ -392,21 +394,40 @@ final class Walk {
         return top > land && (land < WorldMap.SEA_LEVEL || top <= land + 1) ? top : land;
     }
 
-    private float leg(int x0, int z0, int dx, int dz) {
+    /** Độ cao mặt đi được sau khi đi hết đoạn mà {@link #leg} vừa tính. */
+    private int landed;
+
+    /** Mặt nước coi như một mặt phẳng để bơi. */
+    private int floor(int x, int z) {
+        return Math.max(map.height(x, z), WorldMap.SEA_LEVEL - 2);
+    }
+
+    /**
+     * Giá đi thẳng từ cột này sang cột kia, bắt đầu ở độ cao {@code before}. Mỗi cột có hai mặt để đứng: mặt đất và nóc công trình
+     * (sàn cầu). Chọn mặt gần độ cao đang đi hơn, nên lên được cầu từ đầu cầu mà không nhảy lên từ gầm cầu.
+     */
+    private float leg(int x0, int z0, int x1, int z1, int before) {
+        int n = Math.max(1, Math.max(Math.abs(x1 - x0), Math.abs(z1 - z0)));
         float sum = 0;
-        int before = surface(x0, z0);
-        for (int i = 1; i <= CELL; i++) {
-            int x = x0 + dx * i, z = z0 + dz * i, now = surface(x, z);
+        for (int i = 1; i <= n; i++) {
+            int x = x0 + Math.round((x1 - x0) * i / (float) n), z = z0 + Math.round((z1 - z0) * i / (float) n);
+            int land = map.height(x, z), low = floor(x, z), top = BakedWorld.top(x, z), now = low;
             float step = 1;
-            if (now < WorldMap.SEA_LEVEL - 1) {
-                step += 3;
-            } else {
-                int biome = map.biomeIndex(x, z);
-                if (biome == ROAD) {
-                    step = 0.62f;
-                } else if (BakedWorld.top(x, z) > now + 1) {
-                    step += 4;
+            if (top > land && Math.abs(top - before) <= Math.abs(low - before)) {
+                now = top;
+            } else if (land < WorldMap.SEA_LEVEL - 1) {
+                step += 5;
+            } else if (top > land + 1) {
+                step += 4;
+            } else if (top == land + 1) {
+                if (kind(x, top, z) == RAIL) { // hàng rào, tường thấp
+                    step += 14;
+                } else if (kind(x, top, z) == SOLID) {
+                    now = top;
                 }
+            }
+            if (map.biomeIndex(x, z) == ROAD && step == 1) {
+                step = 0.62f;
             }
             if (now - before > 1) {
                 step += (now - before - 1) * 9;
@@ -418,69 +439,107 @@ final class Walk {
             if (map.barrier(x, z)) {
                 step += 30;
             }
-            int land = map.height(x, z);
-            if (BakedWorld.top(x, z) > land && kind(x, land + 1, z) == RAIL) { // hàng rào, tường thấp
-                step += 14;
-            }
             sum += step;
             before = now;
         }
-        return dx != 0 && dz != 0 ? sum * 1.42f : sum;
+        landed = before;
+        return sum * (float) Math.hypot(x1 - x0, z1 - z0) / n;
     }
 
     private static final int ROAD = WorldMap.get().biomes().indexOf("vaeloria:road");
 
-    /** Các điểm giữa ô từ đầu tới cuối, hoặc null. */
+    private final Long2IntOpenHashMap middles = new Long2IntOpenHashMap();
+
+    /** Cột đại diện cho một ô lưới thô: giữa ô, hoặc chỗ có sàn cầu nếu giữa ô là nước. Trả về chỉ số 0..15 trong ô. */
+    private int spot(int cell) {
+        int known = middles.getOrDefault((long) cell, -1);
+        if (known >= 0) {
+            return known;
+        }
+        int x = cell % GRID * CELL - WorldMap.HALF, z = cell / GRID * CELL - WorldMap.HALF, half = CELL / 2, best = half * CELL + half;
+        if (map.height(x + half, z + half) < WorldMap.SEA_LEVEL - 1 && !BakedWorld.built(x + half, z + half)) {
+            for (int i = 0, near = 99; i < CELL * CELL; i++) {
+                int dx = i / CELL, dz = i % CELL, off = (dx - half) * (dx - half) + (dz - half) * (dz - half);
+                if (off < near && BakedWorld.top(x + dx, z + dz) >= WorldMap.SEA_LEVEL - 1 && kind(x + dx, BakedWorld.top(x + dx, z + dz), z + dz) == SOLID) {
+                    near = off;
+                    best = i;
+                }
+            }
+        }
+        middles.put((long) cell, best);
+        return best;
+    }
+
+    private int spotX(int cell) {
+        return cell % GRID * CELL - WorldMap.HALF + spot(cell) / CELL;
+    }
+
+    private int spotZ(int cell) {
+        return cell / GRID * CELL - WorldMap.HALF + spot(cell) % CELL;
+    }
+
+    /** Các điểm giữa ô từ đầu tới cuối, hoặc null. Mỗi ô có hai nút: đi dưới đất và đi trên nóc công trình, ví dụ trên cầu. */
     private List<int[]> coarse(int[] a, int[] b) {
-        int sx = cell(a[0]), sz = cell(a[2]), gx = cell(b[0]), gz = cell(b[2]);
-        float[] best = new float[GRID * GRID];
-        int[] back = new int[GRID * GRID];
+        int gx = cell(b[0]), gz = cell(b[2]), goal = gz * GRID + gx;
+        float[] best = new float[GRID * GRID * 2];
+        int[] back = new int[GRID * GRID * 2];
+        short[] high = new short[GRID * GRID * 2];
+        boolean[] closed = new boolean[GRID * GRID * 2];
         Arrays.fill(best, Float.MAX_VALUE);
         heaped = 0;
-        int start = sz * GRID + sx, goal = gz * GRID + gx;
+        int start = (cell(a[2]) * GRID + cell(a[0])) * 2;
         best[start] = 0;
         back[start] = -1;
+        high[start] = (short) (a[1] - 1);
         push(start, 0);
-        boolean[] closed = new boolean[GRID * GRID];
+        int spare = -1;
         while (heaped > 0) {
             int id = pop();
             if (closed[id]) {
                 continue;
             }
             closed[id] = true;
-            int x = id % GRID, z = id / GRID;
-            if (id == goal) {
-                List<int[]> path = new ArrayList<>();
-                for (int i = id; i >= 0; i = back[i]) {
-                    int wx = middle(i % GRID), wz = middle(i / GRID);
-                    path.add(0, new int[] {wx, surface(wx, wz) + 1, wz});
+            int here = id / 2, x = here % GRID, z = here / GRID;
+            if (spare >= 0 && best[id] > best[spare] + 80) { // đã tới đích nhưng ở mặt khác, tìm thêm một quãng không thấy thì thôi
+                break;
+            }
+            if (here == goal) {
+                spare = spare < 0 ? id : spare;
+                if (Math.abs(high[id] + 1 - b[1]) < 4) {
+                    spare = id;
+                    break;
                 }
-                path.set(0, a);
-                path.set(path.size() - 1, b);
-                return path;
             }
             for (int[] side : SIDES) {
                 int nx = x + side[0], nz = z + side[1], next = nz * GRID + nx;
-                if (nx < 0 || nz < 0 || nx >= GRID || nz >= GRID || closed[next]) {
+                if (nx < 0 || nz < 0 || nx >= GRID || nz >= GRID || closed[next * 2] && closed[next * 2 + 1]) {
                     continue;
                 }
-                float now = best[id] + leg(middle(x), middle(z), side[0], side[1]);
-                if (now < best[next]) {
-                    best[next] = now;
-                    back[next] = id;
-                    push(next, now + (float) Math.hypot(nx - gx, nz - gz) * CELL * 0.68f);
+                float now = best[id] + leg(spotX(here), spotZ(here), spotX(next), spotZ(next), high[id]);
+                int to = next * 2 + (landed > floor(spotX(next), spotZ(next)) + 1 ? 1 : 0);
+                if (!closed[to] && now < best[to]) {
+                    best[to] = now;
+                    back[to] = id;
+                    high[to] = (short) landed;
+                    push(to, now + (float) Math.hypot(nx - gx, nz - gz) * CELL * 0.68f);
                 }
             }
         }
-        return null;
+        if (spare < 0) {
+            return null;
+        }
+        List<int[]> path = new ArrayList<>();
+        for (int i = spare; i >= 0; i = back[i]) {
+            path.add(new int[] {spotX(i / 2), high[i] + 1, spotZ(i / 2)});
+        }
+        java.util.Collections.reverse(path);
+        path.set(0, a);
+        path.set(path.size() - 1, b);
+        return path;
     }
 
     private static int cell(int v) {
         return Math.max(0, Math.min(GRID - 1, (v + WorldMap.HALF) / CELL));
-    }
-
-    private static int middle(int cell) {
-        return cell * CELL - WorldMap.HALF + CELL / 2;
     }
 
     // ---- ghép lại

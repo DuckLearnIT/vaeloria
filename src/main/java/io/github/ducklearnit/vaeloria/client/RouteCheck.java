@@ -57,6 +57,7 @@ final class RouteCheck {
                 Vec3 at = from;
                 int steps = 0, wet = 0, drops = 0;
                 boolean whole = false;
+                String swim = "";
                 List<int[]> far = null;
                 double walked = 0;
                 Vec3 stuck = null;
@@ -64,7 +65,11 @@ final class RouteCheck {
                     long began = System.nanoTime();
                     Walk walk = new Walk(null);
                     Walk.Route route = walk.find(at, to, far);
-                    most = Math.max(most, (System.nanoTime() - began) / 1_000_000);
+                    long took = (System.nanoTime() - began) / 1_000_000;
+                    most = Math.max(most, took);
+                    if (took > 500) {
+                        LOGGER.info("KIEM cham {} ms: {} -> {}", took, at, to);
+                    }
                     if (route == null || route.points() == null) {
                         stuck = at;
                         LOGGER.info("KIEM lac: {}", walk.lost);
@@ -72,6 +77,7 @@ final class RouteCheck {
                     }
                     int[] rough = walk.rough(route);
                     wet += rough[0];
+                    swim += walk.lost;
                     drops += rough[1];
                     double[] p = route.points();
                     walked += p.length / 3.0;
@@ -79,7 +85,7 @@ final class RouteCheck {
                     whole = route.whole();
                     far = route.far();
                 }
-                LOGGER.info("KIEM {} {}:{} thang {} di {} nuoc {} roi {} lan {}{}", whole ? "toi" : "HONG", entry.getKey(), i, (int) from.distanceTo(to), (int) walked, wet, drops, steps, stuck == null ? "" : " ket " + stuck);
+                LOGGER.info("KIEM {} {}:{} thang {} di {} nuoc {} roi {} lan {}{}{}", whole ? "toi" : "HONG", entry.getKey(), i, (int) from.distanceTo(to), (int) walked, wet, drops, steps, swim, stuck == null ? "" : " ket " + stuck);
                 if (whole) {
                     good++;
                 } else {
