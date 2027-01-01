@@ -143,6 +143,49 @@ final class PersonModel<T extends LivingEntity> extends PlayerModel<T> {
                 rightArm.xRot = -0.9f + Mth.sin(age * 0.22f) * 0.35f;
                 leftArm.xRot = -0.9f - Mth.sin(age * 0.22f) * 0.25f;
             }
+            case "sweep" -> { // quét sân qua lại
+                float swing = Mth.sin(age * 0.2f);
+                body.xRot = 0.14f;
+                body.yRot = swing * 0.12f;
+                head.xRot = Math.max(head.xRot, 0.28f);
+                rightArm.xRot = -1.05f + swing * 0.2f;
+                rightArm.yRot = -0.35f + swing * 0.28f;
+                leftArm.xRot = -0.85f - swing * 0.12f;
+                leftArm.yRot = 0.32f + swing * 0.25f;
+            }
+            case "carry" -> { // ôm kiện hàng, bao bột hay gánh nước
+                body.xRot = -0.06f;
+                rightArm.xRot = -1.15f + breath;
+                leftArm.xRot = -1.15f + breath;
+                rightArm.yRot = -0.38f;
+                leftArm.yRot = 0.38f;
+            }
+            case "tend" -> { // cúi chăm luống, giặt đồ, nhào bột
+                float bob = Mth.sin(age * 0.16f);
+                body.xRot = 0.38f + bob * 0.06f;
+                head.xRot = Math.max(head.xRot, 0.35f);
+                rightArm.xRot = -1.05f + bob * 0.26f;
+                leftArm.xRot = -0.98f - bob * 0.24f;
+                rightArm.yRot = -0.18f;
+                leftArm.yRot = 0.18f;
+            }
+            case "write" -> { // chép sổ, nghiền thuốc, dệt tỉ mỉ
+                float scratch = Mth.sin(age * 0.38f) * 0.1f;
+                head.xRot = Math.max(head.xRot, 0.42f);
+                leftArm.xRot = -1.1f + breath;
+                leftArm.yRot = 0.34f;
+                rightArm.xRot = -1.12f + scratch;
+                rightArm.yRot = -0.26f + Mth.cos(age * 0.27f) * 0.08f;
+            }
+            case "grind" -> { // mài dao, đẽo đá
+                float slide = Mth.sin(age * 0.28f) * 0.28f;
+                body.xRot = 0.18f;
+                head.xRot = Math.max(head.xRot, 0.38f);
+                rightArm.xRot = -1.0f + slide;
+                rightArm.yRot = -0.22f;
+                leftArm.xRot = -0.92f - slide * 0.3f;
+                leftArm.yRot = 0.28f;
+            }
             case "sit" -> {
                 rightLeg.xRot = -1.45f;
                 leftLeg.xRot = -1.45f;
@@ -157,6 +200,17 @@ final class PersonModel<T extends LivingEntity> extends PlayerModel<T> {
                 leftArm.xRot = 0.05f + breath;
             }
             default -> { }
+        }
+        if (npc.chatting() && !npc.asleep() && !npc.inBed()) {
+            head.xRot += Mth.sin(age * 0.18f) * 0.07f;
+            rightArm.xRot = Math.min(rightArm.xRot, -0.7f) + Mth.sin(age * 0.24f) * 0.16f;
+            rightArm.yRot = -0.15f;
+        }
+        if (npc.sheltering() && !npc.asleep() && !npc.inBed()) {
+            leftArm.xRot = -2.25f + breath;
+            leftArm.yRot = 0.35f;
+            leftArm.zRot = 0.15f;
+            head.xRot = Math.max(head.xRot, 0.25f);
         }
     }
 

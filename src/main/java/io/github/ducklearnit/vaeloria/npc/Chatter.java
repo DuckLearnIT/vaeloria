@@ -31,6 +31,12 @@ public final class Chatter {
     private record Book(List<Line> greet, List<Line> pairs, List<Line> solo) {}
 
     private static final Book BOOK = NpcData.read("/data/vaeloria/story/chatter.json", new TypeToken<Book>() {});
+    private static final List<String> RAIN_LINES = List.of(
+            "Mưa rồi, vô hiên chút đi.",
+            "Lại mưa, đồ phơi chưa kịp cất.",
+            "Trời ẩm thế này gỗ khó cháy.",
+            "Đứng dưới mái cho đỡ ướt.",
+            "Chắc lát tạnh thôi.");
     private static final Map<UUID, Long> NEXT = new HashMap<>();
     private static final List<Pending> REPLIES = new ArrayList<>();
 
@@ -59,7 +65,8 @@ public final class Chatter {
     }
 
     private static boolean speak(ServerLevel level, ServerPlayer player, long now) {
-        List<NpcEntity> near = level.getEntitiesOfClass(NpcEntity.class, player.getBoundingBox().inflate(13, 5, 13), npc -> !npc.asleep() && !npc.inBed() && npc.bubble().isEmpty() && npc.npc() != null);
+        List<NpcEntity> near = level.getEntitiesOfClass(NpcEntity.class, player.getBoundingBox().inflate(13, 5, 13),
+                npc -> !npc.asleep() && !npc.inBed() && !npc.isRoadEvent() && npc.bubble().isEmpty() && npc.npc() != null);
         if (near.isEmpty()) {
             return false;
         }
@@ -83,15 +90,23 @@ public final class Chatter {
                 if (npc != other && npc.distanceToSqr(other) < 22) {
                     Line line = pick(BOOK.pairs, npc, key, has, random);
                     if (line != null) {
-                        npc.say(line.a, 44 + line.a.length());
-                        npc.getLookControl().setLookAt(other, 40, 30);
-                        REPLIES.add(new Pending(other, line.b, now + 46 + line.a.length()));
+                        int first = 44 + line.a.length();
+                        int replyAt = 46 + line.a.length();
+                        npc.say(line.a, first);
+                        npc.faceChat(other, replyAt);
+                        other.faceChat(npc, replyAt + 40 + line.b.length());
+                        REPLIES.add(new Pending(other, line.b, now + replyAt));
                         return true;
                     }
                 }
             }
         }
         for (NpcEntity npc : near) {
+            if (npc.sheltering() && random.nextInt(3) == 0) {
+                String text = RAIN_LINES.get(random.nextInt(RAIN_LINES.size()));
+                npc.say(text, 44 + text.length());
+                return true;
+            }
             Line line = random.nextInt(3) == 0 ? pick(BOOK.solo, npc, key, has, random) : null;
             if (line != null) {
                 npc.say(line.a, 44 + line.a.length());

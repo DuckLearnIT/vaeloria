@@ -3,7 +3,10 @@ package io.github.ducklearnit.vaeloria.rules;
 import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.combat.PlayerCombat;
 import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
+import io.github.ducklearnit.vaeloria.npc.NpcData;
 import io.github.ducklearnit.vaeloria.rpg.PlayerRpg;
+import io.github.ducklearnit.vaeloria.story.RoadEvents;
+import io.github.ducklearnit.vaeloria.story.WorldStory;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -35,6 +38,7 @@ public final class Mounts {
     /** 0,2609 là 11 khối mỗi giây. */
     private static final double SPEED = 0.2609;
     private static final Map<UUID, Horse> OUT = new HashMap<>();
+    private static final Map<UUID, Long> SENSE_NEXT = new HashMap<>();
 
     private Mounts() {}
 
@@ -128,7 +132,34 @@ public final class Mounts {
             Horse horse = OUT.get(player.getUUID());
             if (horse != null && (horse.isRemoved() || horse.level() != player.level() || horse.distanceToSqr(player) > 64 * 64)) {
                 sendHome(player.getUUID());
+            } else if (horse != null && player.getVehicle() == horse) {
+                sense(player, horse);
             }
+        }
+    }
+
+    /** Ngựa Đèn khẽ dậm chân khi lại gần khe rò sương, bóng áo tro, Giếng Cổ hay cột đá trắng trước khi gỡ Mảnh Địa Mạch. */
+    private static void sense(ServerPlayer player, Horse horse) {
+        ServerLevel level = player.serverLevel();
+        long now = level.getGameTime();
+        if (now < SENSE_NEXT.getOrDefault(player.getUUID(), 0L)) {
+            return;
+        }
+        boolean anomaly = RoadEvents.nearAnomaly(level, horse.blockPosition(), 26);
+        if (!anomaly && !WorldStory.get(level).has("seal_1")) {
+            for (String landmark : new String[] {"cot_trang", "gieng_co"}) {
+                Vec3 at = NpcData.position(landmark);
+                if (at != null && at.distanceToSqr(horse.position()) <= 24 * 24) {
+                    anomaly = true;
+                    break;
+                }
+            }
+        }
+        if (anomaly) {
+            SENSE_NEXT.put(player.getUUID(), now + 900);
+            level.sendParticles(ParticleTypes.END_ROD, horse.getX(), horse.getY() + 1.5, horse.getZ(), 8, 0.35, 0.35, 0.35, 0.02);
+            level.playSound(null, horse.blockPosition(), SoundEvents.HORSE_BREATHE, SoundSource.NEUTRAL, 0.65f, 0.9f);
+            player.displayClientMessage(Component.literal("Ngựa Đèn khẽ dậm chân, bờm nó sáng khác lạ."), true);
         }
     }
 
@@ -142,6 +173,7 @@ public final class Mounts {
     @SubscribeEvent
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
         sendHome(event.getEntity().getUUID());
+        SENSE_NEXT.remove(event.getEntity().getUUID());
     }
 
     @SubscribeEvent
