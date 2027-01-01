@@ -20,7 +20,10 @@ minecraft {
         configureEach {
             workingDir.convention layout.projectDirectory.dir('run')
         }
-        register('client')
+        register('client') {
+            // Cutscene đọc thẳng từ mã nguồn: sửa góc máy, chạy films.py rồi /rpgdebug phim <cảnh>, không cần mở lại game.
+            systemProperty 'vaeloria.films', file('src/main/resources/data/vaeloria/story/films.json').absolutePath
+        }
         register('server') {
             args '--nogui'
         }

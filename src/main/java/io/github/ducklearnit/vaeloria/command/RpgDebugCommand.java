@@ -50,6 +50,18 @@ public final class RpgDebugCommand {
                 .then(Commands.literal("rebuild")
                         .then(Commands.argument("chunks", IntegerArgumentType.integer(0, 12))
                                 .executes(RpgDebugCommand::rebuild)))
+                .then(Commands.literal("phim") // chạy một cutscene; thêm số tick thì đứng hình ở đó để soi khung
+                        .then(Commands.argument("film", StringArgumentType.word())
+                                .suggests((context, builder) -> SharedSuggestionProvider.suggest(io.github.ducklearnit.vaeloria.story.Films.names(), builder))
+                                .executes(context -> {
+                                    io.github.ducklearnit.vaeloria.story.Director.replay(context.getSource().getLevel(), StringArgumentType.getString(context, "film"));
+                                    return 1;
+                                })
+                                .then(Commands.argument("tick", IntegerArgumentType.integer(0, 2000)).executes(context -> {
+                                    io.github.ducklearnit.vaeloria.network.VaeloriaNetwork.send(context.getSource().getPlayerOrException(), new io.github.ducklearnit.vaeloria.network.VaeloriaNetwork.Cue("film_still", "",
+                                            StringArgumentType.getString(context, "film"), IntegerArgumentType.getInteger(context, "tick")));
+                                    return 1;
+                                }))))
                 .then(Commands.literal("level")
                         .then(Commands.argument("level", IntegerArgumentType.integer(1, 45)).executes(RpgDebugCommand::level)))
                 .then(Commands.literal("copper")

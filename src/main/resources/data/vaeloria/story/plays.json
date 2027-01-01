@@ -1,166 +1,173 @@
 {
  "le": [
   {
-   "t": 0,
+   "t": 0.45,
    "act": "set",
    "text": "le_dang den_bay"
   },
   {
-   "t": 0,
+   "t": 0.45,
    "act": "time",
    "value": 17800
   },
   {
-   "t": 0,
+   "t": 0.7,
    "act": "title",
    "who": "Giờ Tý, ngày 15 tháng Chín năm 402",
-   "text": "Đêm Thả Đèn"
+   "text": "Đêm Thả Đèn",
+   "value": 86
   },
   {
-   "t": 2,
+   "t": 1.7,
    "act": "sub",
    "who": "Bà Maren",
-   "text": "Người đi thì để dư âm bay lên trời, đừng vướng lại dưới giếng."
+   "text": "Người đi thì để dư âm bay lên trời, đừng vướng lại dưới giếng.",
+   "value": 82
   },
   {
-   "t": 5,
-   "act": "say",
-   "who": "milo",
-   "text": "Bay rồi! Đèn hai con cá của em bay rồi!"
+   "t": 6.3,
+   "act": "sub",
+   "who": "Milo",
+   "text": "Bay rồi! Đèn hai con cá của em bay rồi!",
+   "value": 44
   },
   {
-   "t": 8,
-   "act": "say",
-   "who": "mina",
-   "text": "Cao hơn ống khói bác Garrick rồi kìa!"
+   "t": 8.6,
+   "act": "sub",
+   "who": "Mina",
+   "text": "Cao hơn ống khói bác Garrick rồi kìa!",
+   "value": 40
   },
   {
-   "t": 9,
+   "t": 10.9,
    "act": "sub",
    "who": "Fenn",
-   "text": "Thả một ngọn đèn qua suối sâu, gió thu mang lửa đi về đâu?"
+   "text": "Thả một ngọn đèn qua suối sâu, gió thu mang lửa đi về đâu?",
+   "value": 68
   },
   {
-   "t": 13.5,
+   "t": 14.4,
    "act": "sub",
    "who": "Fenn",
-   "text": "Đừng rơi xuống giếng, giếng sâu lắm, đá lạnh trăm năm chẳng thấy màu."
+   "text": "Đừng rơi xuống giếng, giếng sâu lắm, đá lạnh trăm năm chẳng thấy màu.",
+   "value": 60
   },
   {
-   "t": 15,
+   "t": -1,
    "act": "say",
    "who": "dan_ba",
    "text": "Ông nó ơi, bay cho cao nhé."
   },
   {
-   "t": 18.5,
+   "t": -1,
    "act": "sub",
    "who": "Fenn",
    "text": "Giữ lấy than hồng bên bệ sắt, sáng mai cối nước lại quay đều."
   },
   {
-   "t": 20,
+   "t": -1,
    "act": "say",
    "who": "garrick",
    "text": "Hừm. Tạm được."
   },
   {
-   "t": 23,
+   "t": -1,
    "act": "say",
    "who": "hilda",
    "text": "Con ơi! Vào quàng khăn đã!"
   },
   {
-   "t": 27,
+   "t": 17.5,
    "act": "sound",
    "text": "vaeloria:event.bell",
    "at": "fx_bell",
    "value": 400
   },
   {
-   "t": 27,
+   "t": 17.5,
    "act": "cue",
    "text": "shake",
    "value": 50
   },
   {
-   "t": 27,
+   "t": 17.45,
    "act": "cue",
    "text": "hush"
   },
   {
-   "t": 29,
+   "t": -1,
    "act": "sub",
    "who": "",
    "text": "Từ Đỉnh Hương Ấn, chuông đồng ngân lên một hồi trầm đục. Không ai gióng.",
    "value": 90
   },
   {
-   "t": 31,
-   "act": "say",
-   "who": "maren",
-   "text": "Chuông đó… có ai kéo đâu."
+   "t": 19.3,
+   "act": "sub",
+   "who": "Bà Maren",
+   "text": "Chuông đó… có ai kéo đâu.",
+   "value": 52
   },
   {
-   "t": 34,
+   "t": 22.2,
    "act": "sound",
    "text": "vaeloria:event.bell",
    "at": "fx_bell",
    "value": 300
   },
   {
-   "t": 35,
+   "t": 22.4,
    "act": "clear",
    "text": "den_bay"
   },
   {
-   "t": 35,
+   "t": 22.4,
    "act": "set",
    "text": "den_roi"
   },
   {
-   "t": 35.5,
+   "t": 22.6,
    "act": "sound",
    "text": "vaeloria:event.hush"
   },
   {
-   "t": 37,
+   "t": 23.1,
    "act": "sub",
    "who": "",
    "text": "Đèn trên trời đồng loạt tắt, rơi xuống như tuyết đen.",
-   "value": 80
+   "value": 64
   },
   {
-   "t": 39,
+   "t": 26.5,
    "act": "set",
    "text": "mist"
   },
   {
-   "t": 39,
+   "t": 26.5,
    "act": "clear",
    "text": "le_dang"
   },
   {
-   "t": 42,
+   "t": 27.0,
    "act": "sub",
    "who": "",
    "text": "Sương xám bạc tràn xuống theo lòng suối. Không lạnh. Êm như tiếng ru.",
-   "value": 80
+   "value": 56
   },
   {
-   "t": 47,
+   "t": 29.9,
    "act": "sub",
    "who": "Garrick",
    "text": "HỌC VIỆC! Vào đây! Vào chỗ có lửa!",
-   "value": 90
+   "value": 60
   },
   {
-   "t": 49,
+   "t": 42,
    "act": "set",
    "text": "ao_tro"
   },
   {
-   "t": 54,
+   "t": 46,
    "act": "sub",
    "who": "Vaelen",
    "text": "Không làm ai bị thương. Đưa người ngủ vào trong nhà, đắp chăn cho trẻ nhỏ. Đừng để ai chết cóng.",
@@ -174,94 +181,95 @@
    "text": "hush"
   },
   {
-   "t": 0.5,
+   "t": 0.9,
    "act": "sub",
    "who": "Garrick",
    "text": "Sương sợ lửa. Hai bước chân, không hơn. Ra sau bệ than, mau!",
-   "value": 80
+   "value": 76
   },
   {
-   "t": 4.5,
+   "t": 15.7,
    "act": "sound",
    "text": "minecraft:block.anvil.land",
    "at": "garrick",
-   "value": 60
+   "value": 18
   },
   {
-   "t": 5,
+   "t": -1,
    "act": "sub",
    "who": "",
    "text": "Ông đẩy mạnh bạn ngã ra sau bệ than, ném chiếc búa rèn cũ vào tay bạn.",
    "value": 80
   },
   {
-   "t": 9.5,
+   "t": 8.9,
    "act": "sub",
    "who": "Garrick",
    "text": "Học việc, nghe cho rõ: sắt muốn cứng phải qua lửa, nhưng người muốn sống thì đừng bao giờ ngoái lại nhìn tro lạnh.",
-   "value": 130
+   "value": 108
   },
   {
-   "t": 16.2,
+   "t": 15.6,
    "act": "sub",
    "who": "Garrick",
    "text": "Cầm lấy búa — và chạy!",
-   "value": 60
+   "value": 46
   },
   {
-   "t": 19.5,
+   "t": -1,
    "act": "sound",
    "text": "minecraft:block.wooden_door.close",
    "at": "garrick_chan",
    "value": 200
   },
   {
-   "t": 20,
+   "t": 24.2,
    "act": "set",
    "text": "garrick_ngu"
   },
   {
-   "t": 20.2,
+   "t": -1,
    "act": "sub",
    "who": "",
    "text": "Nhưng ông không chạy. Ông bước ra, lấy thân mình chắn khung cửa để gió khỏi lùa tắt lửa.",
    "value": 100
   },
   {
-   "t": 25,
+   "t": -1,
    "act": "cue",
    "text": "fade",
    "value": 150
   },
   {
-   "t": 27.5,
+   "t": 28.75,
    "act": "tp",
    "at": "sau_be_than"
   },
   {
-   "t": 27.5,
+   "t": 28.75,
    "act": "clear",
    "text": "mist ao_tro den_roi"
   },
   {
-   "t": 27.5,
+   "t": 28.75,
    "act": "set",
    "text": "morning le_xong"
   },
   {
-   "t": 27.6,
+   "t": 28.8,
    "act": "time",
    "value": 700
   },
   {
-   "t": 28,
+   "t": 28.8,
    "act": "heal"
   },
   {
-   "t": 31.5,
+   "t": 30.0,
    "act": "title",
    "who": "Sáng 16 tháng Chín",
-   "text": "Solbrook không tiếng gà"
+   "text": "Solbrook không tiếng gà",
+   "value": 100
   }
  ],
  "xem_bia": [
@@ -354,6 +362,22 @@
    "text": "xe_xong"
   }
  ],
+ "gieng_day": [
+  {
+   "t": 7.0,
+   "act": "sub",
+   "who": "Vaelen",
+   "text": "Cả làng ngủ. Chỉ mình cậu xuống được tới đây.",
+   "value": 70
+  },
+  {
+   "t": 12.6,
+   "act": "sub",
+   "who": "Vaelen",
+   "text": "Cất kiếm đã. Ta muốn nói chuyện trước.",
+   "value": 70
+  }
+ ],
  "vaelen_2": [
   {
    "t": 0,
@@ -385,31 +409,31 @@
  ],
  "vaelen_di": [
   {
-   "t": 0.5,
+   "t": 0.9,
    "act": "sub",
    "who": "Vaelen",
    "text": "Cassian… không phải kẻ ác, cậu bé. Đó mới là điều—",
-   "value": 70
+   "value": 78
   },
   {
-   "t": 3.6,
+   "t": -1,
    "act": "puff",
    "at": "vaelen",
    "value": 70
   },
   {
-   "t": 3.7,
+   "t": 5.6,
    "act": "sound",
    "text": "vaeloria:event.hush",
    "at": "vaelen"
   },
   {
-   "t": 4,
+   "t": 6.5,
    "act": "set",
    "text": "vaelen_di"
   },
   {
-   "t": 4.4,
+   "t": -1,
    "act": "sub",
    "who": "",
    "text": "Một luồng sương dịch chuyển kéo Vaelen biến mất khỏi đáy giếng.",
@@ -445,58 +469,66 @@
  ],
  "xa_mach": [
   {
-   "t": 0,
+   "t": 4.5,
    "act": "cue",
    "text": "shake",
    "value": 80
   },
   {
-   "t": 0,
+   "t": 4.5,
    "act": "sound",
    "text": "vaeloria:event.bell",
    "at": "fx_vein",
    "value": 120
   },
   {
-   "t": 0.5,
+   "t": -1,
    "act": "sub",
    "who": "",
    "text": "Van Xả quay hết vòng. Sợi Vân Mạch xanh lam sáng dần lên, và một luồng khí ấm yếu ớt dâng về phía mặt đất.",
    "value": 110
   },
   {
-   "t": 4,
+   "t": 4.6,
    "act": "set",
    "text": "w1"
   },
   {
-   "t": 7,
+   "t": -1,
    "act": "sub",
    "who": "",
    "text": "Đâu đó trên cao, rất xa, có tiếng gà gáy.",
    "value": 80
   },
   {
-   "t": 12,
+   "t": -1,
    "act": "cue",
    "text": "fade",
    "value": 110
   },
   {
-   "t": 13.8,
+   "t": 9.5,
    "act": "tp",
    "at": "crypt_door"
   },
   {
-   "t": 13.8,
+   "t": 9.55,
    "act": "time",
    "value": 6500
   },
   {
-   "t": 17,
+   "t": 17.0,
    "act": "title",
    "who": "Nhóm đầu tiên tỉnh lại",
-   "text": "Solbrook"
+   "text": "Solbrook",
+   "value": 100
+  },
+  {
+   "t": 11.6,
+   "act": "sub",
+   "who": "Hilda",
+   "text": "Sáng rồi à? Sao người tôi lạnh thế này?",
+   "value": 62
   }
  ],
  "het_hoi": [
@@ -617,43 +649,43 @@
  ],
  "dap_xong": [
   {
-   "t": 0,
+   "t": 3.3,
    "act": "cue",
    "text": "shake",
    "value": 60
   },
   {
-   "t": 0,
+   "t": 3.3,
    "act": "sound",
    "text": "vaeloria:event.bell",
    "at": "fx_dap",
    "value": 80
   },
   {
-   "t": 0.3,
+   "t": -1,
    "act": "sub",
    "who": "",
    "text": "Ba bầu nước đứng ngang nhau. Cửa giữa rên lên, rồi nhả ra một hơi thở dài mười ba năm.",
    "value": 110
   },
   {
-   "t": 1.5,
+   "t": 4.4,
    "act": "sound",
    "text": "minecraft:entity.generic.splash",
    "at": "fx_dap",
    "value": 300
   },
   {
-   "t": 3,
+   "t": 4.4,
    "act": "set",
    "text": "dap_xong"
   },
   {
-   "t": 6.5,
+   "t": 9.8,
    "act": "sub",
    "who": "",
    "text": "Phía Bến Liễu, nước đang rút khỏi Chợ Sông.",
-   "value": 70
+   "value": 78
   }
  ],
  "xem_truc": [
@@ -809,41 +841,57 @@
    "value": 110
   }
  ],
+ "toi_bach_thanh": [
+  {
+   "t": 5.2,
+   "act": "title",
+   "who": "Kinh đô Aurelia",
+   "text": "Bạch Thành",
+   "value": 100
+  },
+  {
+   "t": 13.0,
+   "act": "sub",
+   "who": "Lyra",
+   "text": "Đẹp nhỉ. Giờ đi tìm người nói dối nào.",
+   "value": 66
+  }
+ ],
  "mo_san": [
   {
-   "t": 0.5,
+   "t": 0.9,
    "act": "sub",
    "who": "Aldric",
    "text": "Sybil. Cho mọi người lui ra.",
    "value": 50
   },
   {
-   "t": 3,
+   "t": 4.0,
    "act": "cue",
    "text": "shake",
    "value": 60
   },
   {
-   "t": 3,
+   "t": 4.0,
    "act": "sound",
    "text": "minecraft:block.piston.contract",
    "at": "regent",
    "value": 250
   },
   {
-   "t": 3.2,
+   "t": 4.0,
    "act": "set",
    "text": "ham_mo"
   },
   {
-   "t": 4,
+   "t": -1,
    "act": "sub",
    "who": "",
    "text": "Bông lúa khắc giữa sàn tách làm đôi. Gió lạnh thổi lên từ một cầu thang đá trắng.",
    "value": 100
   },
   {
-   "t": 9.4,
+   "t": 11.2,
    "act": "sub",
    "who": "Lyra",
    "text": "Ba trăm năm uống trà ngay trên miệng nó…",
@@ -902,43 +950,43 @@
  ],
  "ve_day": [
   {
-   "t": 0,
+   "t": 2.4,
    "act": "cue",
    "text": "shake",
-   "value": 90
+   "value": 100
   },
   {
-   "t": 0,
+   "t": 2.4,
    "act": "sound",
    "text": "vaeloria:event.bell",
    "at": "fx_tru",
    "value": 200
   },
   {
-   "t": 0.3,
+   "t": -1,
    "act": "sub",
    "who": "",
    "text": "Trụ Ấn lạnh ngắt, rồi bỗng rung. Pho tượng quỳ trong bóng tối phía sau đứng dậy.",
    "value": 80
   },
   {
-   "t": 4.6,
+   "t": 9.0,
    "act": "sub",
    "who": "Thạch Vệ",
    "text": "Giữ yên khung cửi, chớ để kẻ phàm chạm kim.",
-   "value": 90
+   "value": 84
   },
   {
-   "t": 6,
+   "t": 7.45,
    "act": "set",
    "text": "ve_fight"
   },
   {
-   "t": 6,
+   "t": 7.45,
    "act": "heal"
   },
   {
-   "t": 9.4,
+   "t": 15.6,
    "act": "sub",
    "who": "",
    "text": "Viền trắng thì đỡ để đập nứt giáp gối. Viền đỏ thì né.",
@@ -991,113 +1039,114 @@
  ],
  "lay_an": [
   {
-   "t": 0,
+   "t": 1.4,
    "act": "cue",
    "text": "shake",
-   "value": 100
+   "value": 60
   },
   {
-   "t": 0,
+   "t": 1.5,
    "act": "sound",
    "text": "minecraft:block.beacon.activate",
    "at": "fx_tru",
    "value": 200
   },
   {
-   "t": 0.4,
+   "t": 1.4,
    "act": "set",
    "text": "seal_1"
   },
   {
-   "t": 0.5,
+   "t": -1,
    "act": "sub",
    "who": "",
    "text": "Mảnh ấn rời khỏi trụ, ấm nhẹ như nắm đất sau mưa chiều. Trụ Ấn không sập. Nó chỉ thôi rên.",
    "value": 110
   },
   {
-   "t": 6.4,
+   "t": 5.6,
    "act": "title",
    "who": "Mảnh Ấn thứ nhất",
-   "text": "Mảnh Địa Mạch"
+   "text": "Mảnh Địa Mạch",
+   "value": 90
   },
   {
-   "t": 11,
+   "t": -1,
    "act": "sub",
    "who": "",
    "text": "Áp suất hút tại Aurelia giảm đi một phần tư.",
    "value": 70
   },
   {
-   "t": 15,
+   "t": -1,
    "act": "cue",
    "text": "fade",
    "value": 100
   },
   {
-   "t": 16.8,
+   "t": 17.2,
    "act": "tp",
    "at": "len_sanh"
   }
  ],
  "mo_deo": [
   {
-   "t": 0,
+   "t": 0.9,
    "act": "sound",
    "text": "minecraft:block.beacon.power_select",
    "at": "o_khoa",
    "value": 200
   },
   {
-   "t": 0.2,
+   "t": -1,
    "act": "sub",
    "who": "",
    "text": "Mảnh Địa Mạch ngân lên. Ổ khóa trả lời bằng đúng nốt ấy.",
    "value": 70
   },
   {
-   "t": 3.6,
+   "t": 4.6,
    "act": "cue",
    "text": "shake",
    "value": 110
   },
   {
-   "t": 3.6,
+   "t": 4.6,
    "act": "sound",
    "text": "minecraft:block.piston.contract",
    "at": "o_khoa",
    "value": 300
   },
   {
-   "t": 5,
+   "t": 4.6,
    "act": "set",
    "text": "deo_suong"
   },
   {
-   "t": 5,
+   "t": -1,
    "act": "puff",
    "at": "o_khoa",
    "value": 120
   },
   {
-   "t": 5.2,
+   "t": -1,
    "act": "puff",
    "at": "ben_kia",
    "value": 120
   },
   {
-   "t": 5.6,
+   "t": -1,
    "act": "sub",
    "who": "",
    "text": "Cánh cổng nặng nề mở ra trong màn sương trắng dày đặc.",
    "value": 80
   },
   {
-   "t": 10.4,
+   "t": 13.0,
    "act": "sub",
    "who": "Lyra",
    "text": "Nghe không? Tiếng sáo tre.",
-   "value": 60
+   "value": 70
   }
  ],
  "het_hoi_2": [

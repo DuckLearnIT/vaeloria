@@ -46,6 +46,8 @@ public final class ModEntities {
             EntityType.Builder.<SeatEntity>of(SeatEntity::new, MobCategory.MISC).sized(0.1f, 0.1f).clientTrackingRange(4).noSave().build("seat"));
     public static final RegistryObject<EntityType<LanternHorse>> HORSE = TYPES.register("lantern_horse", () ->
             EntityType.Builder.<LanternHorse>of(LanternHorse::new, MobCategory.MISC).sized(1.3964844f, 1.6f).clientTrackingRange(10).noSave().build("lantern_horse"));
+    public static final RegistryObject<EntityType<io.github.ducklearnit.vaeloria.npc.FilmActor>> FILM_ACTOR = TYPES.register("film_actor", () ->
+            EntityType.Builder.<io.github.ducklearnit.vaeloria.npc.FilmActor>of(io.github.ducklearnit.vaeloria.npc.FilmActor::new, MobCategory.MISC).sized(0.6f, 1.9f).noSave().noSummon().build("film_actor"));
     public static final Map<MobKind, RegistryObject<EntityType<RpgMob>>> MOBS = new EnumMap<>(MobKind.class);
 
     static {

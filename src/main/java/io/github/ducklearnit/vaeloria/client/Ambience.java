@@ -39,6 +39,11 @@ final class Ambience {
 
     private Ambience() {}
 
+    /** Nhạc của cutscene thay nhạc đang chạy, tên là một cảnh nhạc trong music.json; null là trả lại như thường. {@code "none"} là lặng nhạc. */
+    static void score(String track) {
+        Jukebox.film(track);
+    }
+
     static void wheel(net.minecraft.world.phys.Vec3 at, boolean water, float speed) {
         if (listener != null) {
             int slot = water ? 0 : 1;

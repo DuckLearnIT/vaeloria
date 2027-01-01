@@ -43,7 +43,7 @@ final class NpcRenderer extends LivingEntityRenderer<NpcEntity, PersonModel<NpcE
         model = npc.slim() ? slim : wide;
         super.render(entity, yaw, partial, pose, buffers, light);
         double distance = entityRenderDispatcher.distanceToSqr(entity);
-        if (distance > 32 * 32) {
+        if (distance > 32 * 32 || Curtain.down) { // cutscene không có chữ trên đầu
             return;
         }
         gap = (float) Math.sqrt(distance);

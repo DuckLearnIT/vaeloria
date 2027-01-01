@@ -82,7 +82,7 @@ final class MobRenderer<M extends EntityModel<RpgMob>> extends LivingEntityRende
         super.render(mob, yaw, partial, pose, buffers, light);
         mob.hurtTime = hurt;
         glyph(mob, partial);
-        if (mob.boss() || !mob.isAlive() || entityRenderDispatcher.distanceToSqr(mob) > 18 * 18 || Minecraft.getInstance().options.hideGui) {
+        if (Curtain.down || mob.boss() || !mob.isAlive() || entityRenderDispatcher.distanceToSqr(mob) > 18 * 18 || Minecraft.getInstance().options.hideGui) {
             return;
         }
         pose.pushPose();
