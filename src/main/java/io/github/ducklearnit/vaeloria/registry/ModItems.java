@@ -25,7 +25,7 @@ public final class ModItems {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, Vaeloria.MOD_ID);
     /** Món của các hồi sau, chưa cho hiện. */
     private static final java.util.Set<String> WAITING = java.util.Set.of("lyra_map", "mill_gear", "royal_writ", "well_record", "locket", "sluice_handle", "toy_horse",
-            "deserter_cleaver", "stone_shard", "rorik_ring", "broodmother_eye", "servitor_core", "memory_shard");
+            "deserter_cleaver", "stone_shard", "rorik_ring", "broodmother_eye", "servitor_core", "memory_shard", "yard_drawblade", "yard_twins", "yard_greatsword", "oathbreaker");
     private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Vaeloria.MOD_ID);
 
     public static final RegistryObject<Item> APPRENTICE_SWORD = item("apprentice_sword", () -> new RpgWeapon("truong_kiem", 1, 0, 1.7f));
@@ -34,9 +34,14 @@ public final class ModItems {
     static {
         item("solbrook_blade", () -> new RpgWeapon("truong_kiem", 1, 4, 1.7f));
         item("deserter_cleaver", () -> new RpgWeapon("truong_kiem", 1, 5, 1.3f));
-        item("oathbreaker", () -> new RpgWeapon("truong_kiem", 2, 0, 1.6f));
+        item("oathbreaker", () -> new RpgWeapon("dai_kiem", 2, 0, 0.9f));
         item("whitestone_sword", () -> new RpgWeapon("truong_kiem", 2, 0, 1.7f));
-        item("hunter_knife", () -> new RpgWeapon("truong_kiem", 2, 0, 2.1f));
+        item("hunter_knife", () -> new RpgWeapon("lieu_kiem", 2, 0, 2.5f));
+        item("willow_rapier", () -> new RpgWeapon("lieu_kiem", 1, 3, 2.3f));
+        item("whitestone_rapier", () -> new RpgWeapon("lieu_kiem", 2, 0, 2.3f));
+        item("yard_drawblade", () -> new RpgWeapon("kiem_rut_vo", 1, 4, 1.5f));
+        item("yard_twins", () -> new RpgWeapon("song_kiem", 1, 4, 2.9f));
+        item("yard_greatsword", () -> new RpgWeapon("dai_kiem", 1, 4, 0.85f));
         item("apprentice_staff", () -> new StaffItem(1, 0));
         item("solbrook_staff", () -> new StaffItem(1, 4));
         item("whitestone_staff", () -> new StaffItem(2, 0));
@@ -56,6 +61,7 @@ public final class ModItems {
         for (String id : new String[] {"festival_lantern", "well_key", "cassian_letter", "lyra_map", "mill_gear", "royal_writ", "well_record", "locket", "sluice_handle", "toy_horse", "garrick_hammer", "iron_axle", "garrick_bar", "dam_key", "elena_file", "pass_treaty", "vault_sigil", "elena_book"}) {
             item(id, () -> new LoreItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON)));
         }
+        item("whetstone", () -> new io.github.ducklearnit.vaeloria.item.WhetstoneItem(new Item.Properties().stacksTo(16)));
         item("seal_aurelia", () -> new LoreItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
         item("tilda_bread", () -> new HealingFood(25, 24, false));
         item("apple_tart", () -> new HealingFood(35, 28, false));

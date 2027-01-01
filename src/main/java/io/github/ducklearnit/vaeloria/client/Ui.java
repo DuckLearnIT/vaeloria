@@ -32,6 +32,18 @@ final class Ui {
         g.fill(x + 5, y + 2, x + w - 5, y + 3, 0x30E0B563);
     }
 
+    private static boolean gathering;
+
+    /** Gom các lần vẽ chữ và ô màu liền nhau thành một lượt gửi, cho máy yếu đỡ nặng. Bên trong không được vẽ ảnh bằng blit. */
+    static void gather(GuiGraphics g, Runnable draw) {
+        gathering = true;
+        try {
+            g.drawManaged(draw);
+        } finally {
+            gathering = false;
+        }
+    }
+
     /** Vẽ một nét gấp khúc dày {@code wide}, các điểm x, y nhân {@code scale} tính từ (cx, cy). */
     static void stroke(GuiGraphics g, double[] p, float cx, float cy, float scale, float wide, int color) {
         com.mojang.blaze3d.vertex.VertexConsumer out = g.bufferSource().getBuffer(net.minecraft.client.renderer.RenderType.gui());
@@ -46,7 +58,9 @@ final class Ui {
             // Kéo dài hai đầu nửa bề dày để các đoạn nối liền nhau ở chỗ gập.
             quad(out, at, color, x0 - ux, y0 - uy, x1 + ux, y1 + uy, -uy, ux);
         }
-        g.flush();
+        if (!gathering) {
+            g.flush();
+        }
     }
 
     private static void quad(com.mojang.blaze3d.vertex.VertexConsumer out, org.joml.Matrix4f at, int color, float x0, float y0, float x1, float y1, float nx, float ny) {
@@ -68,6 +82,18 @@ final class Ui {
         for (int i = 0; i <= sides; i++) {
             p[i * 2] = Math.cos(turn + i * Math.PI * 2 / sides);
             p[i * 2 + 1] = Math.sin(turn + i * Math.PI * 2 / sides);
+        }
+        stroke(g, p, cx, cy, r, wide, color);
+    }
+
+    /** Cung tròn đầy dần theo chiều kim đồng hồ từ đỉnh. */
+    static void arc(GuiGraphics g, float cx, float cy, float r, float wide, int color, float part) {
+        int sides = Math.max(1, Math.round(28 * part));
+        double[] p = new double[(sides + 1) * 2];
+        for (int i = 0; i <= sides; i++) {
+            double a = -Math.PI / 2 + Math.PI * 2 * part * i / sides;
+            p[i * 2] = Math.cos(a);
+            p[i * 2 + 1] = Math.sin(a);
         }
         stroke(g, p, cx, cy, r, wide, color);
     }

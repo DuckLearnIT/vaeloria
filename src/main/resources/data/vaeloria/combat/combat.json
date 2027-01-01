@@ -4,8 +4,13 @@
       "name": "Kiếm Sĩ",
       "color": "D8E0E8",
       "styles": [
-        "truong_kiem"
-      ]
+        "truong_kiem",
+        "lieu_kiem",
+        "kiem_rut_vo",
+        "song_kiem",
+        "dai_kiem"
+      ],
+      "about": "Chém theo hướng vẩy chuột, nối nhát thành chiêu, đỡ đúng bên đòn tới."
     },
     "phap_su": {
       "name": "Pháp Sư",
@@ -32,8 +37,9 @@
       "right": "parry",
       "heavy": "chem_nang",
       "use": [
-        "Chuột trái: chuỗi 3 đòn. Giữ: chém nặng.",
-        "Chuột phải: đỡ đúng nhịp."
+        "Bấm chuột trái rồi vẩy chuột: chém theo hướng vẩy. Không vẩy: đâm.",
+        "Giữ chuột trái: chém nặng.",
+        "Chuột phải, vẩy về phía đòn tới: đỡ."
       ]
     },
     "truong_phep": {
@@ -52,6 +58,81 @@
       "use": [
         "Giữ chuột phải: vẽ nét hệ, thả ra, rồi vẽ nét hình.",
         "Chuột trái: phóng phép vừa vẽ. Chưa vẽ thì gõ trượng."
+      ]
+    },
+    "lieu_kiem": {
+      "job": "kiem_si",
+      "kind": "melee",
+      "power": 1,
+      "combo": [
+        1,
+        1,
+        1.35
+      ],
+      "name": "Liễu kiếm",
+      "reach": 3.3,
+      "poise": 6,
+      "right": "parry",
+      "use": [
+        "Chuột trái: đâm, hoặc cứa theo hướng vẩy chuột.",
+        "Né rồi đâm trong lúc còn đà: thành chiêu theo hướng né.",
+        "Chuột phải: gạt nhẹ."
+      ]
+    },
+    "kiem_rut_vo": {
+      "job": "kiem_si",
+      "kind": "melee",
+      "power": 1,
+      "combo": [
+        1,
+        1,
+        1.35
+      ],
+      "name": "Kiếm rút vỏ",
+      "reach": 3.4,
+      "poise": 10,
+      "right": "sheathe",
+      "use": [
+        "Giữ chuột phải: tra kiếm vào vỏ, chờ.",
+        "Chuột trái khi kiếm trong vỏ: một nhát rút, mạnh dần theo lúc chờ.",
+        "Bấm nhanh chuột phải: gõ chuôi."
+      ]
+    },
+    "song_kiem": {
+      "job": "kiem_si",
+      "kind": "melee",
+      "power": 1,
+      "combo": [
+        1,
+        1,
+        1.35
+      ],
+      "name": "Song kiếm",
+      "reach": 2.7,
+      "poise": 5,
+      "right": "left_hand",
+      "use": [
+        "Chuột trái: kiếm tay phải. Chuột phải: kiếm tay trái.",
+        "Xen kẽ hai tay theo nhịp để thành chiêu."
+      ]
+    },
+    "dai_kiem": {
+      "job": "kiem_si",
+      "kind": "melee",
+      "power": 1,
+      "combo": [
+        1,
+        1,
+        1.35
+      ],
+      "name": "Đại kiếm",
+      "reach": 3.8,
+      "poise": 22,
+      "right": "none",
+      "use": [
+        "Giữ chuột trái: ghì kiếm lấy lực, đủ ba nấc.",
+        "Nhả ra và vẩy chuột: chém theo hướng đó.",
+        "Nhát tích đủ ăn được chỗ hở hết."
       ]
     }
   },

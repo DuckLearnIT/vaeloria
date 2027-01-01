@@ -34,6 +34,9 @@ final class Ambience {
     private static int birds = 100;
     private static float water;
 
+    /** Có mod AmbientSounds thì gió, suối, dế và chim để mod đó lo. */
+    private static final boolean QUIET = net.minecraftforge.fml.ModList.get().isLoaded("ambientsounds");
+
     private Ambience() {}
 
     static void wheel(net.minecraft.world.phys.Vec3 at, boolean water, float speed) {
@@ -78,6 +81,9 @@ final class Ambience {
         LEVEL[1] = water * 0.6f;
         boolean hushed = ClientState.world("mist") || ClientState.world("den_roi");
         LEVEL[2] = day || hushed ? 0 : sky * 0.28f;
+        if (QUIET) {
+            LEVEL[0] = LEVEL[1] = LEVEL[2] = 0;
+        }
         LEVEL[3] = WHEEL[0] * 0.6f;
         LEVEL[4] = WHEEL[1] * 0.5f;
         WHEEL[0] *= 0.97f;
@@ -100,7 +106,7 @@ final class Ambience {
                 mc.getSoundManager().play(LOOPS[i]);
             }
         }
-        if (day && sky > 0.6f && !hushed && --birds <= 0) {
+        if (!QUIET && day && sky > 0.6f && !hushed && --birds <= 0) {
             birds = 60 + random.nextInt(200);
             mc.getSoundManager().play(new SimpleSoundInstance(sound("ambient.bird"), SoundSource.AMBIENT, 0.35f, 0.85f + random.nextFloat() * 0.35f, random,
                     player.getX() + random.nextInt(25) - 12, player.getY() + 5 + random.nextInt(6), player.getZ() + random.nextInt(25) - 12));

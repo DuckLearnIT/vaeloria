@@ -1,8 +1,52 @@
 package io.github.ducklearnit.vaeloria.item;
 
-/** Vũ khí cầm tay thường: kiếm, búa, giáo... */
+import io.github.ducklearnit.vaeloria.combat.Edge;
+import io.github.ducklearnit.vaeloria.core.Art;
+import java.util.List;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.Level;
+
+/** Kiếm và vũ khí cầm tay khác. Kiếm có hình dựng riêng ở client/fx/Swords, có độ sắc và không đánh kiểu game gốc. */
 public final class RpgWeapon extends RpgWeaponBase {
     public RpgWeapon(String style, int tier, int quality, float speed) {
         super(style, tier, quality, speed);
+    }
+
+    @Override
+    public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+        // gọi ngay trong hàm dựng của Item, lúc này chưa biết món này thuộc nhánh nào
+        consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+            @Override
+            public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                return Art.sword(styleId()) ? io.github.ducklearnit.vaeloria.client.fx.Swords.get() : net.minecraftforge.client.extensions.common.IClientItemExtensions.DEFAULT.getCustomRenderer();
+            }
+        });
+    }
+
+    @Override
+    public boolean isBarVisible(ItemStack stack) {
+        return Edge.has(stack) && Edge.left(stack) < 0.6f;
+    }
+
+    @Override
+    public int getBarWidth(ItemStack stack) {
+        return Math.round(13 * Edge.left(stack));
+    }
+
+    @Override
+    public int getBarColor(ItemStack stack) {
+        return 0xC8D4E0;
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, Level level, List<Component> lines, TooltipFlag flag) {
+        super.appendHoverText(stack, level, lines, flag);
+        if (Edge.has(stack)) {
+            int left = Math.round(Edge.left(stack) * 100);
+            lines.add(Component.literal("Độ sắc " + left + "%" + (left < 60 ? ", nên mài" : "")).withStyle(left < 60 ? ChatFormatting.YELLOW : ChatFormatting.GRAY));
+        }
     }
 }

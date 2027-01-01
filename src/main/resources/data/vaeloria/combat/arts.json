@@ -1,0 +1,659 @@
+{
+ "tam_lien_tram": {
+  "name": "Tam Liên Trảm",
+  "style": "truong_kiem",
+  "keys": "TPB",
+  "about": "Ba nhát nối nhau, nhát cuối nặng.",
+  "hint": "Gió đưa sang trái, gió trả sang phải, rồi trời sập.",
+  "stamina": 10,
+  "learn": [
+   "deserter:chem"
+  ],
+  "args": {
+   "power": 1.95,
+   "poise": 18.0
+  }
+ },
+ "pha_thu": {
+  "name": "Phá Thủ",
+  "style": "truong_kiem",
+  "keys": "BBD",
+  "about": "Gạt thế thủ rồi đâm vào chỗ trống. Giáp dày cũng thủng.",
+  "hint": "Hai lần gõ cửa từ trên cao, lần thứ ba bước thẳng vào.",
+  "stamina": 14,
+  "learn": [
+   "tomb_husk:chem"
+  ],
+  "args": {
+   "power": 1.75,
+   "poise": 24.0,
+   "armor": 1.25
+  }
+ },
+ "hoi_phong": {
+  "name": "Hồi Phong",
+  "style": "truong_kiem",
+  "keys": "TPT",
+  "about": "Xoay người chém hết xung quanh.",
+  "hint": "Trái, phải, rồi trái nữa: người thành cơn lốc.",
+  "stamina": 18,
+  "learn": [
+   "rorik:song_dao"
+  ],
+  "args": {
+   "power": 1.3,
+   "reach": 3.9,
+   "poise": 14.0
+  }
+ },
+ "nang_nguyet": {
+  "name": "Nâng Nguyệt",
+  "style": "truong_kiem",
+  "keys": "TTH",
+  "about": "Hất quái lên không.",
+  "hint": "Hai lần quét lá sang trái, rồi nâng trăng dậy.",
+  "stamina": 16,
+  "learn": [
+   "boar:hat"
+  ],
+  "args": {
+   "power": 1.45,
+   "lift": 16.0,
+   "poise": 14.0
+  }
+ },
+ "xuyen_tam": {
+  "name": "Xuyên Tâm",
+  "style": "truong_kiem",
+  "keys": "DDD",
+  "about": "Mũi kiếm đi hết cánh tay, xuyên hai con đứng thẳng hàng.",
+  "hint": "Một đường thẳng, ba lần.",
+  "stamina": 14,
+  "learn": [
+   "reweaver:dam"
+  ],
+  "args": {
+   "power": 1.7,
+   "reach": 5.2,
+   "poise": 14.0
+  }
+ },
+ "ha_son": {
+  "name": "Hạ Sơn",
+  "style": "truong_kiem",
+  "keys": "HPB",
+  "about": "Nhảy lên rồi bổ xuống, đất quanh chân rung.",
+  "hint": "Nâng lên, vòng phải, cho núi rơi.",
+  "stamina": 18,
+  "learn": [
+   "servitor:tat"
+  ],
+  "args": {
+   "power": 2.0,
+   "splash": 0.9,
+   "radius": 2.4,
+   "poise": 26.0
+  }
+ },
+ "cat_gan": {
+  "name": "Cắt Gân",
+  "style": "truong_kiem",
+  "keys": "PPT",
+  "about": "Cứa ngang chân, quái đi chậm hẳn.",
+  "hint": "Hai lần sang phải cho nó nhìn theo, lần ba lấy chân trái.",
+  "stamina": 12,
+  "learn": [
+   "cultist:chem"
+  ],
+  "args": {
+   "power": 1.6,
+   "slow": 80.0,
+   "poise": 12.0
+  }
+ },
+ "thu_kiem": {
+  "name": "Thu Kiếm",
+  "style": "truong_kiem",
+  "keys": "PTH",
+  "about": "Lùi một bước và lấy lại thể lực.",
+  "hint": "Phải, trái, hất lên che mặt, rồi thở.",
+  "stamina": 0,
+  "learn": [
+   "vaelen:tram"
+  ],
+  "args": {
+   "power": 1.25,
+   "back": 0.75,
+   "rest": 34.0,
+   "poise": 10.0
+  }
+ },
+ "bach_quang": {
+  "name": "Bạch Quang",
+  "style": "truong_kiem",
+  "keys": "",
+  "about": "Năm nhát theo đủ năm hướng trong một hơi.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 0.95,
+   "last": 1.6,
+   "reach": 4.2,
+   "poise": 10.0
+  }
+ },
+ "lieu_ru": {
+  "name": "Liễu Rủ",
+  "style": "lieu_kiem",
+  "keys": "<DD",
+  "about": "Vòng ra sau lưng rồi đâm.",
+  "hint": "Bước trái như cành rủ, hai mũi vào lưng.",
+  "stamina": 8,
+  "learn": [],
+  "args": {
+   "power": 1.2,
+   "poise": 12.0
+  }
+ },
+ "to_lieu": {
+  "name": "Tơ Liễu",
+  "style": "lieu_kiem",
+  "keys": ">TD",
+  "about": "Lưỡi uốn qua khiên, giáp không cản được.",
+  "hint": "Sang phải, gạt trái, lưỡi tự tìm khe.",
+  "stamina": 8,
+  "learn": [],
+  "args": {
+   "power": 1.15,
+   "armor": 1.3,
+   "poise": 10.0
+  }
+ },
+ "mua_bui": {
+  "name": "Mưa Bụi",
+  "style": "lieu_kiem",
+  "keys": "^DD",
+  "about": "Sáu mũi đâm rất nhanh.",
+  "hint": "Lao vào như mưa xiên, đừng đếm.",
+  "stamina": 12,
+  "learn": [],
+  "args": {
+   "power": 0.25,
+   "count": 6.0,
+   "poise": 4.0
+  }
+ },
+ "lui_bong": {
+  "name": "Lùi Bóng",
+  "style": "lieu_kiem",
+  "keys": "vHD",
+  "about": "Lùi để nó lao tới, rồi đón bằng mũi kiếm.",
+  "hint": "Lùi lại, nâng lưỡi, chờ nó tự bước vào.",
+  "stamina": 8,
+  "learn": [],
+  "args": {
+   "power": 1.1,
+   "charge": 1.5,
+   "poise": 18.0
+  }
+ },
+ "canh_cong": {
+  "name": "Cành Cong",
+  "style": "lieu_kiem",
+  "keys": "<PH",
+  "about": "Gạt vũ khí khỏi tay, đòn đang ra thì hỏng.",
+  "hint": "Bước trái, móc phải, hất cho cành bật.",
+  "stamina": 10,
+  "learn": [],
+  "args": {
+   "power": 1.0,
+   "daze": 70.0,
+   "poise": 20.0
+  }
+ },
+ "gio_luon": {
+  "name": "Gió Luồn",
+  "style": "lieu_kiem",
+  "keys": ">DT",
+  "about": "Lách qua giữa hai con và chém cả hai.",
+  "hint": "Sang phải, đâm, rồi để gió đi qua kẽ.",
+  "stamina": 12,
+  "learn": [],
+  "args": {
+   "power": 1.0,
+   "reach": 4.6,
+   "poise": 10.0
+  }
+ },
+ "ran_nuoc": {
+  "name": "Rắn Nước",
+  "style": "lieu_kiem",
+  "keys": "^TP",
+  "about": "Quấn tay quái, đòn kế của nó hụt.",
+  "hint": "Tiến tới, trái rồi phải, như nước quấn chân cầu.",
+  "stamina": 10,
+  "learn": [],
+  "args": {
+   "power": 1.0,
+   "daze": 90.0,
+   "poise": 10.0
+  }
+ },
+ "diem_mach": {
+  "name": "Điểm Mạch",
+  "style": "lieu_kiem",
+  "keys": "vBD",
+  "about": "Đâm đúng huyệt, quái khựng lại.",
+  "hint": "Lùi, gõ xuống, rồi chấm một điểm.",
+  "stamina": 12,
+  "learn": [],
+  "args": {
+   "power": 1.0,
+   "stun": 30.0,
+   "poise": 16.0
+  }
+ },
+ "ngan_to": {
+  "name": "Ngàn Tơ",
+  "style": "lieu_kiem",
+  "keys": "",
+  "about": "Trong 4 giây, mỗi lần né tự trả một mũi đâm.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "time": 80.0,
+   "power": 1.25,
+   "reach": 5.0
+  }
+ },
+ "nhat_tram": {
+  "name": "Nhất Trảm",
+  "style": "kiem_rut_vo",
+  "keys": "T",
+  "about": "Một đường dài cắt ngang.",
+  "hint": "Tra kiếm, chờ, một đường sang trái.",
+  "stamina": 10,
+  "learn": [],
+  "args": {
+   "power": 1.0,
+   "reach": 5.0,
+   "cone": 0.5,
+   "poise": 18.0
+  }
+ },
+ "la_roi": {
+  "name": "Lá Rơi",
+  "style": "kiem_rut_vo",
+  "keys": "P",
+  "about": "Cắt một vòng quanh người.",
+  "hint": "Tra kiếm, chờ, xoay theo lá sang phải.",
+  "stamina": 12,
+  "learn": [],
+  "args": {
+   "power": 0.66,
+   "reach": 4.0,
+   "poise": 14.0
+  }
+ },
+ "doan_mua": {
+  "name": "Đoạn Mưa",
+  "style": "kiem_rut_vo",
+  "keys": "B",
+  "about": "Vệt chém bay ra xa.",
+  "hint": "Tra kiếm, chờ, chém đứt hạt mưa từ trên xuống.",
+  "stamina": 12,
+  "learn": [],
+  "args": {
+   "power": 1.1,
+   "far": 13.0,
+   "poise": 12.0
+  }
+ },
+ "nguoc_trang": {
+  "name": "Ngược Trăng",
+  "style": "kiem_rut_vo",
+  "keys": "H",
+  "about": "Chém đôi tên và phép đang bay tới.",
+  "hint": "Tra kiếm, chờ, hất ngược vầng trăng.",
+  "stamina": 10,
+  "learn": [],
+  "args": {
+   "power": 0.95,
+   "guard": 9.0,
+   "poise": 16.0
+  }
+ },
+ "xuyen_suong": {
+  "name": "Xuyên Sương",
+  "style": "kiem_rut_vo",
+  "keys": "D",
+  "about": "Lướt xuyên qua, vết chém hiện sau lưng quái.",
+  "hint": "Tra kiếm, chờ, đi thẳng qua màn sương.",
+  "stamina": 14,
+  "learn": [],
+  "args": {
+   "power": 1.0,
+   "dash": 6.5,
+   "poise": 16.0
+  }
+ },
+ "don_nhip": {
+  "name": "Đón Nhịp",
+  "style": "kiem_rut_vo",
+  "keys": "*",
+  "about": "Rút đúng lúc quái ra đòn: chặn đòn và chém đau.",
+  "hint": "Đừng rút khi muốn. Rút khi nó muốn.",
+  "stamina": 6,
+  "learn": [],
+  "args": {
+   "power": 1.35,
+   "poise": 34.0
+  }
+ },
+ "go_chuoi": {
+  "name": "Gõ Chuôi",
+  "style": "kiem_rut_vo",
+  "keys": "!",
+  "about": "Gõ chuôi kiếm làm quái khựng.",
+  "hint": "Chưa cần tới lưỡi.",
+  "stamina": 10,
+  "learn": [],
+  "args": {
+   "power": 0.35,
+   "stun": 16.0,
+   "poise": 18.0,
+   "rest": 50.0
+  }
+ },
+ "tra_kiem": {
+  "name": "Tra Kiếm",
+  "style": "kiem_rut_vo",
+  "keys": "~",
+  "about": "Tra vỏ ngay sau nhát trúng thì vết chém mở ra thêm một lần.",
+  "hint": "Tiếng cạch của vỏ mới là nhát cuối.",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 0.4
+  }
+ },
+ "lang_suong": {
+  "name": "Lặng Sương",
+  "style": "kiem_rut_vo",
+  "keys": "",
+  "about": "Mọi thứ tối đi một nhịp, rồi các vết chém cùng hiện.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 4.8,
+   "radius": 7.0,
+   "delay": 16.0
+  }
+ },
+ "bao_cat": {
+  "name": "Bão Cát",
+  "style": "song_kiem",
+  "keys": "PTPT",
+  "about": "Lướt qua nhiều con liên tiếp.",
+  "hint": "Tay này rồi tay kia, chân không dừng.",
+  "stamina": 12,
+  "learn": [],
+  "args": {
+   "power": 0.95,
+   "count": 3.0,
+   "reach": 5.0,
+   "poise": 8.0
+  }
+ },
+ "keo_cat": {
+  "name": "Kéo Cắt",
+  "style": "song_kiem",
+  "keys": "PPTT",
+  "about": "Hai lưỡi đan chéo, gây chảy máu.",
+  "hint": "Hai của tay phải, hai của tay trái, khép lại như kéo.",
+  "stamina": 10,
+  "learn": [],
+  "args": {
+   "power": 1.2,
+   "bleed": 0.14,
+   "time": 4.0,
+   "poise": 10.0
+  }
+ },
+ "canh_o": {
+  "name": "Cánh Ó",
+  "style": "song_kiem",
+  "keys": "TTPP",
+  "about": "Nhảy xoay lên và chém xuống.",
+  "hint": "Hai của tay trái đạp gió, hai của tay phải bổ mồi.",
+  "stamina": 14,
+  "learn": [],
+  "args": {
+   "power": 1.55,
+   "radius": 2.4,
+   "poise": 18.0
+  }
+ },
+ "vong_cat": {
+  "name": "Vòng Cát",
+  "style": "song_kiem",
+  "keys": "PTTP",
+  "about": "Xoay quanh thân, gạt đòn nhẹ.",
+  "hint": "Phải, trái, trái, phải: vẽ một vòng quanh mình.",
+  "stamina": 14,
+  "learn": [],
+  "args": {
+   "power": 0.9,
+   "reach": 3.6,
+   "ward": 20.0,
+   "poise": 8.0
+  }
+ },
+ "mua_dao": {
+  "name": "Mưa Dao",
+  "style": "song_kiem",
+  "keys": "TPTP",
+  "about": "Càng chém càng nhanh tới khi hết sức.",
+  "hint": "Trái trước. Rồi đừng dừng.",
+  "stamina": 6,
+  "learn": [],
+  "args": {
+   "power": 0.42,
+   "count": 9.0,
+   "drain": 6.0,
+   "poise": 4.0
+  }
+ },
+ "moi_nhu": {
+  "name": "Mồi Nhử",
+  "style": "song_kiem",
+  "keys": "PPPT",
+  "about": "Tay phải dụ, tay trái đâm lén.",
+  "hint": "Ba lần khoe tay phải.",
+  "stamina": 10,
+  "learn": [],
+  "args": {
+   "power": 1.45,
+   "poise": 12.0
+  }
+ },
+ "moc_chan": {
+  "name": "Móc Chân",
+  "style": "song_kiem",
+  "keys": "TTTP",
+  "about": "Làm quái ngã.",
+  "hint": "Ba lần tay trái cúi thấp, rồi móc.",
+  "stamina": 12,
+  "learn": [],
+  "args": {
+   "power": 1.1,
+   "stun": 36.0,
+   "poise": 22.0
+  }
+ },
+ "bong_nang": {
+  "name": "Bóng Nắng",
+  "style": "song_kiem",
+  "keys": "TPPT",
+  "about": "Để lại một bóng cho quái đánh.",
+  "hint": "Trái, phải, phải, trái: nắng đứng đó, người đã đi.",
+  "stamina": 14,
+  "learn": [],
+  "args": {
+   "power": 1.0,
+   "time": 60.0,
+   "back": 0.9,
+   "poise": 8.0
+  }
+ },
+ "mat_bao_cat": {
+  "name": "Mắt Bão Cát",
+  "style": "song_kiem",
+  "keys": "",
+  "about": "Chém tới từng con trong tầm, mỗi con hai nhát.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 1.1,
+   "radius": 9.0,
+   "hits": 6.0,
+   "poise": 8.0
+  }
+ },
+ "bo_nui": {
+  "name": "Bổ Núi",
+  "style": "dai_kiem",
+  "keys": "BB",
+  "about": "Nhát mạnh nhất, phá thế.",
+  "hint": "Hai lần từ trên xuống. Lần hai mới là thật.",
+  "stamina": 14,
+  "learn": [],
+  "args": {
+   "power": 1.5,
+   "splash": 0.6,
+   "radius": 2.6,
+   "poise": 60.0
+  }
+ },
+ "quet_rung": {
+  "name": "Quét Rừng",
+  "style": "dai_kiem",
+  "keys": "TP",
+  "about": "Quét rộng hai lần.",
+  "hint": "Đốn hàng bên trái, rồi hàng bên phải.",
+  "stamina": 16,
+  "learn": [],
+  "args": {
+   "power": 0.66,
+   "count": 2.0,
+   "reach": 4.8,
+   "poise": 22.0
+  }
+ },
+ "nhac_da": {
+  "name": "Nhấc Đá",
+  "style": "dai_kiem",
+  "keys": "HB",
+  "about": "Hất lên rồi nện xuống.",
+  "hint": "Nhấc tảng đá lên, rồi trả nó cho đất.",
+  "stamina": 16,
+  "learn": [],
+  "args": {
+   "power": 1.25,
+   "lift": 14.0,
+   "poise": 36.0
+  }
+ },
+ "huc_cua": {
+  "name": "Húc Cửa",
+  "style": "dai_kiem",
+  "keys": "DH",
+  "about": "Đẩy quái lùi cả hàng.",
+  "hint": "Húc thẳng, rồi bẩy tung bản lề.",
+  "stamina": 14,
+  "learn": [],
+  "args": {
+   "power": 1.25,
+   "push": 3.2,
+   "reach": 5.0,
+   "poise": 34.0
+  }
+ },
+ "chat_cay": {
+  "name": "Chặt Cây",
+  "style": "dai_kiem",
+  "keys": "PB",
+  "about": "Làm nứt giáp, đòn sau đau hơn.",
+  "hint": "Một nhát ngang thân, một nhát xuống gốc.",
+  "stamina": 14,
+  "learn": [],
+  "args": {
+   "power": 1.2,
+   "crack": 120.0,
+   "poise": 30.0
+  }
+ },
+ "coi_xay": {
+  "name": "Cối Xay",
+  "style": "dai_kiem",
+  "keys": "TT",
+  "about": "Xoay vòng tới khi hết thể lực.",
+  "hint": "Sang trái, rồi cứ để lưỡi kéo mình đi.",
+  "stamina": 8,
+  "learn": [],
+  "args": {
+   "power": 0.42,
+   "count": 8.0,
+   "drain": 11.0,
+   "reach": 4.4,
+   "poise": 10.0
+  }
+ },
+ "cam_co": {
+  "name": "Cắm Cờ",
+  "style": "dai_kiem",
+  "keys": "BD",
+  "about": "Cắm kiếm xuống đất và nấp sau lưỡi.",
+  "hint": "Bổ xuống, cắm thẳng, đứng sau nó.",
+  "stamina": 12,
+  "learn": [],
+  "args": {
+   "power": 1.25,
+   "ward": 44.0,
+   "taken": 0.25,
+   "poise": 24.0
+  }
+ },
+ "truc_bang": {
+  "name": "Trục Băng",
+  "style": "dai_kiem",
+  "keys": "HH",
+  "about": "Vết nứt chạy thẳng về phía trước.",
+  "hint": "Bẩy một lần cho đất lỏng, lần hai cho nó vỡ.",
+  "stamina": 18,
+  "learn": [],
+  "args": {
+   "power": 1.05,
+   "far": 11.0,
+   "poise": 30.0
+  }
+ },
+ "chuong_do": {
+  "name": "Chuông Đổ",
+  "style": "dai_kiem",
+  "keys": "",
+  "about": "Nhảy cao nện xuống, cả vùng chấn động.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 5.4,
+   "radius": 6.5,
+   "poise": 80.0
+  }
+ }
+}

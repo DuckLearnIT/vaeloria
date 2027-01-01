@@ -23,7 +23,14 @@ final class ArmorOverlay extends RenderLayer<AbstractClientPlayer, PlayerModel<A
     @Override
     public void render(PoseStack pose, MultiBufferSource buffers, int light, AbstractClientPlayer player, float limb, float amount, float partial, float age, float yaw, float pitch) {
         if (player.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof RpgArmor armor && !player.isInvisible()) {
-            coloredCutoutModelCopyLayerRender(getParentModel(), model, Vaeloria.id("textures/entity/armor/" + armor.look() + ".png"), pose, buffers, light, player, limb, amount, age, yaw, pitch, partial, 1, 1, 1);
+            PlayerModel<AbstractClientPlayer> body = getParentModel(); // chép đúng dáng đang có, không tạo dáng lại
+            ModelPart[] from = {body.head, body.hat, body.body, body.jacket, body.rightArm, body.rightSleeve, body.leftArm, body.leftSleeve, body.rightLeg, body.rightPants, body.leftLeg, body.leftPants};
+            ModelPart[] to = {model.head, model.hat, model.body, model.jacket, model.rightArm, model.rightSleeve, model.leftArm, model.leftSleeve, model.rightLeg, model.rightPants, model.leftLeg, model.leftPants};
+            for (int i = 0; i < from.length; i++) {
+                to[i].copyFrom(from[i]);
+            }
+            model.young = body.young;
+            renderColoredCutoutModel(model, Vaeloria.id("textures/entity/armor/" + armor.look() + ".png"), pose, buffers, light, player, 1, 1, 1);
         }
     }
 }

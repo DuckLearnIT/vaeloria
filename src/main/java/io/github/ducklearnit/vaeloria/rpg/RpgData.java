@@ -25,6 +25,12 @@ public final class RpgData {
     public String side = "";
     /** Độ thuần thục theo mã nhánh vũ khí. */
     public final Map<String, Integer> mastery = new LinkedHashMap<>();
+    /** Chiêu kiếm đã học: số lần dùng trúng. */
+    public final Map<String, Integer> arts = new LinkedHashMap<>();
+    /** Chiêu của địch đã đỡ đúng: số lần, dạng "deserter:chem". */
+    public final Map<String, Integer> studies = new LinkedHashMap<>();
+    /** Kiếm lộ tự đặt theo loại kiếm, dạng "tên|chuỗi nhát|chiêu gốc". */
+    public final Map<String, String> forms = new LinkedHashMap<>();
     /** Biến thể đã chọn cho phép ở bậc Tinh. */
     public final Map<String, Integer> variants = new LinkedHashMap<>();
     /** Nét tắt tự đặt cho phép đã nhập thần: các điểm x, y nhân một trăm. */
@@ -72,6 +78,11 @@ public final class RpgData {
         tag.putString("skill", skill);
         tag.put("mastery", ints(mastery));
         tag.put("variants", ints(variants));
+        tag.put("arts", ints(arts));
+        tag.put("studies", ints(studies));
+        CompoundTag own = new CompoundTag();
+        forms.forEach(own::putString);
+        tag.put("forms", own);
         CompoundTag signs = new CompoundTag();
         shortcuts.forEach(signs::putIntArray);
         tag.put("shortcuts", signs);
@@ -94,6 +105,11 @@ public final class RpgData {
         skill = tag.getString("skill");
         read(tag.getCompound("mastery"), mastery);
         read(tag.getCompound("variants"), variants);
+        read(tag.getCompound("arts"), arts);
+        read(tag.getCompound("studies"), studies);
+        forms.clear();
+        CompoundTag own = tag.getCompound("forms");
+        own.getAllKeys().forEach(key -> forms.put(key, own.getString(key)));
         shortcuts.clear();
         CompoundTag signs = tag.getCompound("shortcuts");
         signs.getAllKeys().forEach(key -> shortcuts.put(key, signs.getIntArray(key)));

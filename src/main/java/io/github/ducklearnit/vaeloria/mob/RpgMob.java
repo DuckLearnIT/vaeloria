@@ -2,6 +2,7 @@ package io.github.ducklearnit.vaeloria.mob;
 
 import io.github.ducklearnit.vaeloria.combat.PlayerCombat;
 import io.github.ducklearnit.vaeloria.core.Balance;
+import io.github.ducklearnit.vaeloria.core.Cut;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -47,6 +48,12 @@ public class RpgMob extends Monster {
     private static final EntityDataAccessor<Integer> MOVE = SynchedEntityData.defineId(RpgMob.class, EntityDataSerializers.INT);
     /** Nét quái đang vẽ: 0 là không vẽ, còn lại là số thứ tự hệ cộng một. */
     private static final EntityDataAccessor<Integer> DRAWN = SynchedEntityData.defineId(RpgMob.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> SIDE = SynchedEntityData.defineId(RpgMob.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> OPEN = SynchedEntityData.defineId(RpgMob.class, EntityDataSerializers.INT);
+    private int brokenUntil;
+    /** Số đòn từ lần Vaelen vẽ phép gần nhất. */
+    int sinceDrawn;
+    int lastDrawn = -999;
     private static final EntityDataAccessor<Integer> STUN = SynchedEntityData.defineId(RpgMob.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> PHASE = SynchedEntityData.defineId(RpgMob.class, EntityDataSerializers.INT);
     public static final int CHARGE_TICKS = 12;
@@ -77,6 +84,10 @@ public class RpgMob extends Monster {
             String id = kind.hand.contains(":") ? kind.hand : "minecraft:" + kind.hand;
             setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.tryParse(id))));
             setDropChance(EquipmentSlot.MAINHAND, 0);
+            if (kind == MobKind.RORIK) { // tên ông là Hai Đao
+                setItemSlot(EquipmentSlot.OFFHAND, getMainHandItem().copy());
+                setDropChance(EquipmentSlot.OFFHAND, 0);
+            }
         }
     }
 
@@ -136,6 +147,8 @@ public class RpgMob extends Monster {
         entityData.define(MOVE, 0);
         entityData.define(STUN, 0);
         entityData.define(DRAWN, 0);
+        entityData.define(SIDE, 0);
+        entityData.define(OPEN, 0);
         entityData.define(PHASE, 1);
     }
 
@@ -222,6 +235,20 @@ public class RpgMob extends Monster {
         if (kind.draws(move)) {
             io.github.ducklearnit.vaeloria.magic.Counter.warn(this);
         }
+        entityData.set(SIDE, raise(move).ordinal());
+        if (Boolean.getBoolean("vaeloria.meter")) { // cho máy đo bằng chuột thật đọc
+            com.mojang.logging.LogUtils.getLogger().info("MOVE {} {} giai_doan {} ben {} lay_da {} do {}", kind, move.id(), phase(), side(), windup(move), move.parry());
+        }
+        sinceDrawn = kind.draws(move) ? 0 : sinceDrawn + 1;
+        lastDrawn = kind.draws(move) ? tickCount : lastDrawn;
+        if (kind == MobKind.VAELEN && kind.draws(move) && getTarget() != null) { // lùi ra lấy khoảng trống rồi mới vẽ
+            Vec3 away = position().subtract(getTarget().position()).multiply(1, 0, 1);
+            if (away.length() < 5) {
+                away = away.normalize().scale(0.85);
+                setDeltaMovement(away.x, 0.28, away.z);
+                hurtMarked = true;
+            }
+        }
         struck.clear();
         marks.clear();
         getNavigation().stop();
@@ -240,7 +267,63 @@ public class RpgMob extends Monster {
 
     /** Thời gian báo trước ngắn dần khi boss đổi giai đoạn. */
     public int windup(MobKind.Move move) {
-        return Math.max(9, Math.round(move.windup() * (1 - 0.12f * (phase() - 1))));
+        return kind.draws(move) ? move.windup() : Math.max(9, Math.round(move.windup() * (1 - 0.12f * (phase() - 1)))); // nét phép thì lúc nào cũng phải vẽ trọn
+    }
+
+    /** Bên mà con quái giơ vũ khí lên, nhìn từ phía người đối diện. Đỡ thì vẩy chuột sang bên đó. */
+    private Cut raise(MobKind.Move move) {
+        return switch (move.shape()) {
+            case ARC -> !move.parry() ? Cut.UP : kind.look == MobKind.Look.HUMAN && random.nextInt(4) == 0 ? Cut.UP : random.nextBoolean() ? Cut.LEFT : Cut.RIGHT;
+            case CHARGE, SHOT -> Cut.THRUST;
+            default -> Cut.UP;
+        };
+    }
+
+    /** Bên đang giơ vũ khí của đòn hiện tại. */
+    public Cut side() {
+        return Cut.values()[entityData.get(SIDE)];
+    }
+
+    /** Những nhát đang trúng chỗ hở, mỗi nhát một bit. Giơ tay thì hở đầu, đòn vừa hết thì hở bên vừa vung trong nửa giây. */
+    private int gaps(MobKind.Move move) {
+        if (tickCount < brokenUntil) {
+            return 31;
+        }
+        if (move == null) {
+            return 0;
+        }
+        int windup = windup(move), past = moveTick - windup - (move.shape() == MobKind.Shape.CHARGE ? CHARGE_TICKS : 0);
+        if (past < 0) {
+            return side() == Cut.UP && move.shape() == MobKind.Shape.ARC ? Cut.DOWN.bit() : 0;
+        }
+        if (past > 12) {
+            return 0;
+        }
+        return switch (move.shape()) {
+            case ARC -> side() == Cut.UP ? Cut.UP.bit() : side().bit();
+            case CHARGE -> Cut.LEFT.bit() | Cut.RIGHT.bit();
+            case SHOT -> Cut.DOWN.bit();
+            default -> Cut.THRUST.bit();
+        };
+    }
+
+    public int open() {
+        return entityData.get(OPEN);
+    }
+
+    /** Thế bị phá: bên nào cũng hở trong một lúc. */
+    public void breakOpen(int ticks) {
+        brokenUntil = tickCount + ticks;
+    }
+
+    /** Đòn đang lấy đà thì hỏng. Boss không hỏng đòn. */
+    public boolean foil() {
+        if (boss() || move() == null || moveTick >= windup(move())) {
+            return false;
+        }
+        cancelMove();
+        cooldown = Math.max(cooldown, 20);
+        return true;
     }
 
     private int length(MobKind.Move move) {
@@ -265,6 +348,10 @@ public class RpgMob extends Monster {
         poise = Math.max(0, poise - (tickCount % 20 == 0 ? kind.poise * 0.03f : 0));
         cooldown--;
         woes.tick();
+        int open = gaps(move);
+        if (open != entityData.get(OPEN)) {
+            entityData.set(OPEN, open);
+        }
         if (kind == MobKind.VAELEN && phase() > 1 && tickCount % 6 == 0) {
             Vec3 look = facing();
             io.github.ducklearnit.vaeloria.magic.Fx.at((ServerLevel) level(), io.github.ducklearnit.vaeloria.magic.Fx.Kind.PUFF, io.github.ducklearnit.vaeloria.core.Element.ICE, null, position().add(look.x * 0.7, 1.1, look.z * 0.7), 1.2);
@@ -374,12 +461,17 @@ public class RpgMob extends Monster {
         switch (move.shape()) {
             case ARC -> {
                 playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 1, move.parry() ? 0.9f : 0.6f);
-                server.sendParticles(ParticleTypes.SWEEP_ATTACK, getX() + look.x * move.range() * 0.6, getY(0.6), getZ() + look.z * move.range() * 0.6, 1, 0, 0, 0, 0);
+                io.github.ducklearnit.vaeloria.magic.Fx.send(server, io.github.ducklearnit.vaeloria.magic.Fx.Kind.CLAW, null, null, position(), position(), move.range(), side().ordinal() + (move.parry() ? 0 : 8), this);
                 setDeltaMovement(getDeltaMovement().add(look.x * 0.28, 0, look.z * 0.28));
                 hitAround(move, move.range(), 0.35);
             }
             case BURST -> {
                 playSound(SoundEvents.GENERIC_EXPLODE, 0.8f, 0.7f);
+                if (kind.draws(move) && target != null && distanceTo(target) > move.range()) { // đứng ngoài vòng thì thương băng bay tới
+                    for (int i = -1; i < 2; i++) {
+                        BoltEntity.shoot(this, target, move, i * 9);
+                    }
+                }
                 BlockState ground = level().getBlockState(getOnPos());
                 for (int i = 0; i < 48; i++) {
                     double a = i * Math.PI / 24, r = move.range() * (0.35 + 0.65 * random.nextDouble());

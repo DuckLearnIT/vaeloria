@@ -44,7 +44,7 @@ final class StoryActions {
                 }
                 VaeloriaNetwork.toast(player, net.minecraft.network.chat.Component.literal(verb.equals("side") ? "Nghề phụ: " + job.name() : "Bạn đã là " + job.name()),
                         net.minecraft.network.chat.Component.literal(job.about() == null ? "" : job.about()));
-                player.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.TOTEM_OF_UNDYING, player.getX(), player.getY() + 1, player.getZ(), 40, 0.5, 0.8, 0.5, 0.2);
+                io.github.ducklearnit.vaeloria.magic.Fx.at(player.serverLevel(), io.github.ducklearnit.vaeloria.magic.Fx.Kind.BURST, io.github.ducklearnit.vaeloria.core.Element.LIGHT, null, player.position().add(0, 1, 0), 2.4);
                 player.level().playSound(null, player.blockPosition(), net.minecraft.sounds.SoundEvents.PLAYER_LEVELUP, net.minecraft.sounds.SoundSource.PLAYERS, 1, 0.8f);
                 io.github.ducklearnit.vaeloria.rpg.PlayerRpg.changed(player);
             }
@@ -54,6 +54,12 @@ final class StoryActions {
                     player.level().playSound(null, player.blockPosition(), net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_LEATHER, net.minecraft.sounds.SoundSource.PLAYERS, 1, 1);
                 }
             }
+            case "art" -> {
+                io.github.ducklearnit.vaeloria.core.Art art = io.github.ducklearnit.vaeloria.core.Art.ALL.get(arg);
+                io.github.ducklearnit.vaeloria.combat.Blade.learn(player, art, "Người lính chỉ cho bạn.");
+            }
+            case "yard" -> Yard.borrow(player, arg);
+            case "spar" -> Yard.spar(player, arg);
             case "give" -> Quests.give(player, "vaeloria:" + arg);
             default -> throw new IllegalArgumentException("Chưa có hành động hội thoại " + verb);
         }

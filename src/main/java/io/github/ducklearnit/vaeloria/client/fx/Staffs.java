@@ -44,7 +44,7 @@ public final class Staffs extends BlockEntityWithoutLevelRenderer {
     private static final float TOP = 0.62f;
 
     /** Lớp vẽ sáng dùng chung shader với hiệu ứng phép, để vẽ được cả trong tay lẫn trong túi đồ. */
-    private static final class Shine extends RenderType {
+    static final class Shine extends RenderType {
         static final RenderType TYPE = create("vaeloria_shine", DefaultVertexFormat.PARTICLE, VertexFormat.Mode.QUADS, 2048, false, true, CompositeState.builder()
                 .setShaderState(new ShaderStateShard(() -> Brush.shader))
                 .setTextureState(new TextureStateShard(Vaeloria.id("textures/fx/sprites.png"), true, true))
@@ -286,7 +286,7 @@ public final class Staffs extends BlockEntityWithoutLevelRenderer {
     // ---- vẽ
 
     /** Ô sáng quay mặt về phía người nhìn, đặt tại gốc của {@code pose}. */
-    private static void face(VertexConsumer out, PoseStack pose, Sprite sprite, float wide, float tall, float roll, int color, float alpha, float heat) {
+    static void face(VertexConsumer out, PoseStack pose, Sprite sprite, float wide, float tall, float roll, int color, float alpha, float heat) {
         Matrix4f at = pose.last().pose();
         float scale = (float) Math.sqrt(at.m00() * at.m00() + at.m01() * at.m01() + at.m02() * at.m02()), flip = at.determinant3x3() < 0 ? -1 : 1;
         float x = at.m30(), y = at.m31(), z = at.m32(), c = Mth.cos(roll) * scale, s = Mth.sin(roll) * scale;
@@ -317,6 +317,9 @@ public final class Staffs extends BlockEntityWithoutLevelRenderer {
 
     @Override
     public void renderByItem(ItemStack stack, ItemDisplayContext context, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+        if (Motion.live != null && (context == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND || context == ItemDisplayContext.THIRD_PERSON_LEFT_HAND)) {
+            return; // Arms vẽ thay
+        }
         int tier = tier(stack), shaft = StaffItem.shaft(stack).ordinal(), head = StaffItem.head(stack).ordinal(), core = StaffItem.core(stack).ordinal();
         boolean small = context == ItemDisplayContext.GUI || context == ItemDisplayContext.FIXED, broken = StaffItem.broken(stack);
         Mesh body = BODIES.computeIfAbsent(tier * 100 + shaft * 10 + head + (small ? 1000 : 0), k -> body(tier, shaft, head, small));

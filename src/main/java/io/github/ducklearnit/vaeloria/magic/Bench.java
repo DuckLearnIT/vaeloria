@@ -99,8 +99,22 @@ public final class Bench {
         }
     }
 
+    public static void still(ServerPlayer player, MobKind kind, int count) {
+        for (int i = 0; i < count; i++) {
+            RpgMob mob = spawn(player.serverLevel(), kind, PlayerRpg.get(player).level, player.position().add((i - (count - 1) / 2.0) * 1.4, 0, 2.8), true);
+            mob.setYRot(180);
+            mob.setYHeadRot(180);
+            mob.setYBodyRot(180);
+        }
+    }
+
     @SubscribeEvent
     public static void onDeath(net.minecraftforge.event.entity.living.LivingDeathEvent event) {
+        if (!JOBS.isEmpty() && event.getEntity() instanceof ServerPlayer player) { // đang đo thì người không chết, máu mất đã được cộng riêng
+            player.setHealth(1);
+            event.setCanceled(true);
+            return;
+        }
         long since = event.getEntity().getPersistentData().getLong("vaeloria_bench");
         if (since > 0) {
             LOG.info(String.format(Locale.ROOT, "TAY %s %.1f", event.getEntity().getType().toShortString(), (event.getEntity().level().getGameTime() - since) / 20f));
@@ -181,6 +195,65 @@ public final class Bench {
         });
     }
 
+    /** Đo từng chiêu kiếm: chém liên tục vào bia đứng yên 12 giây, tính sát thương mỗi giây theo đơn vị một nhát thường. {@code count} bia đứng cụm. */
+    public static void arts(ServerPlayer player, String plan, MobKind kind, int count) {
+        ServerLevel level = player.serverLevel();
+        Vec3 home = player.position();
+        JOBS.add(new Job() {
+            private final io.github.ducklearnit.vaeloria.combat.Fencer fencer = new io.github.ducklearnit.vaeloria.combat.Fencer(plan, false);
+            private final List<RpgMob> mobs = new ArrayList<>();
+            private final double[] hurt = new double[8];
+            private double unit;
+            private int tick;
+
+            @Override
+            public boolean tick() {
+                if (tick == 0) {
+                    sweep(level, home);
+                    player.removeAllEffects();
+                    for (int i = 0; i < count; i++) {
+                        double a = i * Math.PI * 2 / Math.max(1, count - 1);
+                        mobs.add(spawn(level, kind, PlayerRpg.get(player).level, home.add(i == 0 ? 0 : Math.cos(a) * 1.5, 0, 2.6 + (i == 0 ? 0 : Math.abs(Math.sin(a)) * 1.2)), true));
+                    }
+                    unit = Balance.damage(Damage.playerAttack(player), Balance.mobDefense(PlayerRpg.get(player).level));
+                }
+                io.github.ducklearnit.vaeloria.combat.Fencer.rested(player);
+                for (int i = 0; i < mobs.size(); i++) {
+                    RpgMob mob = mobs.get(i);
+                    hurt[i] += (mob.getMaxHealth() - mob.getHealth()) * mob.toughness();
+                    mob.setHealth(mob.getMaxHealth());
+                }
+                RpgMob near = mobs.get(0);
+                if (tick % 20 == 0) { // chiêu hất, đẩy thì đặt bia về chỗ cũ
+                    for (int i = 0; i < mobs.size(); i++) {
+                        double a = i * Math.PI * 2 / Math.max(1, count - 1);
+                        mobs.get(i).teleportTo(home.x + (i == 0 ? 0 : Math.cos(a) * 1.5), home.y, home.z + 2.6 + (i == 0 ? 0 : Math.abs(Math.sin(a)) * 1.2));
+                    }
+                }
+                player.teleportTo(level, home.x, home.y, home.z, 0, 8);
+                if (plan.equals("tuyet")) { // một lần tuyệt kỹ, tính tổng
+                    if (tick == 6) {
+                        PlayerRpg.get(player).van = 100;
+                        io.github.ducklearnit.vaeloria.combat.Blade.ultimate(player, null);
+                    }
+                } else if (tick > 5) {
+                    fencer.tick(player, near, true);
+                }
+                if (++tick < 246) {
+                    return true;
+                }
+                double all = 0;
+                for (double h : hurt) {
+                    all += h;
+                }
+                double per = plan.equals("tuyet") ? 1 : 12;
+                LOG.info(String.format(Locale.ROOT, "CHIEU %s x%d mot %.2f tong %.2f chem %d chieu %d", plan, count, hurt[0] / unit / per, all / unit / per, fencer.cuts, fencer.arts));
+                sweep(level, home);
+                return false;
+            }
+        });
+    }
+
     /** Bốn trận cho mỗi lối đánh: một quái thường, ba quái thường, một tinh anh, một boss. Lối đánh ghi tên hệ thì dùng bảy phép đơn hệ của hệ đó. */
     public static void mix(ServerPlayer player, String plans, int draw, float accuracy) {
         for (String plan : plans.split(";")) {
@@ -214,6 +287,8 @@ public final class Bench {
             private int casts;
             private float start;
             private MobKind.Move dodged;
+            private final boolean sword = plan.matches("(kiem|bam|chieu:.*)-?");
+            private final io.github.ducklearnit.vaeloria.combat.Fencer fencer = sword ? new io.github.ducklearnit.vaeloria.combat.Fencer(plan, human) : null;
             private final double away = 8;
             private final int rank = PlayerRpg.get(player).level;
 
@@ -260,33 +335,42 @@ public final class Bench {
                 Vec3 to = near.position().add(0, near.getBbHeight() * 0.55, 0).subtract(player.getEyePosition());
                 float yaw = (float) Math.toDegrees(Math.atan2(to.z, to.x)) - 90, pitch = (float) -Math.toDegrees(Math.atan2(to.y, to.horizontalDistance()));
                 boolean danger = human && near.winding() && near.distanceTo(player) < near.move().range() + 1.5;
-                if (danger && plan.equals("kiem")) {
+                if (sword && player.position().distanceTo(home) > 22) { // kéo cả trận về chỗ cũ
+                    Vec3 shift = home.subtract(player.position());
+                    mobs.forEach(m -> m.teleportTo(m.getX() + shift.x, home.y, m.getZ() + shift.z));
+                    player.teleportTo(level, home.x, home.y, home.z, yaw, pitch);
+                }
+                if (sword && fencer.guard(player, near)) {
+                    if (!danger || near.move().parry() && fencer.parrying()) {
+                        player.teleportTo(level, player.getX(), home.y, player.getZ(), yaw, pitch);
+                        return true;
+                    }
                     Vec3 step = to.multiply(-1, 0, -1).normalize().scale(0.2);
                     player.teleportTo(level, player.getX() + step.x, home.y, player.getZ() + step.z, yaw, pitch);
-                    ready = Math.max(ready, tick + 6);
+                    ready = Math.max(ready, tick + 3);
                     return true;
                 }
-                if (danger && near.move() != dodged) {
+                if (!sword && danger && near.move() != dodged) {
                     ready += 12;
                 }
                 dodged = near.move();
-                if (plan.equals("kiem") && near.distanceTo(player) > 2.6 + near.getBbWidth() / 2 && player.position().distanceTo(home) < 24) { // đi bộ đuổi theo
+                if (sword && near.distanceTo(player) > 2.6 + near.getBbWidth() / 2 && player.position().distanceTo(home) < 24) { // đi bộ đuổi theo
                     Vec3 step = to.multiply(1, 0, 1).normalize().scale(0.22);
                     player.teleportTo(level, player.getX() + step.x, home.y, player.getZ() + step.z, yaw, pitch);
+                }
+                if (sword) {
+                    if (tick >= ready) {
+                        player.teleportTo(level, player.getX(), home.y, player.getZ(), yaw, pitch);
+                        fencer.tick(player, near, near.distanceTo(player) < 3 + near.getBbWidth() / 2);
+                        casts = fencer.cuts;
+                    }
+                    return true;
                 }
                 boolean back = player.position().distanceTo(home) > 25;
                 if (tick < ready) {
                     return true;
                 }
                 player.teleportTo(level, back ? home.x : player.getX(), back ? home.y : player.getY(), back ? home.z : player.getZ(), yaw, pitch);
-                if (plan.equals("kiem")) {
-                    if (near.distanceTo(player) < 3.2 + near.getBbWidth() / 2) {
-                        player.attack(near);
-                        casts++;
-                        ready = tick + Math.round(player.getCurrentItemAttackStrengthDelay()) + (human ? 4 : 1);
-                    }
-                    return true;
-                }
                 if (next == null) {
                     next = pick(state, near);
                     if (next == null) { // hết mana thì chờ, không trả bằng máu

@@ -196,6 +196,7 @@ public final class Magic {
             return;
         }
         state.drawn.add(result.glyph());
+        io.github.ducklearnit.vaeloria.combat.Blade.stroke(player);
         state.neat += score;
         state.strokesUntil = player.tickCount + STROKE_GAP;
         Quests.event(player, "stroke", result.glyph().id());

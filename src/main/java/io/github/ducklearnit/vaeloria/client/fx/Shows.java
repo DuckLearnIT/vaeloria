@@ -129,6 +129,7 @@ final class Shows {
         if (who == null) {
             return;
         }
+        Swings.cast(who, size > 1.15f ? 1 : one == Element.LIGHT ? 3 : who.tickCount % 3 == 0 ? 2 : 0);
         Vec3 dir = look.normalize();
         Vec3 from = Hands.tip(who, 1).add(dir.scale(0.35));
         Vector3f[] plane = facing(dir);

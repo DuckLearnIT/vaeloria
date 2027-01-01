@@ -37,6 +37,11 @@ public class RpgWeaponBase extends SwordItem implements GearItem {
         this.quality = quality;
     }
 
+    /** Số nhát mỗi giây. */
+    public float speed() {
+        return speed;
+    }
+
     @Override
     public int gearTier() {
         return tier;

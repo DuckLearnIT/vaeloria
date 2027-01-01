@@ -71,6 +71,9 @@ final class JournalScreen extends Screen {
         if (mage()) {
             tab(g, "Sổ phép", left + 200, false);
         }
+        if (fencer()) {
+            tab(g, "Sổ kiếm", left + (mage() ? 252 : 200), false);
+        }
         g.fill(left + 8, top + 24, left + wide - 8, top + 25, Ui.BRONZE);
         List<String> rows = rows();
         int list = papers ? wide - 20 : 158, visible = (tall - 36) / ROW;
@@ -129,6 +132,10 @@ final class JournalScreen extends Screen {
         }
     }
 
+    private static boolean fencer() {
+        return !ClientState.DATA.arts.isEmpty() || io.github.ducklearnit.vaeloria.combat.Blade.held(net.minecraft.client.Minecraft.getInstance().player) != null;
+    }
+
     private void tab(GuiGraphics g, String text, int x, boolean on) {
         g.drawString(font, text, x, top + 10, on ? Ui.GOLD : Ui.MUTED);
         if (on) {
@@ -139,6 +146,10 @@ final class JournalScreen extends Screen {
     @Override
     public boolean mouseClicked(double x, double y, int button) {
         if (y > top + 4 && y < top + 24) {
+            if (x > left + (mage() ? 248 : 196) && fencer()) {
+                minecraft.setScreen(new BladeBookScreen());
+                return true;
+            }
             if (x > left + 196 && mage()) {
                 minecraft.setScreen(new SpellBookScreen());
                 return true;

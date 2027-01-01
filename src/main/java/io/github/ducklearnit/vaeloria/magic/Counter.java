@@ -61,6 +61,9 @@ public final class Counter {
         for (RpgMob mob : player.level().getEntitiesOfClass(RpgMob.class, player.getBoundingBox().inflate(RANGE))) {
             Element drawn = mob.drawing();
             double facing = mob.position().add(0, mob.getBbHeight() * 0.6, 0).subtract(eye).normalize().dot(look);
+            if (drawn != null && mob.distanceTo(player) < 5) {
+                facing += 0.35; // đứng sát thì nó dễ lọt ra rìa tầm nhìn
+            }
             if (drawn != null && mine.against(drawn) > 1 && facing > closest && player.hasLineOfSight(mob)) {
                 best = mob;
                 closest = facing;

@@ -14,7 +14,6 @@ import io.github.ducklearnit.vaeloria.story.Quests;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -132,7 +131,11 @@ public final class PlayerCombat {
                     skill(player, state, style);
                 }
             }
-            case ULTIMATE -> use(player, state, style, Training.ultimate(PlayerRpg.get(player), style));
+            case ULTIMATE -> {
+                if (!Blade.ultimate(player, state)) {
+                    use(player, state, style, Training.ultimate(PlayerRpg.get(player), style));
+                }
+            }
             default -> { }
         }
     }
@@ -222,7 +225,7 @@ public final class PlayerCombat {
     }
 
     private static void dodge(ServerPlayer player, State state, float strafe, float forward) {
-        if (!spend(player, state, Training.trait(player, "dodge_cost", 25))) {
+        if (!spend(player, state, Blade.dodgeCost(player, Training.trait(player, "dodge_cost", 25)))) {
             return;
         }
         player.stopUsingItem();
@@ -235,7 +238,8 @@ public final class PlayerCombat {
         state.dared = false;
         Quests.event(player, "dodge", "any");
         sound(player, SoundEvents.PHANTOM_FLAP, 0.5f, 1.7f);
-        player.serverLevel().sendParticles(ParticleTypes.CLOUD, player.getX(), player.getY() + 0.2, player.getZ(), 6, 0.2, 0.05, 0.2, 0.02);
+        io.github.ducklearnit.vaeloria.magic.Fx.send(player.serverLevel(), io.github.ducklearnit.vaeloria.magic.Fx.Kind.STEP, null, null, player.position(), player.position().add(dir), 1, 0, player);
+        Blade.dodge(player, strafe, dir == ahead.scale(-1) || strafe == 0 && forward == 0 ? -1 : forward);
     }
 
     public static Vec3 flat(Player player) {
@@ -248,7 +252,8 @@ public final class PlayerCombat {
         player.swing(InteractionHand.MAIN_HAND, true);
         ServerLevel level = player.serverLevel();
         Vec3 look = flat(player);
-        level.sendParticles(ParticleTypes.SWEEP_ATTACK, player.getX() + look.x * 1.6, player.getY() + 1.1, player.getZ() + look.z * 1.6, 1, 0, 0, 0, 0);
+        String sword = Blade.held(player);
+        Blade.show(player, sword == null ? Blade.LONG : sword, io.github.ducklearnit.vaeloria.core.Cut.LEFT, 0, cone <= -1 ? 10 : 8, (float) reach, 14, "");
         int struck = 0;
         for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(reach, 1.6, reach), e -> canHit(player, e))) {
             Vec3 to = target.position().subtract(player.position()).multiply(1, 0, 1);
@@ -289,7 +294,7 @@ public final class PlayerCombat {
         }
     }
 
-    private static boolean facing(Player player, Entity attacker) {
+    static boolean facing(Player player, Entity attacker) {
         Vec3 to = attacker.position().subtract(player.position()).multiply(1, 0, 1).normalize();
         return to.dot(flat(player)) >= 0.2;
     }
@@ -305,13 +310,14 @@ public final class PlayerCombat {
         return true;
     }
 
-    private static void perfect(ServerPlayer player, State state, Entity attacker) {
+    static void perfect(ServerPlayer player, State state, Entity attacker) {
         Vec3 to = attacker.position().subtract(player.position()).multiply(1, 0, 1).normalize();
         state.stamina = Math.min(MAX_STAMINA, state.stamina + 15);
         gainVan(player, 25);
         sound(player, SoundEvents.SHIELD_BLOCK, 1, 1.4f);
         sound(player, SoundEvents.ANVIL_LAND, 0.25f, 1.9f);
-        player.serverLevel().sendParticles(ParticleTypes.CRIT, player.getX() + to.x, player.getY() + 1.2, player.getZ() + to.z, 14, 0.2, 0.2, 0.2, 0.4);
+        Vec3 at = player.getEyePosition().add(to.scale(0.9)).add(0, -0.3, 0);
+        io.github.ducklearnit.vaeloria.magic.Fx.send(player.serverLevel(), io.github.ducklearnit.vaeloria.magic.Fx.Kind.GUARD, null, null, at, at, 1, 1, player);
         VaeloriaNetwork.send(player, new VaeloriaNetwork.Effect("parry", player.getId(), 0));
         state.riposteUntil = player.tickCount + 32;
         Quests.event(player, "parry", "any");
@@ -408,10 +414,12 @@ public final class PlayerCombat {
     @SubscribeEvent
     public static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
         STATES.remove(event.getEntity().getUUID());
+        Blade.forget(event.getEntity());
     }
 
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
         STATES.remove(event.getEntity().getUUID());
+        Blade.forget(event.getEntity());
     }
 }

@@ -16,11 +16,21 @@ final class PersonModel<T extends LivingEntity> extends PlayerModel<T> {
 
     @Override
     public void setupAnim(T entity, float limb, float limbAmount, float age, float headYaw, float headPitch) {
+        for (ModelPart part : new ModelPart[] {head, body, rightArm, leftArm, rightLeg, leftLeg}) {
+            part.resetPose();
+        }
         super.setupAnim(entity, limb, limbAmount, age, headYaw, headPitch);
         if (entity instanceof NpcEntity npc) {
             npcPose(npc, age);
         } else if (entity instanceof RpgMob mob) {
-            mobPose(mob, age);
+            boolean sword = io.github.ducklearnit.vaeloria.client.fx.Swords.is(mob.getMainHandItem());
+            if (!sword || mob.stunned()) {
+                mobPose(mob, age);
+            }
+            if (sword) {
+                io.github.ducklearnit.vaeloria.client.fx.Motion.apply(this, mob, limb, limbAmount, age, headYaw);
+                return;
+            }
         }
         hat.copyFrom(head);
         jacket.copyFrom(body);
@@ -174,10 +184,10 @@ final class PersonModel<T extends LivingEntity> extends PlayerModel<T> {
         float hit = Mth.clamp((tick - mob.windup(move)) / 4f, 0, 1);
         float back = 1 - Mth.clamp((tick - mob.windup(move) - 8) / 10f, 0, 1);
         float ease = wind * wind * (3 - 2 * wind);
-        boolean mirrored = mob.kind().moves.indexOf(move) % 2 == 1;
+        boolean mirrored = mob.side() == io.github.ducklearnit.vaeloria.core.Cut.RIGHT, over = mob.side() == io.github.ducklearnit.vaeloria.core.Cut.UP;
         switch (move.shape()) {
             case ARC -> {
-                if (move.parry()) {
+                if (move.parry() && !over) {
                     float side = mirrored ? -1 : 1;
                     body.yRot = side * (ease * 0.6f - hit * 1.3f) * back;
                     rightArm.xRot = -1.35f * ease * back;
@@ -186,7 +196,7 @@ final class PersonModel<T extends LivingEntity> extends PlayerModel<T> {
                     leftArm.yRot = body.yRot;
                 } else {
                     rightArm.xRot = (-2.9f * ease + hit * 2.5f) * back;
-                    leftArm.xRot = (-2.6f * ease + hit * 2.2f) * back;
+                    leftArm.xRot = (move.parry() ? -0.6f * ease : -2.6f * ease + hit * 2.2f) * back;
                     rightArm.yRot = -0.3f * back;
                     leftArm.yRot = 0.4f * back;
                     body.xRot = (-0.2f * ease + hit * 0.6f) * back;

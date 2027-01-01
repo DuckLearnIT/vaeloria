@@ -76,8 +76,7 @@ public final class Skills {
         run("sweep", c -> PlayerCombat.sweep(c.player, c.arg("reach", 3.6f), c.arg("cone", 0.25f), c.strike(2.2f), c.arg("push", 0.9f)));
         // bùng quanh người, không dính đòn trong safe tick
         run("nova", c -> {
-            ring(c.level(), ParticleTypes.SOUL_FIRE_FLAME, c.player.position().add(0, 0.9, 0), c.arg("reach", 4.6f) * 0.78, 40);
-            c.level().sendParticles(ParticleTypes.FLASH, c.player.getX(), c.player.getY() + 1, c.player.getZ(), 1, 0, 0, 0, 0);
+            io.github.ducklearnit.vaeloria.magic.Fx.at(c.level(), io.github.ducklearnit.vaeloria.magic.Fx.Kind.BURST, io.github.ducklearnit.vaeloria.core.Element.LIGHT, null, c.player.position().add(0, 0.6, 0), c.arg("reach", 4.6f) * 0.8);
             c.state.safeUntil = c.player.tickCount + c.ticks("safe", 0);
             PlayerCombat.sweep(c.player, c.arg("reach", 4.6f), -1, c.strike(3.2f), c.arg("push", 1.6f));
         });
@@ -97,17 +96,17 @@ public final class Skills {
         // gọi quái về phía mình
         run("taunt", c -> {
             double range = c.arg("range", 12);
-            ring(c.level(), ParticleTypes.LARGE_SMOKE, c.player.position().add(0, 0.3, 0), 2.5, 24);
+            io.github.ducklearnit.vaeloria.magic.Fx.at(c.level(), io.github.ducklearnit.vaeloria.magic.Fx.Kind.PUFF, io.github.ducklearnit.vaeloria.core.Element.FIRE, null, c.player.position().add(0, 1, 0), 2);
             for (RpgMob mob : c.level().getEntitiesOfClass(RpgMob.class, c.player.getBoundingBox().inflate(range, 5, range), RpgMob::isAlive)) {
                 mob.taunt(c.player, c.ticks("time", 120));
-                c.level().sendParticles(ParticleTypes.ANGRY_VILLAGER, mob.getX(), mob.getY(1.1), mob.getZ(), 3, 0.3, 0.2, 0.3, 0);
+                io.github.ducklearnit.vaeloria.magic.Fx.at(c.level(), io.github.ducklearnit.vaeloria.magic.Fx.Kind.HIT, io.github.ducklearnit.vaeloria.core.Element.FIRE, null, mob.getEyePosition().add(0, 0.4, 0), 0.5);
             }
         });
         // giảm sát thương nhận vào còn taken, cho đồng đội trong share khối
         run("ward", c -> {
             for (ServerPlayer friend : Care.party(c.level(), c.player.position(), c.arg("share", 0.5f))) {
                 PlayerCombat.ward(friend, c.arg("taken", 0.65f), c.ticks("time", 120));
-                ring(c.level(), ParticleTypes.WAX_ON, friend.position().add(0, 1, 0), 1.1, 18);
+                io.github.ducklearnit.vaeloria.magic.Fx.at(c.level(), io.github.ducklearnit.vaeloria.magic.Fx.Kind.PUFF, io.github.ducklearnit.vaeloria.core.Element.EARTH, null, friend.position().add(0, 1, 0), 1.1);
             }
         });
         // hồi mend phần máu cho nhóm trong share khối, cleanse 1 là xóa trạng thái xấu
@@ -118,7 +117,7 @@ public final class Skills {
                 }
                 Care.heal(c.player, friend, c.arg("mend", 0.2f) * c.boost);
             }
-            ring(c.level(), ParticleTypes.END_ROD, c.player.position().add(0, 0.2, 0), 3, 30);
+            io.github.ducklearnit.vaeloria.magic.Fx.at(c.level(), io.github.ducklearnit.vaeloria.magic.Fx.Kind.BURST, io.github.ducklearnit.vaeloria.core.Element.LIGHT, null, c.player.position(), 3);
         });
         RUNS.put("blink", Skills::blink);
         RUNS.put("mark", Skills::mark);
@@ -180,7 +179,7 @@ public final class Skills {
         player.teleportTo(to.x, to.y, to.z);
         player.fallDistance = 0;
         c.state.safeUntil = player.tickCount + c.ticks("safe", 4);
-        c.level().sendParticles(ParticleTypes.REVERSE_PORTAL, to.x, to.y + 1, to.z, 24, 0.3, 0.6, 0.3, 0.05);
+        io.github.ducklearnit.vaeloria.magic.Fx.at(c.level(), io.github.ducklearnit.vaeloria.magic.Fx.Kind.PUFF, io.github.ducklearnit.vaeloria.core.Element.WIND, null, to.add(0, 1, 0), 1);
         return true;
     }
 
@@ -191,7 +190,7 @@ public final class Skills {
             return false;
         }
         mob.woes().mark(c.ticks("time", 200));
-        c.level().sendParticles(ParticleTypes.CRIT, target.getX(), target.getY(0.8), target.getZ(), 20, 0.3, 0.3, 0.3, 0.3);
+        io.github.ducklearnit.vaeloria.magic.Fx.at(c.level(), io.github.ducklearnit.vaeloria.magic.Fx.Kind.HIT, io.github.ducklearnit.vaeloria.core.Element.LIGHT, null, target.getEyePosition(), 0.8);
         return true;
     }
 

@@ -24,7 +24,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 /** Kênh mạng của mod. Máy khách chỉ gửi ý định, server quyết định rồi gửi số về để vẽ. */
 public final class VaeloriaNetwork {
     /** Đổi số này khi đổi nội dung gói tin, để hai bản mod khác nhau không vào chung thế giới. */
-    private static final String PROTOCOL = "5";
+    private static final String PROTOCOL = "6";
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             Vaeloria.id("main"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
     private static int nextId;
@@ -64,6 +64,12 @@ public final class VaeloriaNetwork {
 
     /** Một hiệu ứng phép cần diễn, xem {@link io.github.ducklearnit.vaeloria.magic.Fx}. */
     public record Show(byte kind, byte one, byte two, net.minecraft.world.phys.Vec3 at, net.minecraft.world.phys.Vec3 to, float size, int time, int entity) {}
+
+    /** Kiếm Sĩ: một việc của tay cầm kiếm, xem {@link io.github.ducklearnit.vaeloria.combat.Blade.Act}. */
+    public record Sword(byte act, byte cut, byte hand) {}
+
+    /** Một nhát kiếm cần diễn. {@code flags}: 1 đúng nhịp, 2 cả vòng, 4 chiêu, 8 đòn nặng. {@code typed} là chuỗi nhát đang nối. */
+    public record Swing(int entity, byte style, byte cut, byte hand, byte flags, float reach, int time, String art, String typed) {}
 
     private VaeloriaNetwork() {}
 
@@ -118,6 +124,18 @@ public final class VaeloriaNetwork {
             }
             return new Stroke(as, points);
         }, (p, m) -> io.github.ducklearnit.vaeloria.magic.Magic.stroke(p, m.as, m.points));
+        toClient(Swing.class, (m, b) -> {
+            b.writeVarInt(m.entity).writeByte(m.style).writeByte(m.cut).writeByte(m.hand).writeByte(m.flags);
+            b.writeFloat(m.reach);
+            b.writeVarInt(m.time).writeUtf(m.art).writeUtf(m.typed);
+        }, b -> new Swing(b.readVarInt(), b.readByte(), b.readByte(), b.readByte(), b.readByte(), b.readFloat(), b.readVarInt(), b.readUtf(), b.readUtf()), ClientState::swing);
+        toServer(Sword.class, (m, b) -> b.writeByte(m.act).writeByte(m.cut).writeByte(m.hand), b -> new Sword(b.readByte(), b.readByte(), b.readByte()), (p, m) -> {
+            var acts = io.github.ducklearnit.vaeloria.combat.Blade.Act.values();
+            var cuts = io.github.ducklearnit.vaeloria.core.Cut.values();
+            if (m.act >= 0 && m.act < acts.length && m.cut >= 0 && m.cut < cuts.length) {
+                io.github.ducklearnit.vaeloria.combat.Blade.act(p, acts[m.act], cuts[m.cut], m.hand);
+            }
+        });
         toServer(Choice.class, (m, b) -> b.writeVarInt(m.index), b -> new Choice(b.readVarInt()), (p, m) -> Dialogues.choose(p, m.index));
         toServer(Request.class, (m, b) -> b.writeUtf(m.verb).writeUtf(m.arg), b -> new Request(b.readUtf(64), b.readUtf(256)), Requests::handle);
         toServer(Action.class, (m, b) -> b.writeEnum(m.move).writeFloat(m.strafe).writeFloat(m.forward),

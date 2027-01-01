@@ -115,5 +115,69 @@
    "Năm 115 ĐT.\n\nCác học giả tầng dưới phát hiện đất đai đã rỗng gần một phần ba.\n\nMột nhóm thợ rèn và kỹ sư đòi mở van xả ở các Giếng Sâu để trả mạch về cho đất.",
    "(Mảnh sự thật thứ nhất về đêm Tháp Dệt Trời sụp đổ. Còn hai mảnh nữa ở nơi khác.)"
   ]
+ },
+ "pho_to_lieu": {
+  "title": "Hình khắc trên đá",
+  "kind": "bia",
+  "place": "Gốc Phong Trắng",
+  "pages": [
+   "Ba hình người cầm liễu kiếm, khắc nông.\n\nMột hình đâm. Một hình cứa sang trái. Một hình đang né sang phải.\n\nCó vòng khuyết ở chỗ cái khiên: lưỡi kiếm uốn qua nó."
+  ]
+ },
+ "pho_mua_bui": {
+  "title": "Hình khắc trên đá",
+  "kind": "bia",
+  "place": "Mộ Cổ Kỵ Sĩ Đời Đầu",
+  "pages": [
+   "Một kỵ sĩ cầm liễu kiếm lao tới trước.\n\nBên cạnh có hai hình đâm giống hệt nhau và sáu chấm nhỏ."
+  ]
+ },
+ "pho_canh_cong": {
+  "title": "Hình khắc trên đá",
+  "kind": "bia",
+  "place": "Tháp Canh Đổ",
+  "pages": [
+   "Khắc bằng mũi dao lên gạch, nét vội.\n\nMột hình hất lên. Một hình cứa sang phải. Một hình né sang trái.\n\nDưới chân là một thanh kiếm rơi."
+  ]
+ },
+ "pho_gio_luon": {
+  "title": "Hình khắc trên đá",
+  "kind": "bia",
+  "place": "Chân Tổ Đại Bàng Đá",
+  "pages": [
+   "Ba hình người, xen giữa là hai kẻ địch.\n\nMột hình đâm, một hình né sang phải, một hình cứa sang trái."
+  ]
+ },
+ "pho_ran_nuoc": {
+  "title": "Hình khắc trên đá",
+  "kind": "bia",
+  "place": "Bến Liễu, bờ kè",
+  "pages": [
+   "Khắc dưới mép kè, nước lên là ngập.\n\nMột hình cứa phải, một hình cứa trái, một hình lao tới trước. Kẻ địch bị quấn mất cổ tay."
+  ]
+ },
+ "pho_diem_mach": {
+  "title": "Hình khắc trên đá",
+  "kind": "bia",
+  "place": "Xóm Bỏ Hoang",
+  "pages": [
+   "Khắc trên cột nhà.\n\nMột hình đâm, một hình né lùi, một hình bổ xuống. Kẻ địch đứng im như tượng."
+  ]
+ },
+ "pho_hoi_phong": {
+  "title": "Hình khắc trên đá",
+  "kind": "bia",
+  "place": "Đỉnh Tháp Canh Đổ",
+  "pages": [
+   "Ba nhát ngang của trường kiếm, khắc thành một vòng tròn.\n\nHai nhát sang trái, một nhát sang phải."
+  ]
+ },
+ "pho_ha_son": {
+  "title": "Hình khắc trên đá",
+  "kind": "bia",
+  "place": "Mỏ Đá Trắng",
+  "pages": [
+   "Thợ đá khắc chơi lúc nghỉ trưa.\n\nMột hình hất lên, một hình bổ xuống, một hình chém sang phải. Người trong hình đang ở trên không."
+  ]
  }
 }

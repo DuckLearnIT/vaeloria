@@ -30,7 +30,25 @@ public final class Fx {
         /** Phép vỡ giữa chừng. */
         FIZZLE,
         /** Hai phép khắc nhau vỡ tan. */
-        CLASH
+        CLASH,
+        /** Lưỡi thép trúng đích: tia lửa văng theo hướng chém; {@code time} là loại kiếm. */
+        SPARK,
+        /** Hai lưỡi chạm nhau; {@code time} 1 là đúng hướng và đúng nhịp. */
+        GUARD,
+        /** Bụi dưới chân lúc né. */
+        STEP,
+        /** Vòng chấn động dưới đất, đất đá văng lên. */
+        QUAKE,
+        /** Nhát chém rời lưỡi bay đi: từ at tới to trong {@code time} tick. */
+        CRESCENT,
+        /** Vết nứt chạy trên đất từ at tới to trong {@code time} tick. */
+        RIFT,
+        /** Những đường chém mảnh hiện lên quanh một điểm. */
+        LINES,
+        /** Bóng nắng đứng lại. */
+        GHOST,
+        /** Nhát của quái: {@code time} là hướng. */
+        CLAW
     }
 
     private static final double RANGE = 72;

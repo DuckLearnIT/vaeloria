@@ -69,6 +69,10 @@ public final class ClientState {
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> io.github.ducklearnit.vaeloria.client.fx.Effects.show(show));
     }
 
+    public static void swing(VaeloriaNetwork.Swing swing) {
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> io.github.ducklearnit.vaeloria.client.fx.Swings.show(swing));
+    }
+
     public static void mana(VaeloriaNetwork.Mana now) {
         mana = now.mana();
         maxMana = now.max();
@@ -108,6 +112,7 @@ public final class ClientState {
             case "weak" -> NUMBERS.add(new Number(effect.entity(), Math.round(effect.amount()) + " yếu!", 0xFF9AD070, now, drift));
             case "e0", "e1", "e2", "e3", "e4", "e5", "e6", "e7", "e0+", "e1+", "e2+" -> NUMBERS.add(new Number(effect.entity(), Math.round(effect.amount()) + (effect.kind().length() > 2 ? " khắc" : ""),
                     Element.values()[effect.kind().charAt(1) - '0'].color, now, drift));
+            case "open" -> NUMBERS.add(new Number(effect.entity(), Math.round(effect.amount()) + " hở!", 0xFFFFE27A, now, drift));
             case "heal" -> NUMBERS.add(new Number(effect.entity(), "+" + Math.round(effect.amount()), 0xFF8AE06A, now, drift));
             case "block" -> {
                 blockedAt = now;

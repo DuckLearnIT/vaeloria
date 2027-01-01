@@ -107,6 +107,22 @@ public final class Trade {
         Quests.event(player, "forge", recipe.item);
     }
 
+    public static final int WHET = 5;
+
+    /** Nhờ thợ mài: sắc lại như mới. */
+    public static void whet(ServerPlayer player, int slot) {
+        ItemStack stack = slot < 0 || slot >= player.getInventory().getContainerSize() ? ItemStack.EMPTY : player.getInventory().getItem(slot);
+        RpgData data = PlayerRpg.get(player);
+        if (!io.github.ducklearnit.vaeloria.combat.Edge.has(stack) || io.github.ducklearnit.vaeloria.combat.Edge.worn(stack) == 0 || data.copper < WHET) {
+            return;
+        }
+        data.copper -= WHET;
+        io.github.ducklearnit.vaeloria.combat.Edge.whet(stack, 1);
+        ring(player, true);
+        PlayerRpg.changed(player);
+        Quests.event(player, "whet", "any");
+    }
+
     public static void upgrade(ServerPlayer player, int slot) {
         ItemStack stack = slot < 0 || slot >= player.getInventory().getContainerSize() ? ItemStack.EMPTY : player.getInventory().getItem(slot);
         RpgData data = PlayerRpg.get(player);

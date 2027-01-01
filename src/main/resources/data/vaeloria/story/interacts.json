@@ -266,5 +266,53 @@
   "prompt": "Xem hai thanh kiếm gỉ",
   "act": "sub:Hai_thanh_kiếm_cắm_chéo_vào_nhau._Trên_chuôi_khắc_năm_388_và_vết_răng_sói.",
   "when": "!ao_choang:3"
+ },
+ "pho_to_lieu": {
+  "at": "phong_trang",
+  "prompt": "Xem hình khắc cầm kiếm",
+  "act": "doc:pho_to_lieu flag:pho:to_lieu",
+  "spark": true
+ },
+ "pho_mua_bui": {
+  "at": "mo_co",
+  "prompt": "Xem hình khắc cầm kiếm",
+  "act": "doc:pho_mua_bui flag:pho:mua_bui",
+  "spark": true
+ },
+ "pho_canh_cong": {
+  "at": "thap_canh",
+  "prompt": "Xem hình khắc cầm kiếm",
+  "act": "doc:pho_canh_cong flag:pho:canh_cong",
+  "spark": true
+ },
+ "pho_gio_luon": {
+  "at": "chan_cot",
+  "prompt": "Xem hình khắc cầm kiếm",
+  "act": "doc:pho_gio_luon flag:pho:gio_luon",
+  "spark": true
+ },
+ "pho_ran_nuoc": {
+  "at": "bl_quay",
+  "prompt": "Xem hình khắc cầm kiếm",
+  "act": "doc:pho_ran_nuoc flag:pho:ran_nuoc",
+  "spark": true
+ },
+ "pho_diem_mach": {
+  "at": "xom_hoang",
+  "prompt": "Xem hình khắc cầm kiếm",
+  "act": "doc:pho_diem_mach flag:pho:diem_mach",
+  "spark": true
+ },
+ "pho_hoi_phong": {
+  "at": "thap_dinh",
+  "prompt": "Xem hình khắc cầm kiếm",
+  "act": "doc:pho_hoi_phong flag:pho:hoi_phong",
+  "spark": true
+ },
+ "pho_ha_son": {
+  "at": "mo_da",
+  "prompt": "Xem hình khắc cầm kiếm",
+  "act": "doc:pho_ha_son flag:pho:ha_son",
+  "spark": true
  }
 }

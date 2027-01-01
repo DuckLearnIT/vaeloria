@@ -38,7 +38,7 @@ public final class CombatData {
      * @param splash phần đòn lan sang kẻ đứng sát mục tiêu, 0 là không lan
      * @param combo  hệ số từng nhát trong chuỗi
      * @param every  số tick giữa hai phát của vũ khí bắn
-     * @param right  chuột phải: parry, element (đổi hệ), draw (vẽ phép), none (để món đồ tự lo) hoặc mã một chiêu
+     * @param right  chuột phải: parry, element (đổi hệ), draw (vẽ phép), sheathe, left_hand, none (để món đồ tự lo) hoặc mã một chiêu
      * @param heavy  chiêu khi giữ chuột trái
      * @param skills chiêu riêng, học theo độ thuần thục; nghề phụ chỉ tới chiêu thứ hai
      * @param use    dòng chỉ dẫn hiện ở mô tả món đồ
@@ -121,7 +121,7 @@ public final class CombatData {
             need(bad, id, s.ultimate, SKILLS);
             need(bad, id, s.skills, SKILLS);
             need(bad, id, s.shot, SHOTS);
-            if (s.right != null && !Set.of("parry", "element", "draw", "none").contains(s.right)) {
+            if (s.right != null && !Set.of("parry", "element", "draw", "none", "sheathe", "left_hand").contains(s.right)) {
                 need(bad, id, s.right, SKILLS);
             }
             if (!Set.of("melee", "shot", "bow").contains(s.kind) || !s.melee() && s.shot == null || s.power <= 0) {

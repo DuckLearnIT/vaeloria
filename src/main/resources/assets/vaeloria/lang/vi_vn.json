@@ -317,5 +317,17 @@
   "item.vaeloria.solbrook_staff": "Trượng Đồng Solbrook",
   "item.vaeloria.solbrook_staff.about": "Gỗ phong sẫm bọc đồng đỏ. Cầm lâu thấy ấm tay.",
   "item.vaeloria.whitestone_staff": "Trượng Bạch Thạch",
-  "item.vaeloria.whitestone_staff.about": "Gỗ tẩy trắng khảm bột đá Bạch Thành, nét vẽ ra nghe như chuông."
+  "item.vaeloria.whitestone_staff.about": "Gỗ tẩy trắng khảm bột đá Bạch Thành, nét vẽ ra nghe như chuông.",
+  "item.vaeloria.willow_rapier": "Liễu Kiếm Solbrook",
+  "item.vaeloria.willow_rapier.about": "Lưỡi mảnh uốn được thành vòng. Cầm vào thấy nó muốn đi trước tay mình.",
+  "item.vaeloria.whitestone_rapier": "Liễu Kiếm Bạch Thạch",
+  "item.vaeloria.whitestone_rapier.about": "Cốc tay khảm bột đá trắng, đâm ra nghe một tiếng rất mảnh.",
+  "item.vaeloria.yard_drawblade": "Kiếm Rút Vỏ Tập",
+  "item.vaeloria.yard_drawblade.about": "Lưỡi cong một bên, cất trong vỏ sơn đen. Đồ của phòng tập, không mang ra ngoài.",
+  "item.vaeloria.yard_twins": "Cặp Kiếm Tập",
+  "item.vaeloria.yard_twins.about": "Hai lưỡi ngắn cong như trăng non. Đồ của phòng tập, không mang ra ngoài.",
+  "item.vaeloria.yard_greatsword": "Đại Kiếm Tập",
+  "item.vaeloria.yard_greatsword.about": "Nặng đến mức phải dựa nó vào vai mới đi được. Đồ của phòng tập, không mang ra ngoài.",
+  "item.vaeloria.whetstone": "Đá Mài",
+  "item.vaeloria.whetstone.about": "Ngồi xuống, giữ chuột phải để mài thanh kiếm cùn nhất trong thanh đồ."
 }

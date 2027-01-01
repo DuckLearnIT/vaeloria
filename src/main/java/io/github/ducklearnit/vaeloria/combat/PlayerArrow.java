@@ -61,7 +61,7 @@ public final class PlayerArrow extends AbstractArrow {
         }
         Vec3 at = target.getBoundingBox().inflate(0.3).clip(position(), position().add(getDeltaMovement())).orElse(position());
         if (Shots.land(player, shot, element, power, full, target, at)) {
-            player.serverLevel().sendParticles(ParticleTypes.CRIT, at.x, at.y, at.z, 5, 0.1, 0.1, 0.1, 0.2);
+            io.github.ducklearnit.vaeloria.magic.Fx.send(player.serverLevel(), io.github.ducklearnit.vaeloria.magic.Fx.Kind.SPARK, null, null, at, at.add(getDeltaMovement().normalize()), 0.5, 0, null);
         }
         playSound(SoundEvents.ARROW_HIT, 1, 1.1f);
         discard();

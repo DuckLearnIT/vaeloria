@@ -1131,5 +1131,60 @@
   ],
   "xp": 120,
   "copper": 30
+ },
+ "duong_kiem": {
+  "name": "Cầm Kiếm Cho Ra Hồn",
+  "main": false,
+  "level": 2,
+  "giver": "cuu_binh",
+  "about": "Người lính trong lều bản đồ ở Trại Lính Đào Ngũ chịu dạy kiếm. Anh ta chê cách cầm kiếm của bạn trước đã.",
+  "requires": [
+   "sang"
+  ],
+  "stages": [
+   {
+    "type": "cut",
+    "target": "left",
+    "text": "Bấm chuột trái rồi vẩy chuột sang trái",
+    "count": 2
+   },
+   {
+    "type": "cut",
+    "target": "down",
+    "text": "Bấm chuột trái rồi vẩy chuột xuống dưới",
+    "count": 2
+   },
+   {
+    "type": "cut",
+    "target": "thrust",
+    "text": "Bấm chuột trái và giữ yên chuột để đâm",
+    "count": 2
+   },
+   {
+    "type": "talk",
+    "target": "cuu_binh",
+    "text": "Quay lại chỗ người lính"
+   },
+   {
+    "type": "turn",
+    "target": "any",
+    "text": "Bấm chuột phải, vẩy về phía đòn tới để đỡ",
+    "count": 2,
+    "at": "xe_gach"
+   },
+   {
+    "type": "clear",
+    "target": "enc_duong_kiem",
+    "text": "Hạ hết bọn cướp",
+    "at": "xe_gach"
+   },
+   {
+    "type": "talk",
+    "target": "cuu_binh",
+    "text": "Nói chuyện với người lính"
+   }
+  ],
+  "xp": 120,
+  "copper": 30
  }
 }

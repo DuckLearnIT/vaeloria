@@ -63,19 +63,26 @@ final class Hud {
             g.fill(0, 0, width, height, flash);
         }
         RpgData data = ClientState.DATA;
-        if (!player.isSpectator()) {
-            vitals(g, mc.font, player, data, width, height);
-            Pen.render(g, mc.font, player, width, height);
-        }
-        compass(g, mc.font, player, data, width, partial);
+        Ui.gather(g, () -> {
+            if (!player.isSpectator()) {
+                vitals(g, mc.font, player, data, width, height);
+                Pen.render(g, mc.font, player, width, height);
+                Fence.render(g, mc.font, player, width, height, partial);
+            }
+            compass(g, mc.font, player, data, width, partial);
+        });
         if (!mc.options.renderDebug) {
             MapArt.mini(g, mc, player, data, width, partial);
-            tracker(g, mc.font, data, width);
         }
-        boss(g, mc, player, width);
-        numbers(g, mc, width, height, partial);
-        notices(g, mc.font, width);
-        title(g, mc.font, player, width, height);
+        Ui.gather(g, () -> {
+            if (!mc.options.renderDebug) {
+                tracker(g, mc.font, data, width);
+            }
+            boss(g, mc, player, width);
+            numbers(g, mc, width, height, partial);
+            notices(g, mc.font, width);
+            title(g, mc.font, player, width, height);
+        });
         Stage.render(g, mc.font, width, height, partial);
     }
 
@@ -211,6 +218,14 @@ final class Hud {
         return stage.type().equals("reach") ? NpcData.position(stage.target()) : null;
     }
 
+    private static float calm = 1;
+
+    /** Đang có quái nhắm vào mình ở gần: bảng nhiệm vụ thu lại còn một dòng mờ sát mép. */
+    private static boolean fighting() {
+        LocalPlayer player = Minecraft.getInstance().player;
+        return !player.level().getEntitiesOfClass(RpgMob.class, player.getBoundingBox().inflate(11), m -> m.isAlive() && (m.isAggressive() || m.move() != null)).isEmpty();
+    }
+
     private static void tracker(GuiGraphics g, Font font, RpgData data, int width) {
         Quests.Quest quest = Quests.ALL.get(data.tracked);
         Quests.Stage stage = Quests.stage(data, data.tracked);
@@ -220,6 +235,12 @@ final class Hud {
         String text = stage.text() + (stage.amount() > 1 ? " (" + Math.min(stage.amount(), count(data, stage)) + "/" + stage.amount() + ")" : "");
         List<FormattedCharSequence> lines = font.split(Component.literal(text), 150);
         int x = width - 164, y = 96;
+        calm = Mth.clamp(calm + (fighting() ? -0.06f : 0.03f), 0, 1);
+        if (calm < 0.5f) {
+            String name = font.plainSubstrByWidth(quest.name(), 110);
+            g.drawString(font, name, width - 6 - font.width(name), y, (quest.main() ? Ui.GOLD : Ui.TEAL) & 0xFFFFFF | 0x60000000, false);
+            return;
+        }
         g.fillGradient(x - 6, y - 5, width, y + 14 + lines.size() * 10, 0x70101218, 0x30101218);
         g.fill(x - 6, y - 5, x - 5, y + 14 + lines.size() * 10, quest.main() ? Ui.GOLD : Ui.TEAL);
         g.drawString(font, font.plainSubstrByWidth(quest.name(), 158), x, y, quest.main() ? Ui.GOLD : Ui.TEAL);

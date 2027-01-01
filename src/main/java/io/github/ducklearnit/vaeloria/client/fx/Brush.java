@@ -396,6 +396,27 @@ public final class Brush {
         }
     }
 
+    /**
+     * Dải nằm giữa hai đường cong {@code inner} và {@code outer}, mỗi đường {@code n} điểm x, y, z: thân của vệt chém.
+     * Mép ngoài mang màu {@code edge}, mép trong màu {@code deep}; độ rõ đổi dọc theo đường.
+     */
+    void fan(int strip, double[] inner, double[] outer, int n, int deep, int edge, Along alpha, float scroll, float repeat, float erode, float solid, float heat) {
+        float v0 = (strip * 64 + 2) / (64f * STRIPS), v1 = (strip * 64 + 62) / (64f * STRIPS);
+        int k = pack(solid, heat), e = (int) (Mth.clamp(erode, 0, 1.2f) * 255);
+        for (int i = 0; i + 1 < n; i++) {
+            int p = i * 3, q = p + 3;
+            float a0 = alpha.at(i / (n - 1f)), a1 = alpha.at((i + 1) / (n - 1f)), u0 = scroll + i * repeat, u1 = u0 + repeat;
+            if (a0 < 0.004f && a1 < 0.004f) {
+                continue;
+            }
+            put(streaks, inner[p] - cx, inner[p + 1] - cy, inner[p + 2] - cz, u0, v1, deep, a0, e, k);
+            put(streaks, inner[q] - cx, inner[q + 1] - cy, inner[q + 2] - cz, u1, v1, deep, a1, e, k);
+            put(streaks, outer[q] - cx, outer[q + 1] - cy, outer[q + 2] - cz, u1, v0, edge, a1, e, k);
+            put(streaks, outer[p] - cx, outer[p + 1] - cy, outer[p + 2] - cz, u0, v0, edge, a0, e, k);
+            quads++;
+        }
+    }
+
     /** Màn sáng đứng quanh một vòng tròn, mờ dần lên trên. */
     void curtain(double x, double y, double z, float radius, float height, int color, float alpha, float turn) {
         if (FxConfig.level() == 0) {

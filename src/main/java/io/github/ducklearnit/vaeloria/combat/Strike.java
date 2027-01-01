@@ -17,6 +17,8 @@ import net.minecraft.world.entity.LivingEntity;
  */
 public record Strike(float power, int van, float poise, Element element, boolean weak, boolean pulse) {
     static Strike current;
+    /** Nhãn riêng của con số sát thương, null là như thường. */
+    static String note;
     /** Bật khi có đòn trúng; người ra chiêu tự xóa trước khi dùng. */
     public static boolean landed;
 

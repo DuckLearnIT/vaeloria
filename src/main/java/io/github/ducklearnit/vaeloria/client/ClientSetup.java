@@ -114,6 +114,10 @@ public final class ClientSetup {
         for (String skin : event.getSkins()) {
             PlayerRenderer renderer = event.getSkin(skin);
             if (renderer != null) {
+                boolean slim = skin.equals("slim");
+                net.minecraftforge.fml.util.ObfuscationReflectionHelper.setPrivateValue(net.minecraft.client.renderer.entity.LivingEntityRenderer.class, renderer,
+                        new io.github.ducklearnit.vaeloria.client.fx.BodyModel(event.getEntityModels().bakeLayer(slim ? net.minecraft.client.model.geom.ModelLayers.PLAYER_SLIM : net.minecraft.client.model.geom.ModelLayers.PLAYER), slim), "f_115290_");
+                renderer.addLayer(new io.github.ducklearnit.vaeloria.client.fx.Arms<>(renderer));
                 renderer.addLayer(new ArmorOverlay(renderer, event.getEntityModels().bakeLayer(ARMOR)));
             }
         }

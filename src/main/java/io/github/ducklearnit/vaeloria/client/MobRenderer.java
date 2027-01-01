@@ -50,6 +50,7 @@ final class MobRenderer<M extends EntityModel<RpgMob>> extends LivingEntityRende
     static MobRenderer<PersonModel<RpgMob>> person(EntityRendererProvider.Context context, MobKind kind) {
         MobRenderer<PersonModel<RpgMob>> renderer = new MobRenderer<>(context, new PersonModel<>(context.bakeLayer(ModelLayers.PLAYER), false), kind, kind.height / 1.9f * 0.96f);
         renderer.addLayer(new ItemInHandLayer<>(renderer, context.getItemInHandRenderer()));
+        renderer.addLayer(new io.github.ducklearnit.vaeloria.client.fx.Arms<>(renderer));
         return renderer;
     }
 

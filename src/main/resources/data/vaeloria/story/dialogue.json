@@ -1638,94 +1638,6 @@
    "text": "Thì tôi ngủ. Nghề này công bằng lắm."
   }
  },
- "cuu_binh": {
-  "a": {
-   "when": "bong_lua:3",
-   "text": "\"Cậu ra tận giếng cạn rồi mới tới đây. Vậy là cậu chịu nhìn.\"\n\nAnh đẩy bát canh củ cải về phía bạn. \"Triều đình bảo chúng tôi đất khô là do trời hạn, nhưng tại sao cứ chỗ nào có cột đá trắng mới dựng là giếng cạn trước?\"",
-   "options": [
-    {
-     "say": "Làng đang đói vì thiếu ba cái trục đó.",
-     "to": "_doi"
-    },
-    {
-     "say": "Trả trục đi, không thì đánh.",
-     "to": "_danh"
-    }
-   ]
-  },
-  "_danh": {
-   "text": "Không ai trong trại đụng tới vũ khí. Người nấu bếp vẫn khuấy nồi.\n\n\"Cậu đánh được. Nhưng đánh xong thì cái giếng kia vẫn cạn.\"",
-   "options": [
-    {
-     "say": "…Xin lỗi. Làng đang đói.",
-     "to": "_doi"
-    }
-   ]
-  },
-  "_doi": {
-   "text": "Anh nhìn đống trục rất lâu.\n\n\"Tôi giữ chúng để xe gạch không có bột mà đi. Tôi quên mất là xe gạch luôn được ăn trước dân.\" Anh đứng dậy, tự tay buộc ba cái trục lại. \"Đem về đi. Bảo với bà Thea là tôi có lau dầu.\"",
-   "options": [
-    {
-     "say": "Cảm ơn anh.",
-     "act": "next:bong_lua"
-    }
-   ]
-  },
-  "idle": {
-   "text": "Người lính ngẩng lên khỏi tấm bản đồ. Trên ngực áo còn vết chỉ của một phù hiệu đã tháo.\n\n\"Không phải lính đi bắt chúng tôi. Lính thật thì đã hô từ ngoài cổng. Ngồi đi.\"",
-   "options": [
-    {
-     "say": "Vì sao các ông bỏ ngũ?",
-     "to": "_vi"
-    },
-    {
-     "say": "Mấy cái trục sắt kia là của cối xay Đồng Vàng?",
-     "to": "_truc"
-    },
-    {
-     "say": "Ông biết Vaelen không?",
-     "when": "gieng_sau+",
-     "to": "_vaelen"
-    },
-    {
-     "say": "Tôi chỉ đi ngang."
-    }
-   ]
-  },
-  "_vi": {
-   "text": "\"Triều đình bảo chúng tôi đất khô là do trời hạn, nhưng tại sao cứ chỗ nào có cột đá trắng mới dựng là giếng cạn trước?\"\n\nAnh hất cằm về phía mấy viên gạch vứt cạnh giếng. \"Lệnh cuối cùng của tôi là xây tường bịt giếng làng Đồng Vàng. Tôi đọc lệnh, gấp lại, rồi đi.\"",
-   "options": [
-    {
-     "say": "Vậy sao không theo áo tro?",
-     "to": "_ao"
-    }
-   ]
-  },
-  "_ao": {
-   "text": "\"Họ có tới hỏi. Tôi nói tôi không muốn đánh đổi tội ác này lấy một tội ác khác.\"",
-   "options": [
-    {
-     "say": "Tôi hiểu."
-    }
-   ]
-  },
-  "_truc": {
-   "text": "\"Phải. Xe gạch xây giếng đi bằng bột của làng ấy. Cối dừng thì xe dừng.\"\n\nAnh im một lúc. \"Tôi biết dân làng cũng đói theo. Khi nào có người tới nói chuyện cho ra nhẽ, tôi sẽ trả.\"",
-   "options": [
-    {
-     "say": "Tôi sẽ nhớ câu này."
-    }
-   ]
-  },
-  "_vaelen": {
-   "text": "\"Tôi từng đi sau lưng ông ấy hai bước, suốt nhiều năm. Ông ấy không bao giờ ăn trước lính.\"\n\nAnh nhìn xuống tay mình. \"Nếu cậu đã gặp ông ấy mà còn đứng đây, thì ông ấy muốn vậy.\"",
-   "options": [
-    {
-     "say": "Có lẽ thế."
-    }
-   ]
-  }
- },
  "liv": {
   "a": {
    "when": "ba_chia:0",
@@ -2778,6 +2690,303 @@
    "options": [
     {
      "say": "Cháu không làm phiền nữa."
+    }
+   ]
+  }
+ },
+ "cuu_binh": {
+  "kiem_a": {
+   "when": "can:duong_kiem !bong_lua:3",
+   "text": "Cậu cầm kiếm kiểu đó thì chém được mỗi cỏ thôi.\n\nAi dạy cậu đấy?",
+   "options": [
+    {
+     "say": "Chưa ai dạy.",
+     "to": "_kiem_thu"
+    },
+    {
+     "say": "Kệ tôi."
+    }
+   ]
+  },
+  "_kiem_thu": {
+   "text": "Thế thì vung thử tôi xem. Sang trái, bổ xuống, rồi đâm.\n\nBấm chuột trái xong vẩy tay về bên muốn chém. Giữ yên là đâm.",
+   "options": [
+    {
+     "say": "Được.",
+     "act": "accept:duong_kiem lend:apprentice_sword"
+    },
+    {
+     "say": "Để sau."
+    }
+   ]
+  },
+  "kiem_b": {
+   "when": "duong_kiem:0-2",
+   "text": "Cứ vung đi, tôi đang xem.\n\nĐừng vội. Chờ kiếm về hết đà rồi chém tiếp thì đỡ mệt.",
+   "options": [
+    {
+     "say": "Tôi mất kiếm rồi.",
+     "act": "lend:apprentice_sword"
+    },
+    {
+     "say": "Ừ."
+    }
+   ]
+  },
+  "kiem_c": {
+   "when": "duong_kiem:3",
+   "text": "Tạm được. Giờ tới đỡ.\n\nNó giơ kiếm bên nào thì cậu bấm chuột phải rồi vẩy về bên đó. Đỡ trúng là nó chới với, chém thoải mái.\n\nMà có người để thử đây. Bọn cướp lại mò tới lấy thóc.",
+   "options": [
+    {
+     "say": "Để tôi.",
+     "act": "next:duong_kiem"
+    }
+   ]
+  },
+  "kiem_d": {
+   "when": "duong_kiem:4-5",
+   "text": "Chỗ xe gạch ấy. Nhìn tay nó, đừng nhìn mặt.",
+   "options": [
+    {
+     "say": "Tôi mất kiếm rồi.",
+     "act": "lend:apprentice_sword"
+    },
+    {
+     "say": "Ừ."
+    }
+   ]
+  },
+  "kiem_e": {
+   "when": "duong_kiem:6",
+   "text": "Khá hơn tôi tưởng.\n\nCậu định sống bằng nghề này hay học cho biết?",
+   "options": [
+    {
+     "say": "Tôi theo nghề kiếm.",
+     "to": "_kiem_chinh"
+    },
+    {
+     "say": "Học cho biết thôi.",
+     "to": "_kiem_phu"
+    }
+   ]
+  },
+  "_kiem_chinh": {
+   "text": "Vậy nhớ cái này đã: trái, phải, bổ xuống. Ba nhát liền nhau, nhát cuối đau nhất.\n\nCòn lại thì gặp ai đánh hay, đỡ trúng chiêu đó ba lần là cậu học được. Tôi cũng học kiểu đấy.",
+   "options": [
+    {
+     "say": "Nhớ rồi.",
+     "act": "next:duong_kiem job:kiem_si art:tam_lien_tram"
+    }
+   ]
+  },
+  "_kiem_phu": {
+   "text": "Cũng được. Học một chiêu thôi vậy: trái, phải, bổ xuống.\n\nĐổi ý thì quay lại.",
+   "options": [
+    {
+     "say": "Cảm ơn anh.",
+     "act": "next:duong_kiem side:kiem_si art:tam_lien_tram"
+    }
+   ]
+  },
+  "_kiem_day": {
+   "text": "Hỏi lẹ đi, nồi canh sắp cạn.\n\nLiễu kiếm thì phải có cây liễu kiếm trong tay mới tập được. Lò rèn dưới làng đánh được cho cậu.",
+   "options": [
+    {
+     "say": "Trường kiếm: Phá Thủ",
+     "when": "!a:pha_thu",
+     "to": "_kiem_pha"
+    },
+    {
+     "say": "Liễu kiếm: Liễu Rủ",
+     "when": "!a:lieu_ru",
+     "to": "_kiem_ru"
+    },
+    {
+     "say": "Liễu kiếm: Lùi Bóng",
+     "when": "!a:lui_bong",
+     "to": "_kiem_lui"
+    },
+    {
+     "say": "Mấy chiêu khác thì học ở đâu?",
+     "to": "_kiem_pho"
+    },
+    {
+     "say": "Thôi."
+    }
+   ]
+  },
+  "_kiem_pha": {
+   "text": "Bổ xuống hai nhát cho nó giơ tay lên đỡ. Rồi đâm vào giữa.",
+   "options": [
+    {
+     "say": "Hiểu rồi.",
+     "act": "art:pha_thu",
+     "to": "_kiem_day"
+    }
+   ]
+  },
+  "_kiem_ru": {
+   "text": "Né sang trái, đâm hai nhát liền. Chân chưa dừng thì tay phải ra rồi.",
+   "options": [
+    {
+     "say": "Hiểu rồi.",
+     "act": "art:lieu_ru",
+     "to": "_kiem_day"
+    }
+   ]
+  },
+  "_kiem_lui": {
+   "text": "Nó lao tới thì né lùi, hất lên rồi đâm. Nó tự chạy vào mũi kiếm cậu.",
+   "options": [
+    {
+     "say": "Hiểu rồi.",
+     "act": "art:lui_bong",
+     "to": "_kiem_day"
+    }
+   ]
+  },
+  "_kiem_pho": {
+   "text": "Người đời trước hay khắc thế kiếm lên đá. Mộ kỵ sĩ trong rừng phong có một hình. Mấy tháp canh cũ cũng có.\n\nHình mòn hết thứ tự rồi, cậu phải tự chém thử.",
+   "options": [
+    {
+     "say": "Để tôi đi tìm.",
+     "to": "_kiem_day"
+    }
+   ]
+  },
+  "_kiem_la": {
+   "text": "Của lính nước khác bỏ lại. Cầm thử trong trại thì được, ra cổng là phải trả.\n\nCây nào?",
+   "options": [
+    {
+     "say": "Kiếm rút vỏ",
+     "act": "yard:yard_drawblade"
+    },
+    {
+     "say": "Song kiếm",
+     "act": "yard:yard_twins"
+    },
+    {
+     "say": "Đại kiếm",
+     "act": "yard:yard_greatsword"
+    },
+    {
+     "say": "Cho tôi một người tập cùng.",
+     "when": "p:yard",
+     "act": "spar:deserter"
+    },
+    {
+     "say": "Trả anh này.",
+     "when": "p:yard",
+     "act": "yard:"
+    },
+    {
+     "say": "Thôi."
+    }
+   ]
+  },
+  "a": {
+   "when": "bong_lua:3",
+   "text": "\"Cậu ra tận giếng cạn rồi mới tới đây. Vậy là cậu chịu nhìn.\"\n\nAnh đẩy bát canh củ cải về phía bạn. \"Triều đình bảo chúng tôi đất khô là do trời hạn, nhưng tại sao cứ chỗ nào có cột đá trắng mới dựng là giếng cạn trước?\"",
+   "options": [
+    {
+     "say": "Làng đang đói vì thiếu ba cái trục đó.",
+     "to": "_doi"
+    },
+    {
+     "say": "Trả trục đi, không thì đánh.",
+     "to": "_danh"
+    }
+   ]
+  },
+  "_danh": {
+   "text": "Không ai trong trại đụng tới vũ khí. Người nấu bếp vẫn khuấy nồi.\n\n\"Cậu đánh được. Nhưng đánh xong thì cái giếng kia vẫn cạn.\"",
+   "options": [
+    {
+     "say": "…Xin lỗi. Làng đang đói.",
+     "to": "_doi"
+    }
+   ]
+  },
+  "_doi": {
+   "text": "Anh nhìn đống trục rất lâu.\n\n\"Tôi giữ chúng để xe gạch không có bột mà đi. Tôi quên mất là xe gạch luôn được ăn trước dân.\" Anh đứng dậy, tự tay buộc ba cái trục lại. \"Đem về đi. Bảo với bà Thea là tôi có lau dầu.\"",
+   "options": [
+    {
+     "say": "Cảm ơn anh.",
+     "act": "next:bong_lua"
+    }
+   ]
+  },
+  "idle": {
+   "text": "Người lính ngẩng lên khỏi tấm bản đồ. Trên ngực áo còn vết chỉ của một phù hiệu đã tháo.\n\n\"Không phải lính đi bắt chúng tôi. Lính thật thì đã hô từ ngoài cổng. Ngồi đi.\"",
+   "options": [
+    {
+     "say": "Vì sao các ông bỏ ngũ?",
+     "to": "_vi"
+    },
+    {
+     "say": "Mấy cái trục sắt kia là của cối xay Đồng Vàng?",
+     "to": "_truc"
+    },
+    {
+     "say": "Ông biết Vaelen không?",
+     "when": "gieng_sau+",
+     "to": "_vaelen"
+    },
+    {
+     "say": "Tôi chỉ đi ngang."
+    },
+    {
+     "say": "Dạy tôi thêm chiêu đi.",
+     "when": "duong_kiem+",
+     "to": "_kiem_day"
+    },
+    {
+     "say": "Mấy cây kiếm lạ kia là của ai?",
+     "when": "duong_kiem+",
+     "to": "_kiem_la"
+    },
+    {
+     "say": "Tôi muốn theo hẳn nghề kiếm.",
+     "when": "duong_kiem+ !job:kiem_si",
+     "act": "job:kiem_si art:tam_lien_tram"
+    },
+    {
+     "say": "Cho tôi mượn cây kiếm tập.",
+     "when": "duong_kiem+",
+     "act": "lend:apprentice_sword"
+    }
+   ]
+  },
+  "_vi": {
+   "text": "\"Triều đình bảo chúng tôi đất khô là do trời hạn, nhưng tại sao cứ chỗ nào có cột đá trắng mới dựng là giếng cạn trước?\"\n\nAnh hất cằm về phía mấy viên gạch vứt cạnh giếng. \"Lệnh cuối cùng của tôi là xây tường bịt giếng làng Đồng Vàng. Tôi đọc lệnh, gấp lại, rồi đi.\"",
+   "options": [
+    {
+     "say": "Vậy sao không theo áo tro?",
+     "to": "_ao"
+    }
+   ]
+  },
+  "_ao": {
+   "text": "\"Họ có tới hỏi. Tôi nói tôi không muốn đánh đổi tội ác này lấy một tội ác khác.\"",
+   "options": [
+    {
+     "say": "Tôi hiểu."
+    }
+   ]
+  },
+  "_truc": {
+   "text": "\"Phải. Xe gạch xây giếng đi bằng bột của làng ấy. Cối dừng thì xe dừng.\"\n\nAnh im một lúc. \"Tôi biết dân làng cũng đói theo. Khi nào có người tới nói chuyện cho ra nhẽ, tôi sẽ trả.\"",
+   "options": [
+    {
+     "say": "Tôi sẽ nhớ câu này."
+    }
+   ]
+  },
+  "_vaelen": {
+   "text": "\"Tôi từng đi sau lưng ông ấy hai bước, suốt nhiều năm. Ông ấy không bao giờ ăn trước lính.\"\n\nAnh nhìn xuống tay mình. \"Nếu cậu đã gặp ông ấy mà còn đứng đây, thì ông ấy muốn vậy.\"",
+   "options": [
+    {
+     "say": "Có lẽ thế."
     }
    ]
   }

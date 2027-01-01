@@ -31,6 +31,17 @@ public final class Hands {
         hue = element;
     }
 
+    private static float[] at;
+
+    /** Đầu nét đang ở đâu, tính từ giữa nét, từ -1 tới 1. */
+    public static void pen(float x, float y) {
+        at = new float[] {Mth.clamp(x, -1, 1), Mth.clamp(y, -1, 1)};
+    }
+
+    static float[] pen() {
+        return pen ? at == null ? new float[2] : at : null;
+    }
+
     public static float glow(float partial) {
         return Mth.lerp(partial, glowOld, glow);
     }
@@ -44,7 +55,8 @@ public final class Hands {
     static Vec3 tip(Entity who, float partial) {
         if (firstPerson(who)) {
             Vec3 look = who.getViewVector(partial), side = look.cross(new Vec3(0, 1, 0)).normalize(), up = side.cross(look);
-            return who.getEyePosition(partial).add(look.scale(0.95)).add(side.scale(0.5)).add(up.scale(0.02));
+            float[] at = pen() == null ? new float[2] : pen(); // đầu trượng đi theo nét
+            return who.getEyePosition(partial).add(look.scale(0.95)).add(side.scale(0.5 + 0.2 * at[0])).add(up.scale(0.02 + 0.08 * at[1]));
         }
         float yaw = (who instanceof LivingEntity living ? Mth.lerp(partial, living.yBodyRotO, living.yBodyRot) : who.getYRot()) * Mth.DEG_TO_RAD;
         double sin = Mth.sin(yaw), cos = Mth.cos(yaw);

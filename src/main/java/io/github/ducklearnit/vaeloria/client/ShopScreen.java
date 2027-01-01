@@ -57,6 +57,9 @@ final class ShopScreen extends Screen {
         } else if (forge) {
             for (int i = 0; i < bag.getContainerSize(); i++) {
                 ItemStack stack = bag.getItem(i);
+                if (io.github.ducklearnit.vaeloria.combat.Edge.has(stack) && io.github.ducklearnit.vaeloria.combat.Edge.left(stack) < 0.95f) {
+                    rows.add(new Row(stack, Component.literal("Mài ").append(stack.getHoverName()), List.of(), Trade.WHET, copper >= Trade.WHET, "whet", String.valueOf(i)));
+                }
                 if (stack.getItem() instanceof GearItem && GearItem.plus(stack) < GearItem.MAX_PLUS) {
                     List<String> cost = Trade.upgradeCost(stack);
                     rows.add(new Row(stack, stack.getHoverName().copy().append(" → +" + (GearItem.plus(stack) + 1)), cost, Trade.upgradeCopper(stack),

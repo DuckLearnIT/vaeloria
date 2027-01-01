@@ -52,7 +52,7 @@ public final class Damage {
     @SubscribeEvent
     public static void onAttack(AttackEntityEvent event) {
         CombatData.Style style = PlayerCombat.style(event.getEntity());
-        if (style != null && !style.melee()) {
+        if (style != null && !style.melee() || Blade.held(event.getEntity()) != null) { // kiếm đi qua Blade
             event.setCanceled(true); // đòn thường của vũ khí bắn xa đi qua PlayerCombat
             return;
         }
@@ -75,15 +75,27 @@ public final class Damage {
             return;
         }
         PlayerCombat.state(player).fightUntil = player.tickCount + 160;
+        int guard = PlayerCombat.dodging(player) ? 0 : Blade.parry(player, hit);
+        if (guard > 0) {
+            event.setCanceled(true);
+            if (guard == 2) {
+                PlayerCombat.perfect(player, PlayerCombat.state(player), hit.mob());
+                hit.mob().parriedBy(player);
+            }
+            return;
+        }
         if (PlayerCombat.dodging(player)) {
             event.setCanceled(true);
             VaeloriaNetwork.send(player, new VaeloriaNetwork.Effect("dodge", player.getId(), 0));
             PlayerCombat.dodged(player);
+            Blade.slipped(player, hit.mob());
         } else if (hit.move().parry() && PlayerCombat.parried(player, hit.mob()) || PlayerCombat.guarded(player, hit)) {
             event.setCanceled(true);
             hit.mob().parriedBy(player);
         } else if (io.github.ducklearnit.vaeloria.magic.Magic.struck(player, hit.mob())) {
             event.setCanceled(true);
+        } else {
+            Blade.struck(player);
         }
     }
 
@@ -96,7 +108,7 @@ public final class Damage {
         if (target instanceof Player player) {
             RpgMob.MobHit hit = RpgMob.MobHit.current;
             if (hit != null) {
-                event.setAmount((float) Balance.damage(hit.mob().attackValue() * hit.move().power(), playerDefense(player)) * PlayerCombat.shelter(player));
+                event.setAmount((float) Balance.damage(hit.mob().attackValue() * hit.move().power(), playerDefense(player)) * PlayerCombat.shelter(player) * Blade.stance(player));
             } else {
                 // Ngã, lửa, chết đuối: giữ đúng tỉ lệ so với 20 máu của game gốc.
                 event.setAmount(event.getAmount() * player.getMaxHealth() / 20);
@@ -146,7 +158,7 @@ public final class Damage {
             if (!bare && !strike.pulse()) { // dùng nhiều thì thuần tay
                 PlayerRpg.get(player).mastery.merge(((GearItem) player.getMainHandItem().getItem()).styleId(), 1, Integer::sum);
             }
-            String label = crit ? "crit" : strike.weak() ? "weak" : strike.element() != null ? "e" + strike.element().ordinal() + (matchup > 1 ? "+" : "") : "hit";
+            String label = Strike.note != null ? Strike.note : crit ? "crit" : strike.weak() ? "weak" : strike.element() != null ? "e" + strike.element().ordinal() + (matchup > 1 ? "+" : "") : "hit";
             VaeloriaNetwork.send(player, new VaeloriaNetwork.Effect(label, target.getId(), (float) amount));
             amount /= mob.toughness();
         } else {
@@ -165,8 +177,10 @@ public final class Damage {
     /** Vết cháy, chảy máu và ánh đèn không xô quái đi. */
     @SubscribeEvent
     public static void onKnockback(LivingKnockBackEvent event) {
-        if (Strike.current != null && Strike.current.pulse()) {
+        if (Strike.current != null && Strike.current.pulse() || event.getEntity() instanceof Player player && Blade.braced(player)) {
             event.setCanceled(true);
+        } else if (Strike.current != null && Strike.current.poise() < 10) { // nhát nhẹ không xô quái ra khỏi tầm kiếm
+            event.setStrength(event.getStrength() * 0.3f);
         }
     }
 }

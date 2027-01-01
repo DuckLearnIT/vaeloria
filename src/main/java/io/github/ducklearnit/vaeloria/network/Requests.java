@@ -20,6 +20,8 @@ final class Requests {
                 case "buy" -> Trade.buy(player, arg.substring(0, arg.indexOf(':')), Integer.parseInt(arg.substring(arg.indexOf(':') + 1)));
                 case "sell" -> Trade.sell(player, Integer.parseInt(arg));
                 case "forge" -> Trade.forge(player, Integer.parseInt(arg));
+                case "whet" -> Trade.whet(player, Integer.parseInt(arg));
+                case "form" -> io.github.ducklearnit.vaeloria.combat.Blade.form(player, arg.substring(0, arg.indexOf(':')), arg.substring(arg.indexOf(':') + 1));
                 case "upgrade" -> Trade.upgrade(player, Integer.parseInt(arg));
                 case "mount" -> Mounts.call(player);
                 case "touch" -> io.github.ducklearnit.vaeloria.story.Interacts.touch(player, arg);

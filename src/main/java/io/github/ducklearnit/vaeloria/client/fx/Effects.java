@@ -145,6 +145,15 @@ public final class Effects {
             case PUFF -> Bursts.puff(one, show.at(), show.size());
             case ERUPT -> Shows.erupt(one, two, show.at(), show.size());
             case FIZZLE -> Bursts.fizzle(one, show.at());
+            case SPARK -> Steel.spark(show.at(), show.to().subtract(show.at()), show.size(), show.time());
+            case GUARD -> Steel.guard(show.at(), show.size(), show.time() == 1);
+            case STEP -> Steel.step(show.at(), show.to().subtract(show.at()));
+            case QUAKE -> Steel.quake(show.at(), show.size());
+            case CRESCENT -> Steel.crescent(show.at(), show.to(), show.time());
+            case RIFT -> Steel.rift(show.at(), show.to(), show.time());
+            case LINES -> Steel.lines(show.at(), show.size(), show.time(), show.to());
+            case GHOST -> Steel.ghost(entity, show.at(), show.to().subtract(show.at()), show.time());
+            case CLAW -> Steel.claw(entity, show.time(), show.size());
             case CLASH -> Shows.clash(one, two == null ? one : two, show.at(), show.size());
         }
     }
@@ -183,6 +192,7 @@ public final class Effects {
             }
         }
         Hands.tick(mc.player);
+        Swings.tick();
     }
 
     /** Bút của khung hình này, cho các bộ vẽ thực thể dùng trước khi khung hình khép lại. */

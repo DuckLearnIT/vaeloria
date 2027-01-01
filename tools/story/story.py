@@ -19,7 +19,7 @@ def talk(who, **nodes):
     for k, v in nodes.items():
         when, text, *opts = v; D[who][k] = {q: w for q, w in dict(when=when, text=text, options=opts).items() if w}
 HERE = os.path.dirname(os.path.abspath(__file__))
-for part in ('people.py', 'act1.py', 'act2.py', 'mage.py'): exec(open(os.path.join(HERE, part)).read())
+for part in ('people.py', 'act1.py', 'act2.py', 'mage.py', 'kiem.py'): exec(open(os.path.join(HERE, part)).read())
 an = json.load(open(os.environ.get('BAKED', OUT+'/../world/baked')+'/anchors.json'))
 # thú dữ ngoài hoang dã: tên điểm enc_<vùng>_<loài>_<số> do tools/world/wild.py đặt
 LV = dict(solbrook=(1, 4), wheat=(3, 6), willow=(4, 7), maple=(5, 8), windhill=(6, 9), reedmarsh=(7, 10), whitestone=(8, 12))

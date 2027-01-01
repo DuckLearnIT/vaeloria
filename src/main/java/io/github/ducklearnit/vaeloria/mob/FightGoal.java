@@ -35,6 +35,14 @@ final class FightGoal extends Goal {
     @Override
     public void tick() {
         LivingEntity target = mob.getTarget();
+        if (target != null && mob.onGround() && mob.kind().look == MobKind.Look.HUMAN) { // giữ một tầm tay, đứng sát mặt thì không ai chém được ai
+            net.minecraft.world.phys.Vec3 gap = mob.position().subtract(target.position()).multiply(1, 0, 1);
+            double near = gap.length(), want = 1.55 + mob.getBbWidth() / 2;
+            if (near < want && near > 0.05 && (mob.move() == null || mob.move().shape() != MobKind.Shape.CHARGE)) {
+                gap = gap.scale(0.14 * (want - near) / near);
+                mob.push(gap.x, 0, gap.z);
+            }
+        }
         if (target == null || mob.move() != null || mob.stunned()) {
             return;
         }
@@ -44,6 +52,12 @@ final class FightGoal extends Goal {
         boolean shooter = mob.kind().moves.get(0).shape() == MobKind.Shape.SHOT;
         if (mob.ready() && sees && myTurn(target)) {
             List<MobKind.Move> fits = mob.kind().moves.stream().filter(move -> usable(move, distance, target)).toList();
+            if (mob.kind() == MobKind.VAELEN && mob.sinceDrawn < 2) { // không vẽ hai lần sát nhau
+                List<MobKind.Move> others = fits.stream().filter(move -> !mob.kind().draws(move)).toList();
+                fits = others.isEmpty() && mob.tickCount - mob.lastDrawn > 160 ? fits : others; // người chơi lùi xa thì bước tới, không đứng vẽ mãi
+            } else if (mob.kind() == MobKind.VAELEN && mob.sinceDrawn >= 4 && fits.stream().anyMatch(mob.kind()::draws)) {
+                fits = fits.stream().filter(mob.kind()::draws).toList();
+            }
             if (!fits.isEmpty()) {
                 mob.startMove(fits.get(mob.getRandom().nextInt(fits.size())));
                 return;
@@ -94,7 +108,7 @@ final class FightGoal extends Goal {
             case WAVE -> distance < 12;
             case RAIN -> distance <= move.range() && mob.getRandom().nextInt(3) == 0;
             case ARC -> distance <= move.range() * 0.85;
-            case BURST -> distance <= move.range() * 0.6;
+            case BURST -> distance <= (mob.kind().draws(move) ? 13 : move.range() * 0.6);
             case SHOT -> distance <= move.range() && (distance > 4 || mob.kind().moves.size() == 1);
             case CHARGE -> distance > 3 && distance <= move.range() && Math.abs(target.getY() - mob.getY()) < 2;
         };

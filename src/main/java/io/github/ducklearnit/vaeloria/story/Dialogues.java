@@ -122,6 +122,9 @@ public final class Dialogues {
         if (token.startsWith("p:")) {
             return data.flags.contains(token.substring(2));
         }
+        if (token.startsWith("a:")) { // đã học chiêu kiếm này
+            return data.arts.containsKey(token.substring(2));
+        }
         if (token.startsWith("side:")) {
             return data.side.equals(token.substring(5));
         }

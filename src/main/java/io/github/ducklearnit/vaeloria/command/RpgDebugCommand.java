@@ -81,6 +81,17 @@ public final class RpgDebugCommand {
                                     PlayerRpg.changed(player);
                                     return 1;
                                 }))))
+                .then(Commands.literal("chieu") // học chiêu kiếm: tên chiêu, hoặc all
+                        .then(Commands.argument("art", StringArgumentType.word()).executes(context -> {
+                            ServerPlayer player = context.getSource().getPlayerOrException();
+                            String id = StringArgumentType.getString(context, "art");
+                            io.github.ducklearnit.vaeloria.core.Art.ALL.values().stream().filter(a -> !a.keys().isEmpty() && (id.equals("all") || id.equals(a.id()))).forEach(a -> PlayerRpg.get(player).arts.merge(a.id(), 0, (x, y) -> id.equals("all") ? x : x + 100)); // gọi tên một chiêu thì mỗi lần thêm 100 lần dùng
+                            if (id.equals("none")) {
+                                PlayerRpg.get(player).arts.clear();
+                            }
+                            PlayerRpg.changed(player);
+                            return 1;
+                        })))
                 .then(Commands.literal("do")
                         .then(Commands.argument("plan", StringArgumentType.string())
                                 .then(Commands.argument("kind", StringArgumentType.word())
@@ -176,6 +187,17 @@ public final class RpgDebugCommand {
             return 1;
         }
         MobKind kind = MobKind.valueOf(StringArgumentType.getString(context, "kind").toUpperCase(java.util.Locale.ROOT));
+        if (plan.startsWith("kiem:")) { // đo từng chiêu của loại kiếm đang cầm
+            String style = io.github.ducklearnit.vaeloria.combat.Blade.held(player);
+            Bench.arts(player, "bam", kind, count);
+            io.github.ducklearnit.vaeloria.core.Art.of(style).forEach(a -> Bench.arts(player, "chieu:" + a.id(), kind, count));
+            Bench.arts(player, "tuyet", kind, count);
+            return 1;
+        }
+        if (plan.equals("bia")) { // đứng yên chịu đòn, máu đúng cấp người chơi
+            Bench.still(player, kind, count);
+            return 1;
+        }
         if (plan.equals("quai")) {
             Bench.wild(player, kind, count);
             return 1;

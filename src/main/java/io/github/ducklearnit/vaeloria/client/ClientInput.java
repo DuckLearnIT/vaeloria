@@ -68,8 +68,9 @@ final class ClientInput {
             return;
         }
         CombatData.Style style = PlayerCombat.style(player);
+        String sword = Fence.style(player);
         boolean block = mc.hitResult != null && mc.hitResult.getType() == HitResult.Type.BLOCK && style != null && style.melee();
-        held = style != null && style.heavy() != null && mc.options.keyAttack.isDown() && !block ? held + 1 : 0;
+        held = style != null && style.heavy() != null && (sword == null || sword.equals(io.github.ducklearnit.vaeloria.combat.Blade.LONG)) && mc.options.keyAttack.isDown() && !block ? held + 1 : 0;
         if (held == HEAVY_TICKS) {
             send(Move.HEAVY, player);
         }
@@ -80,6 +81,9 @@ final class ClientInput {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
         if (player == null || event.isCanceled()) {
+            return;
+        }
+        if (Fence.style(player) != null) { // kiếm có tay lái riêng
             return;
         }
         CombatData.Style style = PlayerCombat.style(player);

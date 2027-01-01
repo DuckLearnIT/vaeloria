@@ -41,7 +41,20 @@ final class Zones {
 
     private Zones() {}
 
-    private static void start(ServerPlayer player, int length, IntConsumer step) {
+    /** Làm một việc sau {@code delay} tick, bỏ nếu người đó chết hay rời đi. */
+    static void later(ServerPlayer player, int delay, Runnable work) {
+        if (delay <= 0) {
+            work.run();
+            return;
+        }
+        start(player, delay, tick -> {
+            if (tick == delay - 1) {
+                work.run();
+            }
+        });
+    }
+
+    static void start(ServerPlayer player, int length, IntConsumer step) {
         ALL.add(new Zone(player, length, step));
     }
 
@@ -76,8 +89,7 @@ final class Zones {
         }
         start(player, time, tick -> {
             if (tick % 6 == 0) {
-                Skills.ring(level, ParticleTypes.SMALL_FLAME, at.add(0, 0.15, 0), radius, (int) (radius * 6.5));
-                level.sendParticles(ParticleTypes.END_ROD, at.x, at.y + 0.6, at.z, 3, radius * 0.45, 0.4, radius * 0.45, 0.01);
+                io.github.ducklearnit.vaeloria.magic.Fx.at(level, io.github.ducklearnit.vaeloria.magic.Fx.Kind.PUFF, io.github.ducklearnit.vaeloria.core.Element.LIGHT, null, at.add(0, 0.5, 0), radius * 0.7);
             }
             if (tick % 20 == 0) {
                 Care.party(level, at, radius + 0.3).forEach(friend -> Care.heal(player, friend, c.arg("mend", 0.035f) * c.boost()));
@@ -99,8 +111,7 @@ final class Zones {
         start(player, time, tick -> {
             player.setDeltaMovement(dir.x * speed, Math.min(0.08, player.getDeltaMovement().y), dir.z * speed);
             player.hurtMarked = true;
-            c.level().sendParticles(ParticleTypes.SWEEP_ATTACK, player.getX() + dir.x, player.getY() + 1, player.getZ() + dir.z, 1, 0.2, 0.2, 0.2, 0);
-            c.level().sendParticles(ParticleTypes.CLOUD, player.getX(), player.getY() + 0.4, player.getZ(), 4, 0.2, 0.3, 0.2, 0.01);
+            io.github.ducklearnit.vaeloria.magic.Fx.at(c.level(), io.github.ducklearnit.vaeloria.magic.Fx.Kind.PUFF, io.github.ducklearnit.vaeloria.core.Element.WIND, null, player.position().add(dir.x, 1, dir.z), 0.7);
             for (LivingEntity target : Skills.targets(player, player.position().add(dir.scale(0.6)), 1.8)) {
                 if (struck.add(target.getId())) {
                     c.strike(1.7f).van(5).hit(player, target, 0);
@@ -124,11 +135,7 @@ final class Zones {
                 return;
             }
             boolean last = tick == (hits - 1) * every;
-            Skills.ring(c.level(), last ? ParticleTypes.SOUL_FIRE_FLAME : ParticleTypes.CRIT, player.position().add(0, 0.6 + tick * 0.04, 0), reach * 0.87, last ? 40 : 22);
-            for (int i = 0; i < 6; i++) {
-                double a = i * Math.PI / 3 + tick;
-                c.level().sendParticles(ParticleTypes.SWEEP_ATTACK, player.getX() + Math.cos(a) * 2.6, player.getY() + 1, player.getZ() + Math.sin(a) * 2.6, 1, 0, 0, 0, 0);
-            }
+            io.github.ducklearnit.vaeloria.magic.Fx.at(c.level(), io.github.ducklearnit.vaeloria.magic.Fx.Kind.BURST, io.github.ducklearnit.vaeloria.core.Element.WIND, null, player.position().add(0, 0.8, 0), reach * (last ? 0.95 : 0.7));
             player.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true);
             PlayerCombat.sound(player, SoundEvents.PLAYER_ATTACK_SWEEP, 0.9f, 1 + tick * 0.05f);
             Strike strike = c.strike(0.9f);
@@ -186,7 +193,7 @@ final class Zones {
                 }
             }
             if (tick % 8 == 0) {
-                Skills.ring(level, ParticleTypes.CRIT, at.add(0, 0.2, 0), radius, 26);
+                io.github.ducklearnit.vaeloria.magic.Fx.at(level, io.github.ducklearnit.vaeloria.magic.Fx.Kind.PUFF, io.github.ducklearnit.vaeloria.core.Element.WIND, null, at.add(0, 0.3, 0), radius * 0.6);
                 level.playSound(null, at.x, at.y, at.z, SoundEvents.ARROW_HIT, net.minecraft.sounds.SoundSource.PLAYERS, 1, 0.9f + random.nextFloat() * 0.3f);
                 if (tick > 0) {
                     Skills.around(player, at, radius, c.strike(0.55f), 0);

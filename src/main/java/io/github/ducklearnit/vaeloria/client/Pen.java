@@ -113,6 +113,7 @@ final class Pen {
         player.setYHeadRot(yaw);
         x += dx;
         y += dy;
+        io.github.ducklearnit.vaeloria.client.fx.Hands.pen((float) x / 16, (float) -y / 16);
         double leg = Math.hypot(x - dots[count * 2 - 2], y - dots[count * 2 - 1]);
         if (leg >= step) {
             if (count == LIMIT) { // nét dài quá thì bỏ bớt một nửa số điểm

@@ -256,6 +256,33 @@
     "vaeloria:whitestone_ingot*5",
     "vaeloria:maple_resin*4"
    ]
+  },
+  {
+   "item": "vaeloria:willow_rapier",
+   "copper": 80,
+   "job": "job:kiem_si|side:kiem_si",
+   "cost": [
+    "vaeloria:solbrook_iron*4",
+    "vaeloria:reed_fiber*4",
+    "vaeloria:maple_resin*2"
+   ]
+  },
+  {
+   "item": "vaeloria:whitestone_rapier",
+   "copper": 240,
+   "when": "xuong_mo",
+   "job": "job:kiem_si|side:kiem_si",
+   "cost": [
+    "vaeloria:whitestone_ingot*5",
+    "vaeloria:iron_feather*1"
+   ]
+  },
+  {
+   "item": "vaeloria:whetstone",
+   "copper": 6,
+   "cost": [
+    "vaeloria:reed_fiber*1"
+   ]
   }
  ]
 }

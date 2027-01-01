@@ -117,6 +117,9 @@ public final class Encounters {
         if (!(event.getEntity() instanceof RpgMob mob) || !(mob.level() instanceof ServerLevel level)) {
             return;
         }
+        if (Yard.SPAR.equals(mob.encounter)) { // đấu tập, không tính
+            return;
+        }
         if (event.getSource().getEntity() instanceof ServerPlayer player) {
             Loot.drop(player, mob);
             Quests.event(player, "kill", mob.kind().id());

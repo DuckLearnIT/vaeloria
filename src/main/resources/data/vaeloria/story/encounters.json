@@ -267,6 +267,17 @@
   "near": 30,
   "quest": "net_tren_bia:4"
  },
+ "enc_duong_kiem": {
+  "at": "xe_gach",
+  "spread": 5,
+  "level": 3,
+  "mobs": [
+   "deserter*2"
+  ],
+  "days": 0,
+  "near": 30,
+  "quest": "duong_kiem:4-5"
+ },
  "enc_maple_stag_0": {
   "at": "enc_maple_stag_0",
   "spread": 9,

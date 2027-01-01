@@ -28,7 +28,7 @@ public final class Care {
             return;
         }
         target.heal(given);
-        target.serverLevel().sendParticles(ParticleTypes.WAX_ON, target.getX(), target.getY() + 1, target.getZ(), 6, 0.35, 0.5, 0.35, 0.3);
+        io.github.ducklearnit.vaeloria.magic.Fx.at(target.serverLevel(), io.github.ducklearnit.vaeloria.magic.Fx.Kind.PUFF, io.github.ducklearnit.vaeloria.core.Element.LIGHT, null, target.position().add(0, 1, 0), 0.8);
         VaeloriaNetwork.sendNear(target, new VaeloriaNetwork.Effect("heal", target.getId(), given));
         Quests.event(healer, "heal", "any", Math.round(given));
     }
