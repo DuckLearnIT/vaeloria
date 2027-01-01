@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"vaeloria:block/furniture/coat_hooks"},"facing=east":{"model":"vaeloria:block/furniture/coat_hooks","y":90},"facing=south":{"model":"vaeloria:block/furniture/coat_hooks","y":180},"facing=west":{"model":"vaeloria:block/furniture/coat_hooks","y":270}}}

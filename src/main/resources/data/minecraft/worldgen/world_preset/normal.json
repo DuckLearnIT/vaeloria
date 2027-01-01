@@ -1,0 +1,53 @@
+{
+ "dimensions": {
+  "minecraft:overworld": {
+   "type": "minecraft:overworld",
+   "generator": {
+    "type": "minecraft:noise",
+    "settings": "vaeloria:continent",
+    "biome_source": {
+     "type": "vaeloria:continent",
+     "biomes": [
+      "vaeloria:solbrook",
+      "vaeloria:wheat",
+      "vaeloria:willow",
+      "vaeloria:maple",
+      "vaeloria:windhill",
+      "vaeloria:reedmarsh",
+      "vaeloria:whitestone",
+      "vaeloria:tea",
+      "vaeloria:bamboo",
+      "vaeloria:mistriver",
+      "vaeloria:redkiln",
+      "vaeloria:jadekarst",
+      "vaeloria:lanternlake",
+      "vaeloria:torii",
+      "vaeloria:redgorge",
+      "vaeloria:nomad",
+      "vaeloria:datepalm",
+      "vaeloria:claybazaar",
+      "vaeloria:quicksand",
+      "vaeloria:saltflat",
+      "vaeloria:amberheart",
+      "vaeloria:snowpine",
+      "vaeloria:hotspring",
+      "vaeloria:whitehunt",
+      "vaeloria:icebay",
+      "vaeloria:runeplateau",
+      "vaeloria:bellglacier",
+      "vaeloria:hearth",
+      "vaeloria:brokenwood",
+      "vaeloria:saltbones",
+      "vaeloria:frostvale",
+      "vaeloria:bonefield",
+      "vaeloria:rift",
+      "vaeloria:storm",
+      "vaeloria:river",
+      "vaeloria:road",
+      "vaeloria:town"
+     ]
+    }
+   }
+  }
+ }
+}

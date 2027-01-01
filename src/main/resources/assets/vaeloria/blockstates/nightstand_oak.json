@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"vaeloria:block/furniture/nightstand_oak"},"facing=east":{"model":"vaeloria:block/furniture/nightstand_oak","y":90},"facing=south":{"model":"vaeloria:block/furniture/nightstand_oak","y":180},"facing=west":{"model":"vaeloria:block/furniture/nightstand_oak","y":270}}}

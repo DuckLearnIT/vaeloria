@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"vaeloria:block/furniture/altar_candles"},"facing=east":{"model":"vaeloria:block/furniture/altar_candles","y":90},"facing=south":{"model":"vaeloria:block/furniture/altar_candles","y":180},"facing=west":{"model":"vaeloria:block/furniture/altar_candles","y":270}}}

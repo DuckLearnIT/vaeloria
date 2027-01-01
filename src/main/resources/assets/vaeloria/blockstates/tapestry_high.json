@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"vaeloria:block/furniture/tapestry_high"},"facing=east":{"model":"vaeloria:block/furniture/tapestry_high","y":90},"facing=south":{"model":"vaeloria:block/furniture/tapestry_high","y":180},"facing=west":{"model":"vaeloria:block/furniture/tapestry_high","y":270}}}

@@ -1,0 +1,423 @@
+{
+ "greet": [
+  {
+   "town": "Solbrook",
+   "when": "!mist !morning",
+   "a": "Chào học việc! Tối nay nhớ ra quảng trường nhé."
+  },
+  {
+   "town": "Solbrook",
+   "when": "!mist !morning",
+   "a": "Áo cháu dính muội than kìa. Mà thôi, đêm hội ai nhìn."
+  },
+  {
+   "town": "Solbrook",
+   "when": "!mist !morning",
+   "a": "Garrick cho cháu nghỉ sớm à? Chuyện lạ đấy."
+  },
+  {
+   "town": "Solbrook",
+   "who": "tre",
+   "when": "!mist !morning",
+   "a": "Anh ơi, đèn của anh vẽ hình gì?"
+  },
+  {
+   "town": "Solbrook",
+   "who": "tre",
+   "when": "!mist !morning",
+   "a": "Tối nay em được thức khuya!"
+  },
+  {
+   "when": "morning t:morning",
+   "a": "Chào buổi sáng."
+  },
+  {
+   "when": "morning t:morning",
+   "a": "Sáng nay trời trong quá."
+  },
+  {
+   "when": "morning t:morning",
+   "a": "Đi đường xa à? Uống ngụm nước đã."
+  },
+  {
+   "when": "morning t:day",
+   "a": "Chào bạn. Hôm nay đông người nhỉ."
+  },
+  {
+   "when": "morning t:day",
+   "a": "Ghé chợ chưa? Trưa là hết đồ ngon."
+  },
+  {
+   "when": "morning t:day",
+   "a": "Đường xa vất vả rồi."
+  },
+  {
+   "when": "morning t:eve",
+   "a": "Trời sắp tối rồi, đừng đi xa."
+  },
+  {
+   "when": "morning t:eve",
+   "a": "Tối ấm nhé."
+  },
+  {
+   "when": "t:night",
+   "a": "Đêm nay đường tối, bạn cầm đèn theo."
+  },
+  {
+   "who": "tre",
+   "when": "morning",
+   "a": "Đuổi theo em nè!"
+  },
+  {
+   "who": "tre",
+   "when": "morning",
+   "a": "Anh cao ghê!"
+  },
+  {
+   "who": "tre",
+   "when": "morning",
+   "a": "Anh có ngựa không? Cho em sờ bờm với!"
+  },
+  {
+   "who": "linh",
+   "a": "Đi đứng cẩn thận."
+  },
+  {
+   "who": "linh",
+   "a": "Giữ trật tự."
+  },
+  {
+   "who": "linh",
+   "a": "Vũ khí để trong vỏ khi vào chợ."
+  },
+  {
+   "when": "t:rain",
+   "a": "Mưa thế này mà bạn còn đi."
+  },
+  {
+   "when": "t:rain",
+   "a": "Vào hiên trú đi, ướt hết rồi."
+  },
+  {
+   "who": "maren",
+   "when": "morning !w1",
+   "a": "Nhẹ chân thôi cháu. Cả làng đang ngủ."
+  },
+  {
+   "who": "maren",
+   "when": "morning !w1",
+   "a": "Bà vừa đọc tới nhà cuối xóm dưới."
+  },
+  {
+   "who": "maren",
+   "when": "w1",
+   "a": "Ăn gì chưa cháu?"
+  },
+  {
+   "who": "maren",
+   "when": "w1",
+   "a": "Lại đây bà nhìn mặt cái nào."
+  },
+  {
+   "who": "bram",
+   "when": "morning !w1",
+   "a": "Con Đèn cứ ngóng về phía đồi. Nó ngửi thấy gì đó."
+  },
+  {
+   "who": "bram",
+   "when": "morning !w1",
+   "a": "Bốn máng cỏ mà có mình lão đổ. Yên quá."
+  },
+  {
+   "who": "bram",
+   "when": "w1",
+   "a": "Đi vòng ra trước nó, nhóc."
+  },
+  {
+   "who": "bram",
+   "when": "w1",
+   "a": "Bờm nó hôm nay sáng hơn hôm qua đấy."
+  },
+  {
+   "who": "lyra",
+   "when": "w1",
+   "a": "Cẩn thận sợi chỉ dưới chân!"
+  },
+  {
+   "who": "lyra",
+   "when": "w1",
+   "a": "Đợi chút, tôi vẽ nốt khúc suối này."
+  },
+  {
+   "who": "cuu_binh",
+   "a": "Giáp để ngoài cổng, kiếm để trong vỏ. Vậy là vào được."
+  },
+  {
+   "who": "linh_a",
+   "a": "Đứng đó. …À, dân làng. Qua đi."
+  },
+  {
+   "who": "linh_b",
+   "a": "Ngửi thấy chưa? Hành với củ cải đấy."
+  },
+  {
+   "who": "linh_c",
+   "a": "Đừng dẫm lên mấy viên gạch đó. Tôi vác chúng ra đây cho hả giận."
+  },
+  {
+   "who": "harek",
+   "a": "Suỵt! Cá đang ngủ trưa."
+  },
+  {
+   "who": "harek",
+   "a": "Hai bầu rưỡi bên trái, ba bầu bên phải… Chào cá."
+  },
+  {
+   "who": "tho_da_b",
+   "a": "Đi vòng bên phải, đá đang treo trên đầu đấy."
+  },
+  {
+   "who": "tho_da_a",
+   "a": "Bụi đấy, nheo mắt lại."
+  },
+  {
+   "who": "kaelen",
+   "a": "Giày cậu kể chuyện nhiều hơn miệng cậu đấy."
+  }
+ ],
+ "pairs": [
+  {
+   "town": "Solbrook",
+   "when": "!mist !morning",
+   "a": "Thả một ngọn đèn qua suối sâu…",
+   "b": "…gió thu mang lửa đi về đâu?"
+  },
+  {
+   "town": "Solbrook",
+   "when": "!mist !morning",
+   "a": "Năm nay đèn nhà tôi vẽ cánh đồng lúa.",
+   "b": "Thì năm nào chị chẳng vẽ cánh đồng lúa."
+  },
+  {
+   "town": "Solbrook",
+   "when": "!mist !morning",
+   "a": "Gió tối nay đổi chiều, bác thấy không?",
+   "b": "Gió suối ấy mà. Mặc thêm áo vào."
+  },
+  {
+   "town": "Solbrook",
+   "when": "!mist !morning",
+   "a": "Bánh vỏ tro ra lò chưa?",
+   "b": "Ra rồi, mà lũ trẻ ăn hết nửa mẻ."
+  },
+  {
+   "town": "Solbrook",
+   "who": "tre",
+   "when": "!mist !morning",
+   "a": "Cậu thả đèn cho ai?",
+   "b": "Cho bà. Bà thích đèn to."
+  },
+  {
+   "who": "tre",
+   "a": "Đố chị bắt được em!",
+   "b": "Đứng lại! Đèn của chị!"
+  },
+  {
+   "who": "tre",
+   "a": "Ngày xưa có chú ngựa trắng nuốt đốm than vàng vào bờm…",
+   "b": "…rồi chạy đi soi đường cho dân làng về nhà! Kể mãi!"
+  },
+  {
+   "when": "morning",
+   "a": "Nghe nói thợ rèn Garrick hồi trẻ từng đập nát khuôn đúc ngay trước mặt quan Bạch Thành rồi bỏ đi biệt tích đấy.",
+   "b": "Suỵt, nói nhỏ thôi."
+  },
+  {
+   "when": "morning",
+   "a": "Đừng có dại mà chui vào Đầm Sậy lúc chạng vạng — có con cóc to bằng cái cối xay lúa phun bùn lạnh buốt.",
+   "b": "Thế nên tôi có đi đâu."
+  },
+  {
+   "when": "morning",
+   "a": "Mấy tay lính đào ngũ ở Đồng Lúa Vàng lạ lắm, bọn nó không cướp lương dân thường, chỉ chặn xe chở gạch xây giếng của triều đình.",
+   "b": "Ừ. Mà ai dám hỏi họ vì sao."
+  },
+  {
+   "when": "morning",
+   "a": "Con bé Lyra ở Bến Liễu lại đi vẽ bản đồ chỗ cấm nữa rồi. Giống hệt tính bướng của bố mẹ nó hồi xưa.",
+   "b": "Ở bến này ai chẳng thương nó."
+  },
+  {
+   "when": "morning",
+   "a": "Ngựa Đèn dạo này cứ tới gần Đồi Đá Trắng là bồn chồn không chịu đi thẳng — bảo sao lúa năm nay lép hết nửa ruộng.",
+   "b": "Lúa vỏ trắng. Chuyện dưới giếng cứ để nắp đá lo."
+  },
+  {
+   "when": "morning",
+   "a": "Ông quản ngựa Bram bảo đêm Thả Đèn đàn ngựa dậm chuồng ầm ĩ trước khi sương tràn xuống tới nửa khắc.",
+   "b": "Ngựa khôn hơn mình thật."
+  },
+  {
+   "town": "Bạch Thành",
+   "a": "Trắng ở tường thành…",
+   "b": "…xám ở đáy giếng. Đừng nói ở đây."
+  },
+  {
+   "town": "Bến Liễu",
+   "a": "Hôm nay cá lên giá nữa à?",
+   "b": "Nước rút, cá cũng rút. Bác trả bao nhiêu?"
+  },
+  {
+   "town": "Đồng Vàng",
+   "a": "Ba cái cối vẫn đứng im.",
+   "b": "Trục sắt còn trong tay bọn đào ngũ thì quay sao được.",
+   "when": "!coi_quay"
+  },
+  {
+   "town": "Đồng Vàng",
+   "a": "Bông này nhẹ quá. Bóp thử xem.",
+   "b": "Lép. Toàn vỏ trắng, không có ruột."
+  },
+  {
+   "town": "Đồng Vàng",
+   "when": "coi_quay",
+   "a": "Cối kêu suốt đêm, ngủ không được.",
+   "b": "Ba tháng im ru bác cũng than ngủ không được."
+  },
+  {
+   "town": "Đồng Vàng",
+   "when": "thoc_xong",
+   "a": "Bánh có hai đồng thôi á?",
+   "b": "Bột đầy kho, không bán thì để mọt nó ăn à."
+  },
+  {
+   "town": "Bến Liễu",
+   "when": "!dap_xong",
+   "a": "Nước tới bậc thứ ba rồi.",
+   "b": "Hôm qua mới bậc thứ hai. Dọn hàng lên lầu thôi."
+  },
+  {
+   "town": "Bến Liễu",
+   "when": "dap_xong",
+   "a": "Kè khô rồi, ra mà xem!",
+   "b": "Khô thật! Thấy lại cả viên gạch tôi làm vỡ năm ngoái."
+  },
+  {
+   "town": "Bạch Thành",
+   "when": "seal_1",
+   "a": "Đêm qua Sảnh Trắng rung ầm ầm.",
+   "b": "Nghe bảo sửa sàn. Sửa gì mà chuông tự kêu."
+  },
+  {
+   "town": "Bạch Thành",
+   "when": "seal_1",
+   "a": "Chân tường mọc cỏ rồi, thấy chưa?",
+   "b": "Bốn mươi tuổi đầu tôi mới thấy lần đầu."
+  },
+  {
+   "town": "Solbrook",
+   "when": "seal_1",
+   "a": "Suối ấm lên rồi, thò tay thử đi.",
+   "b": "Ấm thật. Như có ai nhóm bếp dưới đó."
+  },
+  {
+   "town": "Bạch Thành",
+   "when": "xuong_mo",
+   "a": "Xưởng Đúc có khói lại rồi!",
+   "b": "Phơi đồ đừng phơi phía đó nữa nhé."
+  }
+ ],
+ "solo": [
+  {
+   "who": "harek",
+   "a": "Ba khoanh ngược, một khoanh xuôi. Không, cái đó là của năm kia."
+  },
+  {
+   "who": "harek",
+   "a": "Nước không nói dối. Người ghi mực nước thì có."
+  },
+  {
+   "who": "tho_da_b",
+   "a": "Mười chín khối nữa là đủ chuyến."
+  },
+  {
+   "when": "mist",
+   "a": "Sương gì mà… êm thế này…"
+  },
+  {
+   "who": "aotro",
+   "a": "Nhẹ tay thôi. Đầu bà cụ gối lên áo tôi đây."
+  },
+  {
+   "who": "aotro",
+   "a": "Đứa nhỏ này còn cầm đèn. Đừng gỡ khỏi tay nó."
+  },
+  {
+   "who": "aotro",
+   "a": "Nhà này ba người. Đủ chăn rồi."
+  },
+  {
+   "who": "aotro",
+   "a": "Đóng cửa sổ lại, gió lùa đấy."
+  },
+  {
+   "who": "garrick",
+   "when": "!mist !morning",
+   "a": "Một nhát lệch, một mạng lệch…"
+  },
+  {
+   "who": "lyra",
+   "a": "Gió đổi hướng nữa. Từ miệng giếng?"
+  },
+  {
+   "who": "lyra",
+   "a": "Sáu… bảy… bảy bước rưỡi."
+  },
+  {
+   "who": "bram",
+   "a": "Ngoan nào, Đèn. Ăn đi con."
+  },
+  {
+   "who": "bram",
+   "a": "Cái chân này lại báo mưa rồi."
+  },
+  {
+   "who": "hilda",
+   "when": "w1",
+   "a": "Củ cải, muối, thêm nắm hành…"
+  },
+  {
+   "who": "tomas",
+   "when": "seal_1",
+   "a": "Hôm nay cối nước chạy đều thật."
+  },
+  {
+   "when": "t:rain",
+   "a": "Mưa thế này lúa lại đổ."
+  },
+  {
+   "when": "morning t:day",
+   "a": "Mùi bánh vỏ tro kìa…"
+  },
+  {
+   "when": "morning t:day",
+   "a": "Lại quên mất chìa khóa."
+  },
+  {
+   "when": "morning t:day",
+   "a": "Phải sửa cái mái trước mùa đông."
+  },
+  {
+   "when": "morning t:day",
+   "a": "Mùa thu năm nay dài ghê."
+  },
+  {
+   "who": "kaelen",
+   "a": "Bước nhẹ… vết này mới, còn ướt."
+  },
+  {
+   "who": "kaelen",
+   "a": "Gió đổi. Nó ở phía dưới gió."
+  }
+ ]
+}

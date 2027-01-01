@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"vaeloria:block/furniture/reed"},"facing=east":{"model":"vaeloria:block/furniture/reed","y":90},"facing=south":{"model":"vaeloria:block/furniture/reed","y":180},"facing=west":{"model":"vaeloria:block/furniture/reed","y":270}}}

@@ -1,0 +1,1312 @@
+{
+ "aquifers_enabled": true,
+ "default_block": {
+  "Name": "minecraft:stone"
+ },
+ "default_fluid": {
+  "Name": "minecraft:water",
+  "Properties": {
+   "level": "0"
+  }
+ },
+ "disable_mob_generation": false,
+ "legacy_random_source": false,
+ "noise": {
+  "height": 384,
+  "min_y": -64,
+  "size_horizontal": 1,
+  "size_vertical": 2
+ },
+ "ore_veins_enabled": false,
+ "sea_level": 63,
+ "spawn_target": [],
+ "noise_router": {
+  "barrier": 0.0,
+  "continents": 0.0,
+  "depth": 0.0,
+  "erosion": 0.0,
+  "fluid_level_spread": 0.0,
+  "lava": 0.0,
+  "ridges": 0.0,
+  "temperature": 0.0,
+  "vegetation": 0.0,
+  "vein_gap": 0.0,
+  "vein_ridged": 0.0,
+  "vein_toggle": 0.0,
+  "fluid_level_floodedness": -1.0,
+  "initial_density_without_jaggedness": {
+   "type": "vaeloria:map",
+   "kind": "terrain"
+  },
+  "final_density": {
+   "type": "minecraft:min",
+   "argument1": {
+    "type": "vaeloria:map",
+    "kind": "terrain"
+   },
+   "argument2": {
+    "type": "minecraft:max",
+    "argument1": {
+     "type": "minecraft:interpolated",
+     "argument": {
+      "type": "minecraft:add",
+      "argument1": {
+       "type": "minecraft:add",
+       "argument1": {
+        "type": "minecraft:abs",
+        "argument": {
+         "type": "minecraft:noise",
+         "noise": "vaeloria:cave_a",
+         "xz_scale": 1.0,
+         "y_scale": 1.6
+        }
+       },
+       "argument2": {
+        "type": "minecraft:abs",
+        "argument": {
+         "type": "minecraft:noise",
+         "noise": "vaeloria:cave_b",
+         "xz_scale": 1.0,
+         "y_scale": 1.6
+        }
+       }
+      },
+      "argument2": -0.13
+     }
+    },
+    "argument2": {
+     "type": "vaeloria:map",
+     "kind": "cave_limit"
+    }
+   }
+  }
+ },
+ "surface_rule": {
+  "type": "minecraft:sequence",
+  "sequence": [
+   {
+    "type": "minecraft:condition",
+    "if_true": {
+     "type": "minecraft:vertical_gradient",
+     "random_name": "minecraft:bedrock_floor",
+     "true_at_and_below": {
+      "above_bottom": 0
+     },
+     "false_at_and_above": {
+      "above_bottom": 5
+     }
+    },
+    "then_run": {
+     "type": "minecraft:block",
+     "result_state": {
+      "Name": "minecraft:bedrock"
+     }
+    }
+   },
+   {
+    "type": "minecraft:condition",
+    "if_true": {
+     "type": "minecraft:above_preliminary_surface"
+    },
+    "then_run": {
+     "type": "minecraft:sequence",
+     "sequence": [
+      {
+       "type": "minecraft:condition",
+       "if_true": {
+        "type": "minecraft:stone_depth",
+        "offset": 0,
+        "add_surface_depth": false,
+        "secondary_depth_range": 0,
+        "surface_type": "floor"
+       },
+       "then_run": {
+        "type": "minecraft:sequence",
+        "sequence": [
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:steep"
+          },
+          "then_run": {
+           "type": "minecraft:condition",
+           "if_true": {
+            "type": "minecraft:biome",
+            "biome_is": [
+             "vaeloria:maple",
+             "vaeloria:windhill",
+             "vaeloria:bamboo",
+             "vaeloria:mistriver",
+             "vaeloria:jadekarst",
+             "vaeloria:snowpine",
+             "vaeloria:hearth",
+             "vaeloria:frostvale"
+            ]
+           },
+           "then_run": {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:stone"
+            }
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:steep"
+          },
+          "then_run": {
+           "type": "minecraft:condition",
+           "if_true": {
+            "type": "minecraft:biome",
+            "biome_is": [
+             "vaeloria:whitestone",
+             "vaeloria:saltbones"
+            ]
+           },
+           "then_run": {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:calcite"
+            }
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:steep"
+          },
+          "then_run": {
+           "type": "minecraft:condition",
+           "if_true": {
+            "type": "minecraft:biome",
+            "biome_is": [
+             "vaeloria:tea"
+            ]
+           },
+           "then_run": {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:moss_block"
+            }
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:steep"
+          },
+          "then_run": {
+           "type": "minecraft:condition",
+           "if_true": {
+            "type": "minecraft:biome",
+            "biome_is": [
+             "vaeloria:redkiln"
+            ]
+           },
+           "then_run": {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:orange_terracotta"
+            }
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:steep"
+          },
+          "then_run": {
+           "type": "minecraft:condition",
+           "if_true": {
+            "type": "minecraft:biome",
+            "biome_is": [
+             "vaeloria:torii"
+            ]
+           },
+           "then_run": {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:andesite"
+            }
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:steep"
+          },
+          "then_run": {
+           "type": "minecraft:condition",
+           "if_true": {
+            "type": "minecraft:biome",
+            "biome_is": [
+             "vaeloria:redgorge"
+            ]
+           },
+           "then_run": {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:terracotta"
+            }
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:steep"
+          },
+          "then_run": {
+           "type": "minecraft:condition",
+           "if_true": {
+            "type": "minecraft:biome",
+            "biome_is": [
+             "vaeloria:claybazaar"
+            ]
+           },
+           "then_run": {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:sandstone"
+            }
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:steep"
+          },
+          "then_run": {
+           "type": "minecraft:condition",
+           "if_true": {
+            "type": "minecraft:biome",
+            "biome_is": [
+             "vaeloria:amberheart"
+            ]
+           },
+           "then_run": {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:smooth_sandstone"
+            }
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:steep"
+          },
+          "then_run": {
+           "type": "minecraft:condition",
+           "if_true": {
+            "type": "minecraft:biome",
+            "biome_is": [
+             "vaeloria:hotspring",
+             "vaeloria:brokenwood",
+             "vaeloria:bonefield"
+            ]
+           },
+           "then_run": {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:tuff"
+            }
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:steep"
+          },
+          "then_run": {
+           "type": "minecraft:condition",
+           "if_true": {
+            "type": "minecraft:biome",
+            "biome_is": [
+             "vaeloria:whitehunt"
+            ]
+           },
+           "then_run": {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:snow_block"
+            }
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:steep"
+          },
+          "then_run": {
+           "type": "minecraft:condition",
+           "if_true": {
+            "type": "minecraft:biome",
+            "biome_is": [
+             "vaeloria:icebay"
+            ]
+           },
+           "then_run": {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:packed_ice"
+            }
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:steep"
+          },
+          "then_run": {
+           "type": "minecraft:condition",
+           "if_true": {
+            "type": "minecraft:biome",
+            "biome_is": [
+             "vaeloria:runeplateau"
+            ]
+           },
+           "then_run": {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:deepslate"
+            }
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:steep"
+          },
+          "then_run": {
+           "type": "minecraft:condition",
+           "if_true": {
+            "type": "minecraft:biome",
+            "biome_is": [
+             "vaeloria:bellglacier"
+            ]
+           },
+           "then_run": {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:blue_ice"
+            }
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:steep"
+          },
+          "then_run": {
+           "type": "minecraft:condition",
+           "if_true": {
+            "type": "minecraft:biome",
+            "biome_is": [
+             "vaeloria:rift"
+            ]
+           },
+           "then_run": {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:obsidian"
+            }
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:water",
+           "offset": -1,
+           "surface_depth_multiplier": 0,
+           "add_stone_depth": false
+          },
+          "then_run": {
+           "type": "minecraft:sequence",
+           "sequence": [
+            {
+             "type": "minecraft:condition",
+             "if_true": {
+              "type": "minecraft:biome",
+              "biome_is": [
+               "vaeloria:solbrook",
+               "vaeloria:wheat",
+               "vaeloria:willow",
+               "vaeloria:maple",
+               "vaeloria:windhill",
+               "vaeloria:reedmarsh",
+               "vaeloria:whitestone",
+               "vaeloria:tea",
+               "vaeloria:mistriver",
+               "vaeloria:jadekarst",
+               "vaeloria:lanternlake",
+               "vaeloria:torii",
+               "vaeloria:nomad",
+               "vaeloria:datepalm",
+               "vaeloria:snowpine",
+               "vaeloria:hotspring",
+               "vaeloria:river",
+               "vaeloria:road",
+               "vaeloria:town"
+              ]
+             },
+             "then_run": {
+              "type": "minecraft:block",
+              "result_state": {
+               "Name": "minecraft:grass_block"
+              }
+             }
+            },
+            {
+             "type": "minecraft:condition",
+             "if_true": {
+              "type": "minecraft:biome",
+              "biome_is": [
+               "vaeloria:bamboo"
+              ]
+             },
+             "then_run": {
+              "type": "minecraft:block",
+              "result_state": {
+               "Name": "minecraft:podzol"
+              }
+             }
+            },
+            {
+             "type": "minecraft:condition",
+             "if_true": {
+              "type": "minecraft:biome",
+              "biome_is": [
+               "vaeloria:redkiln",
+               "vaeloria:brokenwood",
+               "vaeloria:bonefield"
+              ]
+             },
+             "then_run": {
+              "type": "minecraft:block",
+              "result_state": {
+               "Name": "minecraft:coarse_dirt"
+              }
+             }
+            },
+            {
+             "type": "minecraft:condition",
+             "if_true": {
+              "type": "minecraft:biome",
+              "biome_is": [
+               "vaeloria:redgorge"
+              ]
+             },
+             "then_run": {
+              "type": "minecraft:block",
+              "result_state": {
+               "Name": "minecraft:red_sand"
+              }
+             }
+            },
+            {
+             "type": "minecraft:condition",
+             "if_true": {
+              "type": "minecraft:biome",
+              "biome_is": [
+               "vaeloria:claybazaar"
+              ]
+             },
+             "then_run": {
+              "type": "minecraft:block",
+              "result_state": {
+               "Name": "minecraft:packed_mud"
+              }
+             }
+            },
+            {
+             "type": "minecraft:condition",
+             "if_true": {
+              "type": "minecraft:biome",
+              "biome_is": [
+               "vaeloria:quicksand",
+               "vaeloria:amberheart",
+               "vaeloria:saltbones",
+               "vaeloria:storm"
+              ]
+             },
+             "then_run": {
+              "type": "minecraft:block",
+              "result_state": {
+               "Name": "minecraft:sand"
+              }
+             }
+            },
+            {
+             "type": "minecraft:condition",
+             "if_true": {
+              "type": "minecraft:biome",
+              "biome_is": [
+               "vaeloria:saltflat"
+              ]
+             },
+             "then_run": {
+              "type": "minecraft:block",
+              "result_state": {
+               "Name": "minecraft:calcite"
+              }
+             }
+            },
+            {
+             "type": "minecraft:condition",
+             "if_true": {
+              "type": "minecraft:biome",
+              "biome_is": [
+               "vaeloria:whitehunt",
+               "vaeloria:icebay",
+               "vaeloria:runeplateau",
+               "vaeloria:bellglacier",
+               "vaeloria:hearth",
+               "vaeloria:frostvale"
+              ]
+             },
+             "then_run": {
+              "type": "minecraft:block",
+              "result_state": {
+               "Name": "minecraft:snow_block"
+              }
+             }
+            },
+            {
+             "type": "minecraft:condition",
+             "if_true": {
+              "type": "minecraft:biome",
+              "biome_is": [
+               "vaeloria:rift"
+              ]
+             },
+             "then_run": {
+              "type": "minecraft:block",
+              "result_state": {
+               "Name": "minecraft:blackstone"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "minecraft:sequence",
+          "sequence": [
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:biome",
+             "biome_is": [
+              "vaeloria:solbrook",
+              "vaeloria:maple",
+              "vaeloria:windhill",
+              "vaeloria:whitestone",
+              "vaeloria:tea",
+              "vaeloria:bamboo",
+              "vaeloria:mistriver",
+              "vaeloria:jadekarst",
+              "vaeloria:torii",
+              "vaeloria:snowpine",
+              "vaeloria:whitehunt",
+              "vaeloria:icebay",
+              "vaeloria:runeplateau",
+              "vaeloria:bellglacier",
+              "vaeloria:hearth",
+              "vaeloria:frostvale",
+              "vaeloria:bonefield",
+              "vaeloria:storm",
+              "vaeloria:river",
+              "vaeloria:road",
+              "vaeloria:town"
+             ]
+            },
+            "then_run": {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:gravel"
+             }
+            }
+           },
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:biome",
+             "biome_is": [
+              "vaeloria:wheat"
+             ]
+            },
+            "then_run": {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:dirt"
+             }
+            }
+           },
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:biome",
+             "biome_is": [
+              "vaeloria:willow",
+              "vaeloria:nomad",
+              "vaeloria:datepalm",
+              "vaeloria:quicksand",
+              "vaeloria:amberheart",
+              "vaeloria:saltbones"
+             ]
+            },
+            "then_run": {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:sand"
+             }
+            }
+           },
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:biome",
+             "biome_is": [
+              "vaeloria:reedmarsh",
+              "vaeloria:brokenwood"
+             ]
+            },
+            "then_run": {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:mud"
+             }
+            }
+           },
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:biome",
+             "biome_is": [
+              "vaeloria:redkiln",
+              "vaeloria:lanternlake",
+              "vaeloria:claybazaar"
+             ]
+            },
+            "then_run": {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:clay"
+             }
+            }
+           },
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:biome",
+             "biome_is": [
+              "vaeloria:redgorge"
+             ]
+            },
+            "then_run": {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:red_sand"
+             }
+            }
+           },
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:biome",
+             "biome_is": [
+              "vaeloria:saltflat",
+              "vaeloria:hotspring"
+             ]
+            },
+            "then_run": {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:calcite"
+             }
+            }
+           },
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:biome",
+             "biome_is": [
+              "vaeloria:rift"
+             ]
+            },
+            "then_run": {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:blackstone"
+             }
+            }
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "type": "minecraft:condition",
+       "if_true": {
+        "type": "minecraft:stone_depth",
+        "offset": 1,
+        "add_surface_depth": true,
+        "secondary_depth_range": 0,
+        "surface_type": "floor"
+       },
+       "then_run": {
+        "type": "minecraft:sequence",
+        "sequence": [
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:steep"
+          },
+          "then_run": {
+           "type": "minecraft:condition",
+           "if_true": {
+            "type": "minecraft:biome",
+            "biome_is": [
+             "vaeloria:maple",
+             "vaeloria:windhill",
+             "vaeloria:bamboo",
+             "vaeloria:mistriver",
+             "vaeloria:jadekarst",
+             "vaeloria:snowpine",
+             "vaeloria:hearth",
+             "vaeloria:frostvale"
+            ]
+           },
+           "then_run": {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:stone"
+            }
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:steep"
+          },
+          "then_run": {
+           "type": "minecraft:condition",
+           "if_true": {
+            "type": "minecraft:biome",
+            "biome_is": [
+             "vaeloria:whitestone",
+             "vaeloria:saltbones"
+            ]
+           },
+           "then_run": {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:calcite"
+            }
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:steep"
+          },
+          "then_run": {
+           "type": "minecraft:condition",
+           "if_true": {
+            "type": "minecraft:biome",
+            "biome_is": [
+             "vaeloria:tea"
+            ]
+           },
+           "then_run": {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:moss_block"
+            }
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:steep"
+          },
+          "then_run": {
+           "type": "minecraft:condition",
+           "if_true": {
+            "type": "minecraft:biome",
+            "biome_is": [
+             "vaeloria:redkiln"
+            ]
+           },
+           "then_run": {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:orange_terracotta"
+            }
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:steep"
+          },
+          "then_run": {
+           "type": "minecraft:condition",
+           "if_true": {
+            "type": "minecraft:biome",
+            "biome_is": [
+             "vaeloria:torii"
+            ]
+           },
+           "then_run": {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:andesite"
+            }
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:steep"
+          },
+          "then_run": {
+           "type": "minecraft:condition",
+           "if_true": {
+            "type": "minecraft:biome",
+            "biome_is": [
+             "vaeloria:redgorge"
+            ]
+           },
+           "then_run": {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:terracotta"
+            }
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:steep"
+          },
+          "then_run": {
+           "type": "minecraft:condition",
+           "if_true": {
+            "type": "minecraft:biome",
+            "biome_is": [
+             "vaeloria:claybazaar"
+            ]
+           },
+           "then_run": {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:sandstone"
+            }
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:steep"
+          },
+          "then_run": {
+           "type": "minecraft:condition",
+           "if_true": {
+            "type": "minecraft:biome",
+            "biome_is": [
+             "vaeloria:amberheart"
+            ]
+           },
+           "then_run": {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:smooth_sandstone"
+            }
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:steep"
+          },
+          "then_run": {
+           "type": "minecraft:condition",
+           "if_true": {
+            "type": "minecraft:biome",
+            "biome_is": [
+             "vaeloria:hotspring",
+             "vaeloria:brokenwood",
+             "vaeloria:bonefield"
+            ]
+           },
+           "then_run": {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:tuff"
+            }
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:steep"
+          },
+          "then_run": {
+           "type": "minecraft:condition",
+           "if_true": {
+            "type": "minecraft:biome",
+            "biome_is": [
+             "vaeloria:whitehunt"
+            ]
+           },
+           "then_run": {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:snow_block"
+            }
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:steep"
+          },
+          "then_run": {
+           "type": "minecraft:condition",
+           "if_true": {
+            "type": "minecraft:biome",
+            "biome_is": [
+             "vaeloria:icebay"
+            ]
+           },
+           "then_run": {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:packed_ice"
+            }
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:steep"
+          },
+          "then_run": {
+           "type": "minecraft:condition",
+           "if_true": {
+            "type": "minecraft:biome",
+            "biome_is": [
+             "vaeloria:runeplateau"
+            ]
+           },
+           "then_run": {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:deepslate"
+            }
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:steep"
+          },
+          "then_run": {
+           "type": "minecraft:condition",
+           "if_true": {
+            "type": "minecraft:biome",
+            "biome_is": [
+             "vaeloria:bellglacier"
+            ]
+           },
+           "then_run": {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:blue_ice"
+            }
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:steep"
+          },
+          "then_run": {
+           "type": "minecraft:condition",
+           "if_true": {
+            "type": "minecraft:biome",
+            "biome_is": [
+             "vaeloria:rift"
+            ]
+           },
+           "then_run": {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:obsidian"
+            }
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:biome",
+           "biome_is": [
+            "vaeloria:solbrook",
+            "vaeloria:wheat",
+            "vaeloria:willow",
+            "vaeloria:maple",
+            "vaeloria:windhill",
+            "vaeloria:whitestone",
+            "vaeloria:tea",
+            "vaeloria:bamboo",
+            "vaeloria:mistriver",
+            "vaeloria:jadekarst",
+            "vaeloria:lanternlake",
+            "vaeloria:torii",
+            "vaeloria:nomad",
+            "vaeloria:snowpine",
+            "vaeloria:hotspring",
+            "vaeloria:whitehunt",
+            "vaeloria:brokenwood",
+            "vaeloria:frostvale",
+            "vaeloria:river",
+            "vaeloria:road",
+            "vaeloria:town"
+           ]
+          },
+          "then_run": {
+           "type": "minecraft:block",
+           "result_state": {
+            "Name": "minecraft:dirt"
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:biome",
+           "biome_is": [
+            "vaeloria:reedmarsh"
+           ]
+          },
+          "then_run": {
+           "type": "minecraft:block",
+           "result_state": {
+            "Name": "minecraft:mud"
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:biome",
+           "biome_is": [
+            "vaeloria:redkiln"
+           ]
+          },
+          "then_run": {
+           "type": "minecraft:block",
+           "result_state": {
+            "Name": "minecraft:terracotta"
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:biome",
+           "biome_is": [
+            "vaeloria:redgorge"
+           ]
+          },
+          "then_run": {
+           "type": "minecraft:block",
+           "result_state": {
+            "Name": "minecraft:red_sandstone"
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:biome",
+           "biome_is": [
+            "vaeloria:datepalm",
+            "vaeloria:storm"
+           ]
+          },
+          "then_run": {
+           "type": "minecraft:block",
+           "result_state": {
+            "Name": "minecraft:sand"
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:biome",
+           "biome_is": [
+            "vaeloria:claybazaar"
+           ]
+          },
+          "then_run": {
+           "type": "minecraft:block",
+           "result_state": {
+            "Name": "minecraft:packed_mud"
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:biome",
+           "biome_is": [
+            "vaeloria:quicksand",
+            "vaeloria:amberheart",
+            "vaeloria:saltbones"
+           ]
+          },
+          "then_run": {
+           "type": "minecraft:block",
+           "result_state": {
+            "Name": "minecraft:sandstone"
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:biome",
+           "biome_is": [
+            "vaeloria:saltflat"
+           ]
+          },
+          "then_run": {
+           "type": "minecraft:block",
+           "result_state": {
+            "Name": "minecraft:diorite"
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:biome",
+           "biome_is": [
+            "vaeloria:icebay",
+            "vaeloria:bellglacier"
+           ]
+          },
+          "then_run": {
+           "type": "minecraft:block",
+           "result_state": {
+            "Name": "minecraft:packed_ice"
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:biome",
+           "biome_is": [
+            "vaeloria:runeplateau",
+            "vaeloria:hearth"
+           ]
+          },
+          "then_run": {
+           "type": "minecraft:block",
+           "result_state": {
+            "Name": "minecraft:stone"
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:biome",
+           "biome_is": [
+            "vaeloria:bonefield"
+           ]
+          },
+          "then_run": {
+           "type": "minecraft:block",
+           "result_state": {
+            "Name": "minecraft:gravel"
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:biome",
+           "biome_is": [
+            "vaeloria:rift"
+           ]
+          },
+          "then_run": {
+           "type": "minecraft:block",
+           "result_state": {
+            "Name": "minecraft:deepslate"
+           }
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "minecraft:condition",
+    "if_true": {
+     "type": "minecraft:vertical_gradient",
+     "random_name": "minecraft:deepslate",
+     "true_at_and_below": {
+      "absolute": 0
+     },
+     "false_at_and_above": {
+      "absolute": 8
+     }
+    },
+    "then_run": {
+     "type": "minecraft:block",
+     "result_state": {
+      "Name": "minecraft:deepslate"
+     }
+    }
+   }
+  ]
+ }
+}

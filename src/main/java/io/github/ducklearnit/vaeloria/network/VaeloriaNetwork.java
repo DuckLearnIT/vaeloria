@@ -1,0 +1,173 @@
+package io.github.ducklearnit.vaeloria.network;
+
+import io.github.ducklearnit.vaeloria.Vaeloria;
+import io.github.ducklearnit.vaeloria.client.ClientState;
+import io.github.ducklearnit.vaeloria.combat.PlayerCombat;
+import io.github.ducklearnit.vaeloria.rpg.RpgData;
+import io.github.ducklearnit.vaeloria.story.Dialogues;
+import io.github.ducklearnit.vaeloria.story.WorldStory;
+import java.util.List;
+import java.util.function.BiConsumer;
+import java.util.function.Function;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraftforge.network.NetworkDirection;
+import net.minecraftforge.network.NetworkRegistry;
+import net.minecraftforge.network.PacketDistributor;
+import net.minecraftforge.network.simple.SimpleChannel;
+
+/** Kênh mạng của mod. Máy khách chỉ gửi ý định, server quyết định rồi gửi số về để vẽ. */
+public final class VaeloriaNetwork {
+    /** Đổi số này khi đổi nội dung gói tin, để hai bản mod khác nhau không vào chung thế giới. */
+    private static final String PROTOCOL = "5";
+    private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
+            Vaeloria.id("main"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
+    private static int nextId;
+
+    public record Data(CompoundTag tag) {}
+
+    public record Vitals(float stamina, int van, int skill, int element) {}
+
+    public record Toast(Component title, Component detail) {}
+
+    public record Talk(int entity, String npc, String text, List<String> options) {}
+
+    public record Choice(int index) {}
+
+    /** Mở màn hình lò rèn hoặc quầy hàng. */
+    public record Open(String screen, String arg) {}
+
+    /** Yêu cầu từ màn hình: mua, bán, rèn, dịch chuyển, theo dõi nhiệm vụ. */
+    public record Request(String verb, String arg) {}
+
+    public record Action(PlayerCombat.Move move, float strafe, float forward) {}
+
+    /** Hiệu ứng nhìn thấy: chữ sát thương, vệt chém. */
+    public record Effect(String kind, int entity, float amount) {}
+
+    /** Lệnh dàn cảnh: sub (phụ đề, {@code who} là người nói), title, fade, shake, bell. {@code value} là số tick. */
+    public record Cue(String kind, String who, String text, int value) {}
+
+    /** Một nét vẽ phép: các điểm x, y theo độ quay camera. {@code as} là mã phép khi đang đặt nét tắt, rỗng là vẽ để ra phép. */
+    public record Stroke(String as, float[] points) {}
+
+    /** Các nét đã nhận, phép đang chờ phóng (rỗng là chưa có), độ chuẩn và số tick phép đó còn phải hồi. */
+    public record Rune(List<Integer> glyphs, String ready, float accuracy, int rest, int gathered) {}
+
+    /** {@code stones} là số viên đá đang bay quanh, chuột trái sẽ bắn chúng. */
+    public record Mana(float mana, float max, int stones) {}
+
+    /** Một hiệu ứng phép cần diễn, xem {@link io.github.ducklearnit.vaeloria.magic.Fx}. */
+    public record Show(byte kind, byte one, byte two, net.minecraft.world.phys.Vec3 at, net.minecraft.world.phys.Vec3 to, float size, int time, int entity) {}
+
+    private VaeloriaNetwork() {}
+
+    public static void register() {
+        toClient(Data.class, (m, b) -> b.writeNbt(m.tag), b -> new Data(b.readNbt()), m -> ClientState.data(m.tag));
+        toClient(Vitals.class, (m, b) -> b.writeFloat(m.stamina).writeInt(m.van).writeInt(m.skill).writeInt(m.element),
+                b -> new Vitals(b.readFloat(), b.readInt(), b.readInt(), b.readInt()), ClientState::vitals);
+        toClient(Toast.class, (m, b) -> b.writeComponent(m.title).writeComponent(m.detail), b -> new Toast(b.readComponent(), b.readComponent()), ClientState::toast);
+        toClient(Talk.class, (m, b) -> {
+            b.writeVarInt(m.entity).writeUtf(m.npc).writeUtf(m.text);
+            b.writeCollection(m.options, FriendlyByteBuf::writeUtf);
+        }, b -> new Talk(b.readVarInt(), b.readUtf(), b.readUtf(), b.readList(FriendlyByteBuf::readUtf)), ClientState::talk);
+        toClient(Open.class, (m, b) -> b.writeUtf(m.screen).writeUtf(m.arg), b -> new Open(b.readUtf(), b.readUtf()), ClientState::open);
+        toClient(Effect.class, (m, b) -> b.writeUtf(m.kind).writeVarInt(m.entity).writeFloat(m.amount), b -> new Effect(b.readUtf(), b.readVarInt(), b.readFloat()), ClientState::effect);
+        toClient(Cue.class, (m, b) -> b.writeUtf(m.kind).writeUtf(m.who).writeUtf(m.text).writeVarInt(m.value), b -> new Cue(b.readUtf(), b.readUtf(), b.readUtf(), b.readVarInt()), ClientState::cue);
+        toClient(Rune.class, (m, b) -> {
+            b.writeCollection(m.glyphs, FriendlyByteBuf::writeVarInt);
+            b.writeUtf(m.ready).writeVarInt(m.rest).writeVarInt(m.gathered).writeFloat(m.accuracy);
+        }, b -> {
+            List<Integer> glyphs = b.readList(FriendlyByteBuf::readVarInt);
+            String ready = b.readUtf();
+            int rest = b.readVarInt(), gathered = b.readVarInt();
+            return new Rune(glyphs, ready, b.readFloat(), rest, gathered);
+        }, ClientState::rune);
+        toClient(Mana.class, (m, b) -> b.writeVarInt(m.stones).writeFloat(m.mana).writeFloat(m.max), b -> {
+            int stones = b.readVarInt();
+            return new Mana(b.readFloat(), b.readFloat(), stones);
+        }, ClientState::mana);
+        toClient(Show.class, (m, b) -> {
+            b.writeByte(m.kind).writeByte(m.one).writeByte(m.two);
+            b.writeDouble(m.at.x).writeDouble(m.at.y).writeDouble(m.at.z);
+            b.writeFloat((float) (m.to.x - m.at.x)).writeFloat((float) (m.to.y - m.at.y)).writeFloat((float) (m.to.z - m.at.z)).writeFloat(m.size);
+            b.writeVarInt(m.time).writeVarInt(m.entity + 1);
+        }, b -> {
+            byte kind = b.readByte(), one = b.readByte(), two = b.readByte();
+            net.minecraft.world.phys.Vec3 at = new net.minecraft.world.phys.Vec3(b.readDouble(), b.readDouble(), b.readDouble()), to = at.add(b.readFloat(), b.readFloat(), b.readFloat());
+            float size = b.readFloat();
+            int time = b.readVarInt();
+            return new Show(kind, one, two, at, to, size, time, b.readVarInt() - 1);
+        }, ClientState::show);
+        toServer(Stroke.class, (m, b) -> {
+            b.writeUtf(m.as);
+            b.writeVarInt(m.points.length);
+            for (float point : m.points) {
+                b.writeFloat(point);
+            }
+        }, b -> {
+            String as = b.readUtf(64);
+            float[] points = new float[Math.min(512, Math.max(0, b.readVarInt()))];
+            for (int i = 0; i < points.length; i++) {
+                points[i] = b.readFloat();
+            }
+            return new Stroke(as, points);
+        }, (p, m) -> io.github.ducklearnit.vaeloria.magic.Magic.stroke(p, m.as, m.points));
+        toServer(Choice.class, (m, b) -> b.writeVarInt(m.index), b -> new Choice(b.readVarInt()), (p, m) -> Dialogues.choose(p, m.index));
+        toServer(Request.class, (m, b) -> b.writeUtf(m.verb).writeUtf(m.arg), b -> new Request(b.readUtf(64), b.readUtf(256)), Requests::handle);
+        toServer(Action.class, (m, b) -> b.writeEnum(m.move).writeFloat(m.strafe).writeFloat(m.forward),
+                b -> new Action(b.readEnum(PlayerCombat.Move.class), b.readFloat(), b.readFloat()), (p, m) -> PlayerCombat.act(p, m.move, m.strafe, m.forward));
+    }
+
+    private static <T> void toClient(Class<T> type, BiConsumer<T, FriendlyByteBuf> encode, Function<FriendlyByteBuf, T> decode, java.util.function.Consumer<T> handle) {
+        CHANNEL.messageBuilder(type, nextId++, NetworkDirection.PLAY_TO_CLIENT).encoder(encode).decoder(decode)
+                .consumerMainThread((message, context) -> handle.accept(message)).add();
+    }
+
+    private static <T> void toServer(Class<T> type, BiConsumer<T, FriendlyByteBuf> encode, Function<FriendlyByteBuf, T> decode, BiConsumer<ServerPlayer, T> handle) {
+        CHANNEL.messageBuilder(type, nextId++, NetworkDirection.PLAY_TO_SERVER).encoder(encode).decoder(decode)
+                .consumerMainThread((message, context) -> {
+                    ServerPlayer player = context.get().getSender();
+                    if (player != null && player.isAlive()) {
+                        handle.accept(player, message);
+                    }
+                }).add();
+    }
+
+    public static void send(ServerPlayer player, Object message) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), message);
+    }
+
+    public static void sendNear(net.minecraft.world.entity.Entity entity, Object message) {
+        CHANNEL.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> entity), message);
+    }
+
+    public static void sendAround(net.minecraft.server.level.ServerLevel level, net.minecraft.world.phys.Vec3 at, double range, Object message) {
+        CHANNEL.send(PacketDistributor.NEAR.with(() -> new PacketDistributor.TargetPoint(at.x, at.y, at.z, range, level.dimension())), message);
+    }
+
+    public static void sendToServer(Object message) {
+        CHANNEL.sendToServer(message);
+    }
+
+    /** Gửi tiến trình kèm cờ thế giới (thêm đầu "world:") để máy khách vẽ dấu nhiệm vụ. */
+    public static void sendData(ServerPlayer player, RpgData data) {
+        CompoundTag tag = data.save();
+        ListTag flags = tag.getList("flags", Tag.TAG_STRING);
+        WorldStory.get(player.serverLevel()).flags().forEach(flag -> flags.add(StringTag.valueOf("world:" + flag)));
+        send(player, new Data(tag));
+    }
+
+    public static void toast(ServerPlayer player, Component title, Component detail) {
+        send(player, new Toast(title, detail));
+    }
+
+    public static void sendDialogue(ServerPlayer player, int entity, String npc, String text, List<String> options) {
+        send(player, new Talk(entity, npc, text, options));
+    }
+}

@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"vaeloria:block/furniture/writing_set"},"facing=east":{"model":"vaeloria:block/furniture/writing_set","y":90},"facing=south":{"model":"vaeloria:block/furniture/writing_set","y":180},"facing=west":{"model":"vaeloria:block/furniture/writing_set","y":270}}}

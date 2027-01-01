@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"vaeloria:block/furniture/lantern_off_hang"},"facing=east":{"model":"vaeloria:block/furniture/lantern_off_hang","y":90},"facing=south":{"model":"vaeloria:block/furniture/lantern_off_hang","y":180},"facing=west":{"model":"vaeloria:block/furniture/lantern_off_hang","y":270}}}

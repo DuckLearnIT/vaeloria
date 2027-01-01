@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"vaeloria:block/furniture/plates_soup"},"facing=east":{"model":"vaeloria:block/furniture/plates_soup","y":90},"facing=south":{"model":"vaeloria:block/furniture/plates_soup","y":180},"facing=west":{"model":"vaeloria:block/furniture/plates_soup","y":270}}}

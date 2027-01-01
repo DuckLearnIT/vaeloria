@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"vaeloria:block/furniture/training_dummy"},"facing=east":{"model":"vaeloria:block/furniture/training_dummy","y":90},"facing=south":{"model":"vaeloria:block/furniture/training_dummy","y":180},"facing=west":{"model":"vaeloria:block/furniture/training_dummy","y":270}}}

@@ -1,0 +1,73 @@
+{
+ "has_precipitation": true,
+ "temperature": 0.7,
+ "downfall": 0.6,
+ "effects": {
+  "grass_color": 13873988,
+  "foliage_color": 10464828,
+  "water_color": 4886736,
+  "water_fog_color": 1188916,
+  "sky_color": 9420274,
+  "fog_color": 15787204,
+  "mood_sound": {
+   "sound": "minecraft:ambient.cave",
+   "tick_delay": 6000,
+   "block_search_extent": 8,
+   "offset": 2.0
+  }
+ },
+ "carvers": {},
+ "features": [
+  [],
+  [],
+  [
+   "vaeloria:ore_coal",
+   "vaeloria:ore_iron",
+   "vaeloria:ore_copper"
+  ],
+  [],
+  [
+   "vaeloria:baked"
+  ],
+  [],
+  [],
+  [],
+  [],
+  [
+   "vaeloria:oak_old_0p035",
+   "vaeloria:oak_small_0p1",
+   "vaeloria:boulder_0p16",
+   "vaeloria:bush_0p4",
+   "vaeloria:flowers_field_0p5",
+   "vaeloria:patch_sunflower_0p15",
+   "vaeloria:patch_tall_grass_2",
+   "vaeloria:grass_mix_8"
+  ],
+  []
+ ],
+ "spawn_costs": {},
+ "creature_spawn_probability": 0.06,
+ "spawners": {
+  "monster": [],
+  "ambient": [],
+  "axolotls": [],
+  "underground_water_creature": [],
+  "water_creature": [],
+  "water_ambient": [],
+  "misc": [],
+  "creature": [
+   {
+    "type": "minecraft:cow",
+    "weight": 8,
+    "minCount": 2,
+    "maxCount": 3
+   },
+   {
+    "type": "minecraft:chicken",
+    "weight": 8,
+    "minCount": 2,
+    "maxCount": 3
+   }
+  ]
+ }
+}

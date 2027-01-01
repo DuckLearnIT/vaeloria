@@ -1,0 +1,323 @@
+package io.github.ducklearnit.vaeloria.magic;
+
+import io.github.ducklearnit.vaeloria.Vaeloria;
+import io.github.ducklearnit.vaeloria.core.Balance;
+import io.github.ducklearnit.vaeloria.combat.Damage;
+import io.github.ducklearnit.vaeloria.mob.MobKind;
+import io.github.ducklearnit.vaeloria.mob.RpgMob;
+import io.github.ducklearnit.vaeloria.combat.SpellEntity;
+import io.github.ducklearnit.vaeloria.registry.ModEntities;
+import io.github.ducklearnit.vaeloria.rpg.PlayerRpg;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.Deque;
+import java.util.List;
+import java.util.Locale;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+/** Đo phép bằng lệnh /rpgdebug: bắn từng phép vào bia sống, và cho máy tự đánh để so với kiếm. Kết quả ghi vào nhật ký game. */
+@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID)
+public final class Bench {
+    private interface Job {
+        boolean tick();
+    }
+
+    /** Số nhịp máy đo dành cho việc vẽ một nét. */
+    public static int draw = 15;
+    /** Đánh như người: thấy quái lấy đà thì lùi ra né, phản ứng chậm vài nhịp, ngắm rồi mới phóng. */
+    public static boolean human;
+    private static final org.slf4j.Logger LOG = com.mojang.logging.LogUtils.getLogger();
+    private static final Deque<Job> JOBS = new ArrayDeque<>();
+    private static final int SPEED = 8;
+    private static final java.lang.reflect.Method TICK = net.minecraftforge.fml.util.ObfuscationReflectionHelper.findMethod(net.minecraft.server.MinecraftServer.class, "m_5705_", java.util.function.BooleanSupplier.class);
+    private static boolean inside;
+    private static long clock;
+    private static double worst;
+
+    private Bench() {}
+
+    @SubscribeEvent
+    public static void onTick(TickEvent.ServerTickEvent event) {
+        if (JOBS.isEmpty()) {
+            return;
+        }
+        if (event.phase == TickEvent.Phase.START) {
+            clock = System.nanoTime();
+            return;
+        }
+        worst = Math.max(worst, (System.nanoTime() - clock) / 1e6);
+        if (!JOBS.peek().tick()) {
+            JOBS.poll();
+            if (JOBS.isEmpty()) {
+                LOG.info("BENCH xong");
+            }
+        }
+        if (!inside) { // chạy gấp nhiều nhịp trong một nhịp để đo cho nhanh
+            inside = true;
+            try {
+                for (int i = 1; i < SPEED && !JOBS.isEmpty(); i++) {
+                    TICK.invoke(event.getServer(), (java.util.function.BooleanSupplier) () -> true);
+                }
+            } catch (ReflectiveOperationException e) {
+                throw new IllegalStateException(e);
+            } finally {
+                inside = false;
+            }
+        }
+    }
+
+    public static void stop() {
+        JOBS.clear();
+    }
+
+    private static RpgMob spawn(ServerLevel level, MobKind kind, int rank, Vec3 at, boolean idle) {
+        RpgMob mob = ModEntities.MOBS.get(kind).get().create(level);
+        mob.setLevel(rank);
+        mob.setPos(at);
+        mob.setPersistenceRequired();
+        if (idle) {
+            mob.goalSelector.removeAllGoals(g -> true);
+            mob.targetSelector.removeAllGoals(g -> true);
+            mob.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1);
+        }
+        level.addFreshEntity(mob);
+        return mob;
+    }
+
+    /** Thả quái ngang cấp trước mặt để đánh bằng tay, ghi lại hạ hết bao lâu. */
+    public static void wild(ServerPlayer player, MobKind kind, int count) {
+        for (int i = 0; i < Math.max(1, count); i++) {
+            spawn(player.serverLevel(), kind, PlayerRpg.get(player).level, player.position().add((i - (count - 1) / 2.0) * 2, 0, 10), false).getPersistentData().putLong("vaeloria_bench", player.level().getGameTime());
+        }
+    }
+
+    @SubscribeEvent
+    public static void onDeath(net.minecraftforge.event.entity.living.LivingDeathEvent event) {
+        long since = event.getEntity().getPersistentData().getLong("vaeloria_bench");
+        if (since > 0) {
+            LOG.info(String.format(Locale.ROOT, "TAY %s %.1f", event.getEntity().getType().toShortString(), (event.getEntity().level().getGameTime() - since) / 20f));
+        }
+    }
+
+    private static void sweep(ServerLevel level, Vec3 at) {
+        AABB box = new AABB(at, at).inflate(40);
+        level.getEntitiesOfClass(RpgMob.class, box).forEach(net.minecraft.world.entity.Entity::discard);
+        level.getEntitiesOfClass(PropEntity.class, box).forEach(net.minecraft.world.entity.Entity::discard);
+        level.getEntitiesOfClass(SpellEntity.class, box).forEach(net.minecraft.world.entity.Entity::discard);
+    }
+
+    private static boolean held(RpgMob mob) {
+        return mob.stunned() || mob.woes().rooted() || mob.isNoGravity();
+    }
+
+    /** Bắn một phép vào nhóm bốn con đứng yên: con giữa cách {@code far} khối, ba con sát quanh nó. */
+    public static void cast(ServerPlayer player, String id, MobKind kind, float accuracy, double far) {
+        ServerLevel level = player.serverLevel();
+        Vec3 home = player.position();
+        JOBS.add(new Job() {
+            private final List<RpgMob> mobs = new ArrayList<>();
+            private final double[] hurt = new double[4];
+            private double unit;
+            private int tick;
+            private int last;
+            private int held;
+            private int most;
+
+            @Override
+            public boolean tick() {
+                if (tick == 0) {
+                    sweep(level, home);
+                    Ops.clear();
+                    Screens.clear();
+                    Magic.state(player).armor = null;
+                    Magic.state(player).stones = 0;
+                    player.removeAllEffects();
+                    player.teleportTo(level, home.x, home.y, home.z, 0, (float) Math.toDegrees(Math.atan2(0.9, far)));
+                    player.setDeltaMovement(Vec3.ZERO);
+                    Vec3 at = home.add(0, 0, far);
+                    boolean alone = kind.rank != Balance.Rank.NORMAL;
+                    for (Vec3 off : alone ? new Vec3[] {Vec3.ZERO} : new Vec3[] {Vec3.ZERO, new Vec3(1.5, 0, 0.3), new Vec3(-1.5, 0, 0.3), new Vec3(0, 0, 1.7)}) {
+                        mobs.add(spawn(level, kind, PlayerRpg.get(player).level, at.add(off), true));
+                    }
+                    unit = Balance.damage(Damage.playerAttack(player), Balance.mobDefense(PlayerRpg.get(player).level));
+                    worst = 0;
+                }
+                if (tick == 10) {
+                    Magic.test(player, id, accuracy);
+                    last = tick;
+                }
+                for (int i = 0; i < mobs.size(); i++) {
+                    RpgMob mob = mobs.get(i);
+                    double lost = (mob.getMaxHealth() - mob.getHealth()) * mob.toughness();
+                    if (lost > 0) {
+                        hurt[i] += lost;
+                        last = tick;
+                        mob.setHealth(mob.getMaxHealth());
+                    }
+                }
+                held += held(mobs.get(0)) ? 1 : 0;
+                if (tick % 5 == 0) {
+                    most = Math.max(most, level.getEntitiesOfClass(net.minecraft.world.entity.Entity.class, new AABB(home, home).inflate(24), e -> e instanceof PropEntity || e instanceof SpellEntity).size());
+                }
+                if (tick > 20 && tick % 9 == 0 && Magic.state(player).stones > 0) {
+                    Magic.release(player);
+                }
+                if (++tick < 46 || tick < last + 45 && tick < 480 || Ops.load() > 0 && tick < 200) {
+                    return true;
+                }
+                double all = (hurt[0] + hurt[1] + hurt[2] + hurt[3]) / unit;
+                LOG.info(String.format(Locale.ROOT, "BENCH %s %s %.2f %.2f %d %d %d %.1f", id, kind.name(), hurt[0] / unit, all, held, last - 10, most, worst));
+                sweep(level, home);
+                return false;
+            }
+        });
+    }
+
+    /** Bốn trận cho mỗi lối đánh: một quái thường, ba quái thường, một tinh anh, một boss. Lối đánh ghi tên hệ thì dùng bảy phép đơn hệ của hệ đó. */
+    public static void mix(ServerPlayer player, String plans, int draw, float accuracy) {
+        for (String plan : plans.split(";")) {
+            String spells = plan;
+            for (io.github.ducklearnit.vaeloria.core.Element element : io.github.ducklearnit.vaeloria.core.Element.values()) {
+                if (element.id().equals(plan)) {
+                    spells = String.join(",", java.util.stream.Stream.of("guard", "fall", "swirl", "rise", "bind", "spread", "bolt")
+                            .map(shape -> Spell.find(List.of(io.github.ducklearnit.vaeloria.core.Glyph.valueOf(element.name())), io.github.ducklearnit.vaeloria.core.Glyph.valueOf(shape.toUpperCase(Locale.ROOT)))).toList());
+                }
+            }
+            duel(player, plan, spells, MobKind.DESERTER, 1, draw, accuracy);
+            duel(player, plan, spells, MobKind.DESERTER, 3, draw, accuracy);
+            duel(player, plan, spells, MobKind.RORIK, 1, draw, accuracy);
+            duel(player, plan, spells, MobKind.VAELEN, 1, draw, accuracy);
+        }
+    }
+
+    /**
+     * Máy tự đánh tới khi hạ hết quái. {@code plan} là "kiem" hoặc danh sách phép theo thứ tự ưu tiên, cách nhau bằng dấu phẩy.
+     * {@code draw} là số tick để vẽ xong một nét.
+     */
+    public static void duel(ServerPlayer player, String name, String plan, MobKind kind, int count, int draw, float accuracy) {
+        ServerLevel level = player.serverLevel();
+        Vec3 home = player.position();
+        JOBS.add(new Job() {
+            private final List<RpgMob> mobs = new ArrayList<>();
+            private int tick;
+            private int ready;
+            private String next;
+            private double lost;
+            private int casts;
+            private float start;
+            private MobKind.Move dodged;
+            private final double away = 8;
+            private final int rank = PlayerRpg.get(player).level;
+
+            @Override
+            public boolean tick() {
+                Magic.State state = Magic.state(player);
+                if (tick == 0) {
+                    sweep(level, home);
+                    Ops.clear();
+                    Screens.clear();
+                    state.armor = null;
+                    state.stones = 0;
+                    state.cool.clear();
+                    state.ready = null;
+                    state.mana = 999;
+                    state.castAt = player.tickCount - 200; // ngoài trận thì mạch luôn tụ đầy
+                    player.removeAllEffects();
+                    player.setHealth(player.getMaxHealth());
+                    player.teleportTo(level, home.x, home.y, home.z, 0, 5);
+                    for (int i = 0; i < count; i++) {
+                        mobs.add(spawn(level, kind, PlayerRpg.get(player).level, home.add((i - (count - 1) / 2.0) * 2, 0, away), false));
+                    }
+                    mobs.forEach(m -> m.setTarget(player));
+                    ready = 10;
+                }
+                tick++;
+                if (player.getHealth() < player.getMaxHealth()) {
+                    lost += player.getMaxHealth() - player.getHealth();
+                    player.setHealth(player.getMaxHealth());
+                }
+                PlayerRpg.get(player).level = rank;
+                state.still = 0;
+                if (player.getMainHandItem().getItem() instanceof io.github.ducklearnit.vaeloria.item.StaffItem) {
+                    io.github.ducklearnit.vaeloria.item.StaffItem.mend(player.getMainHandItem(), 1);
+                }
+                mobs.removeIf(m -> !m.isAlive());
+                if (mobs.isEmpty() || tick > 3600) {
+                    LOG.info(String.format(Locale.ROOT, (human ? "DUELN" : "DUEL") + " %s %s x%d cap%d %.1fs mau%.0f%% phep%d mana%.0f", name, kind.name(), count, PlayerRpg.get(player).level, tick / 20.0,
+                            lost / player.getMaxHealth() * 100, casts, state.mana));
+                    sweep(level, home);
+                    return false;
+                }
+                RpgMob near = mobs.stream().min(Comparator.comparingDouble(m -> m.distanceToSqr(player))).get();
+                Vec3 to = near.position().add(0, near.getBbHeight() * 0.55, 0).subtract(player.getEyePosition());
+                float yaw = (float) Math.toDegrees(Math.atan2(to.z, to.x)) - 90, pitch = (float) -Math.toDegrees(Math.atan2(to.y, to.horizontalDistance()));
+                boolean danger = human && near.winding() && near.distanceTo(player) < near.move().range() + 1.5;
+                if (danger && plan.equals("kiem")) {
+                    Vec3 step = to.multiply(-1, 0, -1).normalize().scale(0.2);
+                    player.teleportTo(level, player.getX() + step.x, home.y, player.getZ() + step.z, yaw, pitch);
+                    ready = Math.max(ready, tick + 6);
+                    return true;
+                }
+                if (danger && near.move() != dodged) {
+                    ready += 12;
+                }
+                dodged = near.move();
+                if (plan.equals("kiem") && near.distanceTo(player) > 2.6 + near.getBbWidth() / 2 && player.position().distanceTo(home) < 24) { // đi bộ đuổi theo
+                    Vec3 step = to.multiply(1, 0, 1).normalize().scale(0.22);
+                    player.teleportTo(level, player.getX() + step.x, home.y, player.getZ() + step.z, yaw, pitch);
+                }
+                boolean back = player.position().distanceTo(home) > 25;
+                if (tick < ready) {
+                    return true;
+                }
+                player.teleportTo(level, back ? home.x : player.getX(), back ? home.y : player.getY(), back ? home.z : player.getZ(), yaw, pitch);
+                if (plan.equals("kiem")) {
+                    if (near.distanceTo(player) < 3.2 + near.getBbWidth() / 2) {
+                        player.attack(near);
+                        casts++;
+                        ready = tick + Math.round(player.getCurrentItemAttackStrengthDelay()) + (human ? 4 : 1);
+                    }
+                    return true;
+                }
+                if (next == null) {
+                    next = pick(state, near);
+                    if (next == null) { // hết mana thì chờ, không trả bằng máu
+                        return true;
+                    }
+                    ready = tick + draw * (1 + Spell.ALL.get(next).elements().size()) + (human ? 3 : 0);
+                    return true;
+                }
+                Magic.prepare(player, next, accuracy, 1);
+                Magic.release(player);
+                state.holding = true;
+                casts++;
+                ready = tick + 5 + (Spell.ALL.get(next).run().matches("breath|beam") ? 40 : 0);
+                next = null;
+                return true;
+            }
+
+            private String pick(Magic.State state, RpgMob near) {
+                String[] spells = plan.split(",");
+                for (String id : spells) {
+                    Spell spell = Spell.ALL.get(id);
+                    if (spell == null) {
+                        continue;
+                    }
+                    boolean guard = spell.shape().equals("guard") && Magic.wearing(state, player);
+                    if (!guard && state.cool.getOrDefault(id, 0) <= player.tickCount + draw * 2 && state.mana >= Magic.cost(PlayerRpg.get(player), id, 1, false)) {
+                        return id;
+                    }
+                }
+                return null;
+            }
+        });
+    }
+}

@@ -1,0 +1,55 @@
+{
+ "has_precipitation": true,
+ "temperature": -0.5,
+ "downfall": 0.6,
+ "effects": {
+  "grass_color": 9480352,
+  "foliage_color": 7903376,
+  "water_color": 4026304,
+  "water_fog_color": 990000,
+  "sky_color": 11847900,
+  "fog_color": 15134450,
+  "mood_sound": {
+   "sound": "minecraft:ambient.cave",
+   "tick_delay": 6000,
+   "block_search_extent": 8,
+   "offset": 2.0
+  }
+ },
+ "carvers": {},
+ "features": [
+  [],
+  [],
+  [
+   "vaeloria:ore_coal",
+   "vaeloria:ore_iron",
+   "vaeloria:ore_copper"
+  ],
+  [],
+  [
+   "vaeloria:baked"
+  ],
+  [],
+  [],
+  [],
+  [],
+  [
+   "vaeloria:spruce_0p1"
+  ],
+  [
+   "minecraft:freeze_top_layer"
+  ]
+ ],
+ "spawn_costs": {},
+ "creature_spawn_probability": 0,
+ "spawners": {
+  "monster": [],
+  "ambient": [],
+  "axolotls": [],
+  "underground_water_creature": [],
+  "water_creature": [],
+  "water_ambient": [],
+  "misc": [],
+  "creature": []
+ }
+}

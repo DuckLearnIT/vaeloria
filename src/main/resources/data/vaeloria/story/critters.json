@@ -1,0 +1,120 @@
+[
+ {
+  "at": "stall1",
+  "type": "vaeloria:lantern_horse",
+  "count": 1,
+  "spread": 0
+ },
+ {
+  "at": "stall2",
+  "type": "vaeloria:lantern_horse",
+  "count": 1,
+  "spread": 0
+ },
+ {
+  "at": "paddock",
+  "type": "minecraft:chicken",
+  "count": 5,
+  "spread": 4
+ },
+ {
+  "at": "inn_door",
+  "type": "minecraft:cat",
+  "count": 1,
+  "spread": 2,
+  "nbt": "{variant:\"minecraft:red\"}"
+ },
+ {
+  "at": "forge_door",
+  "type": "minecraft:cat",
+  "count": 1,
+  "spread": 2,
+  "nbt": "{variant:\"minecraft:jellie\"}"
+ },
+ {
+  "at": "fx_thac",
+  "type": "minecraft:salmon",
+  "count": 5,
+  "spread": 3
+ },
+ {
+  "at": "fisher_spot",
+  "type": "minecraft:cod",
+  "count": 5,
+  "spread": 3
+ },
+ {
+  "at": "h5_door",
+  "type": "minecraft:sheep",
+  "count": 4,
+  "spread": 6
+ },
+ {
+  "at": "h3_door",
+  "type": "minecraft:chicken",
+  "count": 3,
+  "spread": 4
+ },
+ {
+  "at": "barn",
+  "type": "minecraft:cow",
+  "count": 4,
+  "spread": 3
+ },
+ {
+  "at": "dv_field",
+  "type": "minecraft:sheep",
+  "count": 5,
+  "spread": 7
+ },
+ {
+  "at": "nd5_door",
+  "type": "minecraft:chicken",
+  "count": 5,
+  "spread": 5
+ },
+ {
+  "at": "nd6_door",
+  "type": "minecraft:pig",
+  "count": 3,
+  "spread": 4
+ },
+ {
+  "at": "dv_plaza",
+  "type": "minecraft:cat",
+  "count": 1,
+  "spread": 4
+ },
+ {
+  "at": "bl_quay",
+  "type": "minecraft:cat",
+  "count": 2,
+  "spread": 5,
+  "nbt": "{variant:\"minecraft:calico\"}"
+ },
+ {
+  "at": "bl_boat",
+  "type": "minecraft:salmon",
+  "count": 6,
+  "spread": 3
+ },
+ {
+  "at": "bl_quay",
+  "type": "minecraft:cod",
+  "count": 6,
+  "spread": 4
+ },
+ {
+  "at": "bt_kids",
+  "type": "minecraft:cat",
+  "count": 1,
+  "spread": 4,
+  "nbt": "{variant:\"minecraft:persian\"}"
+ },
+ {
+  "at": "bt_flower",
+  "type": "minecraft:rabbit",
+  "count": 2,
+  "spread": 3
+ }
+]

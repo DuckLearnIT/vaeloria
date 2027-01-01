@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"vaeloria:block/furniture/herbs_ceiling"},"facing=east":{"model":"vaeloria:block/furniture/herbs_ceiling","y":90},"facing=south":{"model":"vaeloria:block/furniture/herbs_ceiling","y":180},"facing=west":{"model":"vaeloria:block/furniture/herbs_ceiling","y":270}}}

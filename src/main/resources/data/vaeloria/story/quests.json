@@ -1,0 +1,1135 @@
+{
+ "dem": {
+  "name": "Đêm Thả Đèn",
+  "main": true,
+  "level": 1,
+  "giver": "garrick",
+  "about": "Tối 15 tháng Chín năm 402. Cả Solbrook sắp thả đèn tiễn dư âm người đã khuất. Garrick còn một mẻ kiếm tập phải tôi cho xong.",
+  "stages": [
+   {
+    "type": "talk",
+    "target": "garrick",
+    "text": "Nói chuyện với Garrick bên đe"
+   },
+   {
+    "type": "use",
+    "target": "mang_toi",
+    "text": "Tôi 3 lưỡi kiếm tập trong máng nước",
+    "count": 3,
+    "prompt": "Nhúng lưỡi kiếm vào máng nước tôi"
+   },
+   {
+    "type": "hit",
+    "target": "dummy",
+    "text": "Ra sân tập cạnh lò, chém hình nhân bằng chuột trái",
+    "count": 6,
+    "at": "hinh_nhan"
+   },
+   {
+    "type": "dodge",
+    "target": "any",
+    "text": "Né sang bên: giữ phím đi rồi bấm Alt trái",
+    "count": 2,
+    "at": "san_tap"
+   },
+   {
+    "type": "talk",
+    "target": "garrick",
+    "text": "Quay lại chỗ Garrick",
+    "give": [
+     "vaeloria:festival_lantern"
+    ]
+   },
+   {
+    "type": "talk",
+    "target": "lyra",
+    "text": "Mang chiếc đèn lồng đồng ra bờ suối cho Lyra",
+    "take": [
+     "vaeloria:festival_lantern"
+    ]
+   },
+   {
+    "type": "talk",
+    "target": "maren",
+    "text": "Tới quảng trường gặp bà Maren"
+   },
+   {
+    "type": "flag",
+    "target": "mist",
+    "text": "Ngắm đèn bay lên trời đêm",
+    "at": "lantern_tree"
+   },
+   {
+    "type": "reach",
+    "target": "garrick_chan",
+    "text": "Sương đang tràn xuống! Chạy về lò rèn",
+    "radius": 5,
+    "play": "chan_cua"
+   },
+   {
+    "type": "flag",
+    "target": "morning",
+    "text": "Nấp sau bệ than đang cháy",
+    "at": "sau_be_than"
+   }
+  ],
+  "xp": 90,
+  "copper": 20,
+  "next": "sang"
+ },
+ "sang": {
+  "name": "Buổi Sáng Không Tiếng Gà",
+  "main": true,
+  "level": 1,
+  "giver": "lyra",
+  "about": "Lửa lò đã tàn. Cả làng ngủ, không ai chết, cũng không ai tỉnh. Garrick đứng dựa cột, hơi thở kéo dài hai phút một nhịp.",
+  "stages": [
+   {
+    "type": "see",
+    "target": "garrick",
+    "text": "Tới bên Garrick",
+    "at": "garrick_cot"
+   },
+   {
+    "type": "use",
+    "target": "bua_ren",
+    "text": "Nhặt chiếc búa rèn cũ",
+    "set": [
+     "p_bua"
+    ],
+    "give": [
+     "vaeloria:garrick_hammer"
+    ],
+    "prompt": "Nhặt chiếc búa Garrick ném cho bạn"
+   },
+   {
+    "type": "talk",
+    "target": "lyra",
+    "text": "Tìm Lyra trong hốc đá ven suối"
+   }
+  ],
+  "xp": 70,
+  "copper": 0,
+  "next": "xe_den"
+ },
+ "xe_den": {
+  "name": "Chuyến Xe Đèn Cuối",
+  "main": true,
+  "level": 1,
+  "giver": "bram",
+  "about": "Đoàn xe áo tro đang rút về phía Giếng Sâu. Muốn đuổi kịp thì phải có ngựa, mà Trạm Ngựa chỉ còn một chiếc xe gãy trục.",
+  "stages": [
+   {
+    "type": "talk",
+    "target": "bram",
+    "text": "Tới Trạm Ngựa gặp lão Bram"
+   },
+   {
+    "type": "clear",
+    "target": "enc_truc",
+    "text": "Đánh đuổi toán cướp giữ trục sắt trên sườn đồi phía đông",
+    "at": "enc_truc"
+   },
+   {
+    "type": "use",
+    "target": "truc_sat",
+    "text": "Lấy lại trục sắt",
+    "give": [
+     "vaeloria:iron_axle"
+    ],
+    "prompt": "Vác trục sắt lên"
+   },
+   {
+    "type": "use",
+    "target": "thanh_sat",
+    "text": "Về lò rèn lấy thanh sắt Garrick để lại",
+    "give": [
+     "vaeloria:garrick_bar"
+    ],
+    "prompt": "Cầm thanh sắt còn dấu búa của Garrick"
+   },
+   {
+    "type": "use",
+    "target": "lantern_cart",
+    "text": "Lắp trục và nẹp thanh sắt vào Xe Đèn",
+    "take": [
+     "vaeloria:iron_axle",
+     "vaeloria:garrick_bar"
+    ],
+    "prompt": "Sửa Xe Đèn Solbrook",
+    "play": "sua_xe"
+   },
+   {
+    "type": "talk",
+    "target": "bram",
+    "text": "Báo cho lão Bram",
+    "give": [
+     "vaeloria:horse_whistle"
+    ]
+   }
+  ],
+  "xp": 160,
+  "copper": 40,
+  "next": "dau_bun"
+ },
+ "dau_bun": {
+  "name": "Dấu Bùn Trên Bậc Đá",
+  "main": true,
+  "level": 1,
+  "giver": "lyra",
+  "about": "Sương không gọi từ trời xuống. Nó được bơm lên từ Giếng Cổ. Phải có người lên Đỉnh Hương Ấn xem ai đã làm việc đó, và họ đi đâu.",
+  "stages": [
+   {
+    "type": "use",
+    "target": "bia_reu_1",
+    "text": "Lên Đồi Bia Rêu xem tấm bia lớn",
+    "prompt": "Gạt rêu trên mặt bia",
+    "play": "xem_bia"
+   },
+   {
+    "type": "clear",
+    "target": "enc_huong",
+    "text": "Lên Đỉnh Hương Ấn, đuổi toán tuần tra áo tro",
+    "at": "enc_huong"
+   },
+   {
+    "type": "use",
+    "target": "huong_ban",
+    "text": "Xem bàn hương dưới quả chuông",
+    "prompt": "Xem thứ họ để lại trên bàn hương",
+    "play": "xem_huong"
+   },
+   {
+    "type": "use",
+    "target": "mieng_gieng",
+    "text": "Lần theo ống đồng xuống Giếng Cổ",
+    "set": [
+     "lyra_ham"
+    ],
+    "prompt": "Cúi nhìn xuống Giếng Cổ",
+    "play": "xem_gieng"
+   },
+   {
+    "type": "talk",
+    "target": "lyra",
+    "text": "Gặp Lyra trước cửa Hầm Mộ Giếng Sâu"
+   }
+  ],
+  "xp": 330,
+  "copper": 45,
+  "next": "gieng_sau"
+ },
+ "gieng_sau": {
+  "name": "Hầm Mộ Giếng Sâu",
+  "main": true,
+  "level": 1,
+  "giver": "lyra",
+  "about": "Hầm mộ sau nghĩa trang không phải lăng mộ. Dấu bùn của Hội Tịch Mạch đi thẳng xuống dưới.",
+  "stages": [
+   {
+    "type": "reach",
+    "target": "ham1",
+    "text": "Xuống tầng một",
+    "radius": 9
+   },
+   {
+    "type": "doc",
+    "target": "nhiet_do",
+    "text": "Tìm giấy tờ của Hội Tịch Mạch ở tầng mộ",
+    "at": "doc_nhietdo"
+   },
+   {
+    "type": "reach",
+    "target": "ham2",
+    "text": "Tìm lối xuống tầng hai",
+    "radius": 10
+   },
+   {
+    "type": "flag",
+    "target": "van_xong",
+    "text": "Mở 3 van đồng theo chiều nước chảy, ít khoanh đồng trước",
+    "at": "van_1"
+   },
+   {
+    "type": "reach",
+    "target": "ham3",
+    "text": "Xuống đáy giếng",
+    "radius": 13
+   },
+   {
+    "type": "talk",
+    "target": "vaelen",
+    "text": "Đối mặt Đội trưởng Vaelen"
+   },
+   {
+    "type": "flag",
+    "target": "vaelen_down",
+    "text": "Đánh bại Vaelen",
+    "at": "vaelen"
+   },
+   {
+    "type": "talk",
+    "target": "vaelen",
+    "text": "Nghe Vaelen nói",
+    "give": [
+     "vaeloria:well_key",
+     "vaeloria:cassian_letter"
+    ]
+   },
+   {
+    "type": "use",
+    "target": "van_xa",
+    "text": "Dùng chìa khóa mở Van Xả ở đáy giếng",
+    "prompt": "Tra chìa, xoay Van Xả",
+    "play": "xa_mach"
+   }
+  ],
+  "xp": 620,
+  "copper": 120,
+  "next": "du_am"
+ },
+ "du_am": {
+  "name": "Dư Âm Trở Về",
+  "main": true,
+  "level": 1,
+  "giver": "hilda",
+  "about": "Một luồng khí ấm yếu ớt dâng lên mặt đất. Trên làng có người vừa cựa mình.",
+  "stages": [
+   {
+    "type": "talk",
+    "target": "hilda",
+    "text": "Về làng. Quán Trọ Đèn Lồng có người đang khóc"
+   },
+   {
+    "type": "talk",
+    "target": "lyra",
+    "text": "Lyra đang ở bên Garrick"
+   },
+   {
+    "type": "talk",
+    "target": "maren",
+    "text": "Báo tin cho bà Maren ghi vào Sổ Cư Dân"
+   }
+  ],
+  "xp": 180,
+  "copper": 60,
+  "items": [
+   "vaeloria:solbrook_mail"
+  ],
+  "set": [
+   "hoi_1"
+  ],
+  "next": "bong_lua"
+ },
+ "bong_lua": {
+  "name": "Bông Lúa Trắng",
+  "main": true,
+  "level": 1,
+  "giver": "thea",
+  "about": "Trên đường lên Bạch Thành phải qua Đồng Lúa Vàng. Nửa cánh đồng phía tây ra bông trắng bệch, không có hạt, và ba cối gió đứng im.",
+  "stages": [
+   {
+    "type": "talk",
+    "target": "thea",
+    "text": "Tới Đồng Vàng gặp bà Thea",
+    "at": "truong_door",
+    "set": [
+     "l_dv"
+    ]
+   },
+   {
+    "type": "use",
+    "target": "ruong_bac",
+    "text": "Xem ruộng lúa trắng phía tây làng",
+    "prompt": "Bóp thử một bông lúa trắng",
+    "play": "xem_lua"
+   },
+   {
+    "type": "use",
+    "target": "gieng_can",
+    "text": "Tìm nguồn nước của thửa ruộng ấy",
+    "prompt": "Nhìn xuống giếng cạn cạnh cột đá trắng",
+    "play": "xem_gieng_can"
+   },
+   {
+    "type": "talk",
+    "target": "cuu_binh",
+    "text": "Hỏi chuyện người lính ở Trại Lính Đào Ngũ. Đừng rút kiếm",
+    "give": [
+     "vaeloria:iron_axle*3"
+    ]
+   },
+   {
+    "type": "talk",
+    "target": "falk",
+    "text": "Mang ba trục sắt về cho Falk ở cối gió lớn",
+    "take": [
+     "vaeloria:iron_axle*3"
+    ],
+    "play": "coi_quay"
+   },
+   {
+    "type": "talk",
+    "target": "thea",
+    "text": "Báo cho bà Thea"
+   }
+  ],
+  "xp": 380,
+  "copper": 70,
+  "items": [
+   "vaeloria:hunter_stew*3"
+  ],
+  "next": "ba_chia"
+ },
+ "ba_chia": {
+  "name": "Ba Chìa Khóa Cửa Đập",
+  "main": true,
+  "level": 1,
+  "giver": "liv",
+  "about": "Cửa đập cổ của Bến Liễu kẹt cứng, nước dâng ngập Chợ Sông. Hầm đập bị triều đình khóa từ năm 389, ổ khóa có ba lỗ.",
+  "stages": [
+   {
+    "type": "talk",
+    "target": "liv",
+    "text": "Tới Bến Liễu gặp thị trưởng Liv",
+    "set": [
+     "l_bl"
+    ],
+    "give": [
+     "vaeloria:dam_key"
+    ]
+   },
+   {
+    "type": "talk",
+    "target": "oswin",
+    "text": "Xin chìa thứ ba ở đền của thầy Oswin",
+    "give": [
+     "vaeloria:dam_key"
+    ]
+   },
+   {
+    "type": "talk",
+    "target": "harek",
+    "text": "Hỏi ông lão câu suông về chìa số 2",
+    "give": [
+     "vaeloria:dam_key"
+    ]
+   },
+   {
+    "type": "use",
+    "target": "hop_dap",
+    "text": "Lên Cửa Đập Cổ, tra ba chìa vào hầm đập",
+    "take": [
+     "vaeloria:dam_key*3"
+    ],
+    "prompt": "Tra ba chìa khóa vào ổ",
+    "play": "mo_hop_dap"
+   },
+   {
+    "type": "flag",
+    "target": "dap_xong",
+    "text": "Quay tay quay cho ba bầu nước bằng nhau",
+    "at": "dap_2"
+   },
+   {
+    "type": "use",
+    "target": "truc_dap",
+    "text": "Xem trục đá phía sau tay quay",
+    "prompt": "Gạt gỉ đồng trên trục đá",
+    "play": "xem_truc"
+   },
+   {
+    "type": "talk",
+    "target": "liv",
+    "text": "Về báo cho Liv"
+   }
+  ],
+  "xp": 480,
+  "copper": 90,
+  "items": [
+   "vaeloria:willow_tonic*2"
+  ],
+  "next": "ao_choang"
+ },
+ "ao_choang": {
+  "name": "Chiếc Áo Choàng Trắng",
+  "main": true,
+  "level": 1,
+  "giver": "lyra",
+  "about": "Vaelen từng là kỵ sĩ của Bạch Thành. Lyra muốn biết vì sao ông bỏ đi trước khi hai người bước vào chính nơi ông đã rời bỏ.",
+  "stages": [
+   {
+    "type": "talk",
+    "target": "lyra",
+    "text": "Gặp Lyra trước quán trọ Bến Liễu",
+    "set": [
+     "l_rung"
+    ]
+   },
+   {
+    "type": "doc",
+    "target": "thu_vaelen",
+    "text": "Tìm Mộ Cổ Kỵ Sĩ trong Rừng Phong Lâm",
+    "at": "giap_vaelen"
+   },
+   {
+    "type": "talk",
+    "target": "kaelen",
+    "text": "Lên Cao Nguyên Cối Gió, gặp người thợ săn ở Tháp Canh Đổ"
+   },
+   {
+    "type": "use",
+    "target": "hai_kiem",
+    "text": "Lên đỉnh tháp xem hai thanh kiếm gỉ",
+    "prompt": "Xem hai thanh kiếm cắm chéo"
+   }
+  ],
+  "xp": 360,
+  "copper": 60,
+  "set": [
+   "l_cong"
+  ],
+  "next": "cong_co"
+ },
+ "cong_co": {
+  "name": "Cống Ngầm Cổ",
+  "main": true,
+  "level": 1,
+  "giver": "lyra",
+  "about": "Bức thư Vaelen để lại chỉ tới một nhà kho kín trong hệ thống thoát nước cổ dưới Đầm Sậy.",
+  "stages": [
+   {
+    "type": "talk",
+    "target": "lyra",
+    "text": "Gặp Lyra trước cửa cống ở Đầm Sậy",
+    "give": [
+     "minecraft:torch*8"
+    ]
+   },
+   {
+    "type": "use",
+    "target": "chau_1",
+    "text": "Châm chậu dầu bên trái cửa cống",
+    "set": [
+     "chau_1"
+    ],
+    "prompt": "Châm đuốc vào chậu dầu"
+   },
+   {
+    "type": "use",
+    "target": "chau_2",
+    "text": "Châm chậu dầu bên phải",
+    "set": [
+     "chau_2"
+    ],
+    "prompt": "Châm đuốc vào chậu dầu",
+    "play": "cong_mo"
+   },
+   {
+    "type": "reach",
+    "target": "cong_1",
+    "text": "Xuống lòng cống",
+    "radius": 6
+   },
+   {
+    "type": "use",
+    "target": "chau_3",
+    "text": "Lao qua đám khí, châm chậu dầu trong hốc tường",
+    "set": [
+     "chau_3"
+    ],
+    "prompt": "Châm đuốc vào chậu dầu",
+    "play": "khi_tan"
+   },
+   {
+    "type": "use",
+    "target": "chau_4",
+    "text": "Tới bể lắng, châm chậu dầu cuối",
+    "set": [
+     "chau_4"
+    ],
+    "prompt": "Châm đuốc vào chậu dầu",
+    "play": "khi_tan_2"
+   },
+   {
+    "type": "clear",
+    "target": "enc_kho",
+    "text": "Dọn toán canh trong nhà kho kín",
+    "at": "enc_kho"
+   },
+   {
+    "type": "use",
+    "target": "benh_an",
+    "text": "Vào căn phòng cuối cống, xem tấm bảng than",
+    "prompt": "Đọc bảng than",
+    "play": "xem_bang"
+   },
+   {
+    "type": "doc",
+    "target": "thu_elena",
+    "text": "Đọc lá thư trên bàn",
+    "at": "thu_elena"
+   },
+   {
+    "type": "use",
+    "target": "tu_da",
+    "text": "Mở hộc tủ đá khóa kín",
+    "give": [
+     "vaeloria:elena_file",
+     "vaeloria:pass_treaty"
+    ],
+    "prompt": "Dùng búa của Garrick gõ vào ổ khóa đá",
+    "play": "mo_tu"
+   },
+   {
+    "type": "doc",
+    "target": "hiep_uoc",
+    "text": "Đọc nửa bản hiệp ước",
+    "at": "tu_da"
+   },
+   {
+    "type": "talk",
+    "target": "lyra",
+    "text": "Nói chuyện với Lyra"
+   }
+  ],
+  "xp": 820,
+  "copper": 140,
+  "items": [
+   "vaeloria:willow_tonic*2"
+  ],
+  "set": [
+   "cong_xong"
+  ],
+  "next": "sanh_trang"
+ },
+ "sanh_trang": {
+  "name": "Sảnh Đá Trắng",
+  "main": true,
+  "level": 1,
+  "giver": "aldric",
+  "about": "Hai dấu sáp đỏ: Aurelia và Kazenori. Người duy nhất ở Bạch Thành có thể trả lời là Tể tướng Aldric.",
+  "stages": [
+   {
+    "type": "reach",
+    "target": "bt_plaza",
+    "text": "Lên kinh đô Bạch Thành",
+    "radius": 26,
+    "set": [
+     "l_bt"
+    ]
+   },
+   {
+    "type": "talk",
+    "target": "sybil",
+    "text": "Xin quản gia Sybil cho vào Sảnh Trắng",
+    "set": [
+     "l_sanh"
+    ]
+   },
+   {
+    "type": "talk",
+    "target": "aldric",
+    "text": "Đưa bản hiệp ước cho Tể tướng Aldric",
+    "give": [
+     "vaeloria:vault_sigil"
+    ],
+    "take": [
+     "vaeloria:cassian_letter"
+    ],
+    "play": "mo_san"
+   }
+  ],
+  "xp": 320,
+  "copper": 60,
+  "next": "duoi_dat"
+ },
+ "duoi_dat": {
+  "name": "Dưới Chân Cung Điện Trắng",
+  "main": true,
+  "level": 1,
+  "giver": "aldric",
+  "about": "Cầu thang mở ra ngay trước ngai. Bên dưới là thứ mà Triều đại Dệt Trời để lại.",
+  "stages": [
+   {
+    "type": "reach",
+    "target": "ham_trang",
+    "text": "Xuống Hầm Bạch Thành",
+    "radius": 7
+   },
+   {
+    "type": "flag",
+    "target": "tuong_xong",
+    "text": "Bốn cặp kỵ sĩ quay lưng lại cửa ấn. Xoay cho tất cả nhìn vào",
+    "at": "enc_tuong"
+   },
+   {
+    "type": "reach",
+    "target": "ban_cong",
+    "text": "Bước qua cửa ấn",
+    "radius": 5,
+    "play": "thay_tru"
+   },
+   {
+    "type": "use",
+    "target": "tru_an",
+    "text": "Xuống chân Trụ Ấn Phương Nam và chạm vào nó",
+    "set": [
+     "ve_goi"
+    ],
+    "prompt": "Đặt tay lên Trụ Ấn",
+    "play": "ve_day"
+   },
+   {
+    "type": "flag",
+    "target": "ve_down",
+    "text": "Đánh bại Thạch Vệ Bạch Thành",
+    "at": "enc_thach_ve"
+   },
+   {
+    "type": "use",
+    "target": "loi_tru",
+    "text": "Tách mảnh ấn khỏi lõi trụ",
+    "give": [
+     "vaeloria:seal_aurelia"
+    ],
+    "take": [
+     "vaeloria:vault_sigil"
+    ],
+    "prompt": "Tách Mảnh Địa Mạch",
+    "play": "lay_an"
+   },
+   {
+    "type": "talk",
+    "target": "aldric",
+    "text": "Trở lên gặp Aldric"
+   }
+  ],
+  "xp": 1450,
+  "copper": 260,
+  "items": [
+   "vaeloria:whitestone_ingot*4"
+  ],
+  "next": "guong_quay"
+ },
+ "guong_quay": {
+  "name": "Guồng Nước Quay Lại",
+  "main": true,
+  "level": 1,
+  "giver": "elara",
+  "about": "Áp suất hút tại Aurelia giảm đi một phần tư. Ở Solbrook, thêm những người khác mở mắt.",
+  "stages": [
+   {
+    "type": "talk",
+    "target": "elara",
+    "text": "Về Solbrook. Nhà thuốc sáng đèn",
+    "set": [
+     "l_lang"
+    ]
+   },
+   {
+    "type": "talk",
+    "target": "tomas",
+    "text": "Tới cối nước gặp Tomas"
+   },
+   {
+    "type": "talk",
+    "target": "milo",
+    "text": "Hai đứa song sinh đang tìm bạn"
+   },
+   {
+    "type": "talk",
+    "target": "lyra",
+    "text": "Lyra ngồi cạnh Garrick"
+   }
+  ],
+  "xp": 420,
+  "copper": 80,
+  "set": [
+   "l_deo"
+  ],
+  "next": "deo_suong"
+ },
+ "deo_suong": {
+  "name": "Cổng Đèo Sương",
+  "main": true,
+  "level": 1,
+  "giver": "lyra",
+  "about": "Cổng đá ở ranh giới Đông Nam đóng chặt đã mấy chục năm. Ổ khóa của nó đúng bằng mảnh ấn trong tay bạn.",
+  "stages": [
+   {
+    "type": "talk",
+    "target": "lyra",
+    "text": "Tới Cổng Đèo Sương, cuối đường cái quan phía đông"
+   },
+   {
+    "type": "use",
+    "target": "o_khoa",
+    "text": "Đặt Mảnh Địa Mạch vào ổ khóa cổ",
+    "prompt": "Áp Mảnh Địa Mạch vào ổ khóa",
+    "play": "mo_deo"
+   },
+   {
+    "type": "reach",
+    "target": "ben_kia",
+    "text": "Bước qua cổng",
+    "radius": 6,
+    "play": "het_hoi_2"
+   }
+  ],
+  "xp": 520,
+  "copper": 120,
+  "set": [
+   "hoi_2"
+  ]
+ },
+ "doi_thoc": {
+  "name": "Đêm Đòi Thóc",
+  "main": false,
+  "level": 5,
+  "giver": "joss",
+  "about": "Toán cướp trên Cao Nguyên Cối Gió nhắn xuống: đêm nay chúng tới lấy thóc.",
+  "requires": [
+   "bong_lua"
+  ],
+  "stages": [
+   {
+    "type": "talk",
+    "target": "joss",
+    "text": "Gặp Joss khi đã sẵn sàng, đêm sẽ xuống ngay"
+   },
+   {
+    "type": "flag",
+    "target": "thoc_het",
+    "text": "Giữ kho thóc qua ba đợt cướp",
+    "at": "enc_thoc"
+   },
+   {
+    "type": "talk",
+    "target": "joss",
+    "text": "Nói chuyện với Joss",
+    "play": "thoc_xong"
+   }
+  ],
+  "xp": 420,
+  "copper": 110,
+  "items": [
+   "vaeloria:tilda_bread*6"
+  ]
+ },
+ "so_thuoc": {
+  "name": "Cuốn Sổ Thảo Dược Của Elena",
+  "main": false,
+  "level": 6,
+  "giver": "elara",
+  "about": "Elena có một cuốn sổ tên Dược Thảo Đầm Sậy. Elara nhớ cô hay ghi nó ở một xóm nhỏ rìa đầm.",
+  "requires": [
+   "f:seal_1"
+  ],
+  "stages": [
+   {
+    "type": "use",
+    "target": "so_elena",
+    "text": "Tìm cuốn sổ ở Xóm Bỏ Hoang, rìa Đầm Sậy",
+    "give": [
+     "vaeloria:elena_book"
+    ],
+    "prompt": "Nhặt cuốn sổ bọc vải dầu"
+   },
+   {
+    "type": "talk",
+    "target": "elara",
+    "text": "Mang sổ về cho Elara",
+    "set": [
+     "vuon_xanh"
+    ],
+    "take": [
+     "vaeloria:elena_book"
+    ]
+   }
+  ],
+  "xp": 380,
+  "copper": 60,
+  "items": [
+   "vaeloria:elena_tonic*3"
+  ]
+ },
+ "mat_tich": {
+  "name": "Vụ Mất Tích Ở Học Viện",
+  "main": false,
+  "level": 7,
+  "giver": "isolde",
+  "about": "Một sinh viên lén đọc hồ sơ cũ của Cassian. Ba hôm nay không ai thấy cậu ấy nữa.",
+  "requires": [
+   "cong_co"
+  ],
+  "stages": [
+   {
+    "type": "use",
+    "target": "ho_so_cassian",
+    "text": "Xem chồng hồ sơ cậu sinh viên đọc dở",
+    "prompt": "Lật chồng hồ sơ",
+    "play": "xem_ho_so"
+   },
+   {
+    "type": "use",
+    "target": "nap_ham",
+    "text": "Lần theo vệt sáp nến trên sàn",
+    "set": [
+     "nap_ham_mo"
+    ],
+    "prompt": "Đẩy chồng sách sang bên"
+   },
+   {
+    "type": "clear",
+    "target": "enc_dietlai",
+    "text": "Xuống tầng hầm, đánh lui nhóm áo tím",
+    "at": "enc_dietlai"
+   },
+   {
+    "type": "doc",
+    "target": "mat_thu",
+    "text": "Đọc thứ họ đang viết dở",
+    "at": "mat_thu_17"
+   },
+   {
+    "type": "use",
+    "target": "cui_hv",
+    "text": "Mở cũi sắt",
+    "set": [
+     "hv_tha"
+    ],
+    "prompt": "Đập ổ khóa cũi"
+   },
+   {
+    "type": "talk",
+    "target": "sinh_vien",
+    "text": "Nói chuyện với cậu sinh viên"
+   },
+   {
+    "type": "talk",
+    "target": "isolde",
+    "text": "Báo cho Isolde"
+   }
+  ],
+  "xp": 460,
+  "copper": 130
+ },
+ "con_moi": {
+  "name": "Con Mồi Trên Đồi Đá Trắng",
+  "main": false,
+  "level": 8,
+  "giver": "borin",
+  "about": "Mỏ sắt hoàng gia đóng cửa, Xưởng Đúc tắt lò. Thợ mỏ nói nghe tiếng cánh đập trên nóc hầm.",
+  "requires": [
+   "bong_lua"
+  ],
+  "stages": [
+   {
+    "type": "use",
+    "target": "mo_dong",
+    "text": "Xem biển cấm ở Mỏ Sắt Bỏ Hoang",
+    "prompt": "Xem đôi cánh ai đó vẽ thêm lên biển"
+   },
+   {
+    "type": "use",
+    "target": "coi_hong",
+    "text": "Lên cao nguyên, xem cánh cối bị cào",
+    "prompt": "Đo vết cào trên cánh cối",
+    "play": "xem_cao"
+   },
+   {
+    "type": "use",
+    "target": "vet_ung_2",
+    "text": "Tìm lông ánh kim quanh Tháp Canh Đổ",
+    "prompt": "Nhặt chiếc lông ánh kim"
+   },
+   {
+    "type": "clear",
+    "target": "enc_ung",
+    "text": "Trở lại miệng mỏ, hạ Ưng Cánh Sắt",
+    "at": "enc_ung",
+    "set": [
+     "san_ung"
+    ]
+   },
+   {
+    "type": "talk",
+    "target": "borin",
+    "text": "Báo cho Borin ở Xưởng Đúc Hoàng Gia",
+    "at": "borin_xuong"
+   }
+  ],
+  "xp": 560,
+  "copper": 180,
+  "items": [
+   "vaeloria:whitestone_ingot*2"
+  ]
+ },
+ "san_lon": {
+  "name": "Dấu Lợn Rừng Đá Cuội",
+  "main": false,
+  "level": 5,
+  "giver": "kaelen",
+  "about": "Luống lúa bị cày nát thành đường thẳng rộng hai thước, dọc đường rơi mảnh đá vôi.",
+  "requires": [
+   "bong_lua"
+  ],
+  "stages": [
+   {
+    "type": "use",
+    "target": "vet_lon_1",
+    "text": "Tìm vệt lúa bị cày ở phía nam Đồng Vàng",
+    "prompt": "Xem mảnh đá vôi bong ra"
+   },
+   {
+    "type": "use",
+    "target": "vet_lon_2",
+    "text": "Đi dọc theo vệt cày",
+    "prompt": "Xem dấu chân cuối vệt"
+   },
+   {
+    "type": "clear",
+    "target": "enc_lonchua",
+    "text": "Hạ con thú",
+    "at": "enc_lonchua"
+   },
+   {
+    "type": "talk",
+    "target": "kaelen",
+    "text": "Báo cho Kaelen ở Tháp Canh Đổ"
+   }
+  ],
+  "xp": 240,
+  "copper": 90,
+  "set": [
+   "san_lon"
+  ]
+ },
+ "san_huou": {
+  "name": "Dấu Hươu Gai",
+  "main": false,
+  "level": 6,
+  "giver": "kaelen",
+  "about": "Lá phong rụng bị gai gỗ đóng thành hàng lên thân cây.",
+  "requires": [
+   "bong_lua"
+  ],
+  "stages": [
+   {
+    "type": "use",
+    "target": "vet_huou_1",
+    "text": "Tìm thân cây bị đóng lá trong Rừng Phong Lâm",
+    "prompt": "Xem hàng gai đóng trên vỏ cây"
+   },
+   {
+    "type": "use",
+    "target": "vet_huou_3",
+    "text": "Theo hàng gai tới thân cây cuối",
+    "prompt": "Ngửi mùi nhựa khét"
+   },
+   {
+    "type": "clear",
+    "target": "enc_huouchua",
+    "text": "Hạ con thú",
+    "at": "enc_huouchua"
+   },
+   {
+    "type": "talk",
+    "target": "kaelen",
+    "text": "Báo cho Kaelen ở Tháp Canh Đổ"
+   }
+  ],
+  "xp": 270,
+  "copper": 90,
+  "set": [
+   "san_huou"
+  ]
+ },
+ "san_coc": {
+  "name": "Dấu Cóc Bùn",
+  "main": false,
+  "level": 9,
+  "giver": "kaelen",
+  "about": "Bọt khí xám bạc nổi dày dọc mép sậy, mùi nước sắt nồng.",
+  "requires": [
+   "bong_lua"
+  ],
+  "stages": [
+   {
+    "type": "use",
+    "target": "vet_coc_1",
+    "text": "Tìm chỗ sủi bọt xám gần cửa cống Đầm Sậy",
+    "prompt": "Xem đám bọt khí xám bạc"
+   },
+   {
+    "type": "use",
+    "target": "vet_coc_2",
+    "text": "Lần theo mùi nước sắt",
+    "prompt": "Xem vệt bùn kéo dài"
+   },
+   {
+    "type": "clear",
+    "target": "enc_coc",
+    "text": "Hạ con thú",
+    "at": "enc_coc"
+   },
+   {
+    "type": "talk",
+    "target": "kaelen",
+    "text": "Báo cho Kaelen ở Tháp Canh Đổ"
+   }
+  ],
+  "xp": 380,
+  "copper": 90,
+  "set": [
+   "san_coc"
+  ]
+ },
+ "net_tren_bia": {
+  "name": "Nét Trên Bia",
+  "main": false,
+  "level": 2,
+  "giver": "soren",
+  "about": "Ông lão chép bia trên Đồi Bia Rêu nói chữ trên đá không phải để đọc. Chúng là những nét vẽ, và vẽ lại cho đúng thì đất sẽ trả lời.",
+  "requires": [
+   "sang"
+  ],
+  "stages": [
+   {
+    "type": "stroke",
+    "target": "fire",
+    "text": "Cầm trượng, giữ chuột phải rồi vẽ hình tam giác, xong thì thả ra"
+   },
+   {
+    "type": "stroke",
+    "target": "bolt",
+    "text": "Vẽ tam giác rồi vẽ tiếp một nét thẳng từ dưới lên"
+   },
+   {
+    "type": "spell",
+    "target": "hoa_cau",
+    "text": "Vẽ lại hai nét đó, ngắm vào khoảng trống rồi bấm chuột trái",
+    "count": 3
+   },
+   {
+    "type": "spell",
+    "target": "ao_than_hong",
+    "text": "Vẽ tam giác rồi vẽ vòng tròn, bấm chuột trái để mặc áo phép"
+   },
+   {
+    "type": "clear",
+    "target": "enc_thu_phap",
+    "text": "Hai Tàn Giáp vừa trồi lên. Hạ chúng bằng phép",
+    "at": "doi_bia_reu"
+   },
+   {
+    "type": "talk",
+    "target": "soren",
+    "text": "Nói chuyện với Soren"
+   }
+  ],
+  "xp": 120,
+  "copper": 30
+ }
+}

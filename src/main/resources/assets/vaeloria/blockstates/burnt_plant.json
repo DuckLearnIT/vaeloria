@@ -1,0 +1,1 @@
+{"multipart": [{"when": {"stage": "0|1"}, "apply": {"model": "vaeloria:block/plant_fire"}}, {"apply": {"model": "vaeloria:block/plant_ash"}}]}

@@ -1,0 +1,57 @@
+name: Build mod
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      # Mod biên dịch bằng JDK 17, công cụ dựng Minecraft của ForgeGradle cần JDK 25.
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: |
+            25
+            17
+
+      # Giữ lại phần Minecraft và Forge đã tải để lần sau build nhanh hơn.
+      - uses: gradle/actions/setup-gradle@v5
+
+      - name: Test và build
+        run: |
+          chmod +x gradlew
+          ./gradlew build --stacktrace
+
+      - name: Lấy jar chơi được
+        run: |
+          mkdir dist
+          for jar in build/libs/*.jar; do
+            case "$jar" in *-dev.jar) ;; *) cp "$jar" dist/ ;; esac
+          done
+          find build -name '*.jar'
+          test "$(ls dist | wc -l)" -eq 1
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: vaeloria
+          path: dist/*.jar
+          if-no-files-found: error
+
+      - name: Giữ báo cáo khi hỏng
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: bao-cao-loi
+          path: |
+            build/reports/
+            build/test-results/
+          if-no-files-found: ignore

@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"vaeloria:block/furniture/book_pile"},"facing=east":{"model":"vaeloria:block/furniture/book_pile","y":90},"facing=south":{"model":"vaeloria:block/furniture/book_pile","y":180},"facing=west":{"model":"vaeloria:block/furniture/book_pile","y":270}}}

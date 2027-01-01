@@ -1,0 +1,76 @@
+{
+ "has_precipitation": true,
+ "temperature": 0.7,
+ "downfall": 0.6,
+ "effects": {
+  "grass_color": 8697172,
+  "foliage_color": 9418314,
+  "water_color": 4163768,
+  "water_fog_color": 991790,
+  "sky_color": 9091824,
+  "fog_color": 13887210,
+  "mood_sound": {
+   "sound": "minecraft:ambient.cave",
+   "tick_delay": 6000,
+   "block_search_extent": 8,
+   "offset": 2.0
+  }
+ },
+ "carvers": {},
+ "features": [
+  [],
+  [],
+  [
+   "vaeloria:ore_coal",
+   "vaeloria:ore_iron",
+   "vaeloria:ore_copper"
+  ],
+  [],
+  [
+   "vaeloria:baked"
+  ],
+  [],
+  [],
+  [],
+  [],
+  [
+   "vaeloria:willow_0p5",
+   "vaeloria:birch_0p25",
+   "vaeloria:oak_0p2",
+   "vaeloria:boulder_0p1",
+   "vaeloria:log_0p06",
+   "vaeloria:bush_0p8",
+   "vaeloria:flowers_meadow_0p4",
+   "vaeloria:reeds_0p8",
+   "vaeloria:reed_tall_0p25",
+   "vaeloria:grass_mix_5",
+   "vaeloria:patch_sugar_cane_1p5"
+  ],
+  []
+ ],
+ "spawn_costs": {},
+ "creature_spawn_probability": 0.06,
+ "spawners": {
+  "monster": [],
+  "ambient": [],
+  "axolotls": [],
+  "underground_water_creature": [],
+  "water_creature": [],
+  "water_ambient": [],
+  "misc": [],
+  "creature": [
+   {
+    "type": "minecraft:cow",
+    "weight": 8,
+    "minCount": 2,
+    "maxCount": 3
+   },
+   {
+    "type": "minecraft:pig",
+    "weight": 8,
+    "minCount": 2,
+    "maxCount": 3
+   }
+  ]
+ }
+}

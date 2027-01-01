@@ -1,0 +1,31 @@
+{
+ "feature": "minecraft:patch_sunflower",
+ "placement": [
+  {
+   "type": "minecraft:count",
+   "count": {
+    "type": "minecraft:weighted_list",
+    "distribution": [
+     {
+      "data": 0,
+      "weight": 85
+     },
+     {
+      "data": 1,
+      "weight": 15
+     }
+    ]
+   }
+  },
+  {
+   "type": "minecraft:in_square"
+  },
+  {
+   "type": "minecraft:heightmap",
+   "heightmap": "MOTION_BLOCKING"
+  },
+  {
+   "type": "minecraft:biome"
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"vaeloria:block/furniture/oil_bowl_lit"},"facing=east":{"model":"vaeloria:block/furniture/oil_bowl_lit","y":90},"facing=south":{"model":"vaeloria:block/furniture/oil_bowl_lit","y":180},"facing=west":{"model":"vaeloria:block/furniture/oil_bowl_lit","y":270}}}

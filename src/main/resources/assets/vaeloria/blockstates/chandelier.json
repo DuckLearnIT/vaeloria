@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"vaeloria:block/furniture/chandelier"},"facing=east":{"model":"vaeloria:block/furniture/chandelier","y":90},"facing=south":{"model":"vaeloria:block/furniture/chandelier","y":180},"facing=west":{"model":"vaeloria:block/furniture/chandelier","y":270}}}

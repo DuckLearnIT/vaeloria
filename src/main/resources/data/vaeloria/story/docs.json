@@ -1,0 +1,119 @@
+{
+ "nhiet_do": {
+  "title": "Báo Cáo Theo Dõi Nhiệt Độ Solbrook",
+  "kind": "thu",
+  "place": "Hầm Mộ Giếng Sâu, tầng một",
+  "pages": [
+   "Đêm 15/9/402 ĐT. Tổng số cư dân vào Tĩnh Miên: 38 người. Không có thương vong vật lý.\n\nLưu ý đặc biệt: đối tượng #14 (Thợ rèn Garrick, 54 tuổi) chủ động hứng trực tiếp luồng sương đậm đặc tại cửa lò rèn để bảo vệ người học việc.\n\nMức mạch tiêu thụ gấp 3 lần bình thường — đề xuất chuyển thẳng mạch giữ ấm của ông ấy vào đường truyền phụ của Đại Pháp Sư."
+  ]
+ },
+ "lieu_luong": {
+  "title": "Mảnh ghi chép ghim trên tường",
+  "kind": "ghichep",
+  "place": "Hầm Mộ Giếng Sâu, tầng một",
+  "pages": [
+   "Liều lượng tại Solbrook nhẹ hơn dự tính 12%.\n\nCó một thợ rèn tự nguyện đón luồng sương để che cho đệ tử — ghi tên ông vào danh sách theo dõi nhiệt độ hằng tuần."
+  ]
+ },
+ "khuc_tha_den": {
+  "title": "Khúc Thả Đèn Solbrook",
+  "kind": "thu",
+  "place": "Dân ca Aurelia, Fenn chép lại",
+  "pages": [
+   "Thả một ngọn đèn qua suối sâu,\nGió thu mang lửa đi về đâu?\nĐừng rơi xuống giếng, giếng sâu lắm,\nĐá lạnh trăm năm chẳng thấy màu.\nGiữ lấy than hồng bên bệ sắt,\nSáng mai cối nước lại quay đều."
+  ]
+ },
+ "ngua_nuot_den": {
+  "title": "Chuyện Con Ngựa Nuốt Đèn Lồng",
+  "kind": "so",
+  "place": "Sách của Milo và Mina",
+  "pages": [
+   "Thuở xưa có chú ngựa trắng thấy một ngôi làng bị tắt hết lửa.\n\nChú nuốt một đốm than vàng vào bờm rồi chạy đi, soi đường cho dân làng về nhà.\n\n(Bên lề, nét bút chì của trẻ con: hai con cá, một con to, một con nhỏ.)"
+  ]
+ },
+ "so_cu_dan": {
+  "title": "Sổ Cư Dân Solbrook",
+  "kind": "so",
+  "place": "Bà Maren giữ",
+  "pages": [
+   "Đêm 15 tháng Chín năm 402. Người ngủ, ngủ ở nhà nào.\n\nHilda, quán trọ.\nOrin tiều phu, nhà đầu xóm trên.\nElara dược sư, nhà thuốc.\nTomas, cối lớn.\nMilo và Mina con Tomas, lò bánh.\nKaito, nhà ven suối.",
+   "Fenn, khách đàn hát, quán trọ.\nLin, khách buôn, quán trọ.\n\nCòn lại ghi ở trang sau, đủ ba mươi tám người. Không ai bị thương. Ai cũng có chăn.\n\nGarrick.\nĐứng ở lò rèn. Không ai dám dời ông ấy đi."
+  ]
+ },
+ "garrick_day": {
+  "title": "Dòng chữ khắc trên cột lò rèn",
+  "kind": "bia",
+  "place": "Lò rèn Garrick",
+  "pages": [
+   "Kiếm rèn từ sắt chết chỉ cắt được thịt.\n\nMuốn cắt được lời nói dối bốn trăm năm, thép phải nhớ được vùng đất đã sinh ra nó."
+  ]
+ },
+ "don_bo_ngu": {
+  "title": "Đơn Xin Bỏ Ngũ",
+  "kind": "ghichep",
+  "place": "Trại Lính Đào Ngũ, viết trên vỏ bao gạo",
+  "pages": [
+   "Thưa chỉ huy, tôi cầm giáo để đánh cướp bảo vệ ruộng lúa, không phải để cầm búa xây tường bịt giếng nước của chính cha mẹ mình.\n\nTôi để lại áo giáp ở cổng làng."
+  ]
+ },
+ "thu_vaelen": {
+  "title": "Lá thư bỏ lại trong giáp hoàng gia",
+  "kind": "thu",
+  "place": "Mộ Cổ Kỵ Sĩ, Rừng Phong Lâm",
+  "pages": [
+   "Ta trả lại áo choàng trắng cho Sảnh Trắng.\n\nChiếc áo này quá sạch để chôn con gái ta."
+  ]
+ },
+ "bia_phong": {
+  "title": "Phiến bia dưới gốc phong trắng",
+  "kind": "bia",
+  "place": "Rừng Phong Lâm",
+  "pages": [
+   "(Không có tên. Chỉ khắc một chiếc búa rèn nhỏ.)\n\nNơi ta học cách không sợ bóng tối."
+  ]
+ },
+ "hiep_uoc": {
+  "title": "Hiệp Ước Đèo Sương (trích đoạn bị đốt góc)",
+  "kind": "thu",
+  "place": "Phòng khám của Elena, Cống Ngầm Cổ",
+  "pages": [
+   "Nhân danh Vương quốc Aurelia và Thủ Đền Sương Kazenori, năm 124 ĐT:\n\nSau khi khảo sát đáy bốn giếng, hai bên đồng thuận rằng sự suy giảm Vân Mạch là không thể đảo ngược trong một đời người.",
+   "Bất kỳ ai tiết lộ cơ chế hút mạch của Trụ Ấn cho thứ dân đều bị ghép tội phản loạn.\n\nĐèo Sương sẽ đóng khóa ngay khi xuất hiện dịch bệnh khô mạch quy mô lớn."
+  ]
+ },
+ "lenh_72": {
+  "title": "Mệnh Lệnh Xưởng Đúc Hoàng Gia số 72",
+  "kind": "thu",
+  "place": "Xưởng Đúc Hoàng Gia, Bạch Thành",
+  "pages": [
+   "Năm 372 ĐT. Gửi Thợ Rèn Trưởng Garrick:\n\nĐúc gấp sáu cánh cửa sắt đặc dày bốn tấc, không chừa lỗ thông khí, chuyển ngay xuống Giếng Sâu số 4 phía Nam.\n\nGhi chú: Không chờ đội thợ mỏ tầng ba rút lên nếu họ từ chối ký giấy giữ bí mật.",
+   "(Viết bằng than nguệch ngoạc, đè lên dấu sáp đỏ:)\n\nTự đi mà đúc. — G."
+  ]
+ },
+ "thu_elena": {
+  "title": "Bức Thư Cuối Của Elena",
+  "kind": "thu",
+  "place": "Phòng khám Cống Ngầm Cổ",
+  "pages": [
+   "Anh hai ơi, đừng giận mấy ông quan trên Bạch Thành nữa nhé.\n\nHôm nay em dạy cô bé Elara cách nấu nước lá sậy ấm để giảm ho cho mấy cụ già trong xóm — con bé thông minh lắm, nhớ tên thuốc nhanh hơn cả em hồi xưa.",
+   "Em chỉ hơi buồn ngủ một chút thôi.\n\nNếu mùa thu tới anh có ghé qua Solbrook, nhớ thả giúp em một chiếc đèn giấy thật to nhé."
+  ]
+ },
+ "mat_thu": {
+  "title": "Mật Thư Của Hội Dệt Lại",
+  "kind": "thu",
+  "place": "Tầng hầm Học Viện Bạch Thành",
+  "pages": [
+   "Lão Cassian là kẻ hèn nhát muốn đưa nhân loại vào quan tài băng.\n\nKhi cậu thợ rèn kia gỡ bốn Mảnh Ấn về Vết Nứt, chỉ cần cướp lấy con thoi trước khi nó bị giải khung — chúng ta sẽ kéo Đảo Trời xuống làm kinh đô mới!"
+  ]
+ },
+ "bia_115": {
+  "title": "Bia Dư Âm năm 115 ĐT",
+  "kind": "bia",
+  "place": "Hầm Bạch Thành",
+  "pages": [
+   "Năm 115 ĐT.\n\nCác học giả tầng dưới phát hiện đất đai đã rỗng gần một phần ba.\n\nMột nhóm thợ rèn và kỹ sư đòi mở van xả ở các Giếng Sâu để trả mạch về cho đất.",
+   "(Mảnh sự thật thứ nhất về đêm Tháp Dệt Trời sụp đổ. Còn hai mảnh nữa ở nơi khác.)"
+  ]
+ }
+}

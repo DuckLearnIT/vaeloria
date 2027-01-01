@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"vaeloria:block/furniture/silent_bell"},"facing=east":{"model":"vaeloria:block/furniture/silent_bell","y":90},"facing=south":{"model":"vaeloria:block/furniture/silent_bell","y":180},"facing=west":{"model":"vaeloria:block/furniture/silent_bell","y":270}}}

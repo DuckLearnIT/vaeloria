@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"vaeloria:block/furniture/hook_herbs"},"facing=east":{"model":"vaeloria:block/furniture/hook_herbs","y":90},"facing=south":{"model":"vaeloria:block/furniture/hook_herbs","y":180},"facing=west":{"model":"vaeloria:block/furniture/hook_herbs","y":270}}}

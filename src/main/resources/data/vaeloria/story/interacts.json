@@ -1,0 +1,270 @@
+{
+ "doc_nhietdo": {
+  "at": "doc_nhietdo",
+  "prompt": "Đọc bản báo cáo",
+  "act": "doc:nhiet_do",
+  "sound": "minecraft:item.book.page_turn",
+  "spark": true
+ },
+ "doc_lieu": {
+  "at": "ghi_tuong",
+  "prompt": "Đọc mảnh giấy ghim trên tường",
+  "act": "doc:lieu_luong",
+  "sound": "minecraft:item.book.page_turn"
+ },
+ "van_1": {
+  "at": "van_1",
+  "prompt": "Xoay van (1 khoanh đồng)",
+  "act": "valve:1",
+  "when": "!f:van_1 !f:van_xong"
+ },
+ "van_2": {
+  "at": "van_2",
+  "prompt": "Xoay van (2 khoanh đồng)",
+  "act": "valve:2",
+  "when": "!f:van_2 !f:van_xong"
+ },
+ "van_3": {
+  "at": "van_3",
+  "prompt": "Xoay van (3 khoanh đồng)",
+  "act": "valve:3",
+  "when": "!f:van_3 !f:van_xong"
+ },
+ "don_bo_ngu": {
+  "at": "don_bo_ngu",
+  "prompt": "Đọc tờ đơn viết trên vỏ bao gạo",
+  "act": "doc:don_bo_ngu",
+  "sound": "minecraft:item.book.page_turn",
+  "spark": true
+ },
+ "truc_coi": {
+  "at": "truc_coi",
+  "prompt": "Xem đống trục sắt",
+  "act": "sub:Trục_cối_xay_gió,_ba_cái,_lau_dầu_cẩn_thận._Không_ai_định_bán_chúng."
+ },
+ "gieng_duc": {
+  "at": "gieng_duc",
+  "prompt": "Nhìn xuống giếng",
+  "act": "sub:Nước_trong_vắt._Quanh_thành_giếng_còn_vết_vữa_mới_bị_đục_ra."
+ },
+ "xe_gach": {
+  "at": "xe_gach",
+  "prompt": "Xem xe gạch",
+  "act": "sub:Gạch_đá_trắng_đóng_dấu_Bạch_Thành._Vận_đơn_ghi:_xây_bịt_giếng,_làng_Đồng_Vàng."
+ },
+ "hop_dap": {
+  "at": "hop_dap",
+  "prompt": "Xem hầm đập bị khóa",
+  "act": "sub:Nắp_sắt_quấn_xích,_có_con_dấu_triều_đình_năm_389._Ổ_khóa_có_ba_lỗ_chìa."
+ },
+ "den_chim": {
+  "at": "den_chim",
+  "prompt": "Nhìn xuống đáy sông",
+  "act": "sub:Dưới_đáy_vực_có_một_mái_ngói_và_một_đốm_sáng._Sâu_quá,_chưa_lặn_tới_được."
+ },
+ "giap_vaelen": {
+  "at": "giap_vaelen",
+  "prompt": "Đọc lá thư nhét trong giáp",
+  "act": "doc:thu_vaelen",
+  "sound": "minecraft:item.book.page_turn",
+  "spark": true
+ },
+ "bia_phong": {
+  "at": "bia_phong",
+  "prompt": "Đọc phiến bia không tên",
+  "act": "doc:bia_phong",
+  "spark": true
+ },
+ "ban_co": {
+  "at": "ban_co",
+  "prompt": "Xem bàn cờ",
+  "act": "sub:Chín_quân_còn_trên_bàn._Bên_đen_đi_thêm_một_nước_là_thắng,_nhưng_không_ai_đi_nước_đó."
+ },
+ "coi_hong": {
+  "at": "coi_hong",
+  "prompt": "Xem cánh cối bị cào",
+  "act": "sub:Vết_cào_sâu_như_đục_vào_sắt._Dưới_đất_có_mấy_chiếc_lông_ánh_kim."
+ },
+ "cua_cong": {
+  "at": "cua_cong",
+  "prompt": "Đẩy cửa cống gỉ",
+  "act": "sub:Cửa_không_nhúc_nhích._Hai_chậu_dầu_hai_bên_đã_tắt_từ_lâu,_khí_trong_này_hăng_và_nặng."
+ },
+ "gio_tre": {
+  "at": "gio_tre",
+  "prompt": "Nhặt chiếc giỏ tre",
+  "act": "sub:Một_chiếc_giỏ_tre_đủ_cho_một_đứa_trẻ_nằm._Bên_trong_còn_mảnh_chăn_có_vết_muội_than."
+ },
+ "mo_dong": {
+  "at": "mo_dong",
+  "prompt": "Đọc biển cấm",
+  "act": "sub:Mỏ_sắt_đã_đóng._Có_người_dùng_than_vẽ_thêm_một_đôi_cánh_lên_góc_biển."
+ },
+ "khe_nut": {
+  "at": "khe_nut",
+  "prompt": "Nhìn qua khe nứt",
+  "act": "sub:Khe_rộng_chín_bước,_không_thấy_đáy._Bên_kia_có_ánh_đèn_và_một_cái_rương."
+ },
+ "cot_ren": {
+  "at": "cot_ren",
+  "prompt": "Đọc dòng chữ khắc",
+  "act": "doc:garrick_day"
+ },
+ "sach_nho": {
+  "at": "sach_nho",
+  "prompt": "Xem cuốn sách tranh",
+  "act": "doc:ngua_nuot_den",
+  "sound": "minecraft:item.book.page_turn"
+ },
+ "chuong_cam": {
+  "at": "chuong_cam",
+  "prompt": "Lắc thử quả chuông nhỏ",
+  "act": "sub:Chuông_không_kêu._Lưỡi_chuông_đã_bị_tháo,_quấn_vải_cẩn_thận_rồi_đặt_bên_cạnh."
+ },
+ "bia_reu": {
+  "at": "bia_reu_1",
+  "prompt": "Chạm vào bia rêu",
+  "act": "buff:0",
+  "when": "!dau_bun:0",
+  "sound": "minecraft:block.amethyst_block.chime"
+ },
+ "den_nghi": {
+  "at": "shrine",
+  "prompt": "Ngồi nghỉ bên đèn tới sáng",
+  "act": "rest:0",
+  "when": "f:morning !gieng_sau"
+ },
+ "thu_elena": {
+  "at": "thu_elena",
+  "prompt": "Đọc lá thư chưa gửi",
+  "act": "doc:thu_elena",
+  "sound": "minecraft:item.book.page_turn",
+  "spark": true
+ },
+ "tu_da_doc": {
+  "at": "tu_da",
+  "prompt": "Mở cuộn da có hai dấu sáp",
+  "act": "doc:hiep_uoc",
+  "when": "f:tu_da_mo",
+  "sound": "minecraft:item.book.page_turn",
+  "spark": true
+ },
+ "benh_an": {
+  "at": "benh_an",
+  "prompt": "Xem bảng than",
+  "act": "sub:Mỗi_ngày_một_dòng._Tay_lạnh,_khát,_ho_ra_sương._Dòng_cuối_chỉ_còn_nửa_chữ.",
+  "when": "cong_co:8-11|f:cong_xong"
+ },
+ "lenh_72": {
+  "at": "lenh_72",
+  "prompt": "Đọc tờ lệnh cũ có vết than",
+  "act": "doc:lenh_72",
+  "sound": "minecraft:item.book.page_turn",
+  "spark": true
+ },
+ "mat_thu": {
+  "at": "mat_thu_17",
+  "prompt": "Đọc tờ giấy viết dở",
+  "act": "doc:mat_thu",
+  "sound": "minecraft:item.book.page_turn",
+  "spark": true
+ },
+ "bia_115": {
+  "at": "du_am_115",
+  "prompt": "Chạm vào Bia Dư Âm",
+  "act": "doc:bia_115",
+  "sound": "minecraft:block.amethyst_block.chime",
+  "spark": true
+ },
+ "thang_thoat": {
+  "at": "thang_thoat",
+  "prompt": "Trèo thang lên mặt đất",
+  "act": "tp:len_dam",
+  "when": "f:tu_da_mo",
+  "sound": "minecraft:block.ladder.step"
+ },
+ "len_dam": {
+  "at": "len_dam",
+  "prompt": "Trèo xuống phòng khám của Elena",
+  "act": "tp:thang_thoat",
+  "when": "f:cong_xong",
+  "sound": "minecraft:block.ladder.step"
+ },
+ "dap_1": {
+  "at": "dap_1",
+  "prompt": "Rót một nấc: trái sang giữa",
+  "act": "dam:1",
+  "when": "f:hop_dap_mo !f:dap_xong"
+ },
+ "dap_2": {
+  "at": "dap_2",
+  "prompt": "Rót một nấc: giữa sang phải",
+  "act": "dam:2",
+  "when": "f:hop_dap_mo !f:dap_xong"
+ },
+ "dap_3": {
+  "at": "dap_3",
+  "prompt": "Rót một nấc: phải sang trái",
+  "act": "dam:3",
+  "when": "f:hop_dap_mo !f:dap_xong"
+ },
+ "tuong_1": {
+  "at": "tuong_1",
+  "prompt": "Xoay cặp tượng kỵ sĩ (cặp kề bên xoay theo)",
+  "act": "flip:tuong-1-4",
+  "when": "f:ham_mo !f:tuong_xong"
+ },
+ "tuong_2": {
+  "at": "tuong_2",
+  "prompt": "Xoay cặp tượng kỵ sĩ (cặp kề bên xoay theo)",
+  "act": "flip:tuong-2-4",
+  "when": "f:ham_mo !f:tuong_xong"
+ },
+ "tuong_3": {
+  "at": "tuong_3",
+  "prompt": "Xoay cặp tượng kỵ sĩ (cặp kề bên xoay theo)",
+  "act": "flip:tuong-3-4",
+  "when": "f:ham_mo !f:tuong_xong"
+ },
+ "tuong_4": {
+  "at": "tuong_4",
+  "prompt": "Xoay cặp tượng kỵ sĩ (cặp kề bên xoay theo)",
+  "act": "flip:tuong-4-4",
+  "when": "f:ham_mo !f:tuong_xong"
+ },
+ "ve_lai": {
+  "at": "tru_an",
+  "prompt": "Chạm vào Trụ Ấn lần nữa",
+  "act": "set:ve_fight heal:0",
+  "when": "f:ve_goi !f:ve_fight !f:ve_down"
+ },
+ "cua_an": {
+  "at": "cua_an",
+  "prompt": "Đẩy cửa ấn",
+  "act": "sub:Cửa_không_có_tay_nắm._Trên_đá_khắc:_kẻ_nào_quay_lưng_thì_không_được_vào.",
+  "when": "!f:tuong_xong"
+ },
+ "cot_trang": {
+  "at": "cot_trang",
+  "prompt": "Áp tay vào cột đá trắng",
+  "act": "sub:Cột_rung_rất_khẽ,_như_có_gì_đang_chảy_đi.",
+  "when": "!f:seal_1"
+ },
+ "bao_cat": {
+  "at": "bao_cat",
+  "prompt": "Xem bờ bao cát",
+  "act": "sub:Bao_cát_xếp_ba_lớp._Nước_vẫn_rỉ_qua_chân.",
+  "when": "!f:dap_xong"
+ },
+ "cua_sat": {
+  "at": "cua_sat",
+  "prompt": "Xem hai cánh cửa sắt",
+  "act": "sub:Cửa_đặc,_dày_bốn_tấc,_không_có_lỗ_thông_khí._Đúc_dở_rồi_bỏ."
+ },
+ "hai_kiem": {
+  "at": "hai_kiem",
+  "prompt": "Xem hai thanh kiếm gỉ",
+  "act": "sub:Hai_thanh_kiếm_cắm_chéo_vào_nhau._Trên_chuôi_khắc_năm_388_và_vết_răng_sói.",
+  "when": "!ao_choang:3"
+ }
+}

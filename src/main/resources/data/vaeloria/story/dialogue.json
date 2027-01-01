@@ -1,0 +1,2785 @@
+{
+ "bernd": {
+  "idle": {
+   "text": "Đi theo bờ ruộng giúp tôi. Giẫm một bông là mất một thìa bột.",
+   "options": [
+    {
+     "say": "Bù nhìn có tác dụng không?",
+     "to": "_more"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Với quạ thì không. Với con trai tôi thì có, nó không dám ra ruộng ban đêm nữa."
+  }
+ },
+ "runa": {
+  "idle": {
+   "text": "Ngồi đâu cũng được, trừ cái ghế ba chân kia.",
+   "options": [
+    {
+     "say": "Sao không sửa ghế?",
+     "to": "_more"
+    },
+    {
+     "say": "Mua bán",
+     "act": "shop:bram"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Đó là ghế của khách thiếu tiền. Họ trả đủ rất nhanh.",
+   "options": [
+    {
+     "say": "Mua bán",
+     "act": "shop:bram"
+    }
+   ]
+  }
+ },
+ "anders": {
+  "idle": {
+   "text": "Mật còn ấm. Tổ rơm giữ ấm tốt hơn tổ gỗ đấy.",
+   "options": [
+    {
+     "say": "Bạn bị đốt nhiều không?",
+     "to": "_more"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Mỗi mùa một lần. Bọn nó nhớ mặt tôi, và chắc cũng nhớ ngày."
+  }
+ },
+ "greta": {
+  "idle": {
+   "text": "Mũ bạn đâu? Nắng ở đây không đùa đâu.",
+   "options": [
+    {
+     "say": "Bạn làm mũ à?",
+     "to": "_more"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Mũ, giỏ, và cả tấm lợp mái. Cả làng này đội rơm của tôi."
+  }
+ },
+ "lars": {
+  "idle": {
+   "text": "Lợn rừng phá ruộng khoai đêm qua. Dấu chân to bằng cái đĩa.",
+   "options": [
+    {
+     "say": "Chúng ở đâu?",
+     "to": "_more"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Bìa rừng phía bắc. Đi một mình thì đừng đuổi quá con suối."
+  }
+ },
+ "mika": {
+  "idle": {
+   "text": "Con mèo nhà em biết đếm! Đếm tới một.",
+   "options": [
+    {
+     "say": "Rồi nó làm gì?",
+     "to": "_more"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Rồi nó ngủ. Một là đủ rồi."
+  }
+ },
+ "ilse": {
+  "idle": {
+   "text": "Mệt thì ngồi. Chưa mệt cũng ngồi được.",
+   "options": [
+    {
+     "say": "Đền này ai quét dọn?",
+     "to": "_more"
+    },
+    {
+     "say": "Nghỉ tới sáng",
+     "act": "rest:0"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Tôi, và ngọn gió. Gió quét kém hơn.",
+   "options": [
+    {
+     "say": "Nghỉ tới sáng",
+     "act": "rest:0"
+    }
+   ]
+  }
+ },
+ "brok": {
+  "idle": {
+   "text": "Đứng xa cái móc ra. Nó không biết xin lỗi.",
+   "options": [
+    {
+     "say": "Thùng nào nặng nhất?",
+     "to": "_more"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Thùng lông vũ. Người ta luôn nhét đầy quá mức vì tưởng nó nhẹ."
+  }
+ },
+ "sander": {
+  "idle": {
+   "text": "Giày ướt để ngoài, chuyện buồn để trong. Uống gì?",
+   "options": [
+    {
+     "say": "Quán có gì đặc biệt?",
+     "to": "_more"
+    },
+    {
+     "say": "Mua bán",
+     "act": "shop:sander"
+    },
+    {
+     "say": "Thuê phòng tới sáng (12 đồng)",
+     "when": "gold:12",
+     "act": "rest:12"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Canh cá nấu từ sáng tới tối. Tôi chưa từng rửa cái nồi đó, và đó là bí quyết.",
+   "options": [
+    {
+     "say": "Mua bán",
+     "act": "shop:sander"
+    },
+    {
+     "say": "Thuê phòng tới sáng (12 đồng)",
+     "when": "gold:12",
+     "act": "rest:12"
+    }
+   ]
+  }
+ },
+ "noor": {
+  "idle": {
+   "text": "Đừng bắt tay tôi. Hôm nay tôi màu chàm tới khuỷu.",
+   "options": [
+    {
+     "say": "Màu nào khó nhất?",
+     "to": "_more"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Màu trắng. Ai cũng tưởng nó là không làm gì."
+  }
+ },
+ "berta": {
+  "idle": {
+   "text": "Bánh cuộn quế, bánh cá, bánh cuộn cá. Cái cuối là tai nạn mà bán chạy.",
+   "options": [
+    {
+     "say": "Lấy cho tôi thứ bình thường.",
+     "to": "_more"
+    },
+    {
+     "say": "Mua bán",
+     "act": "shop:tilda"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Bánh mì đây. Bình thường mà ngon thì khó lắm đấy.",
+   "options": [
+    {
+     "say": "Mua bán",
+     "act": "shop:tilda"
+    }
+   ]
+  }
+ },
+ "anselm": {
+  "idle": {
+   "text": "Lại rơi xuống sông à? Không? Hiếm đấy.",
+   "options": [
+    {
+     "say": "Người ta hay bị gì ở đây?",
+     "to": "_more"
+    },
+    {
+     "say": "Mua bán",
+     "act": "shop:wren"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Ngón tay kẹt dây neo, mũi kẹt chuyện người khác.",
+   "options": [
+    {
+     "say": "Mua bán",
+     "act": "shop:wren"
+    }
+   ]
+  }
+ },
+ "jonas": {
+  "idle": {
+   "text": "Kho này có bốn trăm mười hai món. Đừng chạm vào, tôi vừa đếm xong.",
+   "options": [
+    {
+     "say": "Có gì thú vị không?",
+     "to": "_more"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Một thùng không ghi tên người nhận. Ba năm rồi. Tôi chào nó mỗi sáng."
+  }
+ },
+ "finn": {
+  "idle": {
+   "text": "Em từng câu được con cá to bằng cái thuyền!",
+   "options": [
+    {
+     "say": "Thuyền nào?",
+     "to": "_more"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Thuyền giấy. Nhưng vẫn tính!"
+  }
+ },
+ "odile": {
+  "idle": {
+   "text": "Em đang đếm thuyền. Suỵt, sắp tới số to rồi.",
+   "options": [
+    {
+     "say": "Em đếm tới mấy rồi?",
+     "to": "_more"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Bảy. Với em bảy là to."
+  }
+ },
+ "perrin": {
+  "idle": {
+   "text": "Đi chậm qua cổng, đá trơn lắm.",
+   "options": [
+    {
+     "say": "Đứng gác có chán không?",
+     "to": "_more"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Tôi đặt tên cho từng con bồ câu trên tháp. Con mập là Đại úy."
+  }
+ },
+ "edda": {
+  "idle": {
+   "text": "Bạch Thành đó. Lên hết dốc là tới quảng trường.",
+   "options": [
+    {
+     "say": "Có quán trọ không?",
+     "to": "_more"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Phía đông, mái đỏ. Nói Edda gửi tới, họ sẽ tính giá y như cũ."
+  }
+ },
+ "osric": {
+  "idle": {
+   "text": "Đường xuống đèo hay lở đá. Nhìn lên trước khi nhìn xuống.",
+   "options": [
+    {
+     "say": "Anh gác ở đây lâu chưa?",
+     "to": "_more"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Từ hồi cái cột kia còn thẳng."
+  }
+ },
+ "wynn": {
+  "idle": {
+   "text": "Osric kể chuyện cái cột chưa? Rồi à. Vậy là bạn đã được chào mừng.",
+   "options": [
+    {
+     "say": "Ngoài kia có gì?",
+     "to": "_more"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Đồng cỏ, rồi núi, rồi gió. Mang áo dày."
+  }
+ },
+ "roderic": {
+  "idle": {
+   "text": "Kiếm để trên giá, ủng để ngoài cửa. Luật của doanh trại.",
+   "options": [
+    {
+     "say": "Tôi tập ở đây được không?",
+     "to": "_more"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Hình nộm trước sân thì đánh thoải mái. Đánh trúng cột thì tự sửa."
+  }
+ },
+ "cadoc": {
+  "idle": {
+   "text": "Hôm nay tôi được nghỉ. Ngày mai cũng vậy, nếu Đội trưởng không nhìn thấy tôi.",
+   "options": [
+    {
+     "say": "Bạn trốn việc à?",
+     "to": "_more"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Tôi canh gác một cách kín đáo."
+  }
+ },
+ "beatrix": {
+  "idle": {
+   "text": "Buổi chiều nắng qua kính, sàn nhà có màu như dưới nước.",
+   "options": [
+    {
+     "say": "Kính màu do ai làm vậy?",
+     "to": "_more"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Một người thợ mù màu. Cô ấy xếp theo tiếng gõ của từng mảnh."
+  }
+ },
+ "lucan": {
+  "idle": {
+   "text": "Suỵt, tôi đang giữ nốt cao trong đầu.",
+   "options": [
+    {
+     "say": "Bạn hát được không?",
+     "to": "_more"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Ở đây tiếng vang bảy lần. Hát sai một nốt là sai bảy lần."
+  }
+ },
+ "tobren": {
+  "idle": {
+   "text": "Tôi tới tìm một chữ. Đó là chuyện của tháng trước.",
+   "options": [
+    {
+     "say": "Tìm thấy chưa?",
+     "to": "_more"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Tìm thấy bốn trăm chữ khác. Chữ kia chắc đang tìm tôi."
+  }
+ },
+ "gaston": {
+  "idle": {
+   "text": "Ra khỏi bếp! À khoan, nếm thử cái này đã.",
+   "options": [
+    {
+     "say": "Thiếu muối.",
+     "to": "_more"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Ai cũng nói vậy. Tôi giấu lọ muối để Tể tướng ăn nhạt."
+  }
+ },
+ "emeric": {
+  "idle": {
+   "text": "Chép xong ba bản rồi mới thấy sai ở dòng đầu.",
+   "options": [
+    {
+     "say": "Rồi sao nữa?",
+     "to": "_more"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Rồi dòng đầu trở thành luật mới. Chuyện thường."
+  }
+ },
+ "orla": {
+  "idle": {
+   "text": "Phòng nhìn ra tháp đắt hơn hai đồng. Phòng nhìn ra bếp thì thơm hơn.",
+   "options": [
+    {
+     "say": "Tôi nên lấy phòng nào?",
+     "to": "_more"
+    },
+    {
+     "say": "Mua bán",
+     "act": "shop:sander"
+    },
+    {
+     "say": "Thuê phòng tới sáng (15 đồng)",
+     "when": "gold:15",
+     "act": "rest:15"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Phòng nào có chăn. Đêm trên đồi lạnh.",
+   "options": [
+    {
+     "say": "Mua bán",
+     "act": "shop:sander"
+    },
+    {
+     "say": "Thuê phòng tới sáng (15 đồng)",
+     "when": "gold:15",
+     "act": "rest:15"
+    }
+   ]
+  }
+ },
+ "lise": {
+  "idle": {
+   "text": "Hoa trắng để xin lỗi, hoa vàng để cảm ơn, hoa đỏ thì tự hiểu.",
+   "options": [
+    {
+     "say": "Còn hoa tím?",
+     "to": "_more"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Để tặng người bán hoa. Chẳng ai chịu hỏi câu đó cả."
+  }
+ },
+ "dorin": {
+  "idle": {
+   "text": "Sờ thử đi! Sờ không mất tiền, trừ khi tay bẩn.",
+   "options": [
+    {
+     "say": "Vải này từ đâu tới?",
+     "to": "_more"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Từ xưởng của Noor ở Bến Liễu. Màu chàm của cô ấy không phai, tôi giặt mười lần rồi."
+  }
+ },
+ "cosima": {
+  "idle": {
+   "text": "Đài phun nước mới được cọ rửa. Trông trẻ ra mười tuổi, như tôi.",
+   "options": [
+    {
+     "say": "Bà sống ở đây lâu chưa?",
+     "to": "_more"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Đủ lâu để nhớ hồi quảng trường này còn là chỗ buộc dê."
+  }
+ },
+ "taliesin": {
+  "idle": {
+   "text": "Một đồng một bài. Hai đồng thì tôi ngừng hát.",
+   "options": [
+    {
+     "say": "Hát bài vui đi.",
+     "to": "_more"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Bài vui duy nhất tôi biết nói về một con vịt. Bạn sẽ nhớ nó cả tuần đấy."
+  }
+ },
+ "pip": {
+  "idle": {
+   "text": "Em thả thuyền trong đài phun nước. Chú lính bảo không được, nên em thả tàu.",
+   "options": [
+    {
+     "say": "Khác nhau chỗ nào?",
+     "to": "_more"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Tàu thì có em làm thuyền trưởng."
+  }
+ },
+ "selene": {
+  "idle": {
+   "text": "Kinh đô ồn, nên ngọn đèn này nói rất khẽ.",
+   "options": [
+    {
+     "say": "Nó nói gì?",
+     "to": "_more"
+    },
+    {
+     "say": "Nghỉ tới sáng",
+     "act": "rest:0"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Nói bạn uống nước đi. Hoặc đó là tôi nói.",
+   "options": [
+    {
+     "say": "Nghỉ tới sáng",
+     "act": "rest:0"
+    }
+   ]
+  }
+ },
+ "_asleep": {
+  "start": {
+   "text": "Hơi thở rất chậm và đều. Trên người có tấm chăn ai đó đã đắp ngay ngắn, góc chăn gài dưới vai để khỏi tuột."
+  }
+ },
+ "_bed": {
+  "start": {
+   "text": "Đang ngủ say. Để sáng mai hãy hỏi."
+  }
+ },
+ "_none": {
+  "start": {
+   "text": "Chào bạn."
+  }
+ },
+ "garrick": {
+  "a": {
+   "when": "dem:0",
+   "text": "Học việc. Mấy giờ rồi mà còn đứng đó ngắm lửa?\n\nLũ trẻ sắp kéo ra quảng trường cả rồi. Mà mẻ kiếm tập này còn ba lưỡi chưa tôi.",
+   "options": [
+    {
+     "say": "Để con làm nốt.",
+     "to": "_toi"
+    },
+    {
+     "say": "Tối nay thầy có ra thả đèn không?",
+     "to": "_den"
+    }
+   ]
+  },
+  "_den": {
+   "text": "Để xem đã.\n\nLò còn đỏ thì ta còn đứng đây. Con thì đi. Trẻ con mà không thả đèn thì phí mất một mùa thu.",
+   "options": [
+    {
+     "say": "Con hai mươi rồi thầy.",
+     "to": "_toi"
+    }
+   ]
+  },
+  "_toi": {
+   "text": "Ba lưỡi. Kẹp ở sống, nhúng một hơi, đừng khuấy. Thép không sợ lửa mạnh, chỉ sợ lửa chập chờn. Làm người cũng vậy.\n\nMáng nước ở góc kia.",
+   "options": [
+    {
+     "say": "Vâng.",
+     "act": "next:dem"
+    }
+   ]
+  },
+  "b": {
+   "when": "dem:1",
+   "text": "Một hơi thôi. Nghe nó xèo cho tới lúc im hẳn."
+  },
+  "c": {
+   "when": "dem:2",
+   "text": "Đập lệch một li thì khi ra trận lệch một mạng. Ra sân mà thử. Hình nhân nó không biết giận đâu."
+  },
+  "d": {
+   "when": "dem:3",
+   "text": "Chém giỏi mà đứng im thì cũng thành hình nhân. Tập né đi."
+  },
+  "e": {
+   "when": "dem:4",
+   "text": "…\n\nTạm được rồi.",
+   "options": [
+    {
+     "say": "Thầy vừa khen con đấy ạ?",
+     "to": "_khen"
+    },
+    {
+     "say": "Còn việc gì nữa không thầy?",
+     "to": "_dem"
+    }
+   ]
+  },
+  "_khen": {
+   "text": "Ta bảo tạm được. Đem cái đèn này đi.",
+   "options": [
+    {
+     "say": "Đèn của ai vậy thầy?",
+     "to": "_dem"
+    }
+   ]
+  },
+  "_dem": {
+   "text": "Đèn của con bé Lyra. Quai đồng gãy, ta hàn lại rồi. Nó đang ngồi bờ suối phía sau lò, từ chiều tới giờ, đo gió với đo giếc gì đó.\n\nĐưa xong thì ra quảng trường luôn. Khỏi quay lại đây.",
+   "options": [
+    {
+     "say": "Con đi đây.",
+     "act": "next:dem"
+    }
+   ]
+  },
+  "f": {
+   "when": "dem:5",
+   "text": "Bờ suối, phía sau lò. Đừng để đèn va vào đá, ta không hàn lại lần nữa đâu."
+  },
+  "g": {
+   "when": "dem:6",
+   "text": "Đi đi. Ta tắt bễ rồi ra sau."
+  },
+  "h": {
+   "when": "f:le_dang",
+   "text": "Đèn của con vẽ hình cái búa à?\n\n…Vẽ xấu quá."
+  },
+  "i": {
+   "when": "f:mist",
+   "text": "Ra sau bệ than! Ngay!"
+  },
+  "done": {
+   "when": "f:seal_4",
+   "text": "Lửa còn, người còn.",
+   "options": [
+    {
+     "say": "Mở lò rèn",
+     "act": "forge"
+    },
+    {
+     "say": "Ráp và sửa trượng",
+     "when": "job:phap_su|side:phap_su",
+     "act": "staff"
+    }
+   ]
+  },
+  "idle": {
+   "text": "Lò còn đỏ là còn việc.",
+   "options": [
+    {
+     "say": "Mở lò rèn",
+     "act": "forge"
+    },
+    {
+     "say": "Ráp và sửa trượng",
+     "when": "job:phap_su|side:phap_su",
+     "act": "staff"
+    }
+   ]
+  },
+  "_mien": {
+   "text": "Garrick đứng dựa vào cột gỗ, mắt nhắm nghiền. Bàn tay vẫn nắm mép cửa, như thể gió còn đang lùa.\n\nBạn đếm. Hai phút mới có một nhịp thở."
+  }
+ },
+ "maren": {
+  "a": {
+   "when": "dem:6",
+   "text": "Học việc của Garrick đây rồi. Lại gần để bà nhìn. Lớn quá.\n\nNăm mươi năm nay năm nào bà cũng thắp ngọn đầu tiên. Lửa giữ hương nhà thờ tổ, chuyền tay qua đây. Cháu đứng cạnh bà nhé?",
+   "options": [
+    {
+     "say": "Cháu sẵn sàng rồi ạ.",
+     "to": "_thap"
+    },
+    {
+     "say": "Cháu đi dạo thêm một vòng đã."
+    }
+   ]
+  },
+  "_thap": {
+   "text": "Người đi thì để dư âm bay lên trời, đừng vướng lại dưới giếng.\n\nNào. Giờ Tý.",
+   "options": [
+    {
+     "say": "Thắp đèn.",
+     "act": "next:dem play:le"
+    }
+   ]
+  },
+  "b": {
+   "when": "dem:0-5",
+   "text": "Chưa tới giờ đâu cháu. Xong việc cho Garrick rồi hãy ra."
+  },
+  "le": {
+   "when": "f:le_dang",
+   "text": "Đẹp quá. Năm nào bà cũng tưởng mình sẽ quen."
+  },
+  "c": {
+   "when": "f:morning !f:w1",
+   "text": "Vào đi cháu. Bà ngồi giữ hương trong nhà thờ tổ nên chỉ ngấm một ít. Chân tay cứ như của ai.\n\nBà đang ghi Sổ Cư Dân. Ai ngủ, ngủ ở nhà nào. Ba mươi tám người. Áo tro họ xếp ngay ngắn lắm, bà chỉ việc đi đọc tên.",
+   "options": [
+    {
+     "say": "Kho chung của làng còn gì không ạ?",
+     "act": "shop:kho_lang"
+    },
+    {
+     "say": "Bà nghỉ đi ạ.",
+     "to": "_nghi"
+    },
+    {
+     "say": "Cho cháu xem sổ.",
+     "act": "doc:so_cu_dan"
+    }
+   ]
+  },
+  "_nghi": {
+   "text": "Nghỉ thì bà cũng thành một dòng trong sổ này mất. Cháu cứ đi. Làng còn bà."
+  },
+  "d": {
+   "when": "du_am:2",
+   "text": "Bà nghe tiếng Hilda khóc từ tận đây. Lần đầu trong đời bà mừng vì nghe người ta khóc.\n\nĐể bà gạch. Hilda. Orin. Sáu người nữa ở xóm trên, xóm dưới. Còn Garrick…",
+   "options": [
+    {
+     "say": "Thầy cháu phải chờ thêm ạ.",
+     "to": "_cho"
+    }
+   ]
+  },
+  "_cho": {
+   "text": "Vậy thì chờ. Tên nó bà viết ở dòng cuối, chữ to.\n\nHôm qua bà Hilda với thằng Orin mở rương sau lò. Bộ giáp này Garrick rèn cho cháu, định đưa sau đêm hội. Mặc vào đi. Đường lên Bạch Thành không hiền đâu.",
+   "options": [
+    {
+     "say": "Cháu sẽ mang câu trả lời về.",
+     "act": "next:du_am set:lyra_san_sang play:het_hoi"
+    }
+   ]
+  },
+  "idle": {
+   "text": "Ở Solbrook này đứa nào sinh ra bà cũng nhớ tên. Cháu thì Garrick đặt, nên bà nhớ hai lần.",
+   "options": [
+    {
+     "say": "Kho chung của làng",
+     "act": "shop:kho_lang"
+    },
+    {
+     "say": "Xem Sổ Cư Dân",
+     "act": "doc:so_cu_dan"
+    }
+   ]
+  }
+ },
+ "bram": {
+  "le": {
+   "when": "!f:morning",
+   "text": "Ngắm đèn hả? Lão ở đây với chúng nó. Con Đèn hôm nay dở chứng, cứ dậm chân suốt."
+  },
+  "a": {
+   "when": "xe_den:0",
+   "text": "Ngựa khôn hơn người nhiều, nhóc ạ. Đêm qua sương vừa tràn xuống là cả chuồng nó dậm chân báo động — chỉ có con người mải ngửa cổ ngắm đèn nên chẳng ai nghe.",
+   "options": [
+    {
+     "say": "Lão thoát được nhờ ngủ trong chuồng?",
+     "to": "_ngu"
+    },
+    {
+     "say": "Cháu cần một con ngựa.",
+     "to": "_ngua"
+    }
+   ]
+  },
+  "_ngu": {
+   "text": "Say rồi lăn ra ngủ thì có! Bờm chúng nó sáng lên, sương cứ dạt ra. Lão mở mắt thấy mình nằm giữa bốn cái bờm vàng, tưởng chết rồi cơ.",
+   "options": [
+    {
+     "say": "Cháu cần một con ngựa.",
+     "to": "_ngua"
+    }
+   ]
+  },
+  "_ngua": {
+   "text": "Con Đèn chỉ chịu người nào nó tin. Mà nó tin người biết làm việc.\n\nXe Đèn kia gãy trục. Trục sắt mới thì bị bọn đào ngũ cuỗm mất hôm kia, chúng dựng lều trên sườn đồi phía đông. Lấy trục về, qua lò lấy thanh sắt nẹp Garrick chừa sẵn cho lão, rồi sửa cái xe. Xong thì ta nói chuyện ngựa.",
+   "options": [
+    {
+     "say": "Cháu đi lấy.",
+     "act": "next:xe_den"
+    }
+   ]
+  },
+  "b": {
+   "when": "xe_den:1|xe_den:2",
+   "text": "Sườn đồi phía đông, thấy khói là tới. Chuột phải để đỡ, đúng lúc lưỡi nó lóe trắng. Còn nếu người nó đỏ lên thì né, đừng cãi."
+  },
+  "c": {
+   "when": "xe_den:3|xe_den:4",
+   "text": "Thanh sắt ở cạnh máng nước trong lò, Garrick để riêng ra đó. Xe thì ngay trước chuồng."
+  },
+  "d": {
+   "when": "xe_den:5",
+   "text": "Để lão đẩy thử. …Êm. Đường búa này nhìn là biết học trò ai.\n\nLại đây. Đứng yên cho nó ngửi. Đấy, nó gật đầu rồi, thấy chưa? Cầm lấy cái còi. Bấm V là nó tới, xa mấy cũng tới.",
+   "options": [
+    {
+     "say": "Chào Đèn. Đi với tôi nhé.",
+     "act": "horse:0 next:xe_den"
+    }
+   ]
+  },
+  "w": {
+   "when": "f:w1",
+   "text": "Con Đèn sáng nay ăn hết hai máng cỏ. Nó biết trước cả lão là có người tỉnh.",
+   "options": [
+    {
+     "say": "Kể cháu nghe hồi trẻ đi.",
+     "to": "_tre"
+    }
+   ]
+  },
+  "_tre": {
+   "text": "Chở sắt lên Bạch Thành, mười hai chuyến. Chuyến cuối lật xe, gãy cái chân này. Con ngựa đứng canh lão suốt đêm.\n\nTừ đó lão không cãi nhau với ngựa nữa."
+  },
+  "idle": {
+   "text": "Đi vòng ra trước nó. Đừng đứng sau lưng ngựa, kể cả khi nó quý cháu."
+  }
+ },
+ "vaelen": {
+  "a": {
+   "when": "gieng_sau:5",
+   "text": "Vaelen tháo mũ trụ, đặt xuống phiến đá. Hai vết sẹo bỏng lạnh chạy dọc gò má.\n\n\"Ta biết cậu là học trò của thợ rèn Garrick. Ta cũng từng có một đứa con gái nhỏ bằng tuổi cậu lúc nó mới tới làng.\"",
+   "options": [
+    {
+     "say": "Con gái ông…",
+     "to": "_con"
+    },
+    {
+     "say": "Ông đã làm gì thầy tôi?",
+     "to": "_thay"
+    }
+   ]
+  },
+  "_thay": {
+   "text": "\"Ông ấy tự bước ra chắn cửa. Ta chưa từng thấy ai làm vậy. Ta đã bảo họ đắp áo cho ông.\"",
+   "options": [
+    {
+     "say": "Vì sao ông làm chuyện này?",
+     "to": "_con"
+    }
+   ]
+  },
+  "_con": {
+   "text": "\"Nó chết ở Đầm Sậy năm 398 vì chứng Héo Mạch — hai tuần liền không thể uống nổi một ngụm nước vì đất dưới chân nhà đã chết. Ngài Cassian cho ta thấy: nếu ta không ru Solbrook ngủ đêm nay, mùa đông năm sau cả thung lũng này sẽ chết cạn như con gái ta.\"",
+   "options": [
+    {
+     "say": "Tôi phải đánh thức họ.",
+     "to": "_rut"
+    }
+   ]
+  },
+  "_rut": {
+   "text": "\"Rút kiếm đi, cậu bé — nếu cậu thắng ta, ta sẽ đưa chìa khóa Đỉnh Hương cho cậu. Nhưng hãy nhớ: đánh thức họ dậy nghĩa là cậu phải tìm cách cứu họ thật sự.\"",
+   "options": [
+    {
+     "say": "Rút kiếm.",
+     "act": "next:gieng_sau set:vaelen_fight heal:0"
+    },
+    {
+     "say": "Khoan đã."
+    }
+   ]
+  },
+  "b": {
+   "when": "gieng_sau:6 !f:vaelen_down",
+   "text": "\"Còn đứng dậy được. Tốt. Garrick dạy cậu không uổng.\"",
+   "options": [
+    {
+     "say": "Rút kiếm lần nữa.",
+     "act": "set:vaelen_fight heal:0"
+    },
+    {
+     "say": "Để tôi thở đã."
+    }
+   ]
+  },
+  "c": {
+   "when": "gieng_sau:7",
+   "text": "Vaelen quỳ một gối, kiếm cắm xuống lớp băng đang tan. Ông tháo từ cổ một chiếc chìa khóa đồng và một phong thư dấu sáp đỏ.\n\n\"Đem cái này tới Bạch Thành. Hỏi bọn chúng xem 300 năm nay bọn chúng đã chôn gì dưới Đồi Đá Trắng.\"",
+   "options": [
+    {
+     "say": "Khoan, Cassian là ai?",
+     "act": "next:gieng_sau play:vaelen_di"
+    }
+   ]
+  },
+  "idle": {
+   "text": "\"Lùi lại, cậu bé. Chuyện ở đây chưa phải của cậu.\""
+  }
+ },
+ "hilda": {
+  "le": {
+   "when": "!f:morning",
+   "text": "Súp củ cải sắp chín rồi. Có thấy thằng nhỏ nhà cô đâu không? Bảo nó vào quàng khăn đã rồi hẵng đi thả đèn!"
+  },
+  "a": {
+   "when": "du_am:0",
+   "text": "Nắng… có nắng này cháu. Nắng thật.\n\nHilda ngồi trên bậc thềm, hai tay úp mặt, khóc như trẻ con.",
+   "options": [
+    {
+     "say": "Cô ngủ một đêm và gần hết một ngày.",
+     "to": "_ngay"
+    }
+   ]
+  },
+  "_ngay": {
+   "text": "Cô nhớ cô đang chạy ra gọi thằng nhỏ. Rồi… ấm lắm. Như ai đắp chăn cho.\n\nMà cháu từ dưới giếng lên đấy à? Người đầy bụi thế kia. Người đi đánh nhau dưới giếng về mà không có bát nóng là không được. Ngồi xuống!",
+   "options": [
+    {
+     "say": "Cháu ăn xong rồi đi ngay.",
+     "to": "_an"
+    }
+   ]
+  },
+  "_an": {
+   "text": "Ăn từ từ. Con bé Lyra đang ở lò rèn với Garrick. Nó bảo cô đừng vào vội, nên chắc là… ông ấy chưa dậy.\n\nCầm thêm bánh. Vỏ tro, nướng bằng than lò nhà cháu đấy.",
+   "options": [
+    {
+     "say": "Cháu qua đó.",
+     "act": "next:du_am give:hunter_stew*2 heal:0"
+    }
+   ]
+  },
+  "idle": {
+   "text": "Vào đi, còn bàn cạnh lò sưởi. Bát nào ở đây cũng nóng.",
+   "options": [
+    {
+     "say": "Mua bán",
+     "act": "shop:hilda"
+    },
+    {
+     "say": "Thuê phòng tới sáng (10 đồng)",
+     "when": "gold:10",
+     "act": "rest:10"
+    },
+    {
+     "say": "Dạo này có tin gì không cô?",
+     "to": "_tin"
+    }
+   ]
+  },
+  "_tin": {
+   "text": "Khách từ Đồng Vàng kể mấy tay lính đào ngũ lạ lắm: không cướp lương dân thường, chỉ chặn xe chở gạch xây giếng của triều đình.\n\nCòn khách Bạch Thành thì chẳng kể gì. Hỏi tới giếng là họ gọi thêm rượu.",
+   "options": [
+    {
+     "say": "Mua bán",
+     "act": "shop:hilda"
+    }
+   ]
+  }
+ },
+ "orin": {
+  "le": {
+   "when": "!f:morning",
+   "text": "Chẻ nốt đống này cho lò của Garrick rồi ra. Tôi nợ ông ấy một mạng, trả bằng củi cả đời chưa hết."
+  },
+  "idle": {
+   "text": "Tôi tỉnh rồi. Garrick thì chưa. Vậy thì tôi chẻ sẵn củi, ông ấy mở mắt là có lửa.",
+   "options": [
+    {
+     "say": "Mua củi, tên",
+     "act": "shop:orin"
+    },
+    {
+     "say": "Trong rừng có gì lạ không?",
+     "to": "_rung"
+    }
+   ]
+  },
+  "_rung": {
+   "text": "Rừng Phong Lâm phía tây. Có con hươu, gạc mọc gai đỏ như máu. Thấy lá rung mà không có gió thì đứng im.\n\nHồi trẻ tôi lạc trong đó ba ngày. Garrick vác tôi về, vừa đi vừa mắng."
+  }
+ },
+ "mina": {
+  "le": {
+   "when": "!f:morning",
+   "text": "Con to là em chứ. Milo là con cá nhỏ đang khóc."
+  },
+  "idle": {
+   "text": "Tối nào tụi em cũng treo một cái đèn trước lò rèn. Để chú Garrick dậy là thấy liền."
+  }
+ },
+ "kaito": {
+  "le": {
+   "when": "!f:morning",
+   "text": "Ở quê tôi, đèn thả xuôi sông chứ không thả lên trời. Kiểu nào thì cũng là tiễn người."
+  },
+  "idle": {
+   "text": "Nước suối này hiền. Sông quê tôi thì không."
+  }
+ },
+ "fenn": {
+  "le": {
+   "when": "!f:morning",
+   "text": "Thả một ngọn đèn qua suối sâu, gió thu mang lửa đi về đâu… Bạn hát được không? Không sao, hát dở mới vui.",
+   "options": [
+    {
+     "say": "Cho tôi xem lời bài hát.",
+     "act": "doc:khuc_tha_den"
+    }
+   ]
+  },
+  "idle": {
+   "text": "Tôi vẫn còn nhớ mình đang hát dở câu nào.",
+   "options": [
+    {
+     "say": "Cho tôi xem lời bài hát.",
+     "act": "doc:khuc_tha_den"
+    }
+   ]
+  }
+ },
+ "lin": {
+  "le": {
+   "when": "!f:morning",
+   "text": "Sắt Solbrook đổi gia vị Qasir, gia vị Qasir đổi trà Kazenori, trà Kazenori đổi lấy một đêm ngủ ngon ở đây. Buôn bán là vậy."
+  },
+  "idle": {
+   "text": "Hàng của tôi đi xa hơn tôi."
+  }
+ },
+ "dan_banh": {
+  "le": {
+   "when": "!f:morning",
+   "text": "Bánh vỏ tro phải nướng cạnh than lò rèn mới đúng vị. Nên cả làng này nợ Garrick tiền than."
+  },
+  "idle": {
+   "text": "Mẻ bánh tôi ủ đêm đó nở tràn cả khay."
+  }
+ },
+ "dan_det": {
+  "le": {
+   "when": "!f:morning",
+   "text": "Giấy đèn năm nay tôi hồ hai lớp. Bay cao hơn, lâu cháy hơn."
+  },
+  "idle": {
+   "text": "Sợi vải dệt dở vẫn nằm nguyên trên khung."
+  }
+ },
+ "dan_ong": {
+  "le": {
+   "when": "!f:morning",
+   "text": "Ba hôm nay ong không bay về phía đồi. Chắc trở trời."
+  },
+  "idle": {
+   "text": "Ong lại bay về phía đồi rồi."
+  }
+ },
+ "dan_san": {
+  "le": {
+   "when": "!f:morning",
+   "text": "Thú trong rừng dạt cả xuống đồng. Có gì đó đuổi chúng."
+  },
+  "idle": {
+   "text": "Tôi mơ thấy mình đi săn, đi mãi không thấy con nào."
+  }
+ },
+ "dan_da": {
+  "le": {
+   "when": "!f:morning",
+   "text": "Nắp Giếng Cổ ấy, ba tấc đá, một khối liền. Ai lại bảo nó rên được."
+  },
+  "idle": {
+   "text": "Ba tấc đá mà họ nhấc như không. Tôi nghĩ mãi không ra."
+  }
+ },
+ "dan_ruong": {
+  "le": {
+   "when": "!f:morning",
+   "text": "Bắp cải năm nay ngọt. Chỉ có luống sát đồi là vàng hết lá."
+  },
+  "idle": {
+   "text": "Tôi tỉnh dậy, việc đầu tiên là chạy ra xem bắp cải. Vợ tôi giận tới giờ."
+  }
+ },
+ "dan_ba": {
+  "le": {
+   "when": "!f:morning",
+   "text": "Đèn này bà viết tên ông nhà bà. Chữ bà xấu, mà ông ấy đọc quen rồi."
+  },
+  "idle": {
+   "text": "Bà mơ thấy ông nhà bà. Ông không nói gì, chỉ ngồi đan rổ. Dậy thấy nhớ."
+  }
+ },
+ "dan_cu": {
+  "le": {
+   "when": "!f:morning",
+   "text": "Ngồi đây từ chiều để giữ chỗ. Năm ngoái bị thằng Tomas đứng chắn mất."
+  },
+  "idle": {
+   "text": "Cả làng ngủ một giấc mà lưng ta vẫn đau. Bất công."
+  }
+ },
+ "dan_co": {
+  "le": {
+   "when": "!f:morning",
+   "text": "Giặt nốt chậu này rồi thay váy đi hội. Nước hôm nay lạnh hơn mọi hôm."
+  },
+  "idle": {
+   "text": "Chậu đồ hôm đó khô cong trên đá. Ít ra không ai lấy."
+  }
+ },
+ "dan_anh": {
+  "le": {
+   "when": "!f:morning",
+   "text": "Mười hai gánh rồi. Nước giếng làng vơi đi một gang so với hè."
+  },
+  "idle": {
+   "text": "Nước giếng lên lại rồi. Một đốt ngón tay thôi, nhưng lên."
+  }
+ },
+ "dan_nho_a": {
+  "le": {
+   "when": "!f:morning",
+   "text": "Em chém hình nhân được bảy nhát! Bác Garrick bảo em cầm ngược kiếm."
+  },
+  "idle": {
+   "text": "Em ngủ lâu nhất xóm! Em thắng!"
+  }
+ },
+ "dan_nho_b": {
+  "le": {
+   "when": "!f:morning",
+   "text": "Đèn em vẽ con ngựa nuốt đèn lồng. Anh biết chuyện đó không?"
+  },
+  "idle": {
+   "text": "Mẹ em ôm em chặt quá, em không thở được."
+  }
+ },
+ "ao_tro_0": {
+  "idle": {
+   "text": "Người áo tro khẽ lắc đầu, đặt một ngón tay lên môi, rồi kéo chăn đắp cho người đang ngủ."
+  }
+ },
+ "ao_tro_1": {
+  "idle": {
+   "text": "Người áo tro nhìn chiếc búa trong tay bạn. \"Về chỗ có lửa đi,\" họ nói nhỏ. \"Đêm nay lạnh.\""
+  }
+ },
+ "ao_tro_2": {
+  "idle": {
+   "text": "Người áo tro khẽ lắc đầu, đặt một ngón tay lên môi, rồi kéo chăn đắp cho người đang ngủ."
+  }
+ },
+ "ao_tro_3": {
+  "idle": {
+   "text": "Người áo tro nhìn chiếc búa trong tay bạn. \"Về chỗ có lửa đi,\" họ nói nhỏ. \"Đêm nay lạnh.\""
+  }
+ },
+ "ao_tro_4": {
+  "idle": {
+   "text": "Người áo tro khẽ lắc đầu, đặt một ngón tay lên môi, rồi kéo chăn đắp cho người đang ngủ."
+  }
+ },
+ "ao_tro_5": {
+  "idle": {
+   "text": "Người áo tro nhìn chiếc búa trong tay bạn. \"Về chỗ có lửa đi,\" họ nói nhỏ. \"Đêm nay lạnh.\""
+  }
+ },
+ "linh_a": {
+  "idle": {
+   "text": "Từ trên này thấy được khói lò Solbrook. Hôm nào không thấy là tôi mất ngủ."
+  }
+ },
+ "linh_b": {
+  "idle": {
+   "text": "Củ cải của dân cho đấy, không phải cướp. Tôi có ghi sổ, có cả chữ ký."
+  }
+ },
+ "linh_c": {
+  "idle": {
+   "text": "Cái giếng này tôi xây bịt lại tháng trước. Tháng này tôi đục ra. Lần đầu tiên trong đời tôi thấy mình làm việc có ích."
+  }
+ },
+ "tho_da_a": {
+  "idle": {
+   "text": "Đá trắng này xây được mọi thứ trừ cái nhà của thợ đá. Nhà tôi lợp rơm."
+  }
+ },
+ "tho_da_b": {
+  "idle": {
+   "text": "Cột này đặt cho một cái giếng nào đó dưới đồng. Giếng mà cần cột cao hai trượng, bạn thấy lạ không? Tôi thì tôi đẽo thôi.",
+   "options": [
+    {
+     "say": "Còn mỏ sắt kia?",
+     "to": "_mo"
+    }
+   ]
+  },
+  "_mo": {
+   "text": "Đóng rồi. Thợ xuống nghe tiếng cánh đập trên nóc hầm, rồi đất nứt. Bên kia khe còn nguyên đồ nghề của họ, mà không ai nhảy qua nổi."
+  }
+ },
+ "lyra": {
+  "dv": {
+   "when": "bong_lua",
+   "text": "Tôi vẽ xong cánh đồng rồi. Nửa đông vàng, nửa tây trắng, ranh giới thẳng như kẻ thước. Lúa thì không tự mọc thẳng hàng như vậy."
+  },
+  "bl": {
+   "when": "ba_chia:0-2",
+   "text": "Về nhà rồi. Mà nhà tôi đang ngập tới mắt cá.\n\nTìm cô Liv đi, cô ấy hay đứng ở quảng trường này. Còn ông Harek thì… nhẹ nhàng với ông ấy nhé."
+  },
+  "bl2": {
+   "when": "ba_chia",
+   "text": "Tôi canh mực nước ở đây. Khi nào bạn quay đúng, tôi sẽ thấy trước cả bạn."
+  },
+  "ao": {
+   "when": "ao_choang:0",
+   "text": "Nước rút rồi, nghe chợ ồn chưa kìa!\n\nTôi đang nghĩ về Vaelen. Ông ấy bảo mình đem thư tới Bạch Thành, mà chính ông ấy lại từ đó bỏ đi. Tôi muốn biết vì sao, trước khi mình gõ cửa.",
+   "options": [
+    {
+     "say": "Bắt đầu từ đâu?",
+     "to": "_dau"
+    }
+   ]
+  },
+  "_dau": {
+   "text": "Rừng Phong Lâm. Có một ngôi mộ kỵ sĩ đời đầu, người ta đồn gần đó có bộ giáp hoàng gia bỏ lại.\n\nRồi lên cao nguyên. Thợ săn Kaelen ở Tháp Canh Đổ thuộc từng lối mòn dưới Đầm Sậy. Tôi xuống đầm trước, hẹn bạn ở cửa cống.",
+   "options": [
+    {
+     "say": "Hẹn gặp ở đầm.",
+     "act": "next:ao_choang"
+    }
+   ]
+  },
+  "co": {
+   "when": "cong_co:0",
+   "text": "Đây rồi. Lá thư của Vaelen nói \"kho kín, dưới sậy, sau cửa gỉ\".\n\nĐừng hít sâu. Khí trong này nặng, nó nằm sát mặt nước. Nhưng nó sợ lửa. Thấy hai chậu dầu kia không?",
+   "options": [
+    {
+     "say": "Đưa tôi mấy cây đuốc.",
+     "act": "next:cong_co"
+    }
+   ]
+  },
+  "co2": {
+   "when": "cong_co:1-3",
+   "text": "Châm cả hai chậu, khí trước cửa sẽ cháy hết. Vào trong mà thấy không khí ngả vàng thì chạy, đừng đi."
+  },
+  "kham": {
+   "when": "cong_co:7-10",
+   "text": "Tôi vào được rồi, lửa cháy hết khí. Căn phòng này… có người từng ở đây rất lâu, và rất tử tế."
+  },
+  "kham2": {
+   "when": "cong_co:11",
+   "text": "Để tôi đọc lại. \"Bất kỳ ai tiết lộ cơ chế hút mạch của Trụ Ấn cho thứ dân đều bị ghép tội phản loạn.\"\n\nHọ biết. Hai trăm bảy mươi tám năm, họ biết.",
+   "options": [
+    {
+     "say": "Elena là em gái của Cassian.",
+     "to": "_em"
+    },
+    {
+     "say": "Cha mẹ bạn cũng tìm ra chuyện này?",
+     "to": "_cha"
+    }
+   ]
+  },
+  "_cha": {
+   "text": "Tôi không biết. Người ta bảo họ chết đuối.\n\nTôi chưa bao giờ tin. Cha tôi bơi giỏi hơn cá.",
+   "options": [
+    {
+     "say": "Elena là em gái của Cassian.",
+     "to": "_em"
+    }
+   ]
+  },
+  "_em": {
+   "text": "Và cô ấy chết trong căn phòng này, trong khi bản hiệp ước nằm ngay dưới hộc tủ.\n\nTôi vẫn giận ông ta. Nhưng giờ tôi biết mình đang giận ai.",
+   "options": [
+    {
+     "say": "Ta mang cái này lên Bạch Thành.",
+     "to": "_len"
+    }
+   ]
+  },
+  "_len": {
+   "text": "Thang ở góc phòng dẫn thẳng lên Xóm Bỏ Hoang. Tôi có giấy thông hành cũ của cha mẹ, chắc còn dùng được.\n\nLên thôi. Tôi cần nắng.",
+   "options": [
+    {
+     "say": "Đi.",
+     "act": "next:cong_co"
+    }
+   ]
+  },
+  "bt": {
+   "when": "sanh_trang:0-1",
+   "text": "Mọi người đều khen tường thành Bạch Thành trắng như ngà voi. Không ai để ý rằng càng gần chân tường, cỏ càng mọc thưa và rễ cây đều mọc ngược ra ngoài.\n\nCứ như mặt đất đang cố chạy trốn khỏi tòa thành này."
+  },
+  "sanh": {
+   "when": "sanh_trang:2",
+   "text": "Nói đi. Tôi đứng ngay sau bạn."
+  },
+  "ham": {
+   "when": "duoi_dat:0-5",
+   "text": "Tôi giữ cửa trên này. Bốn trăm năm không ai xuống, nên tôi không hứa là cầu thang còn đủ bậc đâu.\n\nXuống tới nơi có đèn thì nhìn kỹ mấy pho tượng. Người ta không tạc tượng quay lưng lại vô cớ."
+  },
+  "ham2": {
+   "when": "duoi_dat:6",
+   "text": "Bạn lên rồi. Bạn… đang cầm nó đấy à? Ấm thật.\n\nĐưa cho ông ấy xem đi."
+  },
+  "lang": {
+   "when": "guong_quay:0-2",
+   "text": "Tôi ngồi với bác Garrick. Bạn đi gặp mọi người đi, họ hỏi bạn suốt."
+  },
+  "lang2": {
+   "when": "guong_quay:3",
+   "text": "Tôi bắt mạch lại rồi. Bốn sợi, giờ còn ba.\n\nTay bác ấy ấm hơn hôm qua. Tôi không tưởng tượng đâu, tôi có ghi số.",
+   "options": [
+    {
+     "say": "Ba mảnh nữa.",
+     "to": "_ba"
+    }
+   ]
+  },
+  "_ba": {
+   "text": "Hiệp ước có hai con dấu. Dấu thứ hai là của Kazenori, bên kia Đèo Sương. Cổng đèo khóa bằng ấn.\n\nMà bạn thì đang cầm một mảnh ấn.",
+   "options": [
+    {
+     "say": "Hẹn bạn ở cổng đèo.",
+     "act": "next:guong_quay"
+    }
+   ]
+  },
+  "deo": {
+   "when": "deo_suong:0",
+   "text": "Nghe thử đi. Áp tai vào cửa ấy.\n\nBên kia có gió. Và có mùi trà. Cánh cửa này đóng từ trước khi tôi sinh ra.",
+   "options": [
+    {
+     "say": "Tôi mở nhé.",
+     "act": "next:deo_suong"
+    }
+   ]
+  },
+  "deo2": {
+   "when": "deo_suong",
+   "text": "Ổ khóa ở ngay chính giữa. Tay tôi run nên bạn làm đi."
+  },
+  "deo3": {
+   "when": "f:deo_suong",
+   "text": "Bản đồ của tôi hết giấy ở đúng chỗ này. Sang bên kia tôi phải vẽ tờ mới."
+  },
+  "a": {
+   "when": "dem:5",
+   "text": "Đứng yên! Đừng bước qua sợi chỉ đó. Rồi, cảm ơn, giờ thì thở đi.\n\nBạn thấy không? Sợi chỉ bay về phía mình. Gió tối nay thổi ngược từ miệng Giếng Cổ lên, lạ lắm.",
+   "options": [
+    {
+     "say": "Đèn của bạn đây. Thầy tôi hàn lại quai rồi.",
+     "to": "_den"
+    },
+    {
+     "say": "Gió thổi ngược thì sao?",
+     "to": "_gio"
+    }
+   ]
+  },
+  "_gio": {
+   "text": "Thì giếng đang thở ra. Mà giếng thì không thở, đúng không?\n\nTôi hỏi bà Maren, bà bảo chuyện dưới giếng cứ để nắp đá lo. Tôi ghét câu đó kinh khủng.",
+   "options": [
+    {
+     "say": "Đèn của bạn đây.",
+     "to": "_den"
+    }
+   ]
+  },
+  "_den": {
+   "text": "Ôi, hàn còn đẹp hơn lúc mới! Bác ấy có càu nhàu không? Có chứ gì.\n\nBạn ra quảng trường trước đi, sắp tới giờ Tý rồi. Tôi đo nốt chỗ này. Nếu có gì lạ tôi sẽ hét lên.",
+   "options": [
+    {
+     "say": "Đừng ngồi sát mép nước quá.",
+     "act": "next:dem"
+    }
+   ]
+  },
+  "b": {
+   "when": "f:le_dang",
+   "text": "Từ đây nhìn đèn đẹp hơn ở quảng trường đấy. Suỵt. Gió lại đổi rồi."
+  },
+  "c": {
+   "when": "sang:0-1",
+   "text": "Bạn… bạn còn thức. Ơn trời. Bác Garrick đâu?"
+  },
+  "d": {
+   "when": "sang:2",
+   "text": "Bạn còn thức! Đưa tay đây. Ấm. Là người thật.\n\nTôi nấp trong hốc đá này cả đêm. Sương trôi tới sát mép nước chảy xiết thì tan ra, như muối. Chỗ này, chỗ này, và chỗ này nữa.",
+   "options": [
+    {
+     "say": "Cả làng ngủ hết rồi. Thầy tôi cũng vậy.",
+     "to": "_ho"
+    },
+    {
+     "say": "Bọn áo tro là ai?",
+     "to": "_ao"
+    }
+   ]
+  },
+  "_ao": {
+   "text": "Tôi không biết tên họ. Tôi chỉ thấy họ bế từng người vào nhà. Có một người quay lại nhặt chiếc giày của thằng bé Milo, xỏ vào chân cho nó, rồi mới đi tiếp.\n\nCướp mà làm vậy sao?",
+   "options": [
+    {
+     "say": "Cả làng ngủ hết rồi. Thầy tôi cũng vậy.",
+     "to": "_ho"
+    }
+   ]
+  },
+  "_ho": {
+   "text": "…Tôi xin lỗi.\n\nNhìn cái này đi. Tôi vẽ suốt đêm, tay run nên hơi xấu. Sương không phải từ trên trời xuống. Nó được bơm lên, từ Giếng Cổ dưới chân Đỉnh Hương Ấn. Có ống, có người đứng canh.",
+   "options": [
+    {
+     "say": "Vậy thì có thể tắt nó.",
+     "to": "_tat"
+    }
+   ]
+  },
+  "_tat": {
+   "text": "Đó là câu đầu tiên hôm nay tôi thích nghe.\n\nĐoàn xe của họ đang rút về hướng Giếng Sâu. Đi bộ thì không kịp đâu. Lão Bram ngủ quên trong chuồng ngựa nên thoát, tôi vừa nghe ông ấy chửi con Đèn. Xuống Trạm Ngựa đi, tôi canh ở đây.",
+   "options": [
+    {
+     "say": "Tôi quay lại ngay.",
+     "act": "next:sang"
+    }
+   ]
+  },
+  "e": {
+   "when": "xe_den",
+   "text": "Tôi đang nối lại các vệt sương trên bản đồ. Bạn lấy được ngựa chưa?"
+  },
+  "f": {
+   "when": "dau_bun:0|dau_bun:1",
+   "text": "Đường bậc đá sau đền dẫn lên Đỉnh Hương Ấn. Đồi Bia Rêu ở bên trái, thấp hơn. Trên bản đồ tôi đánh dấu cả rồi."
+  },
+  "g": {
+   "when": "dau_bun:4",
+   "text": "Dấu bùn đi vào đây. Mười hai người vào, không ai ra.\n\nMà nhìn cái cửa này xem. Hầm mộ quý tộc thì phải có tên dòng họ. Ở đây chỉ có chỗ đục sẵn mà không ai khắc gì.",
+   "options": [
+    {
+     "say": "Mộ giả à?",
+     "to": "_gia"
+    }
+   ]
+  },
+  "_gia": {
+   "text": "Nếu một vùng đất bị xóa khỏi bản đồ của nhà vua, điều đó chỉ có nghĩa là dưới lớp cỏ ở đó chắc chắn có thứ rất đáng để chúng ta đào lên.\n\nTôi ở trên này trông đường. Nếu có xe quay lại tôi sẽ thổi còi. Cầm thêm thuốc này.",
+   "options": [
+    {
+     "say": "Cảm ơn Lyra.",
+     "act": "next:dau_bun give:willow_tonic*2"
+    }
+   ]
+  },
+  "h": {
+   "when": "gieng_sau",
+   "text": "Chưa thấy xe nào quay lại. Cẩn thận nhé, nước dưới đó đen lắm."
+  },
+  "i": {
+   "when": "du_am:1",
+   "text": "Tôi bắt mạch cho bác ấy ba lần rồi. Lại đây.\n\nHilda, Orin và những người kia, sợi Tĩnh Miên của họ nối về Giếng Sâu. Bạn xả giếng, sợi đứt, họ tỉnh. Còn của bác Garrick thì không. Nó chia làm bốn.",
+   "options": [
+    {
+     "say": "Bốn?",
+     "to": "_bon"
+    }
+   ]
+  },
+  "_bon": {
+   "text": "Bốn Trụ Ấn của bốn vương quốc. Aurelia, Kazenori, Qasir, Skjold. Ai đó đã buộc bác ấy vào cả bốn.\n\nVà lá thư Vaelen đưa bạn có dấu triều đình. Câu trả lời đầu tiên nằm ở Bạch Thành, phía bắc thung lũng.",
+   "options": [
+    {
+     "say": "Vậy ta đi Bạch Thành.",
+     "to": "_di"
+    }
+   ]
+  },
+  "_di": {
+   "text": "Ta đi Bạch Thành.\n\nTrước hết báo cho bà Maren đã. Bà ấy ghi tên từng người đang ngủ, để không ai bị quên. Hôm nay bà được gạch bớt vài dòng.",
+   "options": [
+    {
+     "say": "Tôi qua chỗ bà.",
+     "act": "next:du_am"
+    }
+   ]
+  },
+  "j": {
+   "when": "f:w1 !f:lyra_nghi",
+   "text": "Bác ấy vẫn ấm. Tôi thay phiên ngồi đây với Hilda.\n\nSẵn sàng thì ta lên đường về phía bắc."
+  },
+  "idle": {
+   "text": "Trên bản đồ của tôi có một chấm nhỏ là bạn. Đừng đi lạc khỏi giấy nhé."
+  }
+ },
+ "thea": {
+  "a": {
+   "when": "bong_lua:0",
+   "text": "Cô cậu từ Solbrook lên hả? Tôi nghe rồi. Cả làng ngủ một đêm. Trời ơi.\n\nỞ đây thì không ai ngủ, nhưng lúa thì có. Nửa ruộng phía tây ra bông trắng bệch, bóp vào chỉ có vỏ.",
+   "options": [
+    {
+     "say": "Từ bao giờ vậy bà?",
+     "to": "_gio"
+    }
+   ]
+  },
+  "_gio": {
+   "text": "Từ độ người ta dựng cái cột đá trắng ngoài đó. Triều đình bảo là do trời hạn. Nhưng nửa ruộng phía đông cũng cùng một ông trời mà.\n\nCậu ra xem giúp tôi. Mắt tôi kém, người trẻ nhìn khác.",
+   "options": [
+    {
+     "say": "Để cháu ra xem.",
+     "act": "next:bong_lua"
+    }
+   ]
+  },
+  "b": {
+   "when": "bong_lua:1|bong_lua:2",
+   "text": "Ra khỏi làng, đi về phía tây, thấy trắng là tới."
+  },
+  "c": {
+   "when": "bong_lua:3",
+   "text": "Mấy cậu lính ngoài kia lấy trục cối của làng. Lạ là họ để lại tờ giấy xin lỗi. Cậu nói chuyện với họ giúp tôi, đừng đánh nhau."
+  },
+  "d": {
+   "when": "bong_lua:5",
+   "text": "Cối quay rồi. Tôi đứng đây nghe từ nãy tới giờ, không dám vào nhà sợ nó dừng.\n\nCậu tìm được gì ngoài ruộng?",
+   "options": [
+    {
+     "say": "Cột đá dựng tới đâu, giếng cạn tới đó.",
+     "to": "_cot"
+    }
+   ]
+  },
+  "_cot": {
+   "text": "…Tôi cũng nghĩ vậy, mà không dám nói thành lời. Nói ra thì ba trăm miệng ăn ở đây biết đi đâu.\n\nCậu lên Bạch Thành thì hỏi họ giúp tôi một câu: lúa trắng này, ai ăn?",
+   "options": [
+    {
+     "say": "Cháu sẽ hỏi.",
+     "act": "next:bong_lua"
+    }
+   ]
+  },
+  "e": {
+   "when": "f:seal_1",
+   "text": "Sáng nay ra ruộng tây, tôi thấy mạ xanh. Xanh thật, tôi bắt cả làng ra sờ.\n\nCậu là người hỏi giúp tôi câu đó phải không?"
+  },
+  "idle": {
+   "text": "Lúa năm nay cao tới vai tôi. Mà tôi thì thấp, nên đừng mừng vội.",
+   "options": [
+    {
+     "say": "Làng mình trồng những gì?",
+     "to": "_more"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Lúa mì phía tây, khoai với cà rốt phía đông. Ông Bernd trồng bí, nhưng ông ấy gọi đó là nghệ thuật."
+  }
+ },
+ "falk": {
+  "a": {
+   "when": "bong_lua:4",
+   "text": "Trục! Ba cái, còn lau dầu nữa chứ. Ai lau vậy?",
+   "options": [
+    {
+     "say": "Mấy người lính ngoài trại.",
+     "to": "_linh"
+    }
+   ]
+  },
+  "_linh": {
+   "text": "Lính bỏ ngũ mà lau trục cối cho làng… Đời lạ thật.\n\nTránh ra xa một chút. Hai cái lắp xong ngay đây. Cái phía đông phải chờ, gỗ ở kho thóc mà đêm tôi không dám ra đó.",
+   "options": [
+    {
+     "say": "Vì sao?",
+     "to": "_so"
+    },
+    {
+     "say": "Nghe tiếng cối quay cũng sướng tai.",
+     "act": "next:bong_lua"
+    }
+   ]
+  },
+  "_so": {
+   "text": "Cướp trên cao nguyên xuống dòm kho mấy hôm nay. Cậu hỏi Joss, nó giữ kho.",
+   "options": [
+    {
+     "say": "Tôi sẽ hỏi.",
+     "act": "next:bong_lua"
+    }
+   ]
+  },
+  "b": {
+   "when": "f:thoc_xong",
+   "text": "Năm cối cùng quay. Cả đời tôi mới nghe được hai lần. Ra mà lấy bánh đi, bột nhiều quá giá phải hạ rồi!"
+  },
+  "c": {
+   "when": "f:coi_quay",
+   "text": "Bốn cái quay, một cái hóng. Nghe Joss nói chuyện kho thóc chưa?"
+  },
+  "idle": {
+   "text": "Cẩn thận cái trục. Nó quay chậm nhưng không bao giờ nhường ai.",
+   "options": [
+    {
+     "say": "Hôm nào không có gió thì sao?",
+     "to": "_more"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Thì tôi ngủ. Nghề này công bằng lắm."
+  }
+ },
+ "cuu_binh": {
+  "a": {
+   "when": "bong_lua:3",
+   "text": "\"Cậu ra tận giếng cạn rồi mới tới đây. Vậy là cậu chịu nhìn.\"\n\nAnh đẩy bát canh củ cải về phía bạn. \"Triều đình bảo chúng tôi đất khô là do trời hạn, nhưng tại sao cứ chỗ nào có cột đá trắng mới dựng là giếng cạn trước?\"",
+   "options": [
+    {
+     "say": "Làng đang đói vì thiếu ba cái trục đó.",
+     "to": "_doi"
+    },
+    {
+     "say": "Trả trục đi, không thì đánh.",
+     "to": "_danh"
+    }
+   ]
+  },
+  "_danh": {
+   "text": "Không ai trong trại đụng tới vũ khí. Người nấu bếp vẫn khuấy nồi.\n\n\"Cậu đánh được. Nhưng đánh xong thì cái giếng kia vẫn cạn.\"",
+   "options": [
+    {
+     "say": "…Xin lỗi. Làng đang đói.",
+     "to": "_doi"
+    }
+   ]
+  },
+  "_doi": {
+   "text": "Anh nhìn đống trục rất lâu.\n\n\"Tôi giữ chúng để xe gạch không có bột mà đi. Tôi quên mất là xe gạch luôn được ăn trước dân.\" Anh đứng dậy, tự tay buộc ba cái trục lại. \"Đem về đi. Bảo với bà Thea là tôi có lau dầu.\"",
+   "options": [
+    {
+     "say": "Cảm ơn anh.",
+     "act": "next:bong_lua"
+    }
+   ]
+  },
+  "idle": {
+   "text": "Người lính ngẩng lên khỏi tấm bản đồ. Trên ngực áo còn vết chỉ của một phù hiệu đã tháo.\n\n\"Không phải lính đi bắt chúng tôi. Lính thật thì đã hô từ ngoài cổng. Ngồi đi.\"",
+   "options": [
+    {
+     "say": "Vì sao các ông bỏ ngũ?",
+     "to": "_vi"
+    },
+    {
+     "say": "Mấy cái trục sắt kia là của cối xay Đồng Vàng?",
+     "to": "_truc"
+    },
+    {
+     "say": "Ông biết Vaelen không?",
+     "when": "gieng_sau+",
+     "to": "_vaelen"
+    },
+    {
+     "say": "Tôi chỉ đi ngang."
+    }
+   ]
+  },
+  "_vi": {
+   "text": "\"Triều đình bảo chúng tôi đất khô là do trời hạn, nhưng tại sao cứ chỗ nào có cột đá trắng mới dựng là giếng cạn trước?\"\n\nAnh hất cằm về phía mấy viên gạch vứt cạnh giếng. \"Lệnh cuối cùng của tôi là xây tường bịt giếng làng Đồng Vàng. Tôi đọc lệnh, gấp lại, rồi đi.\"",
+   "options": [
+    {
+     "say": "Vậy sao không theo áo tro?",
+     "to": "_ao"
+    }
+   ]
+  },
+  "_ao": {
+   "text": "\"Họ có tới hỏi. Tôi nói tôi không muốn đánh đổi tội ác này lấy một tội ác khác.\"",
+   "options": [
+    {
+     "say": "Tôi hiểu."
+    }
+   ]
+  },
+  "_truc": {
+   "text": "\"Phải. Xe gạch xây giếng đi bằng bột của làng ấy. Cối dừng thì xe dừng.\"\n\nAnh im một lúc. \"Tôi biết dân làng cũng đói theo. Khi nào có người tới nói chuyện cho ra nhẽ, tôi sẽ trả.\"",
+   "options": [
+    {
+     "say": "Tôi sẽ nhớ câu này."
+    }
+   ]
+  },
+  "_vaelen": {
+   "text": "\"Tôi từng đi sau lưng ông ấy hai bước, suốt nhiều năm. Ông ấy không bao giờ ăn trước lính.\"\n\nAnh nhìn xuống tay mình. \"Nếu cậu đã gặp ông ấy mà còn đứng đây, thì ông ấy muốn vậy.\"",
+   "options": [
+    {
+     "say": "Có lẽ thế."
+    }
+   ]
+  }
+ },
+ "liv": {
+  "a": {
+   "when": "ba_chia:0",
+   "text": "Cẩn thận chân! Kè này đáng ra phải khô.\n\nCửa giữa ngoài đập kẹt cứng, nước cứ dâng. Tôi viết ba lá thư lên Bạch Thành xin mở hầm đập. Trả lời đúng một chữ: cấm.",
+   "options": [
+    {
+     "say": "Hầm đập có ba ổ khóa.",
+     "to": "_ba"
+    }
+   ]
+  },
+  "_ba": {
+   "text": "Ba ổ, ba chìa. Tòa thị trưởng giữ chìa số một, đây. Chìa số ba thì cha cũ của đền giữ, giờ chắc trong tay thầy Oswin.\n\nCòn chìa số hai, sổ ghi là \"thất lạc\". Mà cứ nhắc tới nó thì ông Harek ngoài kia lại cười to hơn bình thường.",
+   "options": [
+    {
+     "say": "Tôi đi tìm.",
+     "act": "next:ba_chia"
+    }
+   ]
+  },
+  "b": {
+   "when": "ba_chia:1-5",
+   "text": "Chợ sông chèo thuyền vào tận sạp cá. Khách cười, Pella thì không."
+  },
+  "c": {
+   "when": "ba_chia:6",
+   "text": "Nghe không? Kè kêu lách tách. Đá đang khô đấy!\n\nCậu thấy gì dưới hầm đập?",
+   "options": [
+    {
+     "say": "Dấu thợ đúc giống hệt cái giếng ở Solbrook.",
+     "to": "_dau"
+    }
+   ]
+  },
+  "_dau": {
+   "text": "Hai nơi cách nhau nửa ngày ngựa, cùng một tay thợ…\n\nCha mẹ Lyra từng nói với tôi y câu đó. Năm 389. Một tháng sau thì họ mất. Đừng để con bé đi một mình lên Bạch Thành nhé.",
+   "options": [
+    {
+     "say": "Tôi đi cùng cô ấy.",
+     "act": "next:ba_chia"
+    }
+   ]
+  },
+  "d": {
+   "when": "f:dap_xong",
+   "text": "Thuyền buôn cập lại rồi. Tôi vừa ký sổ bến ba lần trong một buổi sáng, sướng tay quá."
+  },
+  "idle": {
+   "text": "Chào mừng tới Bến Liễu. Đừng dựa lan can cầu tàu số hai.",
+   "options": [
+    {
+     "say": "Thị trấn này đông thật.",
+     "to": "_more"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Sông mang người tới, quán của Sander giữ họ lại. Tôi chỉ lo phần giấy tờ."
+  }
+ },
+ "oswin": {
+  "a": {
+   "when": "ba_chia:1",
+   "text": "Chìa khóa cửa đập? Có, treo sau tượng. Thầy trước dặn tôi: ai tới hỏi mà chân ướt thì đưa.\n\nThầy Oswin nhìn xuống đôi giày sũng nước của bạn, rồi đi lấy chìa.",
+   "options": [
+    {
+     "say": "Cảm ơn thầy.",
+     "act": "next:ba_chia"
+    }
+   ]
+  },
+  "idle": {
+   "text": "Ngồi đây nghe được cả tiếng sông lẫn tiếng cãi nhau ở chợ cá.",
+   "options": [
+    {
+     "say": "Thầy thích tiếng nào hơn?",
+     "to": "_more"
+    },
+    {
+     "say": "Nghỉ tới sáng",
+     "act": "rest:0"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Chợ cá. Sông không bao giờ mặc cả.",
+   "options": [
+    {
+     "say": "Nghỉ tới sáng",
+     "act": "rest:0"
+    }
+   ]
+  }
+ },
+ "harek": {
+  "a": {
+   "when": "ba_chia:2",
+   "text": "\"Lại cậu. Cá hôm nay vẫn không cắn. Cá bận.\"\n\nÔng liếc hai chiếc chìa đồng trong tay bạn. Tiếng cười nhỏ dần.",
+   "options": [
+    {
+     "say": "Chìa số hai ở chỗ ông.",
+     "to": "_hai"
+    }
+   ]
+  },
+  "_hai": {
+   "text": "\"Chìa nào? Lão điên mà. Người điên thì không giữ chìa.\"\n\nBàn tay ông đặt lên cán cần câu, không buông.",
+   "options": [
+    {
+     "say": "Lyra đang đợi ngoài kia. Nhà cô ấy ngập rồi.",
+     "to": "_lyra"
+    }
+   ]
+  },
+  "_lyra": {
+   "text": "Rất lâu, chỉ có tiếng nước.\n\nHarek vặn đuôi cần câu. Bên trong ống tre, bọc trong vải dầu, là chiếc chìa thứ hai.\n\n\"Mười ba năm. Giả điên mệt lắm, cậu ạ. Mệt hơn làm kỹ sư.\" Giọng ông không còn run nữa. \"Ba bầu nước. Mỗi tay quay rót một nấc sang bầu bên phải nó, bầu cuối rót về bầu đầu. Ba bầu bằng nhau thì cửa giữa mới thở ra.\"",
+   "options": [
+    {
+     "say": "Ông có gì muốn nhắn cho Lyra không?",
+     "to": "_nhan"
+    },
+    {
+     "say": "Tôi sẽ mở cửa đập.",
+     "act": "next:ba_chia"
+    }
+   ]
+  },
+  "_nhan": {
+   "text": "\"Chưa. Khi nào con bé tự xuống được đáy sông thì lão mới có mặt mũi mà nói. Bảo nó… vẽ tiếp.\"",
+   "options": [
+    {
+     "say": "Tôi sẽ mở cửa đập.",
+     "act": "next:ba_chia"
+    }
+   ]
+  },
+  "b": {
+   "when": "ba_chia:3|ba_chia:4",
+   "text": "\"Hai, hai, hai. Đừng tham. Rót quá tay thì rót tiếp cho nó chạy hết vòng.\""
+  },
+  "c": {
+   "when": "f:dap_xong",
+   "text": "\"Nghe chưa? Nó thở ra rồi.\" Ông nhắm mắt, cần câu đặt trên đùi. Lần đầu tiên, bạn thấy ở đầu cần có buộc dây."
+  },
+  "idle": {
+   "text": "Ông lão hói đầu ngồi thẳng lưng, cần câu không có dây.\n\n\"Áp suất bên trái hai bầu rưỡi. Bên phải ba. Ở giữa kẹt. Cá không cắn, vì cá biết đọc đồng hồ.\"",
+   "options": [
+    {
+     "say": "Ông câu gì vậy?",
+     "to": "_ca"
+    },
+    {
+     "say": "Cửa giữa kẹt lâu chưa ông?",
+     "to": "_ket"
+    },
+    {
+     "say": "Ông có biết cha mẹ Lyra không?",
+     "when": "sang+",
+     "to": "_lyra"
+    }
+   ]
+  },
+  "_ca": {
+   "text": "\"Câu nước. Nước nhiều lắm, mà chẳng con nào chịu lên.\"\n\nÔng cười khanh khách, rồi liếc rất nhanh về phía con dấu triều đình trên hầm đập.",
+   "options": [
+    {
+     "say": "Chúc ông may mắn."
+    }
+   ]
+  },
+  "_ket": {
+   "text": "\"Kẹt? Ai bảo kẹt? Nó đang nín thở thôi. Ai nín thở lâu cũng tím mặt cả.\"\n\nCây thước đồng trong tay ông chỉ đúng vào ổ khóa thứ hai, rồi quay đi chỗ khác.",
+   "options": [
+    {
+     "say": "…Vâng."
+    }
+   ]
+  },
+  "_ve": {
+   "text": "Ông gật đầu mãi, quay mặt ra sông.\n\n\"Ừ. Thế thì nước còn chảy đúng chiều.\""
+  }
+ },
+ "kaelen": {
+  "bon": {
+   "when": "f:san_lon f:san_huou f:san_coc f:san_ung !f:thuong_4",
+   "text": "Bốn con ở Aurelia, đủ cả bốn. Tôi treo bảng này sáu năm, cậu là người đầu tiên gạch hết một hàng.\n\nCầm lấy. Dao của tôi hồi còn đi săn cho nhà vua. Nó chưa từng dùng để làm tiêu bản.",
+   "options": [
+    {
+     "say": "Tôi sẽ giữ nó cẩn thận.",
+     "act": "give:hunter_knife set:thuong_4"
+    }
+   ]
+  },
+  "a": {
+   "when": "ao_choang:2",
+   "text": "Người mặc áo choàng vá bằng da của bốn vùng đất đang nhìn xuống cao nguyên. Mặt anh đầy vết cào, và anh đang cười.\n\n\"Hai người đi từ mộ kỵ sĩ lên. Bùn đỏ của rừng phong, dính ở mép giày. Tìm ai?\"",
+   "options": [
+    {
+     "say": "Tìm đường xuống Đầm Sậy.",
+     "to": "_dam"
+    },
+    {
+     "say": "Anh có biết Vaelen không?",
+     "to": "_va"
+    }
+   ]
+  },
+  "_va": {
+   "text": "\"Biết. Năm 398 ông ấy quỳ trước Sảnh Trắng xin mở kho thuốc. Họ bảo không được gây hoang mang trước mùa thu thuế.\"\n\nNụ cười của anh tắt một chút. \"Tôi bỏ việc trước ông ấy vài năm. Lý do nhỏ hơn nhiều: họ bắt tôi săn thú để nhồi bông.\"",
+   "options": [
+    {
+     "say": "Còn đường xuống Đầm Sậy?",
+     "to": "_dam"
+    }
+   ]
+  },
+  "_dam": {
+   "text": "\"Đi theo mép đá trắng, thấy sậy cao quá đầu thì rẽ về phía có mùi sắt. Có cái cửa cống. Dân áo tro vẫn ra vào đó ban đêm, họ đi mười hai người và luôn bước nhẹ.\"\n\nAnh gõ vào tấm bảng gỗ sau lưng. \"Còn khi nào rảnh tay thì ngó cái bảng này. Mỗi con ở đây đều là một vết thương biết thở của vùng đất.\"",
+   "options": [
+    {
+     "say": "Tôi sẽ quay lại xem bảng.",
+     "act": "next:ao_choang"
+    }
+   ]
+  },
+  "x_san_lon": {
+   "when": "san_lon:3",
+   "text": "\"Vảy đá trên lưng dày vậy à? Nó ăn phải rễ lúa khô mạch. Đất bệnh thì thú bệnh theo.\"",
+   "options": [
+    {
+     "say": "Đây là phần của nó.",
+     "act": "next:san_lon"
+    }
+   ]
+  },
+  "x_san_huou": {
+   "when": "san_huou:3",
+   "text": "\"Gạc mọc trùm cả mắt… Nó không giận ai đâu, nó chỉ không nhìn thấy gì nữa. Cậu làm vậy là tốt cho nó.\"",
+   "options": [
+    {
+     "say": "Đây là phần của nó.",
+     "act": "next:san_huou"
+    }
+   ]
+  },
+  "x_san_coc": {
+   "when": "san_coc:3",
+   "text": "\"Túi họng còn sôi. Đem cho dược sư, đừng tự mở.\" Anh nghiêng đầu ngửi. \"Cũng đừng đứng gần bếp.\"",
+   "options": [
+    {
+     "say": "Đây là phần của nó.",
+     "act": "next:san_coc"
+    }
+   ]
+  },
+  "bang": {
+   "text": "\"Đừng coi tinh anh là con quái to hơn bình thường. Đọc vết cào trên vỏ cây, mùi bùn, màu lá, rồi hãy rút kiếm.\"",
+   "options": [
+    {
+     "say": "Lợn Rừng Đá Cuội, Đồng Lúa Vàng (cấp 5)",
+     "when": "can:san_lon",
+     "act": "accept:san_lon"
+    },
+    {
+     "say": "Hươu Gai, Rừng Phong Lâm (cấp 6)",
+     "when": "can:san_huou",
+     "act": "accept:san_huou"
+    },
+    {
+     "say": "Cóc Bùn, Đầm Sậy (cấp 9)",
+     "when": "can:san_coc",
+     "act": "accept:san_coc"
+    },
+    {
+     "say": "Còn con thứ tư?",
+     "when": "!f:san_ung",
+     "to": "_ung"
+    },
+    {
+     "say": "Để lần khác."
+    }
+   ]
+  },
+  "_ung": {
+   "text": "\"Ưng Cánh Sắt. Nó từng làm tổ trên chính cái tháp này, rồi dời về phía Đồi Đá Trắng. Hỏi Borin ở kinh đô, ông ấy mất lò rèn vì nó.\"",
+   "options": [
+    {
+     "say": "Tôi sẽ hỏi."
+    }
+   ]
+  }
+ },
+ "sybil": {
+  "a": {
+   "when": "sanh_trang:1",
+   "text": "Tể tướng không tiếp khách sau giờ Ngọ. Cũng không tiếp trước giờ Ngọ.\n\nBà đọc tờ giấy thông hành Lyra đưa, lật lại, đọc lần nữa. Rồi bà thấy phong thư dấu sáp đỏ.",
+   "options": [
+    {
+     "say": "Đội trưởng Vaelen gửi.",
+     "to": "_va"
+    }
+   ]
+  },
+  "_va": {
+   "text": "Tay bà khựng lại đúng một nhịp.\n\n\"Đi thẳng, đừng giẫm lên bông lúa khắc giữa sàn. Ngài ấy đang uống trà.\"",
+   "options": [
+    {
+     "say": "Cảm ơn bà.",
+     "act": "next:sanh_trang"
+    }
+   ]
+  },
+  "idle": {
+   "text": "Bạn có hẹn không? Không sao, không ai có cả.",
+   "options": [
+    {
+     "say": "Trong cung có bao nhiêu phòng?",
+     "to": "_more"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Mười hai phòng có người, và một phòng chỉ có ghế. Đừng hỏi tôi về phòng ghế."
+  }
+ },
+ "aldric": {
+  "a": {
+   "when": "sanh_trang:2",
+   "text": "Aldric đọc hết bản hiệp ước, không bỏ dòng nào, rồi đặt nó xuống cạnh ấm trà. Ông rót thêm hai chén.\n\n\"Trà còn nóng. Ngồi đi.\"",
+   "options": [
+    {
+     "say": "Ngài biết chuyện này từ bao giờ?",
+     "to": "_noi"
+    }
+   ]
+  },
+  "_noi": {
+   "text": "\"Ta biết cậu nghĩ mình vừa vạch trần một âm mưu xấu xa. Vậy ta hỏi cậu: nếu ngày mai ta treo bản hiệp ước này giữa quảng trường và nói với ba vạn dân Bạch Thành rằng mặt đất dưới chân họ sẽ chết trong bốn mươi năm nữa, cậu nghĩ chuyện gì sẽ xảy ra?\"",
+   "options": [
+    {
+     "say": "…",
+     "to": "_noi2"
+    }
+   ]
+  },
+  "_noi2": {
+   "text": "\"Lương thực bị vơ vét, người giết người tranh mảnh đất cuối cùng, vương quốc sụp đổ trong một mùa đông — sớm hơn cả cái chết của Vân Mạch. Ta nói dối để họ có thêm ba trăm năm làm lễ cưới, sinh con, và ăn bánh mì ấm. Cậu có giải pháp nào tốt hơn không?\"",
+   "options": [
+    {
+     "say": "Bà Thea hỏi: lúa trắng này, ai ăn?",
+     "to": "_lua"
+    },
+    {
+     "say": "Có một học giả từng mang giải pháp tới đây.",
+     "to": "_cass"
+    }
+   ]
+  },
+  "_lua": {
+   "text": "Ông xoay chiếc nhẫn đá vôi khắc bông lúa gãy nửa trên ngón tay. Bữa tối trên khay cạnh ông là bánh mì khô và súp cải.\n\n\"Ta. Từ mùa xuân tới giờ.\" Ông không nói thêm.",
+   "options": [
+    {
+     "say": "Có một học giả từng mang giải pháp tới đây.",
+     "to": "_cass"
+    }
+   ]
+  },
+  "_cass": {
+   "text": "Tay Aldric dừng trên quai ấm.",
+   "options": [
+    {
+     "say": "Các ngài đốt bản vẽ của Cassian. Rồi em gái ông ấy chết vì chính thứ các ngài giấu.",
+     "to": "_im"
+    }
+   ]
+  },
+  "_im": {
+   "text": "Aldric im lặng rất lâu. Ngoài cửa sổ, chuông thánh đường điểm hết một hồi.\n\nÔng mở hộc bàn, lấy ra một phiến ấn đá trắng, đưa cho bạn bằng cả hai tay.\n\n\"Nếu cậu thực sự muốn lấy Mảnh Ấn thứ nhất để mở Đèo Sương và tìm cách khác, hãy tự xuống Hầm Bạch Thành mà chứng minh mình đủ sức đứng trước thứ mà Triều đại Dệt Trời để lại.\"",
+   "options": [
+    {
+     "say": "Mở cửa đi.",
+     "act": "next:sanh_trang"
+    }
+   ]
+  },
+  "b": {
+   "when": "duoi_dat:0-5",
+   "text": "\"Ta đã đứng trước cầu thang này nhiều lần. Chưa lần nào ta bước xuống.\""
+  },
+  "c": {
+   "when": "duoi_dat:6",
+   "text": "Aldric nhìn mảnh ấn trong tay bạn, rồi nhìn ra cửa sổ. Dưới chân tường thành, có thứ gì đó đang ngả sang xanh.\n\n\"Có lẽ ta đã già đến mức chỉ còn thấy nỗi sợ của con người mà quên mất lòng dũng cảm của họ.\"",
+   "options": [
+    {
+     "say": "Ngài sẽ nói thật với họ chứ?",
+     "to": "_that"
+    }
+   ]
+  },
+  "_that": {
+   "text": "\"Cho ta một mùa đông để dọn đủ thóc vào kho. Rồi ta sẽ tự đứng giữa quảng trường mà đọc nó, từng chữ một.\"\n\nÔng cúi đầu. Rất thấp. \"Đèo Sương ở phía đông nam. Đi đi, trước khi ta kịp sợ trở lại.\"",
+   "options": [
+    {
+     "say": "Tôi sẽ quay lại nghe ngài đọc.",
+     "act": "next:duoi_dat"
+    }
+   ]
+  },
+  "d": {
+   "when": "f:seal_1",
+   "text": "\"Ta đang viết lại bài đọc. Bản đầu dài mười trang, toàn lời giải thích. Bản này còn một trang.\""
+  },
+  "idle": {
+   "text": "Đứng thẳng lên, bạn không phải quỳ. Sàn này lạnh lắm.",
+   "options": [
+    {
+     "say": "Ngài ngồi ở đây cả ngày à?",
+     "to": "_more"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Buổi sáng nghe dân, buổi chiều đọc sổ, buổi tối tìm kính. Kính luôn ở trên đầu."
+  }
+ },
+ "elara": {
+  "a": {
+   "when": "guong_quay:0",
+   "text": "Khoan, để tôi hỏi trước. Hôm nay ngày mấy? …Trời đất.\n\nNgồi xuống, đưa tay đây. Mạch cậu có mùi đầm lầy. Cậu đã đi đâu vậy?",
+   "options": [
+    {
+     "say": "Cống Ngầm Cổ. Phòng khám của Elena.",
+     "to": "_elena"
+    }
+   ]
+  },
+  "_elena": {
+   "text": "Elara đặt cối thuốc xuống. Mắt cô đỏ hoe.\n\n\"Tôi học cô ấy hai năm. Hồi đó tôi còn bé, đứng trên ghế mới với tới kệ thuốc.\"",
+   "options": [
+    {
+     "say": "Anh trai cô ấy tên là Cassian.",
+     "to": "_cass"
+    }
+   ]
+  },
+  "_cass": {
+   "text": "\"Anh trai cô Elena… hồi đó năm nào anh ấy cũng gửi trà Kazenori về cho em gái, còn dặn tôi nhớ nhắc cô ấy mặc áo ấm. Sao người đàn ông đó lại biến thành thế này?\"",
+   "options": [
+    {
+     "say": "Tôi cũng muốn hỏi ông ấy câu đó.",
+     "act": "next:guong_quay give:willow_tonic*2"
+    }
+   ]
+  },
+  "b": {
+   "when": "so_thuoc:1",
+   "text": "Bọc vải dầu… đúng kiểu cô ấy gói. Đưa tôi.\n\nTrang này là chữ tôi. Chữ \"sậy\" viết sai ba lần, cô ấy khoanh đỏ cả ba.",
+   "options": [
+    {
+     "say": "Trong sổ có gì dùng được không?",
+     "to": "_so"
+    }
+   ]
+  },
+  "_so": {
+   "text": "Hoa xanh Đầm Sậy. Cô ấy tìm ra cách trồng ở đất thường, chỉ thiếu nước ấm. Mà suối mình giờ ấm rồi.\n\nTối nay cậu ra sau nhà tôi mà xem.",
+   "options": [
+    {
+     "say": "Tôi sẽ ra xem.",
+     "act": "next:so_thuoc"
+    }
+   ]
+  },
+  "c": {
+   "when": "f:vuon_xanh",
+   "text": "Hoa nở rồi đấy, ban đêm nhìn rõ hơn. Thuốc hoa xanh tôi để ngăn trên.",
+   "options": [
+    {
+     "say": "Mua thuốc",
+     "act": "shop:elara_2"
+    },
+    {
+     "say": "Cô Elena là người thế nào?",
+     "to": "_ng"
+    }
+   ]
+  },
+  "_ng": {
+   "text": "Cô ấy đếm số viên thuốc bằng cách hát. Hát sai nhịp là đếm lại từ đầu. Tôi vẫn làm vậy tới giờ."
+  },
+  "d": {
+   "when": "can:so_thuoc",
+   "text": "Cô Elena có một cuốn sổ, tên là Dược Thảo Đầm Sậy. Trong phòng khám không có phải không?\n\nVậy thì nó ở xóm rìa đầm. Cô ấy hay ngồi ghi ở hiên một nhà ngoài đó, vì có nắng.",
+   "options": [
+    {
+     "say": "Tôi đi tìm.",
+     "act": "accept:so_thuoc"
+    },
+    {
+     "say": "Mua thuốc",
+     "act": "shop:elara"
+    },
+    {
+     "say": "Để hôm khác."
+    }
+   ]
+  },
+  "e": {
+   "when": "so_thuoc:0",
+   "text": "Xóm Bỏ Hoang, rìa Đầm Sậy. Tìm chỗ hiên có nắng ấy.",
+   "options": [
+    {
+     "say": "Mua bán",
+     "act": "shop:elara"
+    }
+   ]
+  },
+  "le": {
+   "when": "!f:morning",
+   "text": "Trà lá sậy đây, uống cho ấm bụng rồi đi xem đèn. Hôm nay miễn phí, hôm nay ngày hội."
+  },
+  "idle": {
+   "text": "Đưa tay tôi xem mạch. Ừ, chảy đều.",
+   "options": [
+    {
+     "say": "Mua bán",
+     "act": "shop:elara"
+    }
+   ]
+  }
+ },
+ "tomas": {
+  "a": {
+   "when": "guong_quay:1",
+   "text": "Khoan đã, đừng nói gì. Nghe đi.\n\n…Ba guồng. Cả ba. Tôi ngủ mà cứ mơ nghe thấy nó, tỉnh ra thì nó im, tôi chạy xuống tới nơi thì nó bắt đầu quay.",
+   "options": [
+    {
+     "say": "Nước suối mạnh lên rồi.",
+     "to": "_nuoc"
+    }
+   ]
+  },
+  "_nuoc": {
+   "text": "Cậu làm phải không? Con bé Lyra kể hết rồi. Tôi chẳng biết cảm ơn kiểu gì ngoài bột.\n\nMà này, hai đứa nhỏ nhà tôi chưa biết đã ngủ bao lâu. Cậu nói nhẹ thôi nhé.",
+   "options": [
+    {
+     "say": "Tôi hiểu.",
+     "act": "next:guong_quay give:tilda_bread*3"
+    }
+   ]
+  },
+  "le": {
+   "when": "!f:morning",
+   "text": "Ba cái cối quay từ sáng, bột đủ cho cả làng làm bánh hội. Anh có thấy hai đứa song sinh nhà tôi không? Nghe tiếng cười thì đi về hướng đó."
+  },
+  "idle": {
+   "text": "Nước đập vào guồng nghe đã tai thật. Cả đời tôi chưa bao giờ thèm nghe nó tới vậy."
+  }
+ },
+ "milo": {
+  "a": {
+   "when": "guong_quay:2",
+   "text": "Anh ơi, đèn giấy đêm qua bay cao đến đâu rồi ạ?",
+   "options": [
+    {
+     "say": "Cao lắm. Qua khỏi Đỉnh Hương Ấn.",
+     "to": "_cao"
+    }
+   ]
+  },
+  "_cao": {
+   "text": "Mina! Anh bảo đèn hai con cá qua khỏi núi rồi!\n\nThế sao chú Garrick vẫn ngủ ạ? Chú ngủ đứng. Em với Mina treo đèn ở cửa rồi, để chú dậy là thấy liền.",
+   "options": [
+    {
+     "say": "Treo cho sáng vào nhé.",
+     "act": "next:guong_quay"
+    }
+   ]
+  },
+  "le": {
+   "when": "!f:morning",
+   "text": "Đèn tụi em vẽ hai con cá! Con to là em!"
+  },
+  "idle": {
+   "text": "Anh ơi, đèn giấy đêm qua bay cao đến đâu rồi ạ?"
+  }
+ },
+ "joss": {
+  "a": {
+   "when": "can:doi_thoc",
+   "text": "Này, cậu có kiếm. Tốt. Toán cướp trên cao nguyên nhắn xuống: đêm nay tới lấy thóc.\n\nLàng có mỗi tôi với cái chĩa.",
+   "options": [
+    {
+     "say": "Tôi ở lại đêm nay.",
+     "act": "accept:doi_thoc"
+    },
+    {
+     "say": "Để tôi chuẩn bị đã."
+    }
+   ]
+  },
+  "b": {
+   "when": "doi_thoc:0",
+   "text": "Chúng đi ba tốp. Tốp đầu nhử, tốp sau mới có cung.\n\nCậu gật là tôi tắt đèn, chúng thấy tối sẽ xuống ngay.",
+   "options": [
+    {
+     "say": "Tắt đèn đi.",
+     "act": "next:doi_thoc play:thoc_dem"
+    },
+    {
+     "say": "Khoan đã."
+    }
+   ]
+  },
+  "c": {
+   "when": "doi_thoc:1",
+   "text": "Tôi giữ cửa! Cậu giữ sân!"
+  },
+  "d": {
+   "when": "doi_thoc:2",
+   "text": "Hết rồi? Hết thật rồi?\n\nTôi đâm trúng được một đứa đấy nhé. Trúng cái mũ.\n\nGỗ trong kho còn nguyên. Sáng mai Falk lắp nốt cối thứ năm, bánh cả làng giảm nửa giá!",
+   "options": [
+    {
+     "say": "Ngủ một giấc đi Joss.",
+     "act": "next:doi_thoc"
+    }
+   ]
+  },
+  "idle": {
+   "text": "Cỏ khô bên trái, củ bên phải, tôi ở giữa.",
+   "options": [
+    {
+     "say": "Kho này có chuột không?",
+     "to": "_more"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Có một con. Tôi gọi nó là kiểm kê."
+  }
+ },
+ "oda": {
+  "a": {
+   "when": "f:thoc_xong",
+   "text": "Bột về đầy sạp. Bánh hôm nay nửa giá, ai mua ba cái tôi cho thêm nụ cười.",
+   "options": [
+    {
+     "say": "Mua bán",
+     "act": "shop:oda_re"
+    }
+   ]
+  },
+  "idle": {
+   "text": "Cải mới nhổ sáng nay, đất còn ướt đây này.",
+   "options": [
+    {
+     "say": "Có gì mang đi đường được?",
+     "to": "_more"
+    },
+    {
+     "say": "Mua bán",
+     "act": "shop:oda"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Bánh mì và táo. Đừng mang cải, nó sẽ trả thù cái túi của bạn.",
+   "options": [
+    {
+     "say": "Mua bán",
+     "act": "shop:oda"
+    }
+   ]
+  }
+ },
+ "isolde": {
+  "a": {
+   "when": "can:mat_tich",
+   "text": "Suỵt. Lại gần đây.\n\nCó cậu sinh viên hay ngồi bàn trong góc. Ba hôm trước cậu ấy mượn hồ sơ cũ của một học giả tên Cassian. Hồ sơ đáng ra đã đốt hết. Từ đó không ai thấy cậu ấy nữa.",
+   "options": [
+    {
+     "say": "Cô báo lính chưa?",
+     "to": "_linh"
+    },
+    {
+     "say": "Tôi đi tìm.",
+     "act": "accept:mat_tich"
+    }
+   ]
+  },
+  "_linh": {
+   "text": "Tôi báo rồi. Họ ghi vào sổ là \"bỏ học\".\n\nNgười bỏ học thì mang theo áo khoác chứ.",
+   "options": [
+    {
+     "say": "Tôi đi tìm.",
+     "act": "accept:mat_tich"
+    }
+   ]
+  },
+  "b": {
+   "when": "mat_tich:0-5",
+   "text": "Chồng hồ sơ vẫn để nguyên trên bàn trong góc. Áo khoác cậu ấy cũng còn đó."
+  },
+  "c": {
+   "when": "mat_tich:6",
+   "text": "Tôi thấy cậu ấy rồi. Vừa vào đã đòi mượn sách. Cảm ơn cậu.\n\nTầng hầm ngay dưới chân tôi mà mười năm nay tôi không biết. Từ mai tôi đếm cả sàn nhà.",
+   "options": [
+    {
+     "say": "Khóa nắp hầm lại nhé.",
+     "act": "next:mat_tich set:mat_tich_xong"
+    }
+   ]
+  },
+  "idle": {
+   "text": "Sách mượn được, trừ sách đang có người ngủ gục lên.",
+   "options": [
+    {
+     "say": "Có sách gì hay?",
+     "to": "_more"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Kệ cuối tầng trên, một cuốn chỉ toàn ghi chú bên lề. Hay hơn cả bản gốc."
+  }
+ },
+ "sinh_vien": {
+  "a": {
+   "when": "mat_tich:5",
+   "text": "Các… các người không mặc áo tím. Tốt. Tốt quá.\n\nTôi chỉ đọc có hai trang. Cassian không hề điên. Ông ấy tính đúng hết, chỉ là không ai chịu nghe.",
+   "options": [
+    {
+     "say": "Đám áo tím là ai?",
+     "to": "_ai"
+    }
+   ]
+  },
+  "_ai": {
+   "text": "Họ gọi mình là Hội Dệt Lại. Họ ghét Cassian, nhưng cần bản vẽ của ông ấy. Họ muốn dựng lại Tháp Dệt Trời, kéo Đảo Trời xuống.\n\nHọ hỏi tôi về một cậu thợ rèn đi gỡ Mảnh Ấn. Tôi bảo không quen. Tôi… không quen thật.",
+   "options": [
+    {
+     "say": "Giờ thì quen rồi. Lên thôi.",
+     "act": "next:mat_tich"
+    }
+   ]
+  },
+  "idle": {
+   "text": "Tôi đang chép lại hai trang đó trước khi quên. Chép thành bốn bản."
+  }
+ },
+ "borin": {
+  "a": {
+   "when": "con_moi:4",
+   "text": "Tôi nghe tin rồi, chạy ra mở cửa xưởng trước cả cậu!\n\nBốn năm trời lò lạnh. Có sắt mỏ là có lửa. Đứng lui ra, tôi nhóm đây.",
+   "options": [
+    {
+     "say": "Nhóm đi bác.",
+     "act": "next:con_moi play:nhom_lo"
+    }
+   ]
+  },
+  "b": {
+   "when": "can:con_moi",
+   "text": "Xưởng Đúc Hoàng Gia đằng kia kìa, thấy ống khói không khói không? Mỏ sắt đóng thì xưởng đóng.\n\nThợ bảo có tiếng cánh đập trên nóc hầm rồi đất nứt. Quan trên bảo thợ say. Tôi thì tin thợ.",
+   "options": [
+    {
+     "say": "Tôi đi xem con gì.",
+     "act": "accept:con_moi"
+    },
+    {
+     "say": "Mở lò rèn",
+     "act": "forge"
+    },
+    {
+     "say": "Ráp và sửa trượng",
+     "when": "job:phap_su|side:phap_su",
+     "act": "staff"
+    },
+    {
+     "say": "Để sau."
+    }
+   ]
+  },
+  "c": {
+   "when": "con_moi:0-3",
+   "text": "Cẩn thận, nó đánh từ trên cao xuống. Bóng nó tới trước nó.",
+   "options": [
+    {
+     "say": "Mở lò rèn",
+     "act": "forge"
+    },
+    {
+     "say": "Ráp và sửa trượng",
+     "when": "job:phap_su|side:phap_su",
+     "act": "staff"
+    }
+   ]
+  },
+  "d": {
+   "when": "f:xuong_mo",
+   "text": "Nghe tiếng búa chưa? Garrick từng đứng đúng chỗ tôi đang đứng. Trên bàn còn tờ lệnh năm 372, cậu nên đọc.",
+   "options": [
+    {
+     "say": "Mở lò rèn",
+     "act": "forge"
+    },
+    {
+     "say": "Ráp và sửa trượng",
+     "when": "job:phap_su|side:phap_su",
+     "act": "staff"
+    }
+   ]
+  },
+  "idle": {
+   "text": "Garrick ở Solbrook dạy tôi cầm búa. Ông ấy vẫn chê tay trái của tôi.",
+   "options": [
+    {
+     "say": "Bác nhận rèn không?",
+     "to": "_more"
+    },
+    {
+     "say": "Mở lò rèn",
+     "act": "forge"
+    },
+    {
+     "say": "Ráp và sửa trượng",
+     "when": "job:phap_su|side:phap_su",
+     "act": "staff"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Mang nguyên liệu tới đây, tôi lo phần đổ mồ hôi.",
+   "options": [
+    {
+     "say": "Mở lò rèn",
+     "act": "forge"
+    },
+    {
+     "say": "Ráp và sửa trượng",
+     "when": "job:phap_su|side:phap_su",
+     "act": "staff"
+    }
+   ]
+  }
+ },
+ "nela": {
+  "het": {
+   "when": "f:dap_xong !t:night",
+   "text": "Sổ thuyền sáng nay kín một trang rưỡi. Tôi phải kẻ thêm dòng."
+  },
+  "idle": {
+   "text": "Tên thuyền, tên người, chở gì. À, bạn đi bộ. Vậy chỉ cần tên.",
+   "options": [
+    {
+     "say": "Một ngày có mấy thuyền?",
+     "to": "_more"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Chín, mười. Mùa nước lớn thì tôi hết mực trước khi hết thuyền."
+  }
+ },
+ "pella": {
+  "het": {
+   "when": "f:dap_xong !t:night",
+   "text": "Sạp khô rồi! Cá thì vẫn ướt, như cá nên thế.",
+   "options": [
+    {
+     "say": "Mua bán",
+     "act": "shop:pella"
+    }
+   ]
+  },
+  "idle": {
+   "text": "Cá sáng! Cá tươi! Cá này còn đang giận tôi đây!",
+   "options": [
+    {
+     "say": "Con nào ngon nhất?",
+     "to": "_more"
+    },
+    {
+     "say": "Mua bán",
+     "act": "shop:pella"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Con chép đỏ. Nướng với lá liễu, thêm chút muối, rồi im lặng mà ăn.",
+   "options": [
+    {
+     "say": "Mua bán",
+     "act": "shop:pella"
+    }
+   ]
+  }
+ },
+ "yorick": {
+  "het": {
+   "when": "f:dap_xong !t:night",
+   "text": "Bến khô, thuyền nổi. Đúng thứ tự rồi đấy."
+  },
+  "idle": {
+   "text": "Sông này hiền ở giữa, dữ ở hai bờ. Ngược với người.",
+   "options": [
+    {
+     "say": "Bác chèo bao lâu rồi?",
+     "to": "_more"
+    }
+   ]
+  },
+  "_more": {
+   "text": "Lâu tới mức cái mái chèo này là cái thứ mười một. Tay thì vẫn hai cái cũ."
+  }
+ },
+ "soren": {
+  "a": {
+   "when": "can:net_tren_bia",
+   "text": "Khẽ thôi. Tôi đang in dở.\n\nÔng lão áp tờ giấy lên mặt đá, cọ cục mực khô qua lại. Một hình tam giác hiện ra, trắng trên nền đen.\n\nNgười ta cứ tưởng đây là chữ. Ba mươi bốn năm tôi mới hiểu: chúng là nét vẽ.",
+   "options": [
+    {
+     "say": "Vẽ để làm gì ạ?",
+     "to": "_gi"
+    },
+    {
+     "say": "Xin lỗi, cháu đi ngay."
+    }
+   ]
+  },
+  "_gi": {
+   "text": "Nét thứ nhất gọi một hệ. Nét thứ hai bảo nó phải làm gì.\n\nTay tôi run rồi, vẽ không ra nữa. Tay cậu thì còn vững. Muốn thử không? Cầm lấy cây gậy này.",
+   "options": [
+    {
+     "say": "Cháu thử.",
+     "act": "accept:net_tren_bia lend:apprentice_staff"
+    },
+    {
+     "say": "Để khi khác ạ."
+    }
+   ]
+  },
+  "b": {
+   "when": "net_tren_bia:0-3",
+   "text": "Giữ chuột phải, vẽ, rồi thả. Mỗi lần thả là xong một nét. Quên nét thì cứ giữ chuột mà đừng vẽ, bảng nét sẽ hiện ra.\n\nVẽ méo cũng được. Méo quá thì nó xịt thôi, chưa chết ai.",
+   "options": [
+    {
+     "say": "Cháu làm rơi mất trượng.",
+     "act": "lend:apprentice_staff"
+    },
+    {
+     "say": "Vâng."
+    }
+   ]
+  },
+  "c": {
+   "when": "net_tren_bia:4",
+   "text": "Chúng nghe thấy nét vẽ đấy! Đừng để chúng lại gần, phép cần khoảng trống mới vẽ kịp."
+  },
+  "d": {
+   "when": "net_tren_bia:5",
+   "text": "Ra hình ra dáng. Cậu cầm luôn cây gậy ấy đi.\n\nGiờ thì nói tôi nghe: cậu muốn sống bằng nghề này, hay chỉ học thêm cho biết?",
+   "options": [
+    {
+     "say": "Cháu theo nghề Pháp Sư.",
+     "to": "_chinh"
+    },
+    {
+     "say": "Cháu chỉ muốn học thêm.",
+     "to": "_phu"
+    }
+   ]
+  },
+  "_chinh": {
+   "text": "Vậy thì nhớ ba điều.\n\nMana cạn mà cố vẽ thì nét sẽ lấy máu cậu. Phép lớn làm nứt trượng, trượng gãy giữa phép thì nổ. Và phép nào cũng phải dùng cho được việc mới quen tay, bắn lên trời thì không tính.\n\nSổ phép nằm trong sổ tay của cậu rồi.",
+   "options": [
+    {
+     "say": "Cháu nhớ rồi.",
+     "act": "next:net_tren_bia job:phap_su"
+    }
+   ]
+  },
+  "_phu": {
+   "text": "Cũng hay. Học thêm thì phép yếu hơn một chút và không hòa được hai hệ. Khi nào đổi ý cứ quay lại.",
+   "options": [
+    {
+     "say": "Cảm ơn ông.",
+     "act": "next:net_tren_bia side:phap_su"
+    }
+   ]
+  },
+  "idle": {
+   "when": "net_tren_bia+",
+   "text": "Tấm thứ sáu. Còn ba tấm nữa là xong ngọn đồi này.\n\nÔng nhìn xuống cây trượng của bạn trước khi nhìn bạn.",
+   "options": [
+    {
+     "say": "Hỏi về các nét",
+     "to": "_net"
+    },
+    {
+     "say": "Ráp và sửa trượng",
+     "act": "staff"
+    },
+    {
+     "say": "Cháu muốn theo hẳn nghề Pháp Sư.",
+     "when": "job:none|side:phap_su",
+     "act": "job:phap_su"
+    },
+    {
+     "say": "Cháu cần một cây trượng tập khác.",
+     "act": "lend:apprentice_staff"
+    },
+    {
+     "say": "Hai hệ vẽ chồng lên nhau thì sao ạ?",
+     "to": "_hoa"
+    },
+    {
+     "say": "Cháu đi đây."
+    }
+   ]
+  },
+  "_net": {
+   "text": "Tám nét gọi hệ: tam giác là Hỏa, chữ W là Băng, lượn sóng là Phong, chữ U là Thủy, ô vuông là Thổ, chữ h là Mộc, chữ Z là Lôi, ngôi sao là Quang.\n\nMười nét gọi hình thì cậu tự ghép. Ghép đúng là phép ra, không cần ai dạy.",
+   "options": [
+    {
+     "say": "Hình thì có những gì ạ?",
+     "to": "_hinh"
+    }
+   ]
+  },
+  "_hinh": {
+   "text": "Thẳng lên là bắn, lượn sóng là tỏa ra, xoắn ốc là xoáy. Chữ V thì rơi xuống, lật ngược lại thì trồi lên. Vòng tròn để hộ thân, nét ngang để dựng tường, chữ M để đặt bẫy, móc câu để trói, số tám nằm để lướt đi.",
+   "options": [
+    {
+     "say": "Cháu sẽ thử.",
+     "to": "_net"
+    }
+   ]
+  },
+  "_hoa": {
+   "text": "Thì cậu có một thứ mới, hoặc mất một bên lông mày.\n\nMỗi hệ phải quen tay hai phép đã. Rồi vẽ nét hệ này, nét hệ kia, cuối cùng mới tới nét hình. Có Phong thì vẽ Phong trước.\n\nTôi từng thấy một phiến bia khắc Hỏa với Phong và một cái xoắn ốc. Phiến khác là Mộc với Quang, mũi nhọn chỉ lên trời.",
+   "options": [
+    {
+     "say": "Cháu ghi lại rồi."
+    }
+   ]
+  },
+  "start": {
+   "text": "Khẽ thôi, mực chưa khô.\n\nÔng lão cọ cục mực khô lên tờ giấy áp vào mặt đá. Từng nét trắng hiện dần ra.",
+   "options": [
+    {
+     "say": "Cháu không làm phiền nữa."
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"vaeloria:block/furniture/note_wall"},"facing=east":{"model":"vaeloria:block/furniture/note_wall","y":90},"facing=south":{"model":"vaeloria:block/furniture/note_wall","y":180},"facing=west":{"model":"vaeloria:block/furniture/note_wall","y":270}}}

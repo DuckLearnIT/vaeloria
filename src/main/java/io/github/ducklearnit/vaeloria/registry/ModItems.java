@@ -1,0 +1,81 @@
+package io.github.ducklearnit.vaeloria.registry;
+
+import io.github.ducklearnit.vaeloria.Vaeloria;
+import io.github.ducklearnit.vaeloria.core.CombatData;
+import io.github.ducklearnit.vaeloria.item.HealingFood;
+import io.github.ducklearnit.vaeloria.item.LoreItem;
+import io.github.ducklearnit.vaeloria.item.RpgArmor;
+import io.github.ducklearnit.vaeloria.item.RpgBow;
+import io.github.ducklearnit.vaeloria.item.RpgShield;
+import io.github.ducklearnit.vaeloria.item.RpgWeapon;
+import io.github.ducklearnit.vaeloria.item.StaffItem;
+import java.util.function.Supplier;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Rarity;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+public final class ModItems {
+    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, Vaeloria.MOD_ID);
+    /** Món của các hồi sau, chưa cho hiện. */
+    private static final java.util.Set<String> WAITING = java.util.Set.of("lyra_map", "mill_gear", "royal_writ", "well_record", "locket", "sluice_handle", "toy_horse",
+            "deserter_cleaver", "stone_shard", "rorik_ring", "broodmother_eye", "servitor_core", "memory_shard");
+    private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Vaeloria.MOD_ID);
+
+    public static final RegistryObject<Item> APPRENTICE_SWORD = item("apprentice_sword", () -> new RpgWeapon("truong_kiem", 1, 0, 1.7f));
+    public static final RegistryObject<Item> HORSE_WHISTLE = item("horse_whistle", () -> new LoreItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+
+    static {
+        item("solbrook_blade", () -> new RpgWeapon("truong_kiem", 1, 4, 1.7f));
+        item("deserter_cleaver", () -> new RpgWeapon("truong_kiem", 1, 5, 1.3f));
+        item("oathbreaker", () -> new RpgWeapon("truong_kiem", 2, 0, 1.6f));
+        item("whitestone_sword", () -> new RpgWeapon("truong_kiem", 2, 0, 1.7f));
+        item("hunter_knife", () -> new RpgWeapon("truong_kiem", 2, 0, 2.1f));
+        item("apprentice_staff", () -> new StaffItem(1, 0));
+        item("solbrook_staff", () -> new StaffItem(1, 4));
+        item("whitestone_staff", () -> new StaffItem(2, 0));
+        if (CombatData.TESTING) { // món đồ để thử các nhánh chưa chốt, không có trong bản phát hành
+            CombatData.STYLES.forEach((id, style) -> item("test_" + id, () -> style.kind().equals("bow") ? new RpgBow(id, 1, 0) : new RpgWeapon(id, 1, 0, 1.6f)));
+            item("test_shield", () -> new RpgShield(1, 0));
+        }
+        item("apprentice_garb", () -> new RpgArmor(1, 0, "apprentice_garb"));
+        item("solbrook_mail", () -> new RpgArmor(1, 4, "solbrook_mail"));
+        item("whitestone_plate", () -> new RpgArmor(2, 0, "whitestone_plate"));
+        for (String id : new String[] {"solbrook_iron", "moss_bone", "deserter_badge", "boar_tusk", "maple_resin", "reed_fiber", "grey_cloth", "stone_shard", "crawler_shell", "whitestone_ingot"}) {
+            item(id, () -> new LoreItem(new Item.Properties()));
+        }
+        for (String id : new String[] {"thorn_antler", "rorik_ring", "broodmother_eye", "servitor_core", "vaelen_insignia", "guardian_core", "memory_shard", "stone_back", "mist_sac", "iron_feather"}) {
+            item(id, () -> new LoreItem(new Item.Properties().rarity(Rarity.RARE)));
+        }
+        for (String id : new String[] {"festival_lantern", "well_key", "cassian_letter", "lyra_map", "mill_gear", "royal_writ", "well_record", "locket", "sluice_handle", "toy_horse", "garrick_hammer", "iron_axle", "garrick_bar", "dam_key", "elena_file", "pass_treaty", "vault_sigil", "elena_book"}) {
+            item(id, () -> new LoreItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON)));
+        }
+        item("seal_aurelia", () -> new LoreItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
+        item("tilda_bread", () -> new HealingFood(25, 24, false));
+        item("apple_tart", () -> new HealingFood(35, 28, false));
+        item("hunter_stew", () -> new HealingFood(50, 32, false));
+        item("willow_tonic", () -> new HealingFood(45, 16, true));
+        item("elena_tonic", () -> new HealingFood(75, 16, true));
+        TABS.register("main", () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.vaeloria"))
+                .icon(() -> new ItemStack(APPRENTICE_SWORD.get()))
+                .displayItems((parameters, output) -> ITEMS.getEntries().stream().filter(entry -> !WAITING.contains(entry.getId().getPath()))
+                        .forEach(entry -> output.accept(entry.get()))).build());
+    }
+
+    private ModItems() {}
+
+    private static RegistryObject<Item> item(String id, Supplier<Item> supplier) {
+        return ITEMS.register(id, supplier);
+    }
+
+    public static void register(IEventBus bus) {
+        ITEMS.register(bus);
+        TABS.register(bus);
+    }
+}

@@ -1,0 +1,261 @@
+{
+ "shops": {
+  "kho_lang": {
+   "name": "Kho chung của làng",
+   "sells": [
+    {
+     "item": "vaeloria:tilda_bread",
+     "price": 4
+    },
+    {
+     "item": "vaeloria:willow_tonic",
+     "price": 18
+    }
+   ]
+  },
+  "hilda": {
+   "name": "Quán Trọ Đèn Lồng",
+   "sells": [
+    {
+     "item": "vaeloria:tilda_bread",
+     "price": 4
+    },
+    {
+     "item": "vaeloria:hunter_stew",
+     "price": 12
+    },
+    {
+     "item": "vaeloria:apple_tart",
+     "price": 9
+    }
+   ]
+  },
+  "orin": {
+   "name": "Củi gỗ của Orin",
+   "sells": [
+    {
+     "item": "minecraft:oak_log",
+     "price": 3
+    },
+    {
+     "item": "minecraft:oak_planks",
+     "price": 1
+    },
+    {
+     "item": "minecraft:torch",
+     "price": 1
+    },
+    {
+     "item": "minecraft:arrow",
+     "price": 1
+    }
+   ]
+  },
+  "elara": {
+   "name": "Tủ thuốc Elara",
+   "sells": [
+    {
+     "item": "vaeloria:willow_tonic",
+     "price": 16
+    }
+   ]
+  },
+  "oda": {
+   "name": "Sạp nông sản của Oda",
+   "sells": [
+    {
+     "item": "vaeloria:tilda_bread",
+     "price": 4
+    },
+    {
+     "item": "vaeloria:apple_tart",
+     "price": 9
+    }
+   ]
+  },
+  "pella": {
+   "name": "Sạp cá Pella",
+   "sells": [
+    {
+     "item": "vaeloria:hunter_stew",
+     "price": 12
+    }
+   ]
+  },
+  "sander": {
+   "name": "Quầy quán trọ",
+   "sells": [
+    {
+     "item": "vaeloria:hunter_stew",
+     "price": 12
+    },
+    {
+     "item": "vaeloria:tilda_bread",
+     "price": 5
+    },
+    {
+     "item": "vaeloria:willow_tonic",
+     "price": 19
+    }
+   ]
+  },
+  "bram": {
+   "name": "Quán Bông Lúa",
+   "sells": [
+    {
+     "item": "vaeloria:hunter_stew",
+     "price": 12
+    },
+    {
+     "item": "vaeloria:tilda_bread",
+     "price": 4
+    }
+   ]
+  },
+  "tilda": {
+   "name": "Lò bánh",
+   "sells": [
+    {
+     "item": "vaeloria:tilda_bread",
+     "price": 4
+    },
+    {
+     "item": "vaeloria:apple_tart",
+     "price": 9
+    }
+   ]
+  },
+  "wren": {
+   "name": "Tủ thuốc bến sông",
+   "sells": [
+    {
+     "item": "vaeloria:willow_tonic",
+     "price": 18
+    }
+   ]
+  },
+  "elara_2": {
+   "name": "Tủ thuốc Elara, ngăn trên",
+   "sells": [
+    {
+     "item": "vaeloria:willow_tonic",
+     "price": 16
+    },
+    {
+     "item": "vaeloria:elena_tonic",
+     "price": 34
+    }
+   ]
+  },
+  "oda_re": {
+   "name": "Sạp nông sản của Oda",
+   "sells": [
+    {
+     "item": "vaeloria:tilda_bread",
+     "price": 2
+    },
+    {
+     "item": "vaeloria:apple_tart",
+     "price": 5
+    }
+   ]
+  }
+ },
+ "buys": {
+  "vaeloria:boar_tusk": 4,
+  "vaeloria:maple_resin": 6,
+  "vaeloria:reed_fiber": 2,
+  "vaeloria:crawler_shell": 5,
+  "vaeloria:solbrook_iron": 6,
+  "vaeloria:whitestone_ingot": 14,
+  "vaeloria:moss_bone": 5,
+  "vaeloria:deserter_badge": 6,
+  "vaeloria:grey_cloth": 4,
+  "vaeloria:stone_back": 60,
+  "vaeloria:mist_sac": 80,
+  "vaeloria:iron_feather": 110,
+  "vaeloria:thorn_antler": 60,
+  "vaeloria:guardian_core": 200
+ },
+ "recipes": [
+  {
+   "item": "vaeloria:apprentice_sword",
+   "copper": 0,
+   "cost": [
+    "vaeloria:solbrook_iron*3"
+   ]
+  },
+  {
+   "item": "vaeloria:apprentice_garb",
+   "copper": 10,
+   "cost": [
+    "vaeloria:solbrook_iron*3",
+    "vaeloria:boar_tusk*1"
+   ]
+  },
+  {
+   "item": "vaeloria:solbrook_blade",
+   "copper": 40,
+   "cost": [
+    "vaeloria:solbrook_iron*6",
+    "vaeloria:maple_resin*3"
+   ]
+  },
+  {
+   "item": "vaeloria:solbrook_mail",
+   "copper": 60,
+   "cost": [
+    "vaeloria:solbrook_iron*8",
+    "vaeloria:boar_tusk*5",
+    "vaeloria:crawler_shell*4"
+   ]
+  },
+  {
+   "item": "vaeloria:whitestone_sword",
+   "copper": 160,
+   "when": "xuong_mo",
+   "cost": [
+    "vaeloria:whitestone_ingot*6",
+    "vaeloria:thorn_antler*1",
+    "vaeloria:iron_feather*1"
+   ]
+  },
+  {
+   "item": "vaeloria:whitestone_plate",
+   "copper": 200,
+   "when": "xuong_mo",
+   "cost": [
+    "vaeloria:whitestone_ingot*8",
+    "vaeloria:stone_back*1",
+    "vaeloria:crawler_shell*8"
+   ]
+  },
+  {
+   "item": "vaeloria:elena_tonic",
+   "copper": 10,
+   "when": "vuon_xanh",
+   "cost": [
+    "vaeloria:mist_sac*1"
+   ]
+  },
+  {
+   "item": "vaeloria:solbrook_staff",
+   "copper": 90,
+   "job": "job:phap_su|side:phap_su",
+   "cost": [
+    "vaeloria:solbrook_iron*4",
+    "vaeloria:maple_resin*3"
+   ]
+  },
+  {
+   "item": "vaeloria:whitestone_staff",
+   "copper": 260,
+   "when": "xuong_mo",
+   "job": "job:phap_su|side:phap_su",
+   "cost": [
+    "vaeloria:whitestone_ingot*5",
+    "vaeloria:maple_resin*4"
+   ]
+  }
+ ]
+}

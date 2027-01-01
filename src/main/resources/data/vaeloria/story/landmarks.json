@@ -1,0 +1,145 @@
+{
+ "dinh_huong": {
+  "name": "Đỉnh Hương Ấn",
+  "note": "Quả chuông đồng không ai gióng",
+  "at": "fx_bell",
+  "radius": 20
+ },
+ "gieng_co": {
+  "name": "Giếng Cổ",
+  "note": "Nắp đá ba tấc đã bị kéo lệch",
+  "at": "fx_well",
+  "radius": 15
+ },
+ "doi_bia_reu": {
+  "name": "Đồi Bia Rêu",
+  "note": "Chín tấm bia, chữ đã mòn",
+  "at": "bia_reu_1",
+  "radius": 14
+ },
+ "giengsau": {
+  "name": "Hầm Mộ Giếng Sâu",
+  "note": "Ngôi mộ không có tên dòng họ",
+  "at": "ham3",
+  "radius": 80,
+  "low": 61
+ },
+ "trai_dao_ngu": {
+  "name": "Trại Lính Đào Ngũ",
+  "note": "Giáp để lại ngoài cổng",
+  "at": "trai_dao_ngu",
+  "radius": 25
+ },
+ "cua_dap": {
+  "name": "Cửa Đập Cổ",
+  "note": "Nước Sông Liễu nín thở ở cửa giữa",
+  "at": "fx_dap",
+  "radius": 34
+ },
+ "mo_co": {
+  "name": "Mộ Cổ Kỵ Sĩ Đời Đầu",
+  "note": "Rừng Phong Lâm",
+  "at": "mo_co",
+  "radius": 15
+ },
+ "phong_trang": {
+  "name": "Gốc Phong Trắng",
+  "note": "Cây duy nhất không đỏ",
+  "at": "phong_trang",
+  "radius": 13
+ },
+ "thap_canh": {
+  "name": "Tháp Canh Đổ",
+  "note": "Ván cờ còn chín quân",
+  "at": "ban_co",
+  "radius": 17
+ },
+ "trai_cuop": {
+  "name": "Trại Cướp Vách Đá",
+  "note": "Sàn gỗ chìa ra vực",
+  "at": "trai_cuop",
+  "radius": 17
+ },
+ "to_dai_bang": {
+  "name": "Tổ Đại Bàng Đá",
+  "note": "Cột đá cô lập, chưa leo lên được",
+  "at": "chan_cot",
+  "radius": 16
+ },
+ "coi_hong": {
+  "name": "Cối Gió Bị Cào",
+  "note": "Vết móng sâu như đục sắt",
+  "at": "coi_hong",
+  "radius": 13
+ },
+ "xom_hoang": {
+  "name": "Xóm Bỏ Hoang",
+  "note": "Rìa Đầm Sậy",
+  "at": "xom_hoang",
+  "radius": 15
+ },
+ "cong_ngam": {
+  "name": "Cửa Cống Ngầm Cổ",
+  "note": "Mùi bùn sắt, tiếng nước nhỏ giọt",
+  "at": "cong_ngam",
+  "radius": 17
+ },
+ "mo_da": {
+  "name": "Mỏ Đá Trắng",
+  "note": "Nơi Bạch Thành được đẽo ra",
+  "at": "mo_da",
+  "radius": 30
+ },
+ "mo_dong": {
+  "name": "Mỏ Sắt Bỏ Hoang",
+  "note": "Lệnh đóng cửa của Xưởng Đúc Hoàng Gia",
+  "at": "mo_dong",
+  "radius": 9
+ },
+ "cong_co": {
+  "name": "Cống Ngầm Cổ",
+  "note": "Nước ngập mắt cá, tiếng nhỏ giọt đều đặn",
+  "at": "cong_1",
+  "radius": 34,
+  "low": 56
+ },
+ "phong_elena": {
+  "name": "Phòng Khám Của Elena",
+  "note": "Kệ thuốc vỡ, chiếc khăn sờn",
+  "at": "phong_kham",
+  "radius": 9,
+  "low": 56
+ },
+ "ham_bach": {
+  "name": "Hầm Bạch Thành",
+  "note": "Tượng kỵ sĩ quay lưng",
+  "at": "enc_tuong",
+  "radius": 15,
+  "low": 88
+ },
+ "tru_an_nam": {
+  "name": "Trụ Ấn Phương Nam",
+  "note": "Ba mươi thước dưới Sảnh Trắng",
+  "at": "tru_an",
+  "radius": 30,
+  "low": 80
+ },
+ "xuong_duc": {
+  "name": "Xưởng Đúc Hoàng Gia",
+  "note": "Nơi Garrick từng làm thợ rèn trưởng",
+  "at": "xuong_duc",
+  "radius": 16
+ },
+ "cong_deo": {
+  "name": "Cổng Đèo Sương",
+  "note": "Đóng chặt đã mấy chục năm",
+  "at": "cong_deo",
+  "radius": 22
+ },
+ "cot_trang": {
+  "name": "Giếng Cạn Đồng Vàng",
+  "note": "Cột đá trắng dựng ngay miệng giếng",
+  "at": "cot_trang",
+  "radius": 9
+ }
+}

@@ -1,0 +1,720 @@
+{
+ "enc_truc": {
+  "at": "enc_truc",
+  "spread": 5,
+  "level": 1,
+  "mobs": [
+   "deserter*2"
+  ],
+  "days": 5,
+  "when": "morning",
+  "near": 40
+ },
+ "enc_huong": {
+  "at": "enc_huong",
+  "spread": 8,
+  "level": 2,
+  "mobs": [
+   "cultist*4"
+  ],
+  "days": 4,
+  "when": "morning",
+  "near": 36
+ },
+ "enc_ham1a": {
+  "at": "enc_ham1a",
+  "spread": 5,
+  "level": 2,
+  "mobs": [
+   "tomb_husk*3"
+  ],
+  "days": 3,
+  "when": "morning",
+  "near": 24
+ },
+ "enc_ham2a": {
+  "at": "enc_ham2a",
+  "spread": 5,
+  "level": 3,
+  "mobs": [
+   "cultist*2",
+   "tomb_husk*1"
+  ],
+  "days": 3,
+  "when": "morning",
+  "near": 24
+ },
+ "enc_ham1b": {
+  "at": "enc_ham1b",
+  "spread": 5,
+  "level": 2,
+  "mobs": [
+   "cultist*2",
+   "tomb_husk*1"
+  ],
+  "days": 3,
+  "when": "morning",
+  "near": 24
+ },
+ "enc_ham2b": {
+  "at": "enc_ham2b",
+  "spread": 5,
+  "level": 3,
+  "mobs": [
+   "tomb_husk*3"
+  ],
+  "days": 3,
+  "when": "morning",
+  "near": 24
+ },
+ "enc_ham1c": {
+  "at": "enc_ham1c",
+  "spread": 5,
+  "level": 2,
+  "mobs": [
+   "tomb_husk*3"
+  ],
+  "days": 3,
+  "when": "morning",
+  "near": 24
+ },
+ "enc_ham2c": {
+  "at": "enc_ham2c",
+  "spread": 5,
+  "level": 3,
+  "mobs": [
+   "cultist*3"
+  ],
+  "days": 3,
+  "when": "morning",
+  "near": 24
+ },
+ "enc_vachda": {
+  "at": "enc_vachda",
+  "spread": 6,
+  "level": 7,
+  "mobs": [
+   "deserter*3",
+   "deserter_archer*2"
+  ],
+  "days": 3,
+  "near": 40
+ },
+ "enc_dam": {
+  "at": "enc_dam",
+  "spread": 6,
+  "level": 8,
+  "mobs": [
+   "crawler*3"
+  ],
+  "days": 2,
+  "near": 36
+ },
+ "enc_vaelen": {
+  "at": "vaelen",
+  "spread": 0,
+  "level": 4,
+  "mobs": [
+   "vaelen*1"
+  ],
+  "days": 0,
+  "when": "vaelen_fight",
+  "flag": "vaelen_down",
+  "near": 30
+ },
+ "enc_cong_a": {
+  "at": "enc_cong_a",
+  "spread": 7,
+  "level": 8,
+  "mobs": [
+   "crawler*3"
+  ],
+  "days": 4,
+  "when": "chau_3",
+  "near": 26
+ },
+ "enc_cong_b": {
+  "at": "enc_cong_b",
+  "spread": 5,
+  "level": 8,
+  "mobs": [
+   "crawler*3"
+  ],
+  "days": 4,
+  "when": "cong_mo",
+  "near": 22
+ },
+ "enc_kho": {
+  "at": "enc_kho",
+  "spread": 5,
+  "level": 9,
+  "mobs": [
+   "cultist*5"
+  ],
+  "days": 0,
+  "when": "chau_4",
+  "near": 22
+ },
+ "enc_dietlai": {
+  "at": "enc_dietlai",
+  "spread": 4,
+  "level": 9,
+  "mobs": [
+   "reweaver*4"
+  ],
+  "days": 0,
+  "when": "nap_ham_mo",
+  "near": 16
+ },
+ "enc_thach_ve": {
+  "at": "enc_thach_ve",
+  "spread": 0,
+  "level": 12,
+  "mobs": [
+   "guardian*1"
+  ],
+  "days": 0,
+  "when": "ve_fight",
+  "flag": "ve_down",
+  "near": 36
+ },
+ "enc_thoc1": {
+  "at": "enc_thoc",
+  "spread": 7,
+  "level": 5,
+  "mobs": [
+   "deserter*3"
+  ],
+  "days": 0,
+  "when": "thoc_1",
+  "flag": "thoc_2",
+  "near": 40
+ },
+ "enc_thoc2": {
+  "at": "enc_thoc",
+  "spread": 9,
+  "level": 5,
+  "mobs": [
+   "deserter*2",
+   "deserter_archer*2"
+  ],
+  "days": 0,
+  "when": "thoc_2",
+  "flag": "thoc_3",
+  "near": 40
+ },
+ "enc_thoc3": {
+  "at": "enc_thoc",
+  "spread": 9,
+  "level": 6,
+  "mobs": [
+   "deserter*3",
+   "deserter_archer*2"
+  ],
+  "days": 0,
+  "when": "thoc_3",
+  "flag": "thoc_het",
+  "near": 40
+ },
+ "enc_lonchua": {
+  "at": "enc_lonchua",
+  "spread": 6,
+  "level": 5,
+  "mobs": [
+   "stone_boar*1"
+  ],
+  "days": 6,
+  "near": 30
+ },
+ "enc_coc": {
+  "at": "enc_coc",
+  "spread": 6,
+  "level": 9,
+  "mobs": [
+   "mud_toad*1"
+  ],
+  "days": 6,
+  "near": 30
+ },
+ "enc_huouchua": {
+  "at": "enc_huouchua",
+  "spread": 6,
+  "level": 6,
+  "mobs": [
+   "thorn_stag*1"
+  ],
+  "days": 6,
+  "near": 30
+ },
+ "enc_ung": {
+  "at": "enc_ung",
+  "spread": 6,
+  "level": 11,
+  "mobs": [
+   "iron_hawk*1"
+  ],
+  "days": 6,
+  "near": 32
+ },
+ "enc_thu_phap": {
+  "at": "doi_bia_reu",
+  "spread": 7,
+  "level": 2,
+  "mobs": [
+   "tomb_husk*2"
+  ],
+  "days": 0,
+  "near": 30,
+  "quest": "net_tren_bia:4"
+ },
+ "enc_maple_stag_0": {
+  "at": "enc_maple_stag_0",
+  "spread": 9,
+  "level": 8,
+  "mobs": [
+   "thorn_stag"
+  ],
+  "days": 3,
+  "near": 46
+ },
+ "enc_maple_stag_1": {
+  "at": "enc_maple_stag_1",
+  "spread": 9,
+  "level": 8,
+  "mobs": [
+   "thorn_stag"
+  ],
+  "days": 3,
+  "near": 46
+ },
+ "enc_solbrook_boar_0": {
+  "at": "enc_solbrook_boar_0",
+  "spread": 9,
+  "level": 1,
+  "mobs": [
+   "boar*1"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_solbrook_boar_1": {
+  "at": "enc_solbrook_boar_1",
+  "spread": 9,
+  "level": 2,
+  "mobs": [
+   "boar*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_solbrook_boar_2": {
+  "at": "enc_solbrook_boar_2",
+  "spread": 9,
+  "level": 3,
+  "mobs": [
+   "boar*1"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_solbrook_boar_3": {
+  "at": "enc_solbrook_boar_3",
+  "spread": 9,
+  "level": 4,
+  "mobs": [
+   "boar*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_solbrook_boar_4": {
+  "at": "enc_solbrook_boar_4",
+  "spread": 9,
+  "level": 1,
+  "mobs": [
+   "boar*1"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_solbrook_boar_5": {
+  "at": "enc_solbrook_boar_5",
+  "spread": 9,
+  "level": 2,
+  "mobs": [
+   "boar*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_solbrook_boar_6": {
+  "at": "enc_solbrook_boar_6",
+  "spread": 9,
+  "level": 3,
+  "mobs": [
+   "boar*1"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_wheat_boar_0": {
+  "at": "enc_wheat_boar_0",
+  "spread": 9,
+  "level": 3,
+  "mobs": [
+   "boar*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_wheat_boar_1": {
+  "at": "enc_wheat_boar_1",
+  "spread": 9,
+  "level": 4,
+  "mobs": [
+   "boar*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_wheat_boar_2": {
+  "at": "enc_wheat_boar_2",
+  "spread": 9,
+  "level": 5,
+  "mobs": [
+   "boar*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_wheat_boar_3": {
+  "at": "enc_wheat_boar_3",
+  "spread": 9,
+  "level": 6,
+  "mobs": [
+   "boar*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_wheat_boar_4": {
+  "at": "enc_wheat_boar_4",
+  "spread": 9,
+  "level": 3,
+  "mobs": [
+   "boar*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_wheat_boar_5": {
+  "at": "enc_wheat_boar_5",
+  "spread": 9,
+  "level": 4,
+  "mobs": [
+   "boar*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_willow_crawler_0": {
+  "at": "enc_willow_crawler_0",
+  "spread": 9,
+  "level": 4,
+  "mobs": [
+   "crawler*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_willow_crawler_1": {
+  "at": "enc_willow_crawler_1",
+  "spread": 9,
+  "level": 5,
+  "mobs": [
+   "crawler*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_willow_crawler_2": {
+  "at": "enc_willow_crawler_2",
+  "spread": 9,
+  "level": 6,
+  "mobs": [
+   "crawler*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_willow_crawler_3": {
+  "at": "enc_willow_crawler_3",
+  "spread": 9,
+  "level": 7,
+  "mobs": [
+   "crawler*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_willow_crawler_4": {
+  "at": "enc_willow_crawler_4",
+  "spread": 9,
+  "level": 4,
+  "mobs": [
+   "crawler*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_willow_crawler_5": {
+  "at": "enc_willow_crawler_5",
+  "spread": 9,
+  "level": 5,
+  "mobs": [
+   "crawler*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_maple_wolf_0": {
+  "at": "enc_maple_wolf_0",
+  "spread": 9,
+  "level": 5,
+  "mobs": [
+   "wolf*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_maple_wolf_1": {
+  "at": "enc_maple_wolf_1",
+  "spread": 9,
+  "level": 6,
+  "mobs": [
+   "wolf*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_maple_wolf_2": {
+  "at": "enc_maple_wolf_2",
+  "spread": 9,
+  "level": 7,
+  "mobs": [
+   "wolf*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_maple_wolf_3": {
+  "at": "enc_maple_wolf_3",
+  "spread": 9,
+  "level": 8,
+  "mobs": [
+   "wolf*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_maple_wolf_4": {
+  "at": "enc_maple_wolf_4",
+  "spread": 9,
+  "level": 5,
+  "mobs": [
+   "wolf*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_maple_wolf_5": {
+  "at": "enc_maple_wolf_5",
+  "spread": 9,
+  "level": 6,
+  "mobs": [
+   "wolf*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_windhill_boar_0": {
+  "at": "enc_windhill_boar_0",
+  "spread": 9,
+  "level": 6,
+  "mobs": [
+   "boar*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_windhill_boar_1": {
+  "at": "enc_windhill_boar_1",
+  "spread": 9,
+  "level": 7,
+  "mobs": [
+   "boar*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_windhill_boar_2": {
+  "at": "enc_windhill_boar_2",
+  "spread": 9,
+  "level": 8,
+  "mobs": [
+   "boar*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_windhill_boar_3": {
+  "at": "enc_windhill_boar_3",
+  "spread": 9,
+  "level": 9,
+  "mobs": [
+   "boar*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_windhill_boar_4": {
+  "at": "enc_windhill_boar_4",
+  "spread": 9,
+  "level": 6,
+  "mobs": [
+   "boar*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_reedmarsh_crawler_0": {
+  "at": "enc_reedmarsh_crawler_0",
+  "spread": 9,
+  "level": 7,
+  "mobs": [
+   "crawler*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_reedmarsh_crawler_1": {
+  "at": "enc_reedmarsh_crawler_1",
+  "spread": 9,
+  "level": 8,
+  "mobs": [
+   "crawler*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_reedmarsh_crawler_2": {
+  "at": "enc_reedmarsh_crawler_2",
+  "spread": 9,
+  "level": 9,
+  "mobs": [
+   "crawler*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_reedmarsh_crawler_3": {
+  "at": "enc_reedmarsh_crawler_3",
+  "spread": 9,
+  "level": 10,
+  "mobs": [
+   "crawler*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_reedmarsh_crawler_4": {
+  "at": "enc_reedmarsh_crawler_4",
+  "spread": 9,
+  "level": 7,
+  "mobs": [
+   "crawler*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_reedmarsh_crawler_5": {
+  "at": "enc_reedmarsh_crawler_5",
+  "spread": 9,
+  "level": 8,
+  "mobs": [
+   "crawler*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_reedmarsh_crawler_6": {
+  "at": "enc_reedmarsh_crawler_6",
+  "spread": 9,
+  "level": 9,
+  "mobs": [
+   "crawler*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_whitestone_boar_0": {
+  "at": "enc_whitestone_boar_0",
+  "spread": 9,
+  "level": 8,
+  "mobs": [
+   "boar*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_whitestone_boar_1": {
+  "at": "enc_whitestone_boar_1",
+  "spread": 9,
+  "level": 9,
+  "mobs": [
+   "boar*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_whitestone_boar_2": {
+  "at": "enc_whitestone_boar_2",
+  "spread": 9,
+  "level": 10,
+  "mobs": [
+   "boar*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_whitestone_boar_3": {
+  "at": "enc_whitestone_boar_3",
+  "spread": 9,
+  "level": 11,
+  "mobs": [
+   "boar*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_whitestone_boar_4": {
+  "at": "enc_whitestone_boar_4",
+  "spread": 9,
+  "level": 12,
+  "mobs": [
+   "boar*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_whitestone_boar_5": {
+  "at": "enc_whitestone_boar_5",
+  "spread": 9,
+  "level": 8,
+  "mobs": [
+   "boar*3"
+  ],
+  "days": 1,
+  "near": 46
+ }
+}

@@ -1,0 +1,711 @@
+{
+ "biomes": [
+  "vaeloria:solbrook",
+  "vaeloria:wheat",
+  "vaeloria:willow",
+  "vaeloria:maple",
+  "vaeloria:windhill",
+  "vaeloria:reedmarsh",
+  "vaeloria:whitestone",
+  "vaeloria:tea",
+  "vaeloria:bamboo",
+  "vaeloria:mistriver",
+  "vaeloria:redkiln",
+  "vaeloria:jadekarst",
+  "vaeloria:lanternlake",
+  "vaeloria:torii",
+  "vaeloria:redgorge",
+  "vaeloria:nomad",
+  "vaeloria:datepalm",
+  "vaeloria:claybazaar",
+  "vaeloria:quicksand",
+  "vaeloria:saltflat",
+  "vaeloria:amberheart",
+  "vaeloria:snowpine",
+  "vaeloria:hotspring",
+  "vaeloria:whitehunt",
+  "vaeloria:icebay",
+  "vaeloria:runeplateau",
+  "vaeloria:bellglacier",
+  "vaeloria:hearth",
+  "vaeloria:brokenwood",
+  "vaeloria:saltbones",
+  "vaeloria:frostvale",
+  "vaeloria:bonefield",
+  "vaeloria:rift",
+  "vaeloria:storm",
+  "vaeloria:river",
+  "vaeloria:road",
+  "vaeloria:town"
+ ],
+ "towns": {
+  "solbrook": {
+   "name": "Làng Solbrook",
+   "kingdom": "aurelia",
+   "kind": "village",
+   "x": 480,
+   "z": 1090,
+   "y": 68,
+   "radius": 62,
+   "shape": "valley"
+  },
+  "dongvang": {
+   "name": "Làng Đồng Vàng",
+   "kingdom": "aurelia",
+   "kind": "village",
+   "x": 340,
+   "z": 790,
+   "y": 71,
+   "radius": 56,
+   "shape": "valley"
+  },
+  "benlieu": {
+   "name": "Thị trấn Bến Liễu",
+   "kingdom": "aurelia",
+   "kind": "town",
+   "x": 40,
+   "z": 930,
+   "y": 67,
+   "radius": 74,
+   "shape": "valley"
+  },
+  "bachthanh": {
+   "name": "Kinh đô Bạch Thành",
+   "kingdom": "aurelia",
+   "kind": "capital",
+   "x": -350,
+   "z": 716,
+   "y": 94,
+   "radius": 118,
+   "shape": "hill"
+  },
+  "tramay": {
+   "name": "Làng Trà Mây",
+   "kingdom": "kazenori",
+   "kind": "village",
+   "x": 1080,
+   "z": 470,
+   "y": 78,
+   "radius": 56,
+   "shape": "valley"
+  },
+  "chaisuong": {
+   "name": "Làng Chài Sương",
+   "kingdom": "kazenori",
+   "kind": "village",
+   "x": 1060,
+   "z": -60,
+   "y": 66,
+   "radius": 56,
+   "shape": "valley"
+  },
+  "dengiay": {
+   "name": "Thị trấn Đèn Giấy",
+   "kingdom": "kazenori",
+   "kind": "town",
+   "x": 640,
+   "z": -300,
+   "y": 66,
+   "radius": 74,
+   "shape": "valley"
+  },
+  "torii": {
+   "name": "Kinh đô Torii",
+   "kingdom": "kazenori",
+   "kind": "capital",
+   "x": 560,
+   "z": 170,
+   "y": 118,
+   "radius": 118,
+   "shape": "hill"
+  },
+  "dumuc": {
+   "name": "Tiền đồn Du Mục",
+   "kingdom": "qasir",
+   "kind": "village",
+   "x": -860,
+   "z": 390,
+   "y": 78,
+   "radius": 56,
+   "shape": "valley"
+  },
+  "chala": {
+   "name": "Làng Chà Là",
+   "kingdom": "qasir",
+   "kind": "village",
+   "x": -1130,
+   "z": -10,
+   "y": 70,
+   "radius": 56,
+   "shape": "valley"
+  },
+  "chovom": {
+   "name": "Thị trấn Chợ Vòm",
+   "kingdom": "qasir",
+   "kind": "town",
+   "x": -800,
+   "z": 0,
+   "y": 74,
+   "radius": 74,
+   "shape": "valley"
+  },
+  "hophach": {
+   "name": "Kinh đô Hổ Phách",
+   "kingdom": "qasir",
+   "kind": "capital",
+   "x": -500,
+   "z": -90,
+   "y": 78,
+   "radius": 110,
+   "shape": "hill"
+  },
+  "thong": {
+   "name": "Tiền đồn Thông",
+   "kingdom": "skjold",
+   "kind": "village",
+   "x": -430,
+   "z": -1060,
+   "y": 78,
+   "radius": 56,
+   "shape": "valley"
+  },
+  "suoinong": {
+   "name": "Làng Suối Nóng",
+   "kingdom": "skjold",
+   "kind": "village",
+   "x": -380,
+   "z": -740,
+   "y": 74,
+   "radius": 56,
+   "shape": "valley"
+  },
+  "haidang": {
+   "name": "Thị trấn Hải Đăng",
+   "kingdom": "skjold",
+   "kind": "town",
+   "x": 0,
+   "z": -1120,
+   "y": 67,
+   "radius": 74,
+   "shape": "valley"
+  },
+  "losuoi": {
+   "name": "Pháo đài Lò Sưởi",
+   "kingdom": "skjold",
+   "kind": "capital",
+   "x": 60,
+   "z": -540,
+   "y": 112,
+   "radius": 110,
+   "shape": "hill"
+  }
+ },
+ "gates": {
+  "deosuong": {
+   "name": "Đèo Sương",
+   "points": [
+    [
+     668,
+     843
+    ],
+    [
+     832,
+     724
+    ]
+   ],
+   "opens": "kazenori"
+  },
+  "deocat": {
+   "name": "Đèo Cát",
+   "points": [
+    [
+     -714,
+     840
+    ],
+    [
+     -833,
+     667
+    ]
+   ],
+   "opens": "qasir"
+  },
+  "deobang": {
+   "name": "Đèo Băng",
+   "points": [
+    [
+     -838,
+     -642
+    ],
+    [
+     -667,
+     -833
+    ]
+   ],
+   "opens": "skjold"
+  }
+ },
+ "covers": [
+  {
+   "bands": [
+    "stone",
+    "stone",
+    "stone",
+    "stone",
+    "stone",
+    "stone",
+    "stone",
+    "andesite",
+    "andesite",
+    "andesite",
+    "andesite",
+    "stone",
+    "stone",
+    "stone",
+    "stone",
+    "stone",
+    "stone",
+    "tuff",
+    "tuff",
+    "stone",
+    "stone",
+    "stone",
+    "stone",
+    "stone",
+    "andesite",
+    "andesite",
+    "andesite"
+   ]
+  },
+  {
+   "bands": [
+    "stone",
+    "stone",
+    "stone",
+    "stone",
+    "stone",
+    "stone",
+    "andesite",
+    "andesite",
+    "andesite",
+    "andesite",
+    "stone",
+    "stone",
+    "stone",
+    "stone",
+    "stone",
+    "stone",
+    "stone",
+    "mossy_cobblestone",
+    "tuff",
+    "tuff",
+    "tuff",
+    "stone",
+    "stone",
+    "stone",
+    "stone",
+    "stone"
+   ]
+  },
+  {
+   "bands": [
+    "calcite",
+    "calcite",
+    "calcite",
+    "calcite",
+    "calcite",
+    "calcite",
+    "calcite",
+    "calcite",
+    "diorite",
+    "diorite",
+    "diorite",
+    "calcite",
+    "calcite",
+    "calcite",
+    "calcite",
+    "calcite",
+    "calcite",
+    "smooth_sandstone",
+    "smooth_sandstone",
+    "calcite",
+    "calcite",
+    "calcite",
+    "calcite",
+    "calcite",
+    "diorite",
+    "diorite"
+   ]
+  },
+  {
+   "bands": [
+    "terracotta",
+    "red_sandstone",
+    "orange_terracotta",
+    "terracotta",
+    "brown_terracotta",
+    "red_sandstone",
+    "yellow_terracotta",
+    "terracotta",
+    "red_terracotta",
+    "orange_terracotta"
+   ]
+  },
+  {
+   "bands": [
+    "sandstone",
+    "smooth_sandstone",
+    "sandstone",
+    "cut_sandstone",
+    "yellow_terracotta",
+    "sandstone",
+    "smooth_sandstone",
+    "orange_terracotta"
+   ]
+  },
+  {
+   "bands": [
+    "terracotta",
+    "orange_terracotta",
+    "granite",
+    "terracotta",
+    "brown_terracotta",
+    "granite"
+   ]
+  },
+  {
+   "bands": [
+    "packed_ice",
+    "packed_ice",
+    "blue_ice",
+    "packed_ice",
+    "snow_block",
+    "packed_ice",
+    "stone"
+   ]
+  },
+  {
+   "bands": [
+    "stone",
+    "stone",
+    "stone",
+    "stone",
+    "stone",
+    "deepslate",
+    "deepslate",
+    "deepslate",
+    "deepslate",
+    "tuff",
+    "tuff",
+    "tuff",
+    "deepslate",
+    "deepslate",
+    "deepslate",
+    "deepslate",
+    "andesite",
+    "andesite"
+   ]
+  },
+  {
+   "bands": [
+    "blackstone",
+    "deepslate",
+    "smooth_basalt",
+    "blackstone",
+    "obsidian",
+    "deepslate",
+    "basalt"
+   ]
+  },
+  {
+   "mix": [
+    "stone",
+    "andesite",
+    "gravel",
+    "gravel",
+    "gravel",
+    "gravel",
+    "coarse_dirt",
+    "grass_block"
+   ]
+  },
+  {
+   "mix": [
+    "stone",
+    "gravel",
+    "grass_block",
+    "grass_block",
+    "grass_block",
+    "grass_block",
+    "coarse_dirt"
+   ]
+  },
+  {
+   "mix": [
+    "stone",
+    "snow_block",
+    "snow_block",
+    "snow_block",
+    "snow_block",
+    "snow_block"
+   ]
+  },
+  {
+   "mix": [
+    "andesite",
+    "gravel",
+    "gravel",
+    "gravel",
+    "gravel",
+    "grass_block",
+    "grass_block",
+    "grass_block"
+   ]
+  },
+  {
+   "mix": [
+    "clay",
+    "gravel",
+    "gravel",
+    "gravel",
+    "stone",
+    "gravel",
+    "sand",
+    "sand"
+   ]
+  },
+  {
+   "mix": [
+    "sand",
+    "sand",
+    "sand",
+    "gravel",
+    "sand",
+    "sand"
+   ]
+  }
+ ],
+ "regions": {
+  "solbrook": {
+   "name": "Thung lũng Solbrook",
+   "kingdom": "aurelia",
+   "min": 1,
+   "max": 4
+  },
+  "wheat": {
+   "name": "Đồng Lúa Vàng",
+   "kingdom": "aurelia",
+   "min": 3,
+   "max": 6
+  },
+  "willow": {
+   "name": "Sông Liễu",
+   "kingdom": "aurelia",
+   "min": 4,
+   "max": 7
+  },
+  "maple": {
+   "name": "Rừng Phong Lâm",
+   "kingdom": "aurelia",
+   "min": 5,
+   "max": 8
+  },
+  "windhill": {
+   "name": "Cao Nguyên Cối Gió",
+   "kingdom": "aurelia",
+   "min": 6,
+   "max": 9
+  },
+  "reedmarsh": {
+   "name": "Đầm Sậy",
+   "kingdom": "aurelia",
+   "min": 7,
+   "max": 10
+  },
+  "whitestone": {
+   "name": "Đồi Đá Trắng",
+   "kingdom": "aurelia",
+   "min": 8,
+   "max": 12
+  },
+  "tea": {
+   "name": "Bậc Thang Trà",
+   "kingdom": "kazenori",
+   "min": 10,
+   "max": 13
+  },
+  "bamboo": {
+   "name": "Rừng Trúc Khê",
+   "kingdom": "kazenori",
+   "min": 11,
+   "max": 14
+  },
+  "mistriver": {
+   "name": "Sông Sương",
+   "kingdom": "kazenori",
+   "min": 12,
+   "max": 16
+  },
+  "redkiln": {
+   "name": "Lò Gốm Đỏ",
+   "kingdom": "kazenori",
+   "min": 13,
+   "max": 16
+  },
+  "jadekarst": {
+   "name": "Thạch Lâm Ngọc Thép",
+   "kingdom": "kazenori",
+   "min": 15,
+   "max": 19
+  },
+  "lanternlake": {
+   "name": "Đầm Đèn Giấy",
+   "kingdom": "kazenori",
+   "min": 16,
+   "max": 19
+  },
+  "torii": {
+   "name": "Đỉnh Torii",
+   "kingdom": "kazenori",
+   "min": 18,
+   "max": 22
+  },
+  "redgorge": {
+   "name": "Hẻm Đá Đỏ",
+   "kingdom": "qasir",
+   "min": 20,
+   "max": 23
+  },
+  "nomad": {
+   "name": "Thảo Nguyên Du Mục",
+   "kingdom": "qasir",
+   "min": 21,
+   "max": 24
+  },
+  "datepalm": {
+   "name": "Vườn Chà Là",
+   "kingdom": "qasir",
+   "min": 22,
+   "max": 26
+  },
+  "claybazaar": {
+   "name": "Đất Chợ Vòm",
+   "kingdom": "qasir",
+   "min": 24,
+   "max": 27
+  },
+  "quicksand": {
+   "name": "Biển Cát Lún",
+   "kingdom": "qasir",
+   "min": 26,
+   "max": 30
+  },
+  "saltflat": {
+   "name": "Đồng Muối Trắng",
+   "kingdom": "qasir",
+   "min": 27,
+   "max": 30
+  },
+  "amberheart": {
+   "name": "Lòng Hổ Phách",
+   "kingdom": "qasir",
+   "min": 29,
+   "max": 34
+  },
+  "snowpine": {
+   "name": "Rừng Thông Tuyết",
+   "kingdom": "skjold",
+   "min": 32,
+   "max": 35
+  },
+  "hotspring": {
+   "name": "Thung Suối Nóng",
+   "kingdom": "skjold",
+   "min": 33,
+   "max": 36
+  },
+  "whitehunt": {
+   "name": "Đồng Săn Trắng",
+   "kingdom": "skjold",
+   "min": 34,
+   "max": 38
+  },
+  "icebay": {
+   "name": "Vịnh Băng",
+   "kingdom": "skjold",
+   "min": 36,
+   "max": 40
+  },
+  "runeplateau": {
+   "name": "Cao Nguyên Rune",
+   "kingdom": "skjold",
+   "min": 37,
+   "max": 41
+  },
+  "bellglacier": {
+   "name": "Sông Băng Chuông",
+   "kingdom": "skjold",
+   "min": 39,
+   "max": 43
+  },
+  "hearth": {
+   "name": "Lò Sưởi",
+   "kingdom": "skjold",
+   "min": 40,
+   "max": 45
+  },
+  "brokenwood": {
+   "name": "Rừng Gãy",
+   "kingdom": "wild",
+   "min": 14,
+   "max": 22
+  },
+  "saltbones": {
+   "name": "Đồi Muối Hoang",
+   "kingdom": "wild",
+   "min": 22,
+   "max": 34
+  },
+  "frostvale": {
+   "name": "Thung Sương Giá",
+   "kingdom": "wild",
+   "min": 34,
+   "max": 42
+  },
+  "bonefield": {
+   "name": "Cánh Đồng Xương",
+   "kingdom": "wild",
+   "min": 40,
+   "max": 45
+  },
+  "rift": {
+   "name": "Vết Nứt Aether",
+   "kingdom": "rift",
+   "min": 45,
+   "max": 45
+  },
+  "storm": {
+   "name": "Biển Bão",
+   "kingdom": "sea",
+   "min": 1,
+   "max": 45
+  },
+  "river": {
+   "name": "Dòng sông",
+   "kingdom": "sea",
+   "min": 1,
+   "max": 45
+  },
+  "road": {
+   "name": "Đường cái",
+   "kingdom": "road",
+   "min": 1,
+   "max": 45
+  },
+  "town": {
+   "name": "Khu dân cư",
+   "kingdom": "road",
+   "min": 1,
+   "max": 45
+  }
+ }
+}

@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"vaeloria:block/furniture/rusty_swords"},"facing=east":{"model":"vaeloria:block/furniture/rusty_swords","y":90},"facing=south":{"model":"vaeloria:block/furniture/rusty_swords","y":180},"facing=west":{"model":"vaeloria:block/furniture/rusty_swords","y":270}}}

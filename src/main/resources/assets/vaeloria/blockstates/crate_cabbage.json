@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"vaeloria:block/furniture/crate_cabbage"},"facing=east":{"model":"vaeloria:block/furniture/crate_cabbage","y":90},"facing=south":{"model":"vaeloria:block/furniture/crate_cabbage","y":180},"facing=west":{"model":"vaeloria:block/furniture/crate_cabbage","y":270}}}

@@ -1,0 +1,101 @@
+{
+ "ambient.wind": {
+  "sounds": [
+   {
+    "name": "vaeloria:ambient/wind",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.river": {
+  "sounds": [
+   {
+    "name": "vaeloria:ambient/river",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.crickets": {
+  "sounds": [
+   {
+    "name": "vaeloria:ambient/crickets",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.bird": {
+  "sounds": [
+   "vaeloria:ambient/bird0",
+   "vaeloria:ambient/bird1",
+   "vaeloria:ambient/bird2",
+   "vaeloria:ambient/bird3",
+   "vaeloria:ambient/bird4"
+  ]
+ },
+ "music.village": {
+  "sounds": [
+   {
+    "name": "vaeloria:music/village",
+    "stream": true
+   }
+  ]
+ },
+ "music.city": {
+  "sounds": [
+   {
+    "name": "vaeloria:music/city",
+    "stream": true
+   }
+  ]
+ },
+ "music.wild": {
+  "sounds": [
+   {
+    "name": "vaeloria:music/wild",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.mill": {
+  "sounds": [
+   {
+    "name": "vaeloria:ambient/mill",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.windmill": {
+  "sounds": [
+   {
+    "name": "vaeloria:ambient/windmill",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.market": {
+  "sounds": [
+   {
+    "name": "vaeloria:ambient/market",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.drone": {
+  "sounds": [
+   {
+    "name": "vaeloria:ambient/drone",
+    "stream": true
+   }
+  ]
+ },
+ "event.bell": {
+  "sounds": [
+   "vaeloria:event/bell"
+  ]
+ },
+ "event.hush": {
+  "sounds": [
+   "vaeloria:event/hush"
+  ]
+ }
+}

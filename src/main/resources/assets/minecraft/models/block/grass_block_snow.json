@@ -1,0 +1,1 @@
+{ "parent": "block/cube_bottom_top", "textures": { "top": "block/snow", "bottom": "block/dirt", "side": "block/snow", "particle": "block/dirt" } }

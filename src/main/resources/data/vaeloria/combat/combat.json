@@ -1,0 +1,87 @@
+{
+  "jobs": {
+    "kiem_si": {
+      "name": "Kiếm Sĩ",
+      "color": "D8E0E8",
+      "styles": [
+        "truong_kiem"
+      ]
+    },
+    "phap_su": {
+      "name": "Pháp Sư",
+      "color": "B8A0F0",
+      "about": "Vẽ phép vào không khí: nét đầu chọn hệ, nét sau chọn hình.",
+      "styles": [
+        "truong_phep"
+      ]
+    }
+  },
+  "styles": {
+    "truong_kiem": {
+      "name": "Trường kiếm",
+      "job": "kiem_si",
+      "kind": "melee",
+      "reach": 3,
+      "power": 1,
+      "poise": 10,
+      "combo": [
+        1,
+        1,
+        1.35
+      ],
+      "right": "parry",
+      "heavy": "chem_nang",
+      "use": [
+        "Chuột trái: chuỗi 3 đòn. Giữ: chém nặng.",
+        "Chuột phải: đỡ đúng nhịp."
+      ]
+    },
+    "truong_phep": {
+      "name": "Trượng phép",
+      "job": "phap_su",
+      "kind": "melee",
+      "reach": 3,
+      "power": 0.55,
+      "poise": 8,
+      "combo": [
+        1,
+        1,
+        1.2
+      ],
+      "right": "draw",
+      "use": [
+        "Giữ chuột phải: vẽ nét hệ, thả ra, rồi vẽ nét hình.",
+        "Chuột trái: phóng phép vừa vẽ. Chưa vẽ thì gõ trượng."
+      ]
+    }
+  },
+  "skills": {
+    "chem_nang": {
+      "name": "Chém nặng",
+      "run": "sweep",
+      "stamina": 30,
+      "sound": "player.attack.knockback",
+      "pitch": 0.7,
+      "args": {
+        "power": 2.65,
+        "reach": 3.6,
+        "cone": 0.25,
+        "push": 0.9
+      }
+    },
+    "bung_van": {
+      "name": "Bùng Vân",
+      "run": "nova",
+      "van": 50,
+      "sound": "item.trident.riptide_2",
+      "pitch": 1.1,
+      "args": {
+        "power": 4.05,
+        "reach": 4.6,
+        "push": 1.6,
+        "safe": 8
+      }
+    }
+  },
+  "shots": {}
+}
