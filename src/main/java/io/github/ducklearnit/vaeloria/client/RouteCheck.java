@@ -32,6 +32,64 @@ final class RouteCheck {
                 thread.start();
                 return 1;
             }));
+            event.getDispatcher().register(Commands.literal("diduong").executes(context -> {
+                walking = !walking;
+                still = tries = 0;
+                return 1;
+            }));
+        }
+    }
+
+    private static boolean walking;
+    private static int still;
+    private static int tries;
+    private static Vec3 last = Vec3.ZERO;
+
+    /** Tự bước theo vệt dẫn đường bằng phím đi của game, để biết vệt có đi được thật không. Bật tắt bằng lệnh /diduong. */
+    private static void walk(net.minecraft.client.Minecraft mc, net.minecraft.client.player.LocalPlayer player) {
+        var keys = mc.options;
+        Vec3 to = Guide.target();
+        boolean there = to == null || to.distanceTo(player.position()) < 3.2 || mc.screen != null;
+        if (player.tickCount % 20 == 0) {
+            Guide.ask();
+            boolean stuck = last.distanceTo(player.position()) < 0.6;
+            last = player.position();
+            still = stuck ? still + 1 : 0;
+            if (still >= 6) {
+                LOGGER.info("DI ket {} toi {}", last, to);
+                still = 0;
+                tries++;
+            }
+        }
+        double[] p = Guide.points();
+        if (there || tries >= 2) {
+            LOGGER.info("DI {} {}", there ? "toi" : "thoi", player.position());
+            walking = false;
+            p = null;
+        }
+        keys.keyUp.setDown(p != null);
+        keys.keySprint.setDown(p != null);
+        if (p == null) {
+            keys.keyJump.setDown(false);
+            return;
+        }
+        int near = 0;
+        double best = 1e9;
+        for (int i = 0; i < p.length; i += 3) {
+            double d = new Vec3(p[i], p[i + 1], p[i + 2]).distanceToSqr(player.position());
+            if (d < best) {
+                best = d;
+                near = i;
+            }
+        }
+        int next = Math.min(p.length - 3, near + 6);
+        double dx = p[next] - player.getX(), dz = p[next + 2] - player.getZ();
+        player.setYRot((float) Math.toDegrees(Math.atan2(dz, dx)) - 90);
+        player.setXRot(20);
+        keys.keyJump.setDown(player.isInWater() || p[next + 1] > player.getY() + 0.6 || player.horizontalCollision);
+        Use.Act act = Use.act();
+        if (act != null && (act.verb().equals("Mở cửa") || act.verb().equals("Mở cổng")) && player.tickCount % 8 == 0) {
+            act.run().run();
         }
     }
 
@@ -46,6 +104,10 @@ final class RouteCheck {
         }
         Use.Act act = Use.act();
         String now = mc.screen != null ? "MAN " + mc.screen.getClass().getSimpleName() : "NHAN " + (act == null ? "-" : act.verb() + " " + act.name()) + (mc.player.isPassenger() ? " (dang ngoi)" : "");
+        now += " | " + ClientState.DATA.tracked + ":" + ClientState.DATA.quests.get(ClientState.DATA.tracked);
+        if (walking) {
+            walk(mc, mc.player);
+        }
         if (!now.equals(shown)) {
             shown = now;
             LOGGER.info(now);

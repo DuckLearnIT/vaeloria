@@ -69,6 +69,11 @@ final class Guide {
         return detour;
     }
 
+    /** Các điểm của vệt đang có, để máy tự đi thử. */
+    static double[] points() {
+        return route == null ? null : route.points();
+    }
+
     /** Đích mà vệt sáng, la bàn đang chỉ tới. */
     static Vec3 target() {
         return detour != null ? detour.at : goal == null ? null : goal.at();
