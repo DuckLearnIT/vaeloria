@@ -33,7 +33,7 @@ final class RouteCheck {
                 return 1;
             }));
             event.getDispatcher().register(Commands.literal("diduong").executes(context -> {
-                walking = !walking;
+                walking = true;
                 still = tries = 0;
                 return 1;
             }));
@@ -45,11 +45,11 @@ final class RouteCheck {
     private static int tries;
     private static Vec3 last = Vec3.ZERO;
 
-    /** Tự bước theo vệt dẫn đường bằng phím đi của game, để biết vệt có đi được thật không. Bật tắt bằng lệnh /diduong. */
+    /** Tự bước theo vệt dẫn đường bằng phím đi của game, để biết vệt có đi được thật không. Bắt đầu bằng lệnh /diduong. */
     private static void walk(net.minecraft.client.Minecraft mc, net.minecraft.client.player.LocalPlayer player) {
         var keys = mc.options;
         Vec3 to = Guide.target();
-        boolean there = to == null || to.distanceTo(player.position()) < 3.2 || mc.screen != null;
+        boolean there = to == null || to.distanceTo(player.position()) < 3.2 || mc.screen != null && !(mc.screen instanceof net.minecraft.client.gui.screens.ChatScreen);
         if (player.tickCount % 20 == 0) {
             Guide.ask();
             boolean stuck = last.distanceTo(player.position()) < 0.6;
