@@ -21,6 +21,7 @@ final class Tabs {
         add("Sổ phép", () -> Magic.mage(ClientState.DATA), SpellBookScreen::new);
         add("Sổ kiếm", () -> ClientState.DATA.arts.keySet().stream().anyMatch(Tabs::sword) || Blade.held(Minecraft.getInstance().player) != null, BladeBookScreen::new);
         add("Sổ thợ săn", HunterBookScreen::open, HunterBookScreen::new);
+        add("Sổ khiên", ShieldBookScreen::open, ShieldBookScreen::new);
     }
 
     private Tabs() {}

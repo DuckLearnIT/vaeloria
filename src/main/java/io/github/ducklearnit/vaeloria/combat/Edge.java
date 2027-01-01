@@ -15,7 +15,7 @@ public final class Edge {
     private Edge() {}
 
     public static boolean has(ItemStack stack) {
-        return stack.getItem() instanceof GearItem gear && (Art.sword(gear.styleId()) || Hunt.strung(gear.styleId()));
+        return stack.getItem() instanceof GearItem gear && (Art.sword(gear.styleId()) || Hunt.strung(gear.styleId()) || Bulwark.dents(gear.styleId()));
     }
 
     public static int worn(ItemStack stack) {
@@ -40,6 +40,15 @@ public final class Edge {
         if (has(stack) && amount > 0) {
             stack.getOrCreateTag().putInt(WORN, Math.min(MAX, worn(stack) + amount));
         }
+    }
+
+    /** Đòn nặng của boss để lại một vết riêng trên khiên, nắn rồi vẫn còn. */
+    static void scar(ItemStack stack) {
+        stack.getOrCreateTag().putInt("vaeloria_scars", Math.min(6, scars(stack) + 1));
+    }
+
+    public static int scars(ItemStack stack) {
+        return stack.hasTag() ? stack.getTag().getInt("vaeloria_scars") : 0;
     }
 
     public static void whet(ItemStack stack, float part) {

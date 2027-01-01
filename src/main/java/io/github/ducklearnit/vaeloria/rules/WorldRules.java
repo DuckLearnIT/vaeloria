@@ -69,7 +69,7 @@ public final class WorldRules {
     }
 
     private static void tell(Entity who) {
-        if (who instanceof ServerPlayer player && io.github.ducklearnit.vaeloria.combat.Blade.held(player) == null && io.github.ducklearnit.vaeloria.combat.Hunt.held(player) == null) { // vung kiếm trúng tường thì không phải đang đào
+        if (who instanceof ServerPlayer player && io.github.ducklearnit.vaeloria.combat.Blade.held(player) == null && io.github.ducklearnit.vaeloria.combat.Hunt.held(player) == null && io.github.ducklearnit.vaeloria.combat.Bulwark.held(player) == null) { // vung kiếm trúng tường thì không phải đang đào
             player.displayClientMessage(Component.translatable("rule.vaeloria.locked"), true);
         }
     }

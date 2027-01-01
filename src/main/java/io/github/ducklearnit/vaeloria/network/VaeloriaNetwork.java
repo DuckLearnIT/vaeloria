@@ -24,7 +24,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 /** Kênh mạng của mod. Máy khách chỉ gửi ý định, server quyết định rồi gửi số về để vẽ. */
 public final class VaeloriaNetwork {
     /** Đổi số này khi đổi nội dung gói tin, để hai bản mod khác nhau không vào chung thế giới. */
-    private static final String PROTOCOL = "7";
+    private static final String PROTOCOL = "8";
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             Vaeloria.id("main"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
     private static int nextId;
@@ -82,6 +82,12 @@ public final class VaeloriaNetwork {
 
     /** Đường dấu chân quanh một ổ quái; không có điểm nào là xóa đi. */
     public record Trail(String id, byte kind, int count, float[] points) {}
+
+    /** Tiên Phong: một việc của tay, xem {@link io.github.ducklearnit.vaeloria.combat.Bulwark.Act}. */
+    public record Standing(byte act, int value) {}
+
+    /** Một người đang thủ, đánh, quay xích hay tóm quái, xem {@link io.github.ducklearnit.vaeloria.combat.Bulwark.Show}. */
+    public record Stand(int entity, byte what, int value) {}
 
     private VaeloriaNetwork() {}
 
@@ -177,6 +183,13 @@ public final class VaeloriaNetwork {
             float wound = b.readFloat();
             return new Quiver(pick, stock, knives, notch, wound, twin, traps, b.readFloat(), calm, shots, wind);
         }, ClientState::quiver);
+        toServer(Standing.class, (m, b) -> b.writeVarInt(m.act).writeVarInt(m.value), b -> new Standing((byte) b.readVarInt(), b.readVarInt()), (p, m) -> {
+            var acts = io.github.ducklearnit.vaeloria.combat.Bulwark.Act.values();
+            if (m.act >= 0 && m.act < acts.length) {
+                io.github.ducklearnit.vaeloria.combat.Bulwark.act(p, acts[m.act], m.value);
+            }
+        });
+        toClient(Stand.class, (m, b) -> b.writeVarInt(m.entity).writeVarInt(m.what).writeVarInt(m.value), b -> new Stand(b.readVarInt(), (byte) b.readVarInt(), b.readVarInt()), ClientState::stand);
         toServer(Choice.class, (m, b) -> b.writeVarInt(m.index), b -> new Choice(b.readVarInt()), (p, m) -> Dialogues.choose(p, m.index));
         toServer(Request.class, (m, b) -> b.writeUtf(m.verb).writeUtf(m.arg), b -> new Request(b.readUtf(64), b.readUtf(256)), Requests::handle);
         toServer(Action.class, (m, b) -> b.writeEnum(m.move).writeFloat(m.strafe).writeFloat(m.forward),

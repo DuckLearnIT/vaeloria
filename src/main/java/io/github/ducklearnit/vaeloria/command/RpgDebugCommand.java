@@ -108,6 +108,10 @@ public final class RpgDebugCommand {
                         .then(Commands.argument("plan", StringArgumentType.string())
                                 .then(Commands.argument("kind", StringArgumentType.word())
                                         .then(Commands.argument("count", IntegerArgumentType.integer(0, 9)).executes(RpgDebugCommand::bench)))))
+                .then(Commands.literal("luc").executes(context -> { // dồn đầy lực cho vũ khí Tiên Phong
+                    io.github.ducklearnit.vaeloria.combat.Bulwark.full(context.getSource().getPlayerOrException());
+                    return 1;
+                }))
                 .then(Commands.literal("van")
                         .then(Commands.argument("van", IntegerArgumentType.integer(0, 100)).executes(RpgDebugCommand::van)))
                 .then(Commands.literal("quest")
@@ -200,7 +204,7 @@ public final class RpgDebugCommand {
         }
         MobKind kind = MobKind.valueOf(StringArgumentType.getString(context, "kind").toUpperCase(java.util.Locale.ROOT));
         if (plan.startsWith("kiem:")) { // đo từng chiêu của loại kiếm đang cầm
-            String style = io.github.ducklearnit.vaeloria.combat.Hunt.held(player) != null ? io.github.ducklearnit.vaeloria.combat.Hunt.held(player) : io.github.ducklearnit.vaeloria.combat.Blade.held(player);
+            String style = io.github.ducklearnit.vaeloria.combat.Bulwark.held(player) != null ? io.github.ducklearnit.vaeloria.combat.Bulwark.held(player) : io.github.ducklearnit.vaeloria.combat.Hunt.held(player) != null ? io.github.ducklearnit.vaeloria.combat.Hunt.held(player) : io.github.ducklearnit.vaeloria.combat.Blade.held(player);
             Bench.arts(player, "bam", kind, count);
             io.github.ducklearnit.vaeloria.core.Art.of(style).forEach(a -> Bench.arts(player, "chieu:" + a.id(), kind, count));
             Bench.arts(player, "tuyet", kind, count);

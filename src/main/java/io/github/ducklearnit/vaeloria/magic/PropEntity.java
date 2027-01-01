@@ -41,7 +41,7 @@ public final class PropEntity extends Entity {
         return put(level, prop, at, scale, life, level.random.nextFloat() * 360);
     }
 
-    static PropEntity put(ServerLevel level, String prop, Vec3 at, float scale, int life, float yaw) {
+    public static PropEntity put(ServerLevel level, String prop, Vec3 at, float scale, int life, float yaw) {
         PropEntity entity = new PropEntity(ModEntities.PROP.get(), level);
         entity.entityData.set(PROP, prop);
         entity.entityData.set(SCALE, scale);

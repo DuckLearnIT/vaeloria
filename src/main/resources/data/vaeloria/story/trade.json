@@ -361,6 +361,53 @@
    "cost": [
     "vaeloria:reed_fiber*2"
    ]
+  },
+  {
+   "item": "vaeloria:solbrook_bulwark",
+   "copper": 95,
+   "job": "job:tien_phong|side:tien_phong",
+   "cost": [
+    "vaeloria:solbrook_iron*6",
+    "vaeloria:maple_resin*2"
+   ]
+  },
+  {
+   "item": "vaeloria:willow_tower",
+   "copper": 80,
+   "job": "job:tien_phong|side:tien_phong",
+   "cost": [
+    "vaeloria:solbrook_iron*4",
+    "vaeloria:reed_fiber*3",
+    "vaeloria:maple_resin*2"
+   ]
+  },
+  {
+   "item": "vaeloria:whitestone_bulwark",
+   "copper": 260,
+   "when": "xuong_mo",
+   "job": "job:tien_phong|side:tien_phong",
+   "cost": [
+    "vaeloria:whitestone_ingot*6",
+    "vaeloria:maple_resin*2"
+   ]
+  },
+  {
+   "item": "vaeloria:whitestone_tower",
+   "copper": 270,
+   "when": "xuong_mo",
+   "job": "job:tien_phong|side:tien_phong",
+   "cost": [
+    "vaeloria:whitestone_ingot*6",
+    "vaeloria:iron_feather*1"
+   ]
+  },
+  {
+   "item": "vaeloria:dent_hammer",
+   "copper": 6,
+   "job": "job:tien_phong|side:tien_phong",
+   "cost": [
+    "vaeloria:solbrook_iron*1"
+   ]
   }
  ]
 }

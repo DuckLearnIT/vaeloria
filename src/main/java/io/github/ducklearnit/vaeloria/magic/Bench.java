@@ -207,6 +207,7 @@ public final class Bench {
             private int tick;
             private final io.github.ducklearnit.vaeloria.combat.Marksman marks = io.github.ducklearnit.vaeloria.combat.Hunt.held(player) == null ? null : new io.github.ducklearnit.vaeloria.combat.Marksman(plan, false);
             /** Cung thì bia đứng xa hơn; Đá Lui và tuyệt kỹ quanh người thì vẫn đứng sát. */
+            private final io.github.ducklearnit.vaeloria.combat.Guarder keeper = io.github.ducklearnit.vaeloria.combat.Bulwark.held(player) == null ? null : new io.github.ducklearnit.vaeloria.combat.Guarder(plan, false);
             private final double far = marks == null || plan.equals("chieu:da_lui") || plan.equals("tuyet") && !io.github.ducklearnit.vaeloria.combat.Hunt.CROSS.equals(io.github.ducklearnit.vaeloria.combat.Hunt.held(player)) ? 2.6 : 7;
 
             @Override
@@ -237,7 +238,10 @@ public final class Bench {
                 if (plan.equals("tuyet")) { // một lần tuyệt kỹ, tính tổng
                     if (tick == 6) {
                         PlayerRpg.get(player).van = 100;
-                        if (marks != null) {
+                        if (keeper != null) {
+                            io.github.ducklearnit.vaeloria.combat.Bulwark.full(player);
+                            io.github.ducklearnit.vaeloria.combat.Bulwark.ultimate(player);
+                        } else if (marks != null) {
                             io.github.ducklearnit.vaeloria.combat.Hunt.ultimate(player);
                         } else {
                             io.github.ducklearnit.vaeloria.combat.Blade.ultimate(player, null);
@@ -246,6 +250,11 @@ public final class Bench {
                     if (marks != null && tick > 7 && io.github.ducklearnit.vaeloria.combat.Hunt.strung(io.github.ducklearnit.vaeloria.combat.Hunt.held(player)) && !io.github.ducklearnit.vaeloria.combat.Hunt.CROSS.equals(io.github.ducklearnit.vaeloria.combat.Hunt.held(player)) && tick < 130) {
                         marks.tick(player, near);
                     }
+                    if (keeper != null && tick > 14 && tick < 130 && io.github.ducklearnit.vaeloria.combat.Bulwark.AXE.equals(io.github.ducklearnit.vaeloria.combat.Bulwark.held(player))) {
+                        keeper.tick(player, near);
+                    }
+                } else if (tick > 5 && keeper != null) {
+                    keeper.tick(player, near);
                 } else if (tick > 5 && marks != null) {
                     marks.tick(player, near);
                 } else if (tick > 5) {
@@ -259,7 +268,7 @@ public final class Bench {
                     all += h;
                 }
                 double per = plan.equals("tuyet") ? 1 : 12;
-                LOG.info(String.format(Locale.ROOT, "CHIEU %s x%d mot %.2f tong %.2f chem %d chieu %d", plan, count, hurt[0] / unit / per, all / unit / per, marks != null ? marks.shots : fencer.cuts, fencer.arts));
+                LOG.info(String.format(Locale.ROOT, "CHIEU %s x%d mot %.2f tong %.2f chem %d chieu %d", plan, count, hurt[0] / unit / per, all / unit / per, keeper != null ? keeper.blows : marks != null ? marks.shots : fencer.cuts, fencer.arts));
                 sweep(level, home);
                 return false;
             }
@@ -308,7 +317,8 @@ public final class Bench {
             private float start;
             private MobKind.Move dodged;
             private final io.github.ducklearnit.vaeloria.combat.Marksman marks = io.github.ducklearnit.vaeloria.combat.Hunt.held(player) == null ? null : new io.github.ducklearnit.vaeloria.combat.Marksman(plan, human);
-            private final boolean sword = marks == null && plan.matches("(kiem|bam|chieu:.*)-?");
+            private final io.github.ducklearnit.vaeloria.combat.Guarder keeper = io.github.ducklearnit.vaeloria.combat.Bulwark.held(player) == null ? null : new io.github.ducklearnit.vaeloria.combat.Guarder(plan, human);
+            private final boolean sword = marks == null && keeper == null && plan.matches("(kiem|bam|chieu:.*)-?");
             private final io.github.ducklearnit.vaeloria.combat.Fencer fencer = sword ? new io.github.ducklearnit.vaeloria.combat.Fencer(plan, human) : null;
             private final double away = 8;
             private final int rank = PlayerRpg.get(player).level;
@@ -370,6 +380,19 @@ public final class Bench {
                     Vec3 step = to.multiply(-1, 0, -1).normalize().scale(0.2);
                     player.teleportTo(level, player.getX() + step.x, home.y, player.getZ() + step.z, yaw, pitch);
                     ready = Math.max(ready, tick + 3);
+                    return true;
+                }
+                if (keeper != null) {
+                    if (player.position().distanceTo(home) > 22) {
+                        Vec3 shift = home.subtract(player.position());
+                        mobs.forEach(m -> m.teleportTo(m.getX() + shift.x, home.y, m.getZ() + shift.z));
+                        player.teleportTo(level, home.x, home.y, home.z, yaw, pitch);
+                    }
+                    int go = tick < ready ? 0 : keeper.tick(player, near);
+                    double gap = near.distanceTo(player) - near.getBbWidth() / 2, by = go < 0 ? -0.2 : go > 0 && gap > 1.7 ? 0.22 : 0;
+                    Vec3 step = to.multiply(1, 0, 1).normalize().scale(by);
+                    player.teleportTo(level, player.getX() + step.x, home.y, player.getZ() + step.z, yaw, pitch);
+                    casts = keeper.blows;
                     return true;
                 }
                 if (marks != null) {

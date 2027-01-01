@@ -566,132 +566,6 @@
    "text": "Chào bạn."
   }
  },
- "garrick": {
-  "a": {
-   "when": "dem:0",
-   "text": "Học việc. Mấy giờ rồi mà còn đứng đó ngắm lửa?\n\nLũ trẻ sắp kéo ra quảng trường cả rồi. Mà mẻ kiếm tập này còn ba lưỡi chưa tôi.",
-   "options": [
-    {
-     "say": "Để con làm nốt.",
-     "to": "_toi"
-    },
-    {
-     "say": "Tối nay thầy có ra thả đèn không?",
-     "to": "_den"
-    }
-   ]
-  },
-  "_den": {
-   "text": "Để xem đã.\n\nLò còn đỏ thì ta còn đứng đây. Con thì đi. Trẻ con mà không thả đèn thì phí mất một mùa thu.",
-   "options": [
-    {
-     "say": "Con hai mươi rồi thầy.",
-     "to": "_toi"
-    }
-   ]
-  },
-  "_toi": {
-   "text": "Ba lưỡi. Kẹp ở sống, nhúng một hơi, đừng khuấy. Thép không sợ lửa mạnh, chỉ sợ lửa chập chờn. Làm người cũng vậy.\n\nMáng nước ở góc kia.",
-   "options": [
-    {
-     "say": "Vâng.",
-     "act": "next:dem"
-    }
-   ]
-  },
-  "b": {
-   "when": "dem:1",
-   "text": "Một hơi thôi. Nghe nó xèo cho tới lúc im hẳn."
-  },
-  "c": {
-   "when": "dem:2",
-   "text": "Đập lệch một li thì khi ra trận lệch một mạng. Ra sân mà thử. Hình nhân nó không biết giận đâu."
-  },
-  "d": {
-   "when": "dem:3",
-   "text": "Chém giỏi mà đứng im thì cũng thành hình nhân. Tập né đi."
-  },
-  "e": {
-   "when": "dem:4",
-   "text": "…\n\nTạm được rồi.",
-   "options": [
-    {
-     "say": "Thầy vừa khen con đấy ạ?",
-     "to": "_khen"
-    },
-    {
-     "say": "Còn việc gì nữa không thầy?",
-     "to": "_dem"
-    }
-   ]
-  },
-  "_khen": {
-   "text": "Ta bảo tạm được. Đem cái đèn này đi.",
-   "options": [
-    {
-     "say": "Đèn của ai vậy thầy?",
-     "to": "_dem"
-    }
-   ]
-  },
-  "_dem": {
-   "text": "Đèn của con bé Lyra. Quai đồng gãy, ta hàn lại rồi. Nó đang ngồi bờ suối phía sau lò, từ chiều tới giờ, đo gió với đo giếc gì đó.\n\nĐưa xong thì ra quảng trường luôn. Khỏi quay lại đây.",
-   "options": [
-    {
-     "say": "Con đi đây.",
-     "act": "next:dem"
-    }
-   ]
-  },
-  "f": {
-   "when": "dem:5",
-   "text": "Bờ suối, phía sau lò. Đừng để đèn va vào đá, ta không hàn lại lần nữa đâu."
-  },
-  "g": {
-   "when": "dem:6",
-   "text": "Đi đi. Ta tắt bễ rồi ra sau."
-  },
-  "h": {
-   "when": "f:le_dang",
-   "text": "Đèn của con vẽ hình cái búa à?\n\n…Vẽ xấu quá."
-  },
-  "i": {
-   "when": "f:mist",
-   "text": "Ra sau bệ than! Ngay!"
-  },
-  "done": {
-   "when": "f:seal_4",
-   "text": "Lửa còn, người còn.",
-   "options": [
-    {
-     "say": "Mở lò rèn",
-     "act": "forge"
-    },
-    {
-     "say": "Ráp và sửa trượng",
-     "when": "job:phap_su|side:phap_su",
-     "act": "staff"
-    }
-   ]
-  },
-  "idle": {
-   "text": "Lò còn đỏ là còn việc.",
-   "options": [
-    {
-     "say": "Mở lò rèn",
-     "act": "forge"
-    },
-    {
-     "say": "Ráp và sửa trượng",
-     "when": "job:phap_su|side:phap_su",
-     "act": "staff"
-    }
-   ]
-  },
-  "_mien": {
-   "text": "Garrick đứng dựa vào cột gỗ, mắt nhắm nghiền. Bàn tay vẫn nắm mép cửa, như thể gió còn đang lùa.\n\nBạn đếm. Hai phút mới có một nhịp thở."
-  }
- },
  "maren": {
   "a": {
    "when": "dem:6",
@@ -1730,94 +1604,6 @@
      "act": "rest:0"
     }
    ]
-  }
- },
- "harek": {
-  "a": {
-   "when": "ba_chia:2",
-   "text": "\"Lại cậu. Cá hôm nay vẫn không cắn. Cá bận.\"\n\nÔng liếc hai chiếc chìa đồng trong tay bạn. Tiếng cười nhỏ dần.",
-   "options": [
-    {
-     "say": "Chìa số hai ở chỗ ông.",
-     "to": "_hai"
-    }
-   ]
-  },
-  "_hai": {
-   "text": "\"Chìa nào? Lão điên mà. Người điên thì không giữ chìa.\"\n\nBàn tay ông đặt lên cán cần câu, không buông.",
-   "options": [
-    {
-     "say": "Lyra đang đợi ngoài kia. Nhà cô ấy ngập rồi.",
-     "to": "_lyra"
-    }
-   ]
-  },
-  "_lyra": {
-   "text": "Rất lâu, chỉ có tiếng nước.\n\nHarek vặn đuôi cần câu. Bên trong ống tre, bọc trong vải dầu, là chiếc chìa thứ hai.\n\n\"Mười ba năm. Giả điên mệt lắm, cậu ạ. Mệt hơn làm kỹ sư.\" Giọng ông không còn run nữa. \"Ba bầu nước. Mỗi tay quay rót một nấc sang bầu bên phải nó, bầu cuối rót về bầu đầu. Ba bầu bằng nhau thì cửa giữa mới thở ra.\"",
-   "options": [
-    {
-     "say": "Ông có gì muốn nhắn cho Lyra không?",
-     "to": "_nhan"
-    },
-    {
-     "say": "Tôi sẽ mở cửa đập.",
-     "act": "next:ba_chia"
-    }
-   ]
-  },
-  "_nhan": {
-   "text": "\"Chưa. Khi nào con bé tự xuống được đáy sông thì lão mới có mặt mũi mà nói. Bảo nó… vẽ tiếp.\"",
-   "options": [
-    {
-     "say": "Tôi sẽ mở cửa đập.",
-     "act": "next:ba_chia"
-    }
-   ]
-  },
-  "b": {
-   "when": "ba_chia:3|ba_chia:4",
-   "text": "\"Hai, hai, hai. Đừng tham. Rót quá tay thì rót tiếp cho nó chạy hết vòng.\""
-  },
-  "c": {
-   "when": "f:dap_xong",
-   "text": "\"Nghe chưa? Nó thở ra rồi.\" Ông nhắm mắt, cần câu đặt trên đùi. Lần đầu tiên, bạn thấy ở đầu cần có buộc dây."
-  },
-  "idle": {
-   "text": "Ông lão hói đầu ngồi thẳng lưng, cần câu không có dây.\n\n\"Áp suất bên trái hai bầu rưỡi. Bên phải ba. Ở giữa kẹt. Cá không cắn, vì cá biết đọc đồng hồ.\"",
-   "options": [
-    {
-     "say": "Ông câu gì vậy?",
-     "to": "_ca"
-    },
-    {
-     "say": "Cửa giữa kẹt lâu chưa ông?",
-     "to": "_ket"
-    },
-    {
-     "say": "Ông có biết cha mẹ Lyra không?",
-     "when": "sang+",
-     "to": "_lyra"
-    }
-   ]
-  },
-  "_ca": {
-   "text": "\"Câu nước. Nước nhiều lắm, mà chẳng con nào chịu lên.\"\n\nÔng cười khanh khách, rồi liếc rất nhanh về phía con dấu triều đình trên hầm đập.",
-   "options": [
-    {
-     "say": "Chúc ông may mắn."
-    }
-   ]
-  },
-  "_ket": {
-   "text": "\"Kẹt? Ai bảo kẹt? Nó đang nín thở thôi. Ai nín thở lâu cũng tím mặt cả.\"\n\nCây thước đồng trong tay ông chỉ đúng vào ổ khóa thứ hai, rồi quay đi chỗ khác.",
-   "options": [
-    {
-     "say": "…Vâng."
-    }
-   ]
-  },
-  "_ve": {
-   "text": "Ông gật đầu mãi, quay mặt ra sông.\n\n\"Ừ. Thế thì nước còn chảy đúng chiều.\""
   }
  },
  "sybil": {
@@ -3240,6 +3026,542 @@
      "say": "Tôi sẽ hỏi."
     }
    ]
+  }
+ },
+ "garrick": {
+  "_khien": {
+   "text": "Khiên ta rèn dở. Ngày trước làm cho lính gác cổng, rồi ta nghỉ.\n\nCon muốn thì rèn nốt. Kiếm ba thỏi sắt về đây.",
+   "options": [
+    {
+     "say": "Để con đi kiếm.",
+     "act": "accept:khien_do"
+    },
+    {
+     "say": "Để sau đi thầy."
+    }
+   ]
+  },
+  "khien_a": {
+   "when": "khien_do:0",
+   "text": "Ba thỏi. Sắt Solbrook ấy, đừng mang đồng về.",
+   "options": [
+    {
+     "say": "Vâng."
+    },
+    {
+     "say": "Mở lò rèn",
+     "act": "forge"
+    }
+   ]
+  },
+  "khien_b": {
+   "when": "khien_do:1",
+   "text": "Đủ ba thỏi chưa?",
+   "options": [
+    {
+     "say": "Đủ rồi thầy.",
+     "act": "next:khien_do"
+    }
+   ]
+  },
+  "khien_c": {
+   "when": "khien_do:2",
+   "text": "Đe kia. Năm nhát, nện từ giữa ra mép. Nhẹ tay là nó gợn.",
+   "options": [
+    {
+     "say": "Vâng."
+    }
+   ]
+  },
+  "khien_d": {
+   "when": "khien_do:3",
+   "text": "Nửa kia vẫn thô. Kệ, đỡ được là được.\n\nCầm khiên lên tay, búa tay kia. Đi đỡ thử vài đòn cho quen.",
+   "options": [
+    {
+     "say": "Con cầm đi nhé.",
+     "act": "next:khien_do"
+    }
+   ]
+  },
+  "khien_e": {
+   "when": "khien_do:4",
+   "text": "Đỡ thì đứng cho vững. Ta chỉ biết rèn, không biết đánh.\n\nDưới Cửa Đập Cổ có ông lão câu cá. Hỏi ông ấy. Đừng để ý ông ấy nói gì.",
+   "options": [
+    {
+     "say": "Con để lạc mất cái khiên rồi.",
+     "act": "lend:rough_bulwark"
+    },
+    {
+     "say": "Vâng."
+    },
+    {
+     "say": "Mở lò rèn",
+     "act": "forge"
+    }
+   ]
+  },
+  "a": {
+   "when": "dem:0",
+   "text": "Học việc. Mấy giờ rồi mà còn đứng đó ngắm lửa?\n\nLũ trẻ sắp kéo ra quảng trường cả rồi. Mà mẻ kiếm tập này còn ba lưỡi chưa tôi.",
+   "options": [
+    {
+     "say": "Để con làm nốt.",
+     "to": "_toi"
+    },
+    {
+     "say": "Tối nay thầy có ra thả đèn không?",
+     "to": "_den"
+    }
+   ]
+  },
+  "_den": {
+   "text": "Để xem đã.\n\nLò còn đỏ thì ta còn đứng đây. Con thì đi. Trẻ con mà không thả đèn thì phí mất một mùa thu.",
+   "options": [
+    {
+     "say": "Con hai mươi rồi thầy.",
+     "to": "_toi"
+    }
+   ]
+  },
+  "_toi": {
+   "text": "Ba lưỡi. Kẹp ở sống, nhúng một hơi, đừng khuấy. Thép không sợ lửa mạnh, chỉ sợ lửa chập chờn. Làm người cũng vậy.\n\nMáng nước ở góc kia.",
+   "options": [
+    {
+     "say": "Vâng.",
+     "act": "next:dem"
+    }
+   ]
+  },
+  "b": {
+   "when": "dem:1",
+   "text": "Một hơi thôi. Nghe nó xèo cho tới lúc im hẳn."
+  },
+  "c": {
+   "when": "dem:2",
+   "text": "Đập lệch một li thì khi ra trận lệch một mạng. Ra sân mà thử. Hình nhân nó không biết giận đâu."
+  },
+  "d": {
+   "when": "dem:3",
+   "text": "Chém giỏi mà đứng im thì cũng thành hình nhân. Tập né đi."
+  },
+  "e": {
+   "when": "dem:4",
+   "text": "…\n\nTạm được rồi.",
+   "options": [
+    {
+     "say": "Thầy vừa khen con đấy ạ?",
+     "to": "_khen"
+    },
+    {
+     "say": "Còn việc gì nữa không thầy?",
+     "to": "_dem"
+    }
+   ]
+  },
+  "_khen": {
+   "text": "Ta bảo tạm được. Đem cái đèn này đi.",
+   "options": [
+    {
+     "say": "Đèn của ai vậy thầy?",
+     "to": "_dem"
+    }
+   ]
+  },
+  "_dem": {
+   "text": "Đèn của con bé Lyra. Quai đồng gãy, ta hàn lại rồi. Nó đang ngồi bờ suối phía sau lò, từ chiều tới giờ, đo gió với đo giếc gì đó.\n\nĐưa xong thì ra quảng trường luôn. Khỏi quay lại đây.",
+   "options": [
+    {
+     "say": "Con đi đây.",
+     "act": "next:dem"
+    }
+   ]
+  },
+  "f": {
+   "when": "dem:5",
+   "text": "Bờ suối, phía sau lò. Đừng để đèn va vào đá, ta không hàn lại lần nữa đâu."
+  },
+  "g": {
+   "when": "dem:6",
+   "text": "Đi đi. Ta tắt bễ rồi ra sau."
+  },
+  "h": {
+   "when": "f:le_dang",
+   "text": "Đèn của con vẽ hình cái búa à?\n\n…Vẽ xấu quá."
+  },
+  "i": {
+   "when": "f:mist",
+   "text": "Ra sau bệ than! Ngay!"
+  },
+  "done": {
+   "when": "f:seal_4",
+   "text": "Lửa còn, người còn.",
+   "options": [
+    {
+     "say": "Mở lò rèn",
+     "act": "forge"
+    },
+    {
+     "say": "Ráp và sửa trượng",
+     "when": "job:phap_su|side:phap_su",
+     "act": "staff"
+    },
+    {
+     "say": "Cái khiên trong góc kia của ai vậy thầy?",
+     "when": "can:khien_do",
+     "to": "_khien"
+    }
+   ]
+  },
+  "idle": {
+   "text": "Lò còn đỏ là còn việc.",
+   "options": [
+    {
+     "say": "Mở lò rèn",
+     "act": "forge"
+    },
+    {
+     "say": "Ráp và sửa trượng",
+     "when": "job:phap_su|side:phap_su",
+     "act": "staff"
+    },
+    {
+     "say": "Cái khiên trong góc kia của ai vậy thầy?",
+     "when": "can:khien_do",
+     "to": "_khien"
+    }
+   ]
+  },
+  "_mien": {
+   "text": "Garrick đứng dựa vào cột gỗ, mắt nhắm nghiền. Bàn tay vẫn nắm mép cửa, như thể gió còn đang lùa.\n\nBạn đếm. Hai phút mới có một nhịp thở."
+  }
+ },
+ "harek": {
+  "khien_a": {
+   "when": "khien_do:5 !ba_chia:2",
+   "text": "Cái nắp vung đẹp đấy. Cậu định nấu gì?\n\nÀ, khiên. Giơ lên xem nào. Cứng quá. Đập mà cứng đơ thế là vỡ.",
+   "options": [
+    {
+     "say": "Ông dạy tôi đỡ được không?",
+     "to": "_khien_day"
+    },
+    {
+     "say": "Ông cứ câu tiếp đi."
+    }
+   ]
+  },
+  "_khien_day": {
+   "text": "Nước dâng đều thì đứng yên mà trụ. Nước cao quá thì lùi, nhường nó.\n\nGỗ trôi lệch bên nào thì lái nó sang bên ấy. Gỗ kẹt trước mặt thì tiến lên mà đẩy.",
+   "options": [
+    {
+     "say": "Tôi hiểu rồi.",
+     "act": "next:khien_do",
+     "to": "_khien_thu"
+    },
+    {
+     "say": "Ông nói lại được không?",
+     "to": "_khien_day"
+    }
+   ]
+  },
+  "_khien_thu": {
+   "text": "Hiểu bằng tai thì cá cũng hiểu.\n\nRa tảng đá giữa dòng kia. Tôi xả nước, cậu giữ con thuyền sau lưng. Trôi mất là cậu đền.",
+   "options": [
+    {
+     "say": "Tôi sẵn sàng.",
+     "act": "sluice:go"
+    },
+    {
+     "say": "Để tôi chuẩn bị đã."
+    }
+   ]
+  },
+  "khien_b": {
+   "when": "khien_do:6 !ba_chia:2",
+   "text": "Chín đợt. Nhìn nước chứ đừng nhìn tôi.\n\nĐứng yên là trụ, lùi là nhường, sang bên là lái, tiến là ép. Lúc nào cũng phải giơ khiên.",
+   "options": [
+    {
+     "say": "Tôi sẵn sàng.",
+     "act": "sluice:go"
+    },
+    {
+     "say": "Con để lạc mất cái khiên rồi.",
+     "act": "lend:rough_bulwark"
+    },
+    {
+     "say": "Chờ tôi một chút."
+    }
+   ]
+  },
+  "khien_c": {
+   "when": "khien_do:7 !ba_chia:2",
+   "text": "Thuyền còn nguyên. Mười ba năm nay chưa ai giữ được nó.\n\nCậu có tính theo nghề này không?",
+   "options": [
+    {
+     "say": "Tôi theo nghề cầm khiên.",
+     "to": "_khien_chinh"
+    },
+    {
+     "say": "Học cho biết thôi.",
+     "to": "_khien_phu"
+    }
+   ]
+  },
+  "_khien_chinh": {
+   "text": "Vậy nhớ: đỡ xong đừng hạ khiên vội. Lực nó còn nằm trong khiên đấy, búa đỏ lên là thấy.\n\nGõ búa vào khiên một cái, con nào cũng quay lại nhìn cậu. Cái khiên lớn này cầm về, tháo từ cửa cống ra.",
+   "options": [
+    {
+     "say": "Cảm ơn ông.",
+     "act": "next:khien_do job:tien_phong art:tieng_de art:dam_qua_khe"
+    }
+   ]
+  },
+  "_khien_phu": {
+   "text": "Cũng được. Chỉ cho một ngón thôi. Đỡ xong, gõ búa vào khiên một cái, con nào cũng quay lại nhìn cậu.\n\nĐổi ý thì lại đây. Tôi có đi đâu đâu.",
+   "options": [
+    {
+     "say": "Cảm ơn ông.",
+     "act": "next:khien_do side:tien_phong art:tieng_de"
+    }
+   ]
+  },
+  "_khien_them": {
+   "text": "Hỏi nhanh. Cá đang nghe.",
+   "options": [
+    {
+     "say": "Khiên búa: Trả Búa",
+     "when": "!a:tra_bua",
+     "to": "_khien_tra"
+    },
+    {
+     "say": "Khiên búa: Đóng Cọc",
+     "when": "!a:dong_coc",
+     "to": "_khien_coc"
+    },
+    {
+     "say": "Khiên tháp: Cắm Khiên",
+     "when": "!a:cam_khien",
+     "to": "_khien_cam"
+    },
+    {
+     "say": "Khiên tháp: Phóng Giáo",
+     "when": "!a:phong_giao",
+     "to": "_khien_phong"
+    },
+    {
+     "say": "Đòn nào thì không đỡ được?",
+     "to": "_khien_ne"
+    },
+    {
+     "say": "Thôi."
+    }
+   ]
+  },
+  "_khien_tra": {
+   "text": "Vừa đỡ vừa tiến, rồi bấm chuột trái. Nó đánh mạnh bao nhiêu, búa trả lại bấy nhiêu.",
+   "options": [
+    {
+     "say": "Hiểu rồi.",
+     "act": "art:tra_bua",
+     "to": "_khien_them"
+    }
+   ]
+  },
+  "_khien_coc": {
+   "text": "Nhảy lên rồi nện xuống. Đóng cọc đập cũng thế thôi, khác là cái cọc nó biết kêu.",
+   "options": [
+    {
+     "say": "Hiểu rồi.",
+     "act": "art:dong_coc",
+     "to": "_khien_them"
+    }
+   ]
+  },
+  "_khien_cam": {
+   "text": "Ngồi xuống rồi giơ khiên. Cắm phập xuống đất, buông tay ra nó vẫn đứng đó một lúc.",
+   "options": [
+    {
+     "say": "Hiểu rồi.",
+     "act": "art:cam_khien",
+     "to": "_khien_them"
+    }
+   ]
+  },
+  "_khien_phong": {
+   "text": "Giữ chuột trái, thấy vòng đầy thì thả. Giáo đi rồi bấm cái nữa nó về. Tôi làm với cần câu suốt.",
+   "options": [
+    {
+     "say": "Hiểu rồi.",
+     "act": "art:phong_giao",
+     "to": "_khien_them"
+    }
+   ]
+  },
+  "_khien_ne": {
+   "text": "Con nào to mà vung tay thấy viền đỏ thì tránh ra, đừng đỡ. Đập nào cũng có mực nước của nó.\n\nVới lại hết hơi là khiên rơi. Để ý hơi của cậu.",
+   "options": [
+    {
+     "say": "Tôi nhớ rồi.",
+     "to": "_khien_them"
+    }
+   ]
+  },
+  "_khien_la": {
+   "text": "Trôi sông xuống, mắc vào cọc câu của tôi. Dùng quanh đây thì được, đi xa tôi lấy lại.\n\nCái nào?",
+   "options": [
+    {
+     "say": "Găng sắt",
+     "act": "yard:yard_gauntlets"
+    },
+    {
+     "say": "Xích chùy",
+     "act": "yard:yard_flail"
+    },
+    {
+     "say": "Rìu chiến",
+     "act": "yard:yard_waraxe"
+    },
+    {
+     "say": "Cho tôi một người tập cùng.",
+     "when": "p:yard",
+     "act": "spar:deserter"
+    },
+    {
+     "say": "Trả ông này.",
+     "when": "p:yard",
+     "act": "yard:"
+    },
+    {
+     "say": "Thôi."
+    }
+   ]
+  },
+  "a": {
+   "when": "ba_chia:2",
+   "text": "\"Lại cậu. Cá hôm nay vẫn không cắn. Cá bận.\"\n\nÔng liếc hai chiếc chìa đồng trong tay bạn. Tiếng cười nhỏ dần.",
+   "options": [
+    {
+     "say": "Chìa số hai ở chỗ ông.",
+     "to": "_hai"
+    }
+   ]
+  },
+  "_hai": {
+   "text": "\"Chìa nào? Lão điên mà. Người điên thì không giữ chìa.\"\n\nBàn tay ông đặt lên cán cần câu, không buông.",
+   "options": [
+    {
+     "say": "Lyra đang đợi ngoài kia. Nhà cô ấy ngập rồi.",
+     "to": "_lyra"
+    }
+   ]
+  },
+  "_lyra": {
+   "text": "Rất lâu, chỉ có tiếng nước.\n\nHarek vặn đuôi cần câu. Bên trong ống tre, bọc trong vải dầu, là chiếc chìa thứ hai.\n\n\"Mười ba năm. Giả điên mệt lắm, cậu ạ. Mệt hơn làm kỹ sư.\" Giọng ông không còn run nữa. \"Ba bầu nước. Mỗi tay quay rót một nấc sang bầu bên phải nó, bầu cuối rót về bầu đầu. Ba bầu bằng nhau thì cửa giữa mới thở ra.\"",
+   "options": [
+    {
+     "say": "Ông có gì muốn nhắn cho Lyra không?",
+     "to": "_nhan"
+    },
+    {
+     "say": "Tôi sẽ mở cửa đập.",
+     "act": "next:ba_chia"
+    }
+   ]
+  },
+  "_nhan": {
+   "text": "\"Chưa. Khi nào con bé tự xuống được đáy sông thì lão mới có mặt mũi mà nói. Bảo nó… vẽ tiếp.\"",
+   "options": [
+    {
+     "say": "Tôi sẽ mở cửa đập.",
+     "act": "next:ba_chia"
+    }
+   ]
+  },
+  "b": {
+   "when": "ba_chia:3|ba_chia:4",
+   "text": "\"Hai, hai, hai. Đừng tham. Rót quá tay thì rót tiếp cho nó chạy hết vòng.\""
+  },
+  "c": {
+   "when": "f:dap_xong",
+   "text": "\"Nghe chưa? Nó thở ra rồi.\" Ông nhắm mắt, cần câu đặt trên đùi. Lần đầu tiên, bạn thấy ở đầu cần có buộc dây.",
+   "options": [
+    {
+     "say": "Ông dạy tôi thêm đi.",
+     "when": "khien_do+",
+     "to": "_khien_them"
+    },
+    {
+     "say": "Mấy món sắt kia ở đâu ra vậy?",
+     "when": "khien_do+",
+     "to": "_khien_la"
+    },
+    {
+     "say": "Tôi muốn theo hẳn nghề cầm khiên.",
+     "when": "khien_do+ !job:tien_phong",
+     "act": "job:tien_phong art:tieng_de art:dam_qua_khe"
+    },
+    {
+     "say": "Cho tôi mượn cái khiên tập.",
+     "when": "khien_do+",
+     "act": "lend:rough_bulwark"
+    }
+   ]
+  },
+  "idle": {
+   "text": "Ông lão hói đầu ngồi thẳng lưng, cần câu không có dây.\n\n\"Áp suất bên trái hai bầu rưỡi. Bên phải ba. Ở giữa kẹt. Cá không cắn, vì cá biết đọc đồng hồ.\"",
+   "options": [
+    {
+     "say": "Ông câu gì vậy?",
+     "to": "_ca"
+    },
+    {
+     "say": "Cửa giữa kẹt lâu chưa ông?",
+     "to": "_ket"
+    },
+    {
+     "say": "Ông có biết cha mẹ Lyra không?",
+     "when": "sang+",
+     "to": "_lyra"
+    },
+    {
+     "say": "Ông dạy tôi thêm đi.",
+     "when": "khien_do+",
+     "to": "_khien_them"
+    },
+    {
+     "say": "Mấy món sắt kia ở đâu ra vậy?",
+     "when": "khien_do+",
+     "to": "_khien_la"
+    },
+    {
+     "say": "Tôi muốn theo hẳn nghề cầm khiên.",
+     "when": "khien_do+ !job:tien_phong",
+     "act": "job:tien_phong art:tieng_de art:dam_qua_khe"
+    },
+    {
+     "say": "Cho tôi mượn cái khiên tập.",
+     "when": "khien_do+",
+     "act": "lend:rough_bulwark"
+    }
+   ]
+  },
+  "_ca": {
+   "text": "\"Câu nước. Nước nhiều lắm, mà chẳng con nào chịu lên.\"\n\nÔng cười khanh khách, rồi liếc rất nhanh về phía con dấu triều đình trên hầm đập.",
+   "options": [
+    {
+     "say": "Chúc ông may mắn."
+    }
+   ]
+  },
+  "_ket": {
+   "text": "\"Kẹt? Ai bảo kẹt? Nó đang nín thở thôi. Ai nín thở lâu cũng tím mặt cả.\"\n\nCây thước đồng trong tay ông chỉ đúng vào ổ khóa thứ hai, rồi quay đi chỗ khác.",
+   "options": [
+    {
+     "say": "…Vâng."
+    }
+   ]
+  },
+  "_ve": {
+   "text": "Ông gật đầu mãi, quay mặt ra sông.\n\n\"Ừ. Thế thì nước còn chảy đúng chiều.\""
   }
  }
 }

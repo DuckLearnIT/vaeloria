@@ -83,7 +83,7 @@ final class ClientInput {
         if (player == null || event.isCanceled()) {
             return;
         }
-        if (Fence.style(player) != null || Archery.style(player) != null) { // kiếm và cung có tay lái riêng
+        if (Fence.style(player) != null || Archery.style(player) != null || Brace.style(player) != null) { // kiếm và cung có tay lái riêng
             return;
         }
         CombatData.Style style = PlayerCombat.style(player);

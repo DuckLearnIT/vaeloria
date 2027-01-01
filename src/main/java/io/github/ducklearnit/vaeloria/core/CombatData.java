@@ -124,7 +124,7 @@ public final class CombatData {
             if (s.right != null && !Set.of("parry", "element", "draw", "none", "sheathe", "left_hand").contains(s.right)) {
                 need(bad, id, s.right, SKILLS);
             }
-            if (!Set.of("melee", "shot", "bow", "hunt").contains(s.kind) || !s.melee() && !s.kind.equals("hunt") && s.shot == null || s.power <= 0) {
+            if (!Set.of("melee", "shot", "bow", "hunt", "hold").contains(s.kind) || !s.melee() && !s.kind.equals("hunt") && !s.kind.equals("hold") && s.shot == null || s.power <= 0) {
                 bad.add(id + ": kind, shot hoặc power chưa đúng");
             }
         });

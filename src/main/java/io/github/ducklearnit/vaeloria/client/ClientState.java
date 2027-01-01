@@ -84,6 +84,10 @@ public final class ClientState {
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> io.github.ducklearnit.vaeloria.client.fx.Draws.show(aim));
     }
 
+    public static void stand(VaeloriaNetwork.Stand stand) {
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> io.github.ducklearnit.vaeloria.client.fx.Stands.show(stand));
+    }
+
     public static void trail(VaeloriaNetwork.Trail trail) {
         Footprints.trail(trail);
     }

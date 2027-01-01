@@ -187,3 +187,18 @@ Theo đúng kiểu đã làm cho Pháp Sư, hiệu ứng riêng và không dùng
 3.  Làm găng sắt, xích chùy và rìu chiến, cho thử trong phòng tập trước.
 
 4.  Đo cân bằng cả 40 chiêu rồi gửi jar.
+
+## Tình trạng bản 0.7.0 (dừng ngày 01/01/2027)
+
+Chơi được: 5 vũ khí, 40 chiêu, 5 tuyệt kỹ, hoạt ảnh và hiệu ứng, nhiệm vụ Chiếc Khiên Dở từ Garrick tới bài thử giữ thuyền của ông Harek, mượn khiên tập, rèn ở lò, Sổ khiên. Số đo ở `do-40-chieu-khien-0.7.0.md`.
+
+Khác bản thiết kế: chiêu Khóa Tay của Xích chùy đổi tên thành Quấn Tay, tuyệt kỹ Mắt Bão đổi thành Tâm Bão Cát, vì trùng tên với chiêu và phép khác.
+
+Chưa làm:
+
+- Mở thế giới cũ của bản 0.6.0 bằng bản này.
+- Chạy cùng các mod của modpack và Fresh Animations.
+- Test tự động riêng cho luật đỡ. Các test cũ đều đạt.
+- Chơi nhiều người: Che Lưng, Mái Che, Tường Trắng mới chỉ thử một mình.
+- Video từng vũ khí, bảng quản lý.
+- Ý tưởng thêm ở trên.

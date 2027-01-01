@@ -14,6 +14,7 @@ import java.util.Set;
 
 /**
  * Một chiêu. Của Kiếm Sĩ là một chuỗi nhát chém thật, số liệu sinh ra từ tools/sword/arts.py.
+ * Của Tiên Phong cũng là tình huống, số liệu sinh ra từ tools/guard/holds.py.
  * Của Cung Thủ là một tình huống, {@code keys} tả bằng lời, số liệu sinh ra từ tools/bow/hunts.py.
  *
  * @param keys  chuỗi nhát, rỗng là tuyệt kỹ; né trái, phải, tới, lùi ghi là {@code < > ^ v}
@@ -31,6 +32,7 @@ public record Art(String id, String name, String style, String keys, String abou
         read("arts");
         ALL.values().forEach(a -> SWORDS.add(a.style));
         read("hunts");
+        read("holds");
     }
 
     private static void read(String file) {

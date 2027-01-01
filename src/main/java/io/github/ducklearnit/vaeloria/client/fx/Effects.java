@@ -162,6 +162,13 @@ public final class Effects {
             case BLAST -> Barbs.blast(show.at(), show.size());
             case SWALLOWS -> Barbs.swallows(entity, show.size(), show.time());
             case NET -> Barbs.net(show.at(), show.size(), show.time());
+            case CLANG -> Irons.clang(one, show.one() >= 0, show.at(), show.to(), show.size(), show.time());
+            case THUD -> Irons.thud(show.at(), show.to(), show.size());
+            case FORGE -> Irons.forge(show.at(), show.size());
+            case WALL -> Irons.wall(show.at(), show.to().subtract(show.at()), show.size(), show.time());
+            case THROW -> Irons.fly(show.at(), show.to(), Math.round(show.size()), show.time(), entity);
+            case SANDEYE -> Irons.sandeye(entity, show.at(), show.size(), show.time());
+            case SWELL -> Irons.swell(show.at(), show.to().subtract(show.at()), show.size(), show.time() / 10f);
             case CLASH -> Shows.clash(one, two == null ? one : two, show.at(), show.size());
         }
     }

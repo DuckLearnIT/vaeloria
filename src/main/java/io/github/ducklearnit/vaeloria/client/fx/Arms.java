@@ -51,6 +51,10 @@ public final class Arms<T extends LivingEntity, M extends EntityModel<T>> extend
             Draws.carried(who, a, pose, buffers, light, partial);
             return;
         }
+        if (a.hold >= 0) {
+            Stands.carried(who, a, pose, buffers, light, partial);
+            return;
+        }
         if (a.staff) {
             pose.pushPose();
             place(pose, a.hand[0], a.dir[0], a.edge[0], 0.98f);

@@ -317,7 +317,7 @@ public class RpgMob extends Monster {
         return woes;
     }
 
-    void cancelMove() {
+    public void cancelMove() {
         entityData.set(MOVE, 0);
     }
 

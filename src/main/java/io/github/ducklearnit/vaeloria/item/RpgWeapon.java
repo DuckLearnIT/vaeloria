@@ -21,7 +21,7 @@ public final class RpgWeapon extends RpgWeaponBase {
         consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
             @Override
             public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
-                return io.github.ducklearnit.vaeloria.combat.Hunt.is(styleId()) ? io.github.ducklearnit.vaeloria.client.fx.Bows.get() : Art.sword(styleId()) ? io.github.ducklearnit.vaeloria.client.fx.Swords.get() : net.minecraftforge.client.extensions.common.IClientItemExtensions.DEFAULT.getCustomRenderer();
+                return io.github.ducklearnit.vaeloria.combat.Bulwark.is(styleId()) ? io.github.ducklearnit.vaeloria.client.fx.Bulks.get() : io.github.ducklearnit.vaeloria.combat.Hunt.is(styleId()) ? io.github.ducklearnit.vaeloria.client.fx.Bows.get() : Art.sword(styleId()) ? io.github.ducklearnit.vaeloria.client.fx.Swords.get() : net.minecraftforge.client.extensions.common.IClientItemExtensions.DEFAULT.getCustomRenderer();
             }
         });
     }
@@ -46,6 +46,14 @@ public final class RpgWeapon extends RpgWeaponBase {
         super.appendHoverText(stack, level, lines, flag);
         if (Edge.has(stack)) {
             int left = Math.round(Edge.left(stack) * 100);
+            if (io.github.ducklearnit.vaeloria.combat.Bulwark.is(styleId())) {
+                int scars = Edge.scars(stack);
+                lines.add(Component.literal("Còn lành " + left + "%" + (left < 60 ? ", nên nắn lại" : "")).withStyle(left < 60 ? ChatFormatting.YELLOW : ChatFormatting.GRAY));
+                if (scars > 0) {
+                    lines.add(Component.literal("Vết của boss để lại: " + scars).withStyle(ChatFormatting.DARK_GRAY));
+                }
+                return;
+            }
             lines.add(Component.literal((Art.sword(styleId()) ? "Độ sắc " : "Dây cung còn căng ") + left + "%" + (left < 60 ? Art.sword(styleId()) ? ", nên mài" : ", nên thay dây" : "")).withStyle(left < 60 ? ChatFormatting.YELLOW : ChatFormatting.GRAY));
         }
     }

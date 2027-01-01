@@ -345,7 +345,7 @@ final class Archery {
     }
 
     /** Tên chiêu vừa ra. */
-    private static void label(GuiGraphics g, Font font, float cx, float cy) {
+    static void label(GuiGraphics g, Font font, float cx, float cy) {
         float shownFor = (System.currentTimeMillis() - ClientState.artAt) / 1000f;
         Art art = Art.ALL.get(ClientState.lastArt);
         if (art == null || shownFor >= 1.3f) {
