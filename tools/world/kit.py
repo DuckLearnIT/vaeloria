@@ -2,10 +2,11 @@
 import gzip, io, os, re, shutil, struct, zlib
 import numpy as np
 from functools import lru_cache
+from paths import WORK
 HALF = 1536
 DIRS = ['north', 'east', 'south', 'west']; VEC = dict(north=(0, -1), east=(1, 0), south=(0, 1), west=(-1, 0))
 opp = lambda d: DIRS[(DIRS.index(d)+2) % 4]; cw = lambda d: DIRS[(DIRS.index(d)+1) % 4]; ccw = lambda d: DIRS[(DIRS.index(d)+3) % 4]
-_m = np.load('/home/user/work/map/map.npz'); HM = _m['H']; BM = _m['bm']; RIVER = _m['river']; ROADD = _m['road']
+_m = np.load(WORK+'/map.npz'); HM = _m['H']; BM = _m['bm']; RIVER = _m['river']; ROADD = _m['road']
 
 @lru_cache(None)
 def parse(s):

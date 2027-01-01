@@ -142,6 +142,6 @@ for b in IDS:
     put(GEN+f'/biome/{b}.json', dict(has_precipitation=b not in DRY, temperature=-.5 if b in COLD else 1.6 if b in DRY else .7, downfall=.1 if b in DRY else .6, effects=fx, carvers={}, features=steps, spawn_costs={},
         creature_spawn_probability=.06 if animals else 0, spawners={**{k: [] for k in ['monster', 'ambient', 'axolotls', 'underground_water_creature', 'water_creature', 'water_ambient', 'misc']}, 'creature': [dict(type=mc(a), weight=8, minCount=2, maxCount=3) for a in animals]}))
 # không đưa công trình vanilla vào thế giới
-for s in os.listdir('/home/user/src/mcdata/data/minecraft/worldgen/structure_set'):
+for s in sorted(os.listdir(ROOT+'/minecraft/worldgen/structure_set')):
     put(ROOT+'/minecraft/worldgen/structure_set/'+s, dict(structures=[], placement={'type': 'minecraft:random_spread', 'salt': 1, 'spacing': 4000, 'separation': 1}))
 print(len(IDS), 'biome,', len(os.listdir(GEN+'/placed_feature')), 'feature')

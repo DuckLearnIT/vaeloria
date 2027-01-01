@@ -1,43 +1,49 @@
 # Vaeloria: Dư Âm Đại Lục
 
-Mod RPG cho Minecraft Java 1.20.1, chạy trên Forge 47.4.32, Java 17. Không cần mod nào khác.
+Mod RPG tiếng Việt cho Minecraft Java 1.20.1, chạy trên Forge 47.4.32 và Java 17. Không cần mod nào khác.
 
-Bản 0.1.0 có vương quốc Aurelia: địa hình núi sông tạo bằng xói mòn, làng Solbrook, làng Đồng Vàng, thị trấn Bến Liễu, kinh đô Bạch Thành, 61 người dân. Cốt truyện và nhiệm vụ chưa có, chờ lore.
+Bản hiện tại là 0.4.1. Có vương quốc Aurelia với hồi 1 và hồi 2, 88 nhân vật, 22 nhiệm vụ và class Pháp Sư với 100 phép vẽ tay. Kiếm Sĩ đang được làm.
+
+**AI hoặc người muốn làm cùng:** đọc [AGENTS.md](AGENTS.md) trước. Trong đó có luật của dự án, phần nào đang có người làm và việc nào còn trống.
 
 ## Chơi
 
-Tạo thế giới mới với kiểu Default. Thế giới cũ không dùng được vì bản đồ khác.
+Cài Forge 47.4.32 cho Minecraft 1.20.1, bỏ jar vào thư mục `mods`, tạo thế giới mới với kiểu Default.
 
 | Phím | Việc |
 |---|---|
 | Chuột trái, giữ chuột trái | Chém, đòn nặng |
 | Chuột phải khi cầm kiếm | Đỡ |
+| Giữ chuột phải khi cầm trượng | Vẽ phép, rồi chuột trái để phóng |
 | Alt trái | Né |
 | R | Tuyệt kỹ, tốn 50 Vân |
+| G | Phóng phép đã khắc trên trượng |
+| J | Sổ tay nhiệm vụ, có cả sổ phép |
 | M | Bản đồ, bấm đền nghỉ đã mở để tới |
-| V | Gọi ngựa, sau khi hỏi mượn Pim ở chuồng ngựa Solbrook |
+| V | Gọi ngựa |
 
-Lệnh `/rpgdebug` (cần bật cheat): `where`, `tp x y z`, `level n`, `copper n`.
+## Lấy jar
 
-## Build
+Mở thẻ Actions, chọn lần chạy mới nhất có dấu xanh, kéo xuống Artifacts và tải `vaeloria`. Giải nén ra là jar.
 
-`./gradlew build`, jar nằm trong `build/libs`. File có đuôi `-dev` chỉ dùng khi lập trình. Workflow GitHub Actions có sẵn trong `.github/workflows`.
+## Tự build
 
-## Mã nguồn
+```
+./gradlew build
+```
 
-- `world`: đọc bản đồ vẽ sẵn (độ cao, biome, lớp mặt), đặt công trình và cây.
-- `rules`: khóa khối trong khu dân cư, máu và đói, ngựa, điểm bắt đầu.
-- `combat`, `mob`, `rpg`, `item`, `core`: đánh nhau, quái, tiến trình, trang bị, số liệu.
-- `npc`, `story`: người dân, hội thoại, mua bán, rèn, đền nghỉ, nhóm thú dữ.
-- `block`: nội thất ngồi được, vỉa quặng.
-- `client`: HUD, bản đồ, màn hình, âm thanh nền.
+Cần JDK 17 và JDK 25. Jar nằm trong `build/libs`, bỏ qua file đuôi `-dev`.
 
-## Công cụ sinh dữ liệu (Python, trong `tools`)
+## Trong repo có gì
 
-Chạy theo thứ tự khi muốn dựng lại: `world/worldmap.py` (địa hình), `world/worlddata.py` (biome, cây), `world/build.py` (công trình), `story/story.py` (người dân, mua bán), `art/mapsheet.py` (tờ bản đồ). `art/skins.py`, `art/beasts.py`, `art/items.py`, `art/furniture.py` vẽ hình; `sound/synth.py` tổng hợp âm thanh và nhạc. Mọi hình và âm đều do các script này tạo ra, không lấy của ai.
-
-Mọi chữ hiện trong game nằm ở `assets/vaeloria/lang/vi_vn.json` và `data/vaeloria/story`.
+| Thư mục | Nội dung |
+|---|---|
+| `src` | Mã và dữ liệu của mod |
+| `tools` | Script sinh địa hình, nhà cửa, nhiệm vụ, hình, âm thanh, và bộ thử game |
+| `docs` | Kế hoạch tổng, thiết kế 5 class, quyết định đã chốt, việc còn treo |
+| `lore` | Thư viện lore chính thức |
+| `cot-truyen` | Cốt truyện và toàn bộ thoại, để sửa chữ |
 
 ## Giấy phép
 
-MIT, xem file LICENSE.
+MIT, xem file [LICENSE](LICENSE).

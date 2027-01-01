@@ -6,7 +6,8 @@ from PIL import Image, ImageFilter
 from scipy import ndimage as nd
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE+'/../world')
 from regions import INDEX, R
-m = np.load('/home/user/work/map/map.npz'); H = np.load('/home/user/work/map/H_final.npy').astype(np.float32); reg, road, river = m['region'], m['road'].astype(np.float32), m['river'].astype(np.float32)
+from paths import WORK
+m = np.load(WORK+'/map.npz'); H = np.load(WORK+'/H_final.npy').astype(np.float32); reg, road, river = m['region'], m['road'].astype(np.float32), m['river'].astype(np.float32)
 H, reg, road, river = (np.rot90(a, -1).copy() for a in (H, reg, road, river))      # sang khung thật
 hx = lambda c: np.array([int(c[i:i+2], 16) for i in (0, 2, 4)], np.float32)
 COL = dict(solbrook='a9b878', wheat='d8bf6c', willow='9fb77c', maple='c98a5a', windhill='bdb886', reedmarsh='93a077', whitestone='cfcbb2')
@@ -43,4 +44,4 @@ rng = np.random.default_rng(5); cloud = nd.zoom(nd.gaussian_filter(rng.random((9
 c = c*(1-.82*f)+paper*.82*f
 c *= (.97+.06*nd.gaussian_filter(rng.random(H.shape), .8))[..., None]; c = c*np.array([1.02, 1, .95])
 im = Image.fromarray(np.clip(c, 0, 255).astype(np.uint8)).resize((1536, 1536), Image.LANCZOS).quantize(200, dither=Image.Dither.NONE)
-os.makedirs(HERE+'/../../src/main/resources/assets/vaeloria/textures/gui', exist_ok=True); im.save(HERE+'/../../src/main/resources/assets/vaeloria/textures/gui/map.png', optimize=True); im.convert('RGB').crop((960, 400, 1536, 1200)).save('/tmp/map.png')
+os.makedirs(HERE+'/../../src/main/resources/assets/vaeloria/textures/gui', exist_ok=True); im.save(HERE+'/../../src/main/resources/assets/vaeloria/textures/gui/map.png', optimize=True); im.convert('RGB').crop((960, 400, 1536, 1200)).save(WORK+'/map.png')

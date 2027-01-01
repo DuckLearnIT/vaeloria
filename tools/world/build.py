@@ -22,4 +22,4 @@ import orient
 w.save(OUT); json.dump({k: orient.point(v) for k, v in anchors.items()}, open(OUT+'/anchors.json', 'w'), indent=0)
 from PIL import Image
 RES = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../src/main/resources/data/vaeloria/world'); Image.fromarray(orient.image(HM).clip(0, 255).astype(np.uint8)).save(RES+'/height.png', optimize=True)
-np.save('/home/user/work/map/H_final.npy', HM)
+np.save(WORK+'/H_final.npy', HM)
