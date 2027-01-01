@@ -235,6 +235,9 @@ final class QuestHud {
         grown = Mth.clamp(grown + (wide ? 0.1f : -0.08f), 0, 1);
         Vec3 to = Guide.target();
         String far = to == null || Goals.metres(to) < 5 ? "" : Goals.far(to);
+        if (detour == null && Guide.goal() != null && Guide.goal().who() instanceof io.github.ducklearnit.vaeloria.npc.NpcEntity npc && npc.inBed()) {
+            far = "đang ngủ"; // gọi cũng không dậy, sáng mới nói chuyện được
+        }
         float seen = 0.5f + 0.5f * calm;
         if (grown < 1) {
             String count = stage != null && detour == null && stage.amount() > 1 ? " " + Math.min(stage.amount(), count(data, stage)) + "/" + stage.amount() : "";

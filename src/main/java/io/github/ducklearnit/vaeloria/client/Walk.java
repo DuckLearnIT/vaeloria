@@ -40,6 +40,9 @@ final class Walk {
     /** Chắn đường nhưng không đứng lên được: hàng rào, lá cây, cửa sắt. */
     private static final byte RAIL = 4;
     private static final byte HURT = 5;
+    /** Cửa: chỉ bước qua theo hướng cửa, đi ngang từ bên cạnh thì vướng cánh. */
+    private static final byte DOOR_X = 6;
+    private static final byte DOOR_Z = 7;
     /** Cạnh ô lưới thô, tính bằng khối. */
     private static final int CELL = 4;
     private static final int GRID = WorldMap.SIZE / CELL;
@@ -89,7 +92,7 @@ final class Walk {
             return HURT;
         }
         if (s.getBlock() instanceof DoorBlock) {
-            return s.is(Blocks.IRON_DOOR) && !s.getValue(DoorBlock.OPEN) ? RAIL : AIR;
+            return s.is(Blocks.IRON_DOOR) && !s.getValue(DoorBlock.OPEN) ? RAIL : s.getValue(DoorBlock.FACING).getAxis() == net.minecraft.core.Direction.Axis.X ? DOOR_X : DOOR_Z;
         }
         if (s.getBlock() instanceof FenceGateBlock || s.getBlock() instanceof TrapDoorBlock && s.getValue(TrapDoorBlock.OPEN)) {
             return AIR;
@@ -164,7 +167,11 @@ final class Walk {
     }
 
     private static boolean open(byte kind) {
-        return kind == AIR || kind == WATER || kind == CLIMB;
+        return kind == AIR || kind == WATER || kind == CLIMB || kind == DOOR_X || kind == DOOR_Z;
+    }
+
+    private static boolean sideways(byte kind, int dx, int dz) {
+        return kind == DOOR_X && dz != 0 || kind == DOOR_Z && dx != 0;
     }
 
     private boolean fits(int x, int y, int z) {
@@ -304,6 +311,9 @@ final class Walk {
                 int dx = SIDES[i][0], dz = SIDES[i][1];
                 float step = i < 4 ? 1 : 1.42f;
                 if (i >= 4 && !(side[i - 4] && side[(i - 3) % 4])) { // đi chéo thì hai góc bên phải trống
+                    continue;
+                }
+                if (sideways(here, dx, dz) || sideways(kind(x + dx, y, z + dz), dx, dz)) {
                     continue;
                 }
                 if (fits(x + dx, y, z + dz)) {
