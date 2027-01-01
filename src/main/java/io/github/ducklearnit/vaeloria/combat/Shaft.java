@@ -333,6 +333,12 @@ public final class Shaft extends Projectile {
         stuckAt = age;
     }
 
+    /** Con quái mất xác thì thứ cắm trên nó rơi xuống đất, không treo giữa trời. */
+    private Vec3 under(Vec3 at) {
+        var hit = level().clip(new net.minecraft.world.level.ClipContext(at, at.add(0, -12, 0), net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, this));
+        return hit.getLocation().add(0, 0.05, 0);
+    }
+
     /** Đổi hướng bay, dùng cho dao nảy tường. */
     void redirect(Vec3 at, Vec3 way) {
         setPos(at);
@@ -358,7 +364,7 @@ public final class Shaft extends Projectile {
         Entity host = host();
         if (entityData.get(MODE) == BODY && (host == null || !host.isAlive())) {
             if (look() == Look.KNIFE || fuseAt >= 0) {
-                ground(position(), new Vec3(0, -1, 0));
+                ground(under(position()), new Vec3(0, -1, 0));
             } else {
                 discard();
             }
