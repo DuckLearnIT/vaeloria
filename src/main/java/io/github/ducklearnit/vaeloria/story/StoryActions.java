@@ -61,7 +61,11 @@ final class StoryActions {
             case "yard" -> Yard.borrow(player, arg);
             case "spar" -> Yard.spar(player, arg);
             case "give" -> Quests.give(player, "vaeloria:" + arg);
-            default -> throw new IllegalArgumentException("Chưa có hành động hội thoại " + verb);
+            default -> { // các dịch vụ trong kinh đô nằm ở gói city
+                if (!io.github.ducklearnit.vaeloria.city.City.act(player, verb, arg)) {
+                    throw new IllegalArgumentException("Chưa có hành động hội thoại " + verb);
+                }
+            }
         }
     }
 }
