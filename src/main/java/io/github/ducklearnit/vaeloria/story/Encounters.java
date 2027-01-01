@@ -34,8 +34,9 @@ public final class Encounters {
     /**
      * {@code mobs} viết dạng "deserter*3". {@code days} là số ngày nghỉ, 0 là một lần rồi thôi.
      * {@code when} và {@code flag}: điều kiện xuất hiện và cờ thế giới bật khi dọn sạch.
+     * {@code trail}: đường dấu chân dẫn vào ổ, từng cặp x và z.
      */
-    public record Encounter(String at, float spread, int level, List<String> mobs, int days, String when, String flag, float near, String quest) {
+    public record Encounter(String at, float spread, int level, List<String> mobs, int days, String when, String flag, float near, String quest, float[] trail) {
         /** Nhóm của bài thử nghề: chỉ hiện khi có người ở gần đang làm đúng bước đó, làm lại bao nhiêu lần cũng được. */
         boolean wanted(ServerLevel level, Vec3 at, double range) {
             return quest == null || level.players().stream().anyMatch(p -> p.isAlive() && p.position().distanceToSqr(at) < range * range && Dialogues.holds(p, quest));
@@ -98,6 +99,26 @@ public final class Encounters {
         ALIVE.put(id, spawned);
     }
 
+    public interface Lair {
+        void at(String id, Encounter encounter, Vec3 at);
+    }
+
+    /** Các ổ ngoài trời quanh người chơi mà lúc này đang có quái, hoặc sẽ có khi tới gần. */
+    public static void wild(ServerPlayer player, double range, Lair each) {
+        ServerLevel level = player.serverLevel();
+        WorldStory story = WorldStory.get(level);
+        FIXED.forEach((id, encounter) -> {
+            Vec3 at = NpcData.position(encounter.at);
+            double far = encounter.trail == null ? range : range + 90;
+            if (at == null || at.distanceToSqr(player.position()) > far * far || encounter.quest == null && (story.has("cleared:" + id) || story.waiting("enc:" + id, level.getGameTime()))
+                    || encounter.quest != null && !Dialogues.holds(player, encounter.quest) || !Flags.holds(encounter.when, Flags.world(level, story::has))
+                    || at.y + 6 < io.github.ducklearnit.vaeloria.world.WorldMap.get().height((int) at.x, (int) at.z)) {
+                return;
+            }
+            each.at(id, encounter, at);
+        });
+    }
+
     private static Vec3 spot(ServerLevel level, Vec3 at, float spread, RpgMob mob, RandomSource random) {
         for (int tries = 0; tries < 24; tries++) {
             double a = random.nextDouble() * Math.PI * 2, r = Math.sqrt(random.nextDouble()) * spread;
@@ -125,6 +146,16 @@ public final class Encounters {
             Quests.event(player, "kill", mob.kind().id());
             PlayerRpg.addXp(player, Balance.mobXp(mob.level_(), mob.kind().rank));
         }
+        cleared(level, mob);
+    }
+
+    /** Con vật được cứu chứ không bị hạ: nhóm coi như đã dọn xong, còn nó thì tự bỏ đi. */
+    public static void spared(ServerLevel level, RpgMob mob) {
+        cleared(level, mob);
+        mob.encounter = "";
+    }
+
+    private static void cleared(ServerLevel level, RpgMob mob) {
         List<RpgMob> group = ALIVE.get(mob.encounter);
         if (group == null || group.stream().anyMatch(other -> other != mob && other.isAlive())) {
             return;

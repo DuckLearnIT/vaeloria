@@ -188,7 +188,7 @@ public final class RpgDebugCommand {
         }
         MobKind kind = MobKind.valueOf(StringArgumentType.getString(context, "kind").toUpperCase(java.util.Locale.ROOT));
         if (plan.startsWith("kiem:")) { // đo từng chiêu của loại kiếm đang cầm
-            String style = io.github.ducklearnit.vaeloria.combat.Blade.held(player);
+            String style = io.github.ducklearnit.vaeloria.combat.Hunt.held(player) != null ? io.github.ducklearnit.vaeloria.combat.Hunt.held(player) : io.github.ducklearnit.vaeloria.combat.Blade.held(player);
             Bench.arts(player, "bam", kind, count);
             io.github.ducklearnit.vaeloria.core.Art.of(style).forEach(a -> Bench.arts(player, "chieu:" + a.id(), kind, count));
             Bench.arts(player, "tuyet", kind, count);

@@ -84,7 +84,7 @@ final class Pen {
     }
 
     /** Khối bấm vào thì có chuyện xảy ra: cửa, rương, bếp, nút. */
-    private static boolean usable(LocalPlayer player, BlockHitResult hit) {
+    static boolean usable(LocalPlayer player, BlockHitResult hit) {
         Block block = player.level().getBlockState(hit.getBlockPos()).getBlock();
         return block instanceof DoorBlock || block instanceof TrapDoorBlock || block instanceof FenceGateBlock || block instanceof ButtonBlock || block instanceof LeverBlock || block instanceof BaseEntityBlock;
     }

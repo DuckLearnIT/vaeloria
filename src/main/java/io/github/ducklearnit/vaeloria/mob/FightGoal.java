@@ -10,6 +10,7 @@ final class FightGoal extends Goal {
     private final RpgMob mob;
     private int repath;
     private int strafe = 1;
+    private int helpless;
 
     FightGoal(RpgMob mob) {
         this.mob = mob;
@@ -46,6 +47,14 @@ final class FightGoal extends Goal {
         if (target == null || mob.move() != null || mob.stunned()) {
             return;
         }
+        net.minecraft.world.phys.Vec3 refuge = mob.refuge();
+        if (refuge != null) {
+            if (--repath <= 0) {
+                repath = 8;
+                mob.getNavigation().moveTo(refuge.x, refuge.y, refuge.z, 1.3);
+            }
+            return;
+        }
         mob.getLookControl().setLookAt(target, 30, 30);
         double distance = Math.max(0, mob.distanceTo(target) - mob.getBbWidth() / 2);
         boolean sees = mob.getSensing().hasLineOfSight(target);
@@ -72,6 +81,12 @@ final class FightGoal extends Goal {
                 mob.getNavigation().stop();
             } else if (distance > 1.8 || !sees) {
                 mob.getNavigation().moveTo(target, 1.15);
+                net.minecraft.world.level.pathfinder.Path path = mob.getNavigation().getPath();
+                helpless = mob.shotLately() && distance > 3 && (path == null || !path.canReach()) ? helpless + repath : 0;
+                if (helpless > 50) { // bị bắn từ chỗ không lên được
+                    helpless = 0;
+                    mob.hide(target);
+                }
             } else {
                 mob.getNavigation().stop();
             }

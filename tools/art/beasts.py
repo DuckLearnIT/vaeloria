@@ -68,8 +68,9 @@ def boar():
     m.part('head', (0, 13, -8)).cube(-4, -4, -7, 8, 8, 7, mat_face(fur, 'f0c040', ex=1, ey=3)).cube(-2.5, 0, -10, 5, 4, 3, skin).cube(-4.2, 1, -9.5, 1, 1, 3, bone).cube(-4.2, -2, -9.5, 1, 3, 1, bone).cube(3.2, 1, -9.5, 1, 1, 3, bone).cube(3.2, -2, -9.5, 1, 3, 1, bone).cube(-5, -6, -3, 2, 3, 1, dark).cube(3, -6, -3, 2, 3, 1, dark)
     for n, x, z in (('leg_fr', -3, -5), ('leg_fl', 3, -5), ('leg_br', -3, 5.5), ('leg_bl', 3, 5.5)): m.part(n, (x, 17, z)).cube(-1.5, 0, -1.5, 3, 7, 3, lambda a, b, w, h, s: shade(hexc('1e1612'), 1) if b > 4 and s not in ('top',) else dark(a, b, w, h, s))
     m.part('tail', (0, 11, 8)).cube(-.5, 0, 0, 1, 5, 1, dark); out['boar'] = m.save()
-def stag():
-    m = Model('stag'); fur = mat_fur('8a5a34', '5a3a22'); pale = mat_fur('c8a47a'); dark = mat_fur('4a3020'); wood = mat_fur('5c4a34', streak=.35); thorn = mat_plain('a83a2a', .25); leaf = mat_plain('c8481e', .35)
+def crystal(x, y, w, h, side): v = .72+.28*rng.random()+(.3 if x == 0 or y == 0 else 0); return (*[min(255, int(c*v)) for c in (122, 226, 232)], 1)
+def stag(name='stag', sick=False):
+    m = Model(name); fur, pale, dark, wood, thorn, leaf = (mat_fur('7c6a58', '54483c'), mat_fur('b0a290'), mat_fur('463c34'), mat_fur('6a6258', streak=.35), mat_plain('6a5a50', .25), mat_plain('7a6a58', .3)) if sick else (mat_fur('8a5a34', '5a3a22'), mat_fur('c8a47a'), mat_fur('4a3020'), mat_fur('5c4a34', streak=.35), mat_plain('a83a2a', .25), mat_plain('c8481e', .35))
     m.part('body', (0, 6, 0)).cube(-5, -5, -10, 10, 10, 20, fur).cube(-5.5, -5.5, -11, 11, 9, 8, mat_fur('6b4428')).cube(-4, 4, -8, 8, 2, 14, pale)
     for i, (x, z, h) in enumerate(((-2, -8, 5), (1, -5, 7), (-1.5, -1, 6), (1, 3, 5), (-1, 7, 4))): m.cube(x, -5-h, z, 1.6, h, 1.6, thorn)
     for x, z in ((-4, -9), (2, -8), (-3, 1), (1, 5)): m.cube(x, -6.6, z, 4, 2, 4, leaf)
@@ -80,7 +81,8 @@ def stag():
         for x, y, z, w, h, d in ((-1, -9, -1, 2, 9, 2), (0, -14, 0, 1.6, 7, 1.6), (1, -8, -4, 1.4, 1.4, 4), (1, -12, -5, 1.4, 5, 1.4), (1, -11, 1, 5, 1.4, 1.4), (5, -16, 1, 1.4, 6, 1.4), (-2, -17, 0, 1.3, 5, 1.3)): m.cube(fx(x, w), y, z, w, h, d, wood)
         m.cube(fx(4, 3), -18, 0, 3, 3, 3, leaf); m.cube(fx(-1, 3), -19, -1, 3, 3, 3, leaf)
     for n, x, z in (('leg_fr', -3.2, -7), ('leg_fl', 3.2, -7), ('leg_br', -3.2, 8), ('leg_bl', 3.2, 8)): m.part(n, (x, 9, z)).cube(-1.8, 0, -2, 3.6, 7, 4, fur).cube(-1.2, 7, -1, 2.4, 8, 2.4, lambda a, b, w, h, s: shade(hexc('1a1410'), 1) if b > 5 else dark(a, b, w, h, s))
-    m.part('tail', (0, 2, 10), turn=(.6, 0, 0)).cube(-1.5, 0, 0, 3, 5, 2, pale); out['stag'] = m.save()
+    if sick: m.part('crystal', (0, -4, 0), 'head').cube(-3, -9, -2.5, 6, 6, 6, crystal).cube(-1.5, -13, -1, 3, 5, 3, crystal).cube(2, -7, 1, 3, 3, 3, crystal).cube(-5, -6, -2, 3, 3, 3, crystal)
+    m.part('tail', (0, 2, 10), turn=(.6, 0, 0)).cube(-1.5, 0, 0, 3, 5, 2, pale); out[name] = m.save()
 def crawler(name, k, c, hi, eye, W=128, H=128, eggs=False):
     m = Model(name, W, H); ch = mat_chitin(c, hi); dark = mat_chitin('2e3a28', hi); s = k
     y = 24-7*s; m.part('body', (0, y, 0)).cube(-5*s, -3*s, -5*s, 10*s, 5*s, 9*s, ch).cube(-6*s, -4*s, 3*s, 12*s, 7*s, 10*s, ch).cube(-4*s, -5*s, 5*s, 8*s, 2*s, 7*s, dark).cube(-1*s, -4.4*s, -4*s, 2*s, 2*s, 8*s, dark)
@@ -197,5 +199,5 @@ if __name__ == '__main__':
             for u in range(u0, u1): k = .45+.5*rng.random()*(1-.35*(v-v0)/(v1-v0)); g[v, u] = (int(255*k), int(186*k), int(82*k), 255)
     Image.fromarray(g).save(A+'/textures/entity/lantern_horse_glow.png')
     boar(); stag(); crawler('crawler', 1, '5a6a3a', 'c8b078', 'e8503a'); crawler('broodmother', 2, '4a3a4a', 'b89a8a', 'f0d040', 256, 256, True)
-    golem('servitor', 1, 'a8a49c', '6fe0d8', .12); guardian(); stone_boar(); leech(); toad(); hawk()
+    golem('servitor', 1, 'a8a49c', '6fe0d8', .12); guardian(); stone_boar(); leech(); toad(); hawk(); stag('sick_stag', True)
     json.dump(out, open(A+'/models.json', 'w'), separators=(',', ':'))

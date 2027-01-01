@@ -161,6 +161,12 @@ put('soft', ss(.9, .0, R)**1.5)
 put('drip', np.exp(-(X*16)**2)*ss(-.95, .8, Y)*ss(.95, .85, Y))
 put('wall', ss(1, .8, np.abs(X))*ss(-1, .9, Y)**1.4*.9, dis=NZ[2])
 put('skull', np.zeros_like(X))
+# dấu chân: mũi chân quay lên trên
+def oval(cx, cy, rx, ry, a=0): u, v = (X-cx)*math.cos(a)+(Y-cy)*math.sin(a), -(X-cx)*math.sin(a)+(Y-cy)*math.cos(a); return ss(1.12, .86, np.hypot(u/rx, v/ry)+(NZ[2]-.5)*.22)
+put('hoof', np.maximum(oval(-.25, -.1, .2, .58, .13), oval(.25, -.1, .2, .58, -.13))+.8*np.maximum(oval(-.26, .7, .1, .1), oval(.26, .7, .1, .1)))
+put('paw', np.maximum.reduce([oval(0, .3, .4, .32), oval(-.5, -.12, .15, .22, -.3), oval(-.18, -.42, .15, .24, -.08), oval(.18, -.42, .15, .24, .08), oval(.5, -.12, .15, .22, .3)]))
+put('boot', np.maximum(oval(0, -.3, .31, .52), oval(0, .6, .25, .25))*(.6+.4*(np.sin(Y*30) > -.3)))
+put('slime', ss(.6, .2, np.abs(X+.16*np.sin(Y*5))+(NZ[3]-.5)*.3)*ss(1, .8, np.abs(Y))*.8)
 sheet = np.zeros((8*N, 16*N, 4))
 for i, n in enumerate(order): r, c = divmod(i, 16); sheet[r*N:(r+1)*N, c*N:(c+1)*N] = cells[n]
 Image.fromarray((sheet*255+.5).astype('uint8'), 'RGBA').save(O+'/sprites.png')

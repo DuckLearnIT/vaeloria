@@ -33,7 +33,7 @@ public final class CombatData {
     /**
      * Một nhánh vũ khí.
      *
-     * @param kind   melee: đòn gần của game; shot: chuột trái bắn {@code shot}; bow: kéo dây, chuột trái là chiêu {@code bash}
+     * @param kind   melee: đòn gần của game; shot: chuột trái bắn {@code shot}; bow: kéo dây, chuột trái là chiêu {@code bash}; hunt: vũ khí của Cung Thủ, xem combat/Hunt
      * @param power  hệ số đòn thường
      * @param splash phần đòn lan sang kẻ đứng sát mục tiêu, 0 là không lan
      * @param combo  hệ số từng nhát trong chuỗi
@@ -124,7 +124,7 @@ public final class CombatData {
             if (s.right != null && !Set.of("parry", "element", "draw", "none", "sheathe", "left_hand").contains(s.right)) {
                 need(bad, id, s.right, SKILLS);
             }
-            if (!Set.of("melee", "shot", "bow").contains(s.kind) || !s.melee() && s.shot == null || s.power <= 0) {
+            if (!Set.of("melee", "shot", "bow", "hunt").contains(s.kind) || !s.melee() && !s.kind.equals("hunt") && s.shot == null || s.power <= 0) {
                 bad.add(id + ": kind, shot hoặc power chưa đúng");
             }
         });

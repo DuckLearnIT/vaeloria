@@ -48,7 +48,23 @@ public final class Fx {
         /** Bóng nắng đứng lại. */
         GHOST,
         /** Nhát của quái: {@code time} là hướng. */
-        CLAW
+        CLAW,
+        /** Mũi tên trúng thịt: {@code time} gộp chỗ trúng và đầu tên. */
+        SHAFT,
+        /** Sợi dây căng giữa hai điểm trong {@code time} tick; có thực thể thì đầu kia đi theo nó. */
+        TETHER,
+        /** Đám khói đặc đứng lại {@code time} tick. */
+        SMOKE,
+        /** Vũng dầu, nhựa hay bóng bị ghim trên đất. */
+        SPLAT,
+        /** Tiếng chuông lan ra. */
+        CHIME,
+        /** Hổ phách nổ. */
+        BLAST,
+        /** Dao bay vòng quanh người. */
+        SWALLOWS,
+        /** Lưới dây giăng khắp một vùng. */
+        NET
     }
 
     private static final double RANGE = 72;
@@ -60,6 +76,9 @@ public final class Fx {
     }
 
     public static void send(ServerLevel level, Kind kind, Element one, Element two, Vec3 at, Vec3 to, double size, int time, Entity entity) {
+        if ((one == Element.FIRE || two == Element.FIRE) && kind != Kind.PUFF && kind != Kind.TRAIL && kind != Kind.CAST) {
+            io.github.ducklearnit.vaeloria.combat.Hunt.spark(level, kind == Kind.LINE ? to : at, size);
+        }
         VaeloriaNetwork.sendAround(level, at, RANGE, new VaeloriaNetwork.Show((byte) kind.ordinal(), id(one), id(two), at, to, (float) size, time, entity == null ? -1 : entity.getId()));
     }
 

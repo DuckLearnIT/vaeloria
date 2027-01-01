@@ -48,6 +48,8 @@ public final class Motion {
         ItemStack held = ItemStack.EMPTY;
         int style = -1;
         boolean staff;
+        /** Loại vũ khí Cung Thủ, -1 là không cầm. */
+        int hunt = -1;
     }
 
     private static final Map<Integer, Actor> ACTORS = new HashMap<>();
@@ -59,6 +61,16 @@ public final class Motion {
     @SubscribeEvent
     public static void onDrawn(RenderLivingEvent.Post<?, ?> event) {
         live = null;
+    }
+
+    /** Dáng của mod đang giữ phần nào của người này không. */
+    static boolean busy(LivingEntity who) {
+        Actor a = ACTORS.get(who.getId());
+        if (a == null || Swings.ticks - a.seen > 2) {
+            return false;
+        }
+        float[] v = a.now.v;
+        return Math.max(Math.max(v[W_TORSO], v[W_LEGS]), Math.max(v[W_R], v[W_L])) > 0.01f;
     }
 
     static void tick() {
@@ -261,6 +273,9 @@ public final class Motion {
             }
             return fight && !sprint ? stance(a.style) : carry(a.style, sprint ? 1 : 0);
         }
+        if (a.hunt >= 0) {
+            return Draws.frame(who, a.hunt, partial, sprint, rate);
+        }
         if (f != null && now - f.castAt < 14) {
             rate[0] = 30;
             return cast(f.castHow, (now - f.castAt) / 14);
@@ -344,6 +359,7 @@ public final class Motion {
         }
         a.style = style;
         a.staff = staff;
+        a.hunt = Bows.style(held);
         a.held = held;
         a.seen = Swings.ticks;
         float partial = age - who.tickCount;
@@ -354,7 +370,7 @@ public final class Motion {
         boolean fresh = a.at == 0 || nanos - a.at > 1_000_000_000L;
         a.at = nanos;
         if (want == null) { // trả dần về dáng của game
-            want = a.now.copy().put(AIM, 0).put(W_LEGS, 0).put(W_TORSO, 0).put(W_R, style >= 0 || staff ? a.now.v[W_R] : 0).put(W_L, 0).put(SHEATH, 0).put(NOD, 0);
+            want = a.now.copy().put(AIM, 0).put(W_LEGS, 0).put(W_TORSO, 0).put(W_R, style >= 0 || staff || a.hunt >= 0 ? a.now.v[W_R] : 0).put(W_L, 0).put(SHEATH, 0).put(NOD, 0);
             if (still(who)) {
                 want.put(W_R, 0);
             }
@@ -367,7 +383,7 @@ public final class Motion {
             a.now.toward(want, 1 - (float) Math.exp(-passed * rate[0]));
         }
         pose(model, a, who, headYaw);
-        if (style >= 0 || staff) {
+        if (style >= 0 || staff || a.hunt >= 0) {
             live = a;
         }
     }

@@ -154,6 +154,14 @@ public final class Effects {
             case LINES -> Steel.lines(show.at(), show.size(), show.time(), show.to());
             case GHOST -> Steel.ghost(entity, show.at(), show.to().subtract(show.at()), show.time());
             case CLAW -> Steel.claw(entity, show.time(), show.size());
+            case SHAFT -> Barbs.hit(show.at(), show.to().subtract(show.at()), show.size(), show.time() & 15, show.time() >> 4);
+            case TETHER -> Barbs.tether(show.at(), show.to(), entity, show.two() < 0 && show.one() == Element.LIGHT.ordinal(), show.size(), show.time());
+            case SMOKE -> Barbs.smoke(show.at(), show.size(), show.time());
+            case SPLAT -> Barbs.splat(one, show.at(), show.size(), show.time());
+            case CHIME -> Barbs.chime(show.at(), show.size());
+            case BLAST -> Barbs.blast(show.at(), show.size());
+            case SWALLOWS -> Barbs.swallows(entity, show.size(), show.time());
+            case NET -> Barbs.net(show.at(), show.size(), show.time());
             case CLASH -> Shows.clash(one, two == null ? one : two, show.at(), show.size());
         }
     }
@@ -195,6 +203,28 @@ public final class Effects {
         Swings.tick();
     }
 
+    private static java.util.function.Consumer<Vec3> ground = camera -> {};
+
+    /** Thứ nằm bẹp trên mặt đất, vẽ trước mọi hiệu ứng khác. */
+    public static void onGround(java.util.function.Consumer<Vec3> draw) {
+        ground = draw;
+    }
+
+    /** Một dấu chân in trên đất; {@code lit} là đang được nhìn kỹ. */
+    public static void footprint(io.github.ducklearnit.vaeloria.combat.Tracks.Foot foot, Vec3 at, float way, boolean right, float size, float alpha, float lit) {
+        Sprite sprite = switch (foot) {
+            case HOOF -> Sprite.HOOF;
+            case PAW -> Sprite.PAW;
+            case BOOT -> Sprite.BOOT;
+            case SLIME -> Sprite.SLIME;
+        };
+        double c = Math.cos(way) * size, s = Math.sin(way) * size, side = right ? 1 : -1;
+        BRUSH.plane(sprite, at.x, at.y, at.z, -s * side, 0, c * side, c, 0, s, lit > 0 ? 0x6A4E22 : 0x140D07, 0.9f * alpha, 0, 1, 0);
+        if (lit > 0) {
+            BRUSH.plane(Sprite.RING, at.x, at.y + 0.01, at.z, -s * 1.7, 0, c * 1.7, c * 1.7, 0, s * 1.7, 0xFFE0A0, 0.5f * lit, 0, 0, 0.2f);
+        }
+    }
+
     /** Bút của khung hình này, cho các bộ vẽ thực thể dùng trước khi khung hình khép lại. */
     public static Brush brush() {
         BRUSH.begin();
@@ -208,6 +238,7 @@ public final class Effects {
         }
         float partial = event.getPartialTick();
         BRUSH.begin();
+        ground.accept(event.getCamera().getPosition());
         for (Live live : LIVES) {
             live.draw(BRUSH, live.age + partial, Math.min(1, (live.age + partial) / live.life));
         }

@@ -22,7 +22,7 @@ import net.minecraftforge.event.entity.item.ItemTossEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-/** Chỗ tập ở Trại Lính Đào Ngũ: mượn kiếm của nước khác, dùng thử trọn bộ chiêu, ra khỏi trại thì trả. Không đổi khối nào trong thế giới. */
+/** Chỗ tập ở Trại Lính Đào Ngũ: mượn kiếm của nước khác, dùng thử trọn bộ chiêu, ra khỏi trại thì trả. Tháp của Kaelen cũng vậy, với đồ thợ săn. Không đổi khối nào trong thế giới. */
 @Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID)
 public final class Yard {
     /** Tên nhóm của người đấu tập: hạ được cũng không có đồ hay kinh nghiệm. */
@@ -38,8 +38,17 @@ public final class Yard {
     }
 
     private static boolean inside(ServerPlayer player) {
-        Vec3 at = NpcData.position("cuu_binh");
+        return near(player, "cuu_binh") || near(player, "thap_canh");
+    }
+
+    private static boolean near(ServerPlayer player, String anchor) {
+        Vec3 at = NpcData.position(anchor);
         return at != null && at.distanceToSqr(player.position()) < REACH * REACH;
+    }
+
+    /** Ở tháp của Kaelen thì là cung tên, ở trại lính thì là kiếm. */
+    private static boolean tower(ServerPlayer player) {
+        return near(player, "thap_canh");
     }
 
     /** @param item mã thanh kiếm tập, rỗng là trả lại */
@@ -48,7 +57,7 @@ public final class Yard {
         RpgData data = PlayerRpg.get(player);
         if (item.isEmpty()) {
             if (had) {
-                player.displayClientMessage(Component.literal("Đã trả kiếm tập."), true);
+                player.displayClientMessage(Component.literal(tower(player) ? "Đã trả đồ tập." : "Đã trả kiếm tập."), true);
             }
             return;
         }
@@ -61,7 +70,7 @@ public final class Yard {
             player.drop(held, false);
         }
         player.level().playSound(null, player.blockPosition(), SoundEvents.ARMOR_EQUIP_IRON, SoundSource.PLAYERS, 1, 1);
-        player.displayClientMessage(Component.literal("Trong trại thì dùng được mọi chiêu của thanh này. Mở Sổ kiếm để xem."), true);
+        player.displayClientMessage(Component.literal(tower(player) ? "Quanh tháp thì dùng được mọi chiêu của món này. Mở Sổ thợ săn để xem." : "Trong trại thì dùng được mọi chiêu của thanh này. Mở Sổ kiếm để xem."), true);
     }
 
     private static boolean collect(ServerPlayer player) {
@@ -81,7 +90,7 @@ public final class Yard {
     static void spar(ServerPlayer player, String kind) {
         player.serverLevel().getEntitiesOfClass(RpgMob.class, player.getBoundingBox().inflate(60), m -> SPAR.equals(m.encounter)).forEach(RpgMob::discard);
         RpgMob mob = new RpgMob(ModEntities.MOBS.get(MobKind.valueOf(kind.toUpperCase(java.util.Locale.ROOT))).get(), player.serverLevel(), MobKind.valueOf(kind.toUpperCase(java.util.Locale.ROOT)));
-        Vec3 at = NpcData.position("xe_gach");
+        Vec3 at = tower(player) ? player.position().add(player.getLookAngle().multiply(8, 0, 8)) : NpcData.position("xe_gach");
         at = at == null ? player.position().add(player.getLookAngle().multiply(4, 0, 4)) : at;
         BlockPos.MutableBlockPos pos = BlockPos.containing(at.x, at.y + 2, at.z - 2).mutable();
         while (pos.getY() > at.y - 4 && player.level().getBlockState(pos.below()).getCollisionShape(player.level(), pos.below()).isEmpty()) {
@@ -100,7 +109,7 @@ public final class Yard {
             return;
         }
         if (collect(player)) {
-            player.displayClientMessage(Component.literal("Ra khỏi trại nên bạn đã trả lại kiếm tập."), true);
+            player.displayClientMessage(Component.literal("Đi xa quá nên bạn đã trả lại đồ tập."), true);
             player.serverLevel().getEntitiesOfClass(RpgMob.class, player.getBoundingBox().inflate(80), m -> SPAR.equals(m.encounter)).forEach(RpgMob::discard);
         }
     }

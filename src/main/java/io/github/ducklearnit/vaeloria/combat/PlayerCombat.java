@@ -132,7 +132,7 @@ public final class PlayerCombat {
                 }
             }
             case ULTIMATE -> {
-                if (!Blade.ultimate(player, state)) {
+                if (!Blade.ultimate(player, state) && !Hunt.ultimate(player)) {
                     use(player, state, style, Training.ultimate(PlayerRpg.get(player), style));
                 }
             }
@@ -193,7 +193,7 @@ public final class PlayerCombat {
 
     /** Chuột trái của vũ khí bắn xa. Vũ khí kéo dây thì chuột trái là đòn gạt ở tầm gần. */
     private static void basic(ServerPlayer player, State state, CombatData.Style style) {
-        if (style.melee() || player.tickCount < state.basicReady || player.isUsingItem()) {
+        if (style.melee() || style.kind().equals("hunt") || player.tickCount < state.basicReady || player.isUsingItem()) {
             return;
         }
         if (style.kind().equals("bow")) {
@@ -225,6 +225,9 @@ public final class PlayerCombat {
     }
 
     private static void dodge(ServerPlayer player, State state, float strafe, float forward) {
+        if (Hunt.dodging(player)) {
+            return;
+        }
         if (!spend(player, state, Blade.dodgeCost(player, Training.trait(player, "dodge_cost", 25)))) {
             return;
         }
@@ -239,6 +242,7 @@ public final class PlayerCombat {
         Quests.event(player, "dodge", "any");
         sound(player, SoundEvents.PHANTOM_FLAP, 0.5f, 1.7f);
         io.github.ducklearnit.vaeloria.magic.Fx.send(player.serverLevel(), io.github.ducklearnit.vaeloria.magic.Fx.Kind.STEP, null, null, player.position(), player.position().add(dir), 1, 0, player);
+        Hunt.dodge(player, strafe, dir == ahead.scale(-1) || strafe == 0 && forward == 0 ? -1 : forward);
         Blade.dodge(player, strafe, dir == ahead.scale(-1) || strafe == 0 && forward == 0 ? -1 : forward);
     }
 
@@ -415,6 +419,7 @@ public final class PlayerCombat {
     public static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
         STATES.remove(event.getEntity().getUUID());
         Blade.forget(event.getEntity());
+        Hunt.forget(event.getEntity());
     }
 
     @SubscribeEvent

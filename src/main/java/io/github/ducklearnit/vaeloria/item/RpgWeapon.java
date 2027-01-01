@@ -21,7 +21,7 @@ public final class RpgWeapon extends RpgWeaponBase {
         consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
             @Override
             public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
-                return Art.sword(styleId()) ? io.github.ducklearnit.vaeloria.client.fx.Swords.get() : net.minecraftforge.client.extensions.common.IClientItemExtensions.DEFAULT.getCustomRenderer();
+                return io.github.ducklearnit.vaeloria.combat.Hunt.is(styleId()) ? io.github.ducklearnit.vaeloria.client.fx.Bows.get() : Art.sword(styleId()) ? io.github.ducklearnit.vaeloria.client.fx.Swords.get() : net.minecraftforge.client.extensions.common.IClientItemExtensions.DEFAULT.getCustomRenderer();
             }
         });
     }
@@ -46,7 +46,7 @@ public final class RpgWeapon extends RpgWeaponBase {
         super.appendHoverText(stack, level, lines, flag);
         if (Edge.has(stack)) {
             int left = Math.round(Edge.left(stack) * 100);
-            lines.add(Component.literal("Độ sắc " + left + "%" + (left < 60 ? ", nên mài" : "")).withStyle(left < 60 ? ChatFormatting.YELLOW : ChatFormatting.GRAY));
+            lines.add(Component.literal((Art.sword(styleId()) ? "Độ sắc " : "Dây cung còn căng ") + left + "%" + (left < 60 ? Art.sword(styleId()) ? ", nên mài" : ", nên thay dây" : "")).withStyle(left < 60 ? ChatFormatting.YELLOW : ChatFormatting.GRAY));
         }
     }
 }
