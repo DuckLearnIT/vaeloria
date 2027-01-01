@@ -250,7 +250,7 @@ public final class Bench {
                     if (marks != null && tick > 7 && io.github.ducklearnit.vaeloria.combat.Hunt.strung(io.github.ducklearnit.vaeloria.combat.Hunt.held(player)) && !io.github.ducklearnit.vaeloria.combat.Hunt.CROSS.equals(io.github.ducklearnit.vaeloria.combat.Hunt.held(player)) && tick < 130) {
                         marks.tick(player, near);
                     }
-                    if (keeper != null && tick > 14 && tick < 130 && !io.github.ducklearnit.vaeloria.combat.Bulwark.HAMMER.equals(io.github.ducklearnit.vaeloria.combat.Bulwark.held(player)) && !io.github.ducklearnit.vaeloria.combat.Bulwark.TOWER.equals(io.github.ducklearnit.vaeloria.combat.Bulwark.held(player))) {
+                    if (keeper != null && tick > 14 && tick < 130 && io.github.ducklearnit.vaeloria.combat.Bulwark.AXE.equals(io.github.ducklearnit.vaeloria.combat.Bulwark.held(player))) {
                         keeper.tick(player, near);
                     }
                 } else if (tick > 5 && keeper != null) {

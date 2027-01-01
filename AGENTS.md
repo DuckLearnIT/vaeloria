@@ -23,7 +23,7 @@ Các quyết định khác nằm ở `docs/quyet-dinh.md`.
 
 | Phần | Người làm | File đang bị giữ |
 |---|---|---|
-| Tiên Phong, rồi Trị Liệu Sư, theo đúng thứ tự. Kiếm Sĩ xong ở bản 0.5.0, Cung Thủ xong ở bản 0.6.0 | Claude của Hoa, nhánh `cung-thu` rồi nhánh của từng class | `combat/`, `item/`, `mob/`, `core/`, `network/`, `client/ClientInput`, `client/Fence`, `client/Archery`, `client/Footprints`, `client/fx`, `data/vaeloria/combat/`, `tools/art/items.py`, `tools/art/swords.py`, `tools/art/bows.py`, `tools/sword`, `tools/bow` |
+| Đang tạm dừng từ 01/01/2027. Tiên Phong chơi được ở nhánh `tien-phong` (0.7.0, chưa xong khâu thử cuối), rồi tới Trị Liệu Sư. Kiếm Sĩ xong ở bản 0.5.0, Cung Thủ xong ở bản 0.6.0 | Claude của Hoa, nhánh của từng class | `combat/`, `item/`, `mob/`, `core/`, `network/`, `client/ClientInput`, `client/Fence`, `client/Archery`, `client/Footprints`, `client/fx`, `data/vaeloria/combat/`, `tools/art/items.py`, `tools/art/swords.py`, `tools/art/bows.py`, `tools/sword`, `tools/bow` |
 | Bản đồ, hội thoại, sổ tay, nhiệm vụ trên màn hình, phím F | Claude của Hoa, nhánh `giao-dien` | các màn hình trong `client/`, `tools/story` phần chỉ dẫn |
 | Cutscene: 10 cảnh còn lại theo `docs/CUTSCENE.md` ở nhánh `cutscene` | Một AI khác của Hoa | `Scenes`, `SceneScreen`, `Stage`, `plays.json`, `scenes.json` |
 | Mở rộng bản đồ và thêm công trình ở Aurelia | Claude của Hoa | `tools/world`, `data/vaeloria/world` |

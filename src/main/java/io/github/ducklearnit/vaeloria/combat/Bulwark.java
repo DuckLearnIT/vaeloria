@@ -732,15 +732,19 @@ public final class Bulwark {
         sound(player, SoundEvents.RAVAGER_STEP, 1, 0.8f);
         Fx.send(player.serverLevel(), Fx.Kind.TRAIL, null, null, player.position(), player.position().add(look), 1, art.ticks("time", 9), player);
         boolean[] done = {false};
-        Zones.start(player, art.ticks("time", 9), tick -> {
+        int time = art.ticks("time", 9);
+        Zones.start(player, time + 5, tick -> { // thêm vài nhịp vì người còn trượt theo đà, và máy chủ thấy người chậm hơn một chút
             if (done[0]) {
                 return;
             }
-            player.setDeltaMovement(look.x * art.arg("speed", 1.05f), player.getDeltaMovement().y, look.z * art.arg("speed", 1.05f));
-            player.hurtMarked = true;
+            if (tick < time) {
+                player.setDeltaMovement(look.x * art.arg("speed", 1.05f), player.getDeltaMovement().y, look.z * art.arg("speed", 1.05f));
+                player.hurtMarked = true;
+            }
             for (LivingEntity target : Skills.targets(player, player.position().add(look.scale(0.9)), 1.3)) {
                 done[0] = true;
                 player.setDeltaMovement(look.scale(0.1));
+                player.hurtMarked = true;
                 hit(player, HAMMER, target, skilled(player, "huc_khien"), 34, 1.6, 8);
                 Fx.send(player.serverLevel(), Fx.Kind.CLANG, null, null, front(player, 0.9), front(player, 1.9), 1.8, 3, player);
                 sound(player, SoundEvents.SHIELD_BLOCK, 1, 0.6f);
