@@ -199,7 +199,7 @@ final class BladeBookScreen extends Screen {
         for (String key : art.learn()) {
             String[] part = key.split(":");
             for (MobKind kind : MobKind.values()) {
-                if (kind.id().equals(part[0]) && kind != MobKind.RORIK && kind != MobKind.SERVITOR) {
+                if (kind.id().equals(part[0]) && kind != MobKind.RORIK && kind != MobKind.SERVITOR && kind != MobKind.SICK_STAG) {
                     from.add("đỡ trúng 3 lần đường kiếm này của " + kind.title);
                 }
             }

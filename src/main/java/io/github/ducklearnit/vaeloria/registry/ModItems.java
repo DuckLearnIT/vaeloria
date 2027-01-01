@@ -25,7 +25,7 @@ public final class ModItems {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, Vaeloria.MOD_ID);
     /** Món của các hồi sau, chưa cho hiện. */
     private static final java.util.Set<String> WAITING = java.util.Set.of("lyra_map", "mill_gear", "royal_writ", "well_record", "locket", "sluice_handle", "toy_horse",
-            "deserter_cleaver", "stone_shard", "rorik_ring", "broodmother_eye", "servitor_core", "memory_shard", "yard_drawblade", "yard_twins", "yard_greatsword", "oathbreaker");
+            "deserter_cleaver", "stone_shard", "rorik_ring", "broodmother_eye", "servitor_core", "memory_shard", "yard_drawblade", "yard_twins", "yard_greatsword", "oathbreaker", "yard_knives", "yard_crossbow", "yard_trapper");
     private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Vaeloria.MOD_ID);
 
     public static final RegistryObject<Item> APPRENTICE_SWORD = item("apprentice_sword", () -> new RpgWeapon("truong_kiem", 1, 0, 1.7f));
@@ -42,6 +42,20 @@ public final class ModItems {
         item("yard_drawblade", () -> new RpgWeapon("kiem_rut_vo", 1, 4, 1.5f));
         item("yard_twins", () -> new RpgWeapon("song_kiem", 1, 4, 2.9f));
         item("yard_greatsword", () -> new RpgWeapon("dai_kiem", 1, 4, 0.85f));
+        item("ash_longbow", () -> new RpgWeapon("truong_cung", 1, 0, 1.6f));
+        item("solbrook_longbow", () -> new RpgWeapon("truong_cung", 1, 4, 1.6f));
+        item("whitestone_longbow", () -> new RpgWeapon("truong_cung", 2, 0, 1.6f));
+        item("hunter_shortbow", () -> new RpgWeapon("doan_cung", 1, 3, 1.6f));
+        item("whitestone_shortbow", () -> new RpgWeapon("doan_cung", 2, 0, 1.6f));
+        item("yard_knives", () -> new RpgWeapon("phi_dao", 1, 4, 1.6f));
+        item("yard_crossbow", () -> new RpgWeapon("no", 1, 4, 1.6f));
+        item("yard_trapper", () -> new RpgWeapon("tho_bay", 1, 4, 1.6f));
+        for (io.github.ducklearnit.vaeloria.core.Tip tip : io.github.ducklearnit.vaeloria.core.Tip.values()) {
+            if (!tip.item.isEmpty()) {
+                item(tip.item, () -> new LoreItem(new Item.Properties()));
+            }
+        }
+        item("bowstring", () -> new io.github.ducklearnit.vaeloria.item.WhetstoneItem(new Item.Properties().stacksTo(16), true));
         item("apprentice_staff", () -> new StaffItem(1, 0));
         item("solbrook_staff", () -> new StaffItem(1, 4));
         item("whitestone_staff", () -> new StaffItem(2, 0));

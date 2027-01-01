@@ -58,6 +58,7 @@ public class RpgMob extends Monster {
     private static final EntityDataAccessor<Integer> PHASE = SynchedEntityData.defineId(RpgMob.class, EntityDataSerializers.INT);
     public static final int CHARGE_TICKS = 12;
 
+    private static final int CHIPS = 2;
     private final MobKind kind;
     /** Đếm từ lúc bắt đầu đòn, chạy ở cả hai phía. */
     public int moveTick;
@@ -132,6 +133,135 @@ public class RpgMob extends Monster {
         return entityData.get(PHASE);
     }
 
+    /** Từng phần thân, để tên bay tới biết trúng chỗ nào. */
+    public io.github.ducklearnit.vaeloria.core.Spots spots() {
+        return kind.look == MobKind.Look.HUMAN ? io.github.ducklearnit.vaeloria.core.Spots.of("human", kind.height / 1.9f * 0.96f) : io.github.ducklearnit.vaeloria.core.Spots.of(kind.skin, 1);
+    }
+
+    private final java.util.Map<io.github.ducklearnit.vaeloria.core.Spots.Spot, Integer> numb = new java.util.EnumMap<>(io.github.ducklearnit.vaeloria.core.Spots.Spot.class);
+
+    /** Chỗ này vừa bị bắn hay chưa; rồi thì lần này chỉ đau chứ không có tác dụng thêm. */
+    public boolean fresh(io.github.ducklearnit.vaeloria.core.Spots.Spot spot) {
+        if (tickCount < numb.getOrDefault(spot, 0)) {
+            return false;
+        }
+        numb.put(spot, tickCount + (boss() ? 220 : 130));
+        return true;
+    }
+
+    // ---- rơi vũ khí, bỏ chạy
+
+    private net.minecraft.world.entity.item.ItemEntity dropped;
+    private int chips, leaveAt;
+    private ItemStack lost = ItemStack.EMPTY;
+    private int droppedAt;
+    private Vec3 refuge;
+    private int refugeUntil;
+    /** Đang nấp nên khó trúng cho đau. */
+    private boolean hiding;
+    private int shotAt = -1000;
+    int trapped;
+
+    /** Trúng tay cầm vũ khí: vũ khí văng ra, phải chạy lại nhặt. Boss thì chỉ chậm đòn kế. */
+    public void disarm(Vec3 way) {
+        if (boss() || getMainHandItem().isEmpty() || dropped != null) {
+            cooldown = Math.max(cooldown, 24);
+            return;
+        }
+        cancelMove();
+        lost = getMainHandItem().copy();
+        setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+        dropped = new net.minecraft.world.entity.item.ItemEntity(level(), getX(), getY() + getBbHeight() * 0.6, getZ(), lost.copy());
+        dropped.setNeverPickUp();
+        dropped.setDeltaMovement(way.x * 0.22 + (random.nextDouble() - 0.5) * 0.15, 0.24, way.z * 0.22 + (random.nextDouble() - 0.5) * 0.15);
+        level().addFreshEntity(dropped);
+        droppedAt = tickCount;
+    }
+
+    public boolean unarmed() {
+        return dropped != null;
+    }
+
+    private void fetch() {
+        int since = tickCount - droppedAt;
+        if (since > 130 || dropped.isRemoved() || since > 14 && distanceToSqr(dropped) < 2.4) {
+            dropped.discard();
+            dropped = null;
+            setItemSlot(EquipmentSlot.MAINHAND, lost);
+            setDropChance(EquipmentSlot.MAINHAND, 0);
+            cooldown = Math.max(cooldown, 8);
+            playSound(SoundEvents.ARMOR_EQUIP_IRON, 0.8f, 1.2f);
+        }
+    }
+
+    /** Chạy tới một chỗ trong một lúc, không đánh ai. */
+    public void flee(Vec3 to, int ticks) {
+        refuge = to;
+        refugeUntil = tickCount + ticks;
+        cancelMove();
+    }
+
+    Vec3 refuge() {
+        return tickCount < refugeUntil ? refuge : dropped != null && tickCount - droppedAt > 10 ? dropped.position() : null;
+    }
+
+    /** Bị bắn mà không với tới người bắn thì nấp, không đứng chịu trận. */
+    void hide(LivingEntity from) {
+        Vec3 away = net.minecraft.world.entity.ai.util.DefaultRandomPos.getPosAway(this, 14, 6, from.position());
+        if (away != null) {
+            flee(away, 90);
+            hiding = true;
+        }
+    }
+
+    public boolean hiding() {
+        return hiding && tickCount < refugeUntil;
+    }
+
+    /** Trúng tinh thể trên sừng: hai phát thì vỡ, con vật tỉnh ra và chạy về rừng. */
+    public void chip(net.minecraft.server.level.ServerPlayer player) {
+        if (leaveAt > 0) {
+            return;
+        }
+        Vec3 top = position().add(facing().scale(0.9)).add(0, 2.4, 0);
+        io.github.ducklearnit.vaeloria.magic.Fx.at((ServerLevel) level(), io.github.ducklearnit.vaeloria.magic.Fx.Kind.BURST, io.github.ducklearnit.vaeloria.core.Element.ICE, null, top, 0.9 + 0.7 * chips);
+        playSound(SoundEvents.AMETHYST_CLUSTER_BREAK, 1.6f, 0.8f + 0.2f * chips);
+        if (++chips < CHIPS) {
+            stun(20);
+            return;
+        }
+        leaveAt = tickCount + 160;
+        setInvulnerable(true);
+        taunter = null;
+        setTarget(null);
+        entityData.set(PHASE, 2); // máy khách thôi vẽ tinh thể
+        Vec3 away = net.minecraft.world.entity.ai.util.DefaultRandomPos.getPosAway(this, 24, 8, player.position());
+        flee(away == null ? position().add(position().subtract(player.position()).normalize().scale(20)) : away, 400);
+        io.github.ducklearnit.vaeloria.rpg.PlayerRpg.get(player).flags.add("huou_tha");
+        io.github.ducklearnit.vaeloria.story.Encounters.spared((ServerLevel) level(), this);
+    }
+
+    /** Đã được tha, đang chạy đi: không đánh ai, không ai đánh được. */
+    public boolean leaving() {
+        return leaveAt > 0;
+    }
+
+    public void shot() {
+        shotAt = tickCount;
+    }
+
+    boolean shotLately() {
+        return tickCount - shotAt < 90;
+    }
+
+    @Override
+    public void remove(RemovalReason reason) {
+        if (dropped != null) {
+            dropped.discard();
+        }
+        super.remove(reason);
+    }
+
     public boolean boss() {
         return kind.rank == Balance.Rank.BOSS;
     }
@@ -200,7 +330,7 @@ public class RpgMob extends Monster {
         if (woes.frozen()) {
             return false;
         }
-        return move() == null && !stunned() && cooldown <= 0;
+        return move() == null && !stunned() && cooldown <= 0 && dropped == null && refuge() == null;
     }
 
     /** Hệ của nét đang vẽ dở, null nếu không vẽ. */
@@ -341,6 +471,15 @@ public class RpgMob extends Monster {
         if (level().isClientSide) {
             return;
         }
+        if (leaveAt > 0) {
+            setTarget(null);
+            if (tickCount > leaveAt) {
+                discard();
+            } else if (refuge != null && tickCount % 10 == 0) {
+                getNavigation().moveTo(refuge.x, refuge.y, refuge.z, 1.5);
+            }
+            return;
+        }
         if (stunned()) {
             entityData.set(STUN, entityData.get(STUN) - 1);
             getNavigation().stop();
@@ -348,6 +487,9 @@ public class RpgMob extends Monster {
         poise = Math.max(0, poise - (tickCount % 20 == 0 ? kind.poise * 0.03f : 0));
         cooldown--;
         woes.tick();
+        if (dropped != null) {
+            fetch();
+        }
         int open = gaps(move);
         if (open != entityData.get(OPEN)) {
             entityData.set(OPEN, open);

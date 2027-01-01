@@ -23,7 +23,11 @@ Các quyết định khác nằm ở `docs/quyet-dinh.md`.
 
 | Phần | Người làm | File đang bị giữ |
 |---|---|---|
-| Cung Thủ, rồi Tiên Phong, Trị Liệu Sư, theo đúng thứ tự. Kiếm Sĩ đã xong ở bản 0.5.0 | Claude của Hoa | `combat/`, `item/`, `mob/`, `core/`, `network/`, `client/ClientInput`, `client/Fence`, `client/fx`, `data/vaeloria/combat/`, `tools/art/items.py`, `tools/art/swords.py`, `tools/sword`, `tools/bow` |
+| Tiên Phong, rồi Trị Liệu Sư, theo đúng thứ tự. Kiếm Sĩ xong ở bản 0.5.0, Cung Thủ xong ở bản 0.6.0 | Claude của Hoa, nhánh `cung-thu` rồi nhánh của từng class | `combat/`, `item/`, `mob/`, `core/`, `network/`, `client/ClientInput`, `client/Fence`, `client/Archery`, `client/Footprints`, `client/fx`, `data/vaeloria/combat/`, `tools/art/items.py`, `tools/art/swords.py`, `tools/art/bows.py`, `tools/sword`, `tools/bow` |
+| Bản đồ, hội thoại, sổ tay, nhiệm vụ trên màn hình, phím F | Claude của Hoa, nhánh `giao-dien` | các màn hình trong `client/`, `tools/story` phần chỉ dẫn |
+| Cutscene: 10 cảnh còn lại theo `docs/CUTSCENE.md` ở nhánh `cutscene` | Một AI khác của Hoa | `Scenes`, `SceneScreen`, `Stage`, `plays.json`, `scenes.json` |
+| Mở rộng bản đồ và thêm công trình ở Aurelia | Claude của Hoa | `tools/world`, `data/vaeloria/world` |
+| Âm thanh nền và nhạc | Claude của Hoa | `tools/sound`, `client/Ambience.java` |
 | Viết lại toàn bộ thoại | Một AI khác của Hoa | chữ trong `tools/story/*.py` và `cot-truyen/` |
 
 Đừng sửa file đang bị giữ. Cần đổi một dòng trong đó thì ghi vào pull request, đừng sửa luôn. Trước khi bắt đầu, xem các pull request đang mở để không làm trùng.
@@ -35,7 +39,7 @@ Mỗi việc dưới đây tách được khỏi phần đang có người làm.
 1. **Vương quốc Kazenori:** nhà cửa, địa danh, người dân và hồi 3. Địa hình và biome cả 4 vương quốc đã có, công trình mới có ở Aurelia. Viết trong file mới như `tools/world/kazenori.py` và `tools/story/act3.py`.
 2. **Vương quốc Qasir:** như trên, hồi 4.
 3. **Vương quốc Skjold:** như trên, hồi 5.
-4. **Âm thanh:** `tools/sound/synth.py` và `client/Ambience.java`. Chưa ai nghe thử âm thanh hiện có.
+4. **Âm thanh:** đã có người nhận, xem bảng trên.
 5. **Hình vẽ:** skin ở `tools/art/skins.py`, nội thất ở `tools/art/furniture.py`, thú ở `tools/art/beasts.py`.
 6. **Chơi nhiều người:** chưa thử lần nào.
 7. **Hiệu năng:** đo FPS và RAM trên máy có card. RAM đang khoảng 3,5 GB, mức mong muốn là 2,4 GB.

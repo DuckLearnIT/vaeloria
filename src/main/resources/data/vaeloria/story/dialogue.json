@@ -1820,116 +1820,6 @@
    "text": "Ông gật đầu mãi, quay mặt ra sông.\n\n\"Ừ. Thế thì nước còn chảy đúng chiều.\""
   }
  },
- "kaelen": {
-  "bon": {
-   "when": "f:san_lon f:san_huou f:san_coc f:san_ung !f:thuong_4",
-   "text": "Bốn con ở Aurelia, đủ cả bốn. Tôi treo bảng này sáu năm, cậu là người đầu tiên gạch hết một hàng.\n\nCầm lấy. Dao của tôi hồi còn đi săn cho nhà vua. Nó chưa từng dùng để làm tiêu bản.",
-   "options": [
-    {
-     "say": "Tôi sẽ giữ nó cẩn thận.",
-     "act": "give:hunter_knife set:thuong_4"
-    }
-   ]
-  },
-  "a": {
-   "when": "ao_choang:2",
-   "text": "Người mặc áo choàng vá bằng da của bốn vùng đất đang nhìn xuống cao nguyên. Mặt anh đầy vết cào, và anh đang cười.\n\n\"Hai người đi từ mộ kỵ sĩ lên. Bùn đỏ của rừng phong, dính ở mép giày. Tìm ai?\"",
-   "options": [
-    {
-     "say": "Tìm đường xuống Đầm Sậy.",
-     "to": "_dam"
-    },
-    {
-     "say": "Anh có biết Vaelen không?",
-     "to": "_va"
-    }
-   ]
-  },
-  "_va": {
-   "text": "\"Biết. Năm 398 ông ấy quỳ trước Sảnh Trắng xin mở kho thuốc. Họ bảo không được gây hoang mang trước mùa thu thuế.\"\n\nNụ cười của anh tắt một chút. \"Tôi bỏ việc trước ông ấy vài năm. Lý do nhỏ hơn nhiều: họ bắt tôi săn thú để nhồi bông.\"",
-   "options": [
-    {
-     "say": "Còn đường xuống Đầm Sậy?",
-     "to": "_dam"
-    }
-   ]
-  },
-  "_dam": {
-   "text": "\"Đi theo mép đá trắng, thấy sậy cao quá đầu thì rẽ về phía có mùi sắt. Có cái cửa cống. Dân áo tro vẫn ra vào đó ban đêm, họ đi mười hai người và luôn bước nhẹ.\"\n\nAnh gõ vào tấm bảng gỗ sau lưng. \"Còn khi nào rảnh tay thì ngó cái bảng này. Mỗi con ở đây đều là một vết thương biết thở của vùng đất.\"",
-   "options": [
-    {
-     "say": "Tôi sẽ quay lại xem bảng.",
-     "act": "next:ao_choang"
-    }
-   ]
-  },
-  "x_san_lon": {
-   "when": "san_lon:3",
-   "text": "\"Vảy đá trên lưng dày vậy à? Nó ăn phải rễ lúa khô mạch. Đất bệnh thì thú bệnh theo.\"",
-   "options": [
-    {
-     "say": "Đây là phần của nó.",
-     "act": "next:san_lon"
-    }
-   ]
-  },
-  "x_san_huou": {
-   "when": "san_huou:3",
-   "text": "\"Gạc mọc trùm cả mắt… Nó không giận ai đâu, nó chỉ không nhìn thấy gì nữa. Cậu làm vậy là tốt cho nó.\"",
-   "options": [
-    {
-     "say": "Đây là phần của nó.",
-     "act": "next:san_huou"
-    }
-   ]
-  },
-  "x_san_coc": {
-   "when": "san_coc:3",
-   "text": "\"Túi họng còn sôi. Đem cho dược sư, đừng tự mở.\" Anh nghiêng đầu ngửi. \"Cũng đừng đứng gần bếp.\"",
-   "options": [
-    {
-     "say": "Đây là phần của nó.",
-     "act": "next:san_coc"
-    }
-   ]
-  },
-  "bang": {
-   "text": "\"Đừng coi tinh anh là con quái to hơn bình thường. Đọc vết cào trên vỏ cây, mùi bùn, màu lá, rồi hãy rút kiếm.\"",
-   "options": [
-    {
-     "say": "Lợn Rừng Đá Cuội, Đồng Lúa Vàng (cấp 5)",
-     "when": "can:san_lon",
-     "act": "accept:san_lon"
-    },
-    {
-     "say": "Hươu Gai, Rừng Phong Lâm (cấp 6)",
-     "when": "can:san_huou",
-     "act": "accept:san_huou"
-    },
-    {
-     "say": "Cóc Bùn, Đầm Sậy (cấp 9)",
-     "when": "can:san_coc",
-     "act": "accept:san_coc"
-    },
-    {
-     "say": "Còn con thứ tư?",
-     "when": "!f:san_ung",
-     "to": "_ung"
-    },
-    {
-     "say": "Để lần khác."
-    }
-   ]
-  },
-  "_ung": {
-   "text": "\"Ưng Cánh Sắt. Nó từng làm tổ trên chính cái tháp này, rồi dời về phía Đồi Đá Trắng. Hỏi Borin ở kinh đô, ông ấy mất lò rèn vì nó.\"",
-   "options": [
-    {
-     "say": "Tôi sẽ hỏi."
-    }
-   ]
-  }
- },
  "sybil": {
   "a": {
    "when": "sanh_trang:1",
@@ -2987,6 +2877,367 @@
    "options": [
     {
      "say": "Có lẽ thế."
+    }
+   ]
+  }
+ },
+ "kaelen": {
+  "cung_a": {
+   "when": "can:dau_huou !ao_choang:2 !san_lon:3 !san_huou:3 !san_coc:3",
+   "text": "Cậu leo dốc ồn như cái xe thồ. Thú chạy hết rồi.\n\nBiết bắn cung không?",
+   "options": [
+    {
+     "say": "Chưa bắn bao giờ.",
+     "to": "_cung_thu"
+    },
+    {
+     "say": "Anh có việc gì cho tôi không?",
+     "to": "bang"
+    },
+    {
+     "say": "Tôi lên ngắm cảnh thôi."
+    }
+   ]
+  },
+  "_cung_thu": {
+   "text": "Cầm lấy, cung cũ của tôi.\n\nGiữ chuột phải để kéo. Vòng ngắm co nhỏ lại thì thả, đừng tiếc. Bắn ba phát cho tôi xem.",
+   "options": [
+    {
+     "say": "Được.",
+     "act": "accept:dau_huou lend:ash_longbow"
+    },
+    {
+     "say": "Để sau."
+    }
+   ]
+  },
+  "cung_b": {
+   "when": "dau_huou:0",
+   "text": "Cậu thả sớm quá. Thở ra, chờ vòng nhỏ hẳn đã.",
+   "options": [
+    {
+     "say": "Tôi mất cung rồi.",
+     "act": "lend:ash_longbow"
+    },
+    {
+     "say": "Để tôi bắn lại."
+    }
+   ]
+  },
+  "cung_c": {
+   "when": "dau_huou:1",
+   "text": "Tạm được.\n\nCó con hươu bệnh quanh đây ba hôm rồi. Tinh thể mọc trên sừng, nó đau nên gặp ai cũng húc.",
+   "options": [
+    {
+     "say": "Anh muốn tôi giết nó à?",
+     "to": "_cung_hai"
+    }
+   ]
+  },
+  "_cung_hai": {
+   "text": "Bắn vỡ cục tinh thể thì nó hết đau, tự đi. Không bắn nổi thì hạ nó, cũng đỡ khổ cho nó.\n\nMà phải tìm ra đã. Xuống dốc phía nam, nhìn đất. Mũi guốc chỉ về đâu là nó ở đó.",
+   "options": [
+    {
+     "say": "Để tôi đi tìm.",
+     "act": "next:dau_huou"
+    }
+   ]
+  },
+  "cung_d": {
+   "when": "dau_huou:2-3",
+   "text": "Dấu chân ở dốc phía nam. Nhìn kỹ một dấu là biết mấy con, đi lâu chưa.",
+   "options": [
+    {
+     "say": "Tôi mất cung rồi.",
+     "act": "lend:ash_longbow"
+    },
+    {
+     "say": "Ừ."
+    }
+   ]
+  },
+  "cung_e": {
+   "when": "dau_huou:4 p:huou_tha",
+   "text": "Tôi đứng trên này thấy nó chạy qua đồi. Nhẹ đầu hẳn.\n\nPhát đó khó đấy. Cậu theo nghề này không?",
+   "options": [
+    {
+     "say": "Tôi theo nghề cung.",
+     "to": "_cung_chinh"
+    },
+    {
+     "say": "Học cho biết thôi.",
+     "to": "_cung_phu"
+    }
+   ]
+  },
+  "cung_f": {
+   "when": "dau_huou:4",
+   "text": "Nó không đau nữa là được.\n\nLần sau gặp con nào như thế, thử nhắm cục tinh thể xem. Mà cậu theo nghề này không?",
+   "options": [
+    {
+     "say": "Tôi theo nghề cung.",
+     "to": "_cung_chinh"
+    },
+    {
+     "say": "Học cho biết thôi.",
+     "to": "_cung_phu"
+    }
+   ]
+  },
+  "_cung_chinh": {
+   "text": "Vậy nhớ cái này. Vòng ngắm nhỏ lần đầu mà chưa kịp thả thì nín thở, chờ nó nhỏ lần nữa. Tên đi nặng hơn hẳn.\n\nMấy chiêu khác thì cứ rơi vào đúng lúc đó, làm ba lần là quen tay. Lăn chuột lúc đang kéo để đổi đầu tên nhé.",
+   "options": [
+    {
+     "say": "Nhớ rồi.",
+     "act": "next:dau_huou job:cung_thu art:nin_tho"
+    }
+   ]
+  },
+  "_cung_phu": {
+   "text": "Cũng được. Học một chiêu thôi vậy. Vòng nhỏ lần đầu thì nín thở, chờ nó nhỏ lần nữa rồi thả.\n\nĐổi ý thì quay lại.",
+   "options": [
+    {
+     "say": "Cảm ơn anh.",
+     "act": "next:dau_huou side:cung_thu art:nin_tho"
+    }
+   ]
+  },
+  "_cung_day": {
+   "text": "Nói nhanh đi, gió sắp đổi.\n\nĐoản cung thì phải có đoản cung mới tập được. Lò rèn dưới làng làm được.",
+   "options": [
+    {
+     "say": "Trường cung: Quỳ Bắn",
+     "when": "!a:quy_ban",
+     "to": "_cung_quy"
+    },
+    {
+     "say": "Trường cung: Đá Lui",
+     "when": "!a:da_lui",
+     "to": "_cung_da"
+    },
+    {
+     "say": "Đoản cung: Ba Mũi Liền",
+     "when": "!a:ba_mui_lien",
+     "to": "_cung_ba"
+    },
+    {
+     "say": "Đoản cung: Nhảy Bắn",
+     "when": "!a:nhay_ban",
+     "to": "_cung_nhay"
+    },
+    {
+     "say": "Bắn vào đâu thì đau nhất?",
+     "to": "_cung_cho"
+    },
+    {
+     "say": "Thôi."
+    }
+   ]
+  },
+  "_cung_quy": {
+   "text": "Ngồi xuống rồi hãy kéo. Gối chạm đất thì tay hết run, tên bay xa hơn.",
+   "options": [
+    {
+     "say": "Hiểu rồi.",
+     "act": "art:quy_ban",
+     "to": "_cung_day"
+    }
+   ]
+  },
+  "_cung_da": {
+   "text": "Nó lại sát quá thì đừng cố kéo cung. Bấm chuột trái, đạp cho nó một cái rồi nhảy ra.",
+   "options": [
+    {
+     "say": "Hiểu rồi.",
+     "act": "art:da_lui",
+     "to": "_cung_day"
+    }
+   ]
+  },
+  "_cung_ba": {
+   "text": "Né sang ngang, chân vừa chạm đất là thả luôn. Ba mũi đi liền nhau.",
+   "options": [
+    {
+     "say": "Hiểu rồi.",
+     "act": "art:ba_mui_lien",
+     "to": "_cung_day"
+    }
+   ]
+  },
+  "_cung_nhay": {
+   "text": "Nhảy lên rồi kéo. Người nhẹ đi một chút, đủ để bắn hai mũi.",
+   "options": [
+    {
+     "say": "Hiểu rồi.",
+     "act": "art:nhay_ban",
+     "to": "_cung_day"
+    }
+   ]
+  },
+  "_cung_cho": {
+   "text": "Đầu thì đau nhất. Trúng mắt thì nó đánh loạn.\n\nTay cầm vũ khí thì rơi vũ khí. Chân thì nó chạy không nổi. Con nào mặc giáp thì tìm khe ở cổ.",
+   "options": [
+    {
+     "say": "Để tôi thử.",
+     "to": "_cung_day"
+    }
+   ]
+  },
+  "_cung_la": {
+   "text": "Đồ của thợ săn nước khác gửi tôi giữ. Thử quanh tháp thì được, đi xa là tôi lấy lại.\n\nCái nào?",
+   "options": [
+    {
+     "say": "Phi đao",
+     "act": "yard:yard_knives"
+    },
+    {
+     "say": "Nỏ",
+     "act": "yard:yard_crossbow"
+    },
+    {
+     "say": "Lao và bẫy",
+     "act": "yard:yard_trapper"
+    },
+    {
+     "say": "Cho tôi một người tập cùng.",
+     "when": "p:yard",
+     "act": "spar:deserter"
+    },
+    {
+     "say": "Trả anh này.",
+     "when": "p:yard",
+     "act": "yard:"
+    },
+    {
+     "say": "Thôi."
+    }
+   ]
+  },
+  "bon": {
+   "when": "f:san_lon f:san_huou f:san_coc f:san_ung !f:thuong_4",
+   "text": "Bốn con ở Aurelia, đủ cả bốn. Tôi treo bảng này sáu năm, cậu là người đầu tiên gạch hết một hàng.\n\nCầm lấy. Dao của tôi hồi còn đi săn cho nhà vua. Nó chưa từng dùng để làm tiêu bản.",
+   "options": [
+    {
+     "say": "Tôi sẽ giữ nó cẩn thận.",
+     "act": "give:hunter_knife set:thuong_4"
+    }
+   ]
+  },
+  "a": {
+   "when": "ao_choang:2",
+   "text": "Người mặc áo choàng vá bằng da của bốn vùng đất đang nhìn xuống cao nguyên. Mặt anh đầy vết cào, và anh đang cười.\n\n\"Hai người đi từ mộ kỵ sĩ lên. Bùn đỏ của rừng phong, dính ở mép giày. Tìm ai?\"",
+   "options": [
+    {
+     "say": "Tìm đường xuống Đầm Sậy.",
+     "to": "_dam"
+    },
+    {
+     "say": "Anh có biết Vaelen không?",
+     "to": "_va"
+    }
+   ]
+  },
+  "_va": {
+   "text": "\"Biết. Năm 398 ông ấy quỳ trước Sảnh Trắng xin mở kho thuốc. Họ bảo không được gây hoang mang trước mùa thu thuế.\"\n\nNụ cười của anh tắt một chút. \"Tôi bỏ việc trước ông ấy vài năm. Lý do nhỏ hơn nhiều: họ bắt tôi săn thú để nhồi bông.\"",
+   "options": [
+    {
+     "say": "Còn đường xuống Đầm Sậy?",
+     "to": "_dam"
+    }
+   ]
+  },
+  "_dam": {
+   "text": "\"Đi theo mép đá trắng, thấy sậy cao quá đầu thì rẽ về phía có mùi sắt. Có cái cửa cống. Dân áo tro vẫn ra vào đó ban đêm, họ đi mười hai người và luôn bước nhẹ.\"\n\nAnh gõ vào tấm bảng gỗ sau lưng. \"Còn khi nào rảnh tay thì ngó cái bảng này. Mỗi con ở đây đều là một vết thương biết thở của vùng đất.\"",
+   "options": [
+    {
+     "say": "Tôi sẽ quay lại xem bảng.",
+     "act": "next:ao_choang"
+    }
+   ]
+  },
+  "x_san_lon": {
+   "when": "san_lon:3",
+   "text": "\"Vảy đá trên lưng dày vậy à? Nó ăn phải rễ lúa khô mạch. Đất bệnh thì thú bệnh theo.\"",
+   "options": [
+    {
+     "say": "Đây là phần của nó.",
+     "act": "next:san_lon"
+    }
+   ]
+  },
+  "x_san_huou": {
+   "when": "san_huou:3",
+   "text": "\"Gạc mọc trùm cả mắt… Nó không giận ai đâu, nó chỉ không nhìn thấy gì nữa. Cậu làm vậy là tốt cho nó.\"",
+   "options": [
+    {
+     "say": "Đây là phần của nó.",
+     "act": "next:san_huou"
+    }
+   ]
+  },
+  "x_san_coc": {
+   "when": "san_coc:3",
+   "text": "\"Túi họng còn sôi. Đem cho dược sư, đừng tự mở.\" Anh nghiêng đầu ngửi. \"Cũng đừng đứng gần bếp.\"",
+   "options": [
+    {
+     "say": "Đây là phần của nó.",
+     "act": "next:san_coc"
+    }
+   ]
+  },
+  "bang": {
+   "text": "\"Đừng coi tinh anh là con quái to hơn bình thường. Đọc vết cào trên vỏ cây, mùi bùn, màu lá, rồi hãy rút kiếm.\"",
+   "options": [
+    {
+     "say": "Lợn Rừng Đá Cuội, Đồng Lúa Vàng (cấp 5)",
+     "when": "can:san_lon",
+     "act": "accept:san_lon"
+    },
+    {
+     "say": "Hươu Gai, Rừng Phong Lâm (cấp 6)",
+     "when": "can:san_huou",
+     "act": "accept:san_huou"
+    },
+    {
+     "say": "Cóc Bùn, Đầm Sậy (cấp 9)",
+     "when": "can:san_coc",
+     "act": "accept:san_coc"
+    },
+    {
+     "say": "Còn con thứ tư?",
+     "when": "!f:san_ung",
+     "to": "_ung"
+    },
+    {
+     "say": "Để lần khác."
+    },
+    {
+     "say": "Dạy tôi thêm chiêu đi.",
+     "when": "dau_huou+",
+     "to": "_cung_day"
+    },
+    {
+     "say": "Mấy món lạ kia của ai?",
+     "when": "dau_huou+",
+     "to": "_cung_la"
+    },
+    {
+     "say": "Tôi muốn theo hẳn nghề cung.",
+     "when": "dau_huou+ !job:cung_thu",
+     "act": "job:cung_thu art:nin_tho"
+    },
+    {
+     "say": "Cho tôi mượn cây cung tập.",
+     "when": "dau_huou+",
+     "act": "lend:ash_longbow"
+    }
+   ]
+  },
+  "_ung": {
+   "text": "\"Ưng Cánh Sắt. Nó từng làm tổ trên chính cái tháp này, rồi dời về phía Đồi Đá Trắng. Hỏi Borin ở kinh đô, ông ấy mất lò rèn vì nó.\"",
+   "options": [
+    {
+     "say": "Tôi sẽ hỏi."
     }
    ]
   }

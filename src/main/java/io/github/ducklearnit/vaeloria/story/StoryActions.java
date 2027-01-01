@@ -56,7 +56,7 @@ final class StoryActions {
             }
             case "art" -> {
                 io.github.ducklearnit.vaeloria.core.Art art = io.github.ducklearnit.vaeloria.core.Art.ALL.get(arg);
-                io.github.ducklearnit.vaeloria.combat.Blade.learn(player, art, "Người lính chỉ cho bạn.");
+                io.github.ducklearnit.vaeloria.combat.Blade.learn(player, art, io.github.ducklearnit.vaeloria.combat.Hunt.is(art.style()) ? "Kaelen chỉ cho bạn." : "Người lính chỉ cho bạn.");
             }
             case "yard" -> Yard.borrow(player, arg);
             case "spar" -> Yard.spar(player, arg);

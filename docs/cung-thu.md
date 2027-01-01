@@ -195,3 +195,11 @@ Theo đúng kiểu đã làm cho Pháp Sư: vệt tên và lúc trúng là hiệ
 3.  Làm phi đao, nỏ và thợ bẫy, cho thử trong phòng tập trước.
 
 4.  Đo cân bằng cả 40 chiêu cùng Kiếm Sĩ và Pháp Sư rồi gửi jar.
+
+## Đã làm ở bản 0.6.0, chỗ khác bản thiết kế
+
+- Chỗ con hươu bệnh và vệt dấu chân tự tính từ mốc của tháp canh, nên bản đồ đổi cỡ thì chỉ cần chạy lại `tools/story/story.py`.
+- Phi đao, nỏ và bộ lao bẫy của xứ khác: ở Aurelia chỉ mượn được tại chỗ Kaelen để tập, chưa mua hay rèn được.
+- Cầu Vồng rơi 6 mũi tên.
+- Chưa thử: bắn khi cưỡi thú, chơi nhiều người, nghe âm thanh, máy có card đồ họa thật.
+- Bảng đo ở `do-40-chieu-cung-0.6.0.md`.

@@ -1186,5 +1186,46 @@
   ],
   "xp": 120,
   "copper": 30
+ },
+ "dau_huou": {
+  "name": "Đọc Dấu Chân",
+  "main": false,
+  "level": 3,
+  "giver": "kaelen",
+  "about": "Kaelen ở Tháp Canh Đổ chịu dạy bắn cung. Có một con hươu bệnh lảng vảng quanh tháp, anh muốn bạn tìm nó.",
+  "requires": [
+   "sang"
+  ],
+  "stages": [
+   {
+    "type": "breath",
+    "target": "any",
+    "text": "Cầm cung, giữ chuột phải, thả lúc vòng ngắm co nhỏ nhất",
+    "count": 3
+   },
+   {
+    "type": "talk",
+    "target": "kaelen",
+    "text": "Nói chuyện với Kaelen"
+   },
+   {
+    "type": "track",
+    "target": "enc_huou_benh",
+    "text": "Xuống dốc phía nam tháp, nhìn kỹ dấu chân hươu ở ba chỗ khác nhau",
+    "count": 3
+   },
+   {
+    "type": "clear",
+    "target": "enc_huou_benh",
+    "text": "Đi theo dấu chân tới con hươu. Bắn vỡ tinh thể trên sừng, hoặc hạ nó"
+   },
+   {
+    "type": "talk",
+    "target": "kaelen",
+    "text": "Quay lại tháp, kể cho Kaelen"
+   }
+  ],
+  "xp": 140,
+  "copper": 30
  }
 }

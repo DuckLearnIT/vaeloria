@@ -18,7 +18,7 @@ public final class Arms<T extends LivingEntity, M extends EntityModel<T>> extend
         super(parent);
     }
 
-    private static void place(PoseStack pose, Vector3f at, Vector3f dir, Vector3f edge, float size) {
+    static void place(PoseStack pose, Vector3f at, Vector3f dir, Vector3f edge, float size) {
         pose.translate(at.x / 16, at.y / 16, at.z / 16);
         Vector3f y = new Vector3f(dir).normalize(), x = new Vector3f(edge);
         x.sub(new Vector3f(y).mul(x.dot(y)));
@@ -36,6 +36,19 @@ public final class Arms<T extends LivingEntity, M extends EntityModel<T>> extend
     public void render(PoseStack pose, MultiBufferSource buffers, int light, T who, float limb, float amount, float partial, float age, float yaw, float pitch) {
         Motion.Actor a = Motion.live;
         if (a == null || who.isInvisible()) {
+            return;
+        }
+        if (a.hunt >= 0) {
+            if (getParentModel() instanceof net.minecraft.client.model.HumanoidModel<?> body && a.hunt <= Draws.SHORT) { // ống tên trên lưng
+                pose.pushPose();
+                body.body.translateAndRotate(pose);
+                pose.translate(0.1, 0.68, 0.2);
+                pose.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(180 - 24));
+                pose.scale(0.95f, 0.95f, 0.95f);
+                Bows.quiver(who == net.minecraft.client.Minecraft.getInstance().player ? io.github.ducklearnit.vaeloria.core.Tip.at(io.github.ducklearnit.vaeloria.client.ClientState.quiver.pick()) : io.github.ducklearnit.vaeloria.core.Tip.STEEL, pose, buffers, light);
+                pose.popPose();
+            }
+            Draws.carried(who, a, pose, buffers, light, partial);
             return;
         }
         if (a.staff) {

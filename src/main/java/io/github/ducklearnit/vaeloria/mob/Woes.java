@@ -40,6 +40,10 @@ public final class Woes {
     private int frozenUntil;
     private int markUntil;
     private int liftUntil;
+    private int oilUntil;
+    private Vec3 leash;
+    private double leashLong;
+    private int leashUntil;
     private int tired;
     private int tiredUntil;
     /** Đang bị đóng băng mà dính đòn nặng thì vỡ: đau thêm một lần rồi hết băng. */
@@ -146,6 +150,25 @@ public final class Woes {
         dots.remove(Element.FIRE);
     }
 
+    /** Dính dầu: gặp lửa thì bùng lên. */
+    public void oil(int ticks) {
+        oilUntil = now() + ticks;
+    }
+
+    public boolean oiled() {
+        return now() < oilUntil;
+    }
+
+    /** Buộc vào một chỗ bằng dây. Boss kéo đứt dây nên chỉ chậm đi. */
+    public void leash(Vec3 at, double length, int ticks) {
+        int real = control(ticks);
+        if (real > 0) {
+            leash = at;
+            leashLong = length;
+            leashUntil = now() + real;
+        }
+    }
+
     public void crack(int ticks) {
         crackUntil = Math.max(crackUntil, now() + ticks);
     }
@@ -171,7 +194,14 @@ public final class Woes {
     public void touch(ServerPlayer by, Element element) {
         float longer = Training.trait(by, "status", 1);
         switch (element) {
-            case FIRE -> dot(by, element, 0.15f, Math.round(3 * longer));
+            case FIRE -> {
+                boolean oily = oiled();
+                oilUntil = 0;
+                dot(by, element, oily ? 0.3f : 0.15f, Math.round((oily ? 5 : 3) * longer));
+                if (oily) {
+                    io.github.ducklearnit.vaeloria.magic.Fx.at((ServerLevel) mob.level(), io.github.ducklearnit.vaeloria.magic.Fx.Kind.PUFF, Element.FIRE, null, mob.position().add(0, mob.getBbHeight() * 0.5, 0), 2);
+                }
+            }
             case WIND -> dot(by, element, 0.11f, Math.round(4 * longer));
             case ICE -> slow(Math.round(60 * longer), mob.boss() ? 0 : 1);
             case WATER -> wet(160);
@@ -211,6 +241,14 @@ public final class Woes {
             mob.getNavigation().stop();
             Vec3 v = mob.getDeltaMovement();
             mob.setDeltaMovement(v.x * 0.2, Math.min(v.y, 0), v.z * 0.2);
+        }
+        if (now() < leashUntil) {
+            Vec3 off = mob.position().subtract(leash).multiply(1, 0, 1);
+            if (off.length() > leashLong) { // dây căng thì bị giật lại
+                Vec3 back = off.normalize().scale(-0.16 * Math.min(3, off.length() - leashLong + 0.6));
+                mob.setDeltaMovement(mob.getDeltaMovement().multiply(0.2, 1, 0.2).add(back.x, 0, back.z));
+                mob.hurtMarked = true;
+            }
         }
         boolean up = now() < liftUntil;
         if (mob.isNoGravity() != up && !mob.isNoAi()) {

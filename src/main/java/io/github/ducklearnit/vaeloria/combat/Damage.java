@@ -84,6 +84,10 @@ public final class Damage {
             }
             return;
         }
+        if (Hunt.sliding(player) && (hit.move().shape() == MobKind.Shape.SHOT || hit.move().parry())) {
+            event.setCanceled(true);
+            return;
+        }
         if (PlayerCombat.dodging(player)) {
             event.setCanceled(true);
             VaeloriaNetwork.send(player, new VaeloriaNetwork.Effect("dodge", player.getId(), 0));

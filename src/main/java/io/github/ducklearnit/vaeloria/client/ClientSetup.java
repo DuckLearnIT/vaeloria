@@ -47,6 +47,7 @@ public final class ClientSetup {
     public static void onSetup(FMLClientSetupEvent event) {
         io.github.ducklearnit.vaeloria.magic.PropEntity.look = io.github.ducklearnit.vaeloria.client.fx.Auras::tick;
         io.github.ducklearnit.vaeloria.combat.SpellEntity.trace = spell -> io.github.ducklearnit.vaeloria.client.fx.Shots.tick(spell, spell.element(), spell.size());
+        io.github.ducklearnit.vaeloria.combat.Shaft.trace = io.github.ducklearnit.vaeloria.client.fx.Draws::trace;
         io.github.ducklearnit.vaeloria.mob.RpgMob.fade = io.github.ducklearnit.vaeloria.client.fx.Shots::fade;
         io.github.ducklearnit.vaeloria.mob.BoltEntity.trace = bolt -> {
             if (bolt.element() != null) {
@@ -74,6 +75,10 @@ public final class ClientSetup {
         event.register(JOURNAL);
     }
 
+    static {
+        io.github.ducklearnit.vaeloria.client.fx.Effects.onGround(Footprints::draw);
+    }
+
     private static ModelLayerLocation layer(MobKind kind) {
         return new ModelLayerLocation(Vaeloria.id(kind.skin), "main");
     }
@@ -97,6 +102,8 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.SPELL.get(), SpellRenderer::new);
         event.registerEntityRenderer(ModEntities.PROP.get(), PropRenderer::new);
         event.registerEntityRenderer(ModEntities.ARROW.get(), PlayerArrowRenderer::new);
+        event.registerEntityRenderer(ModEntities.SHAFT.get(), ShaftRenderer::new);
+        event.registerEntityRenderer(ModEntities.SNARE.get(), SnareRenderer::new);
         event.registerEntityRenderer(ModEntities.BOLT.get(), BoltRenderer::new);
         ModEntities.MOBS.forEach((kind, type) -> event.registerEntityRenderer(type.get(), context -> kind.look == MobKind.Look.HUMAN
                 ? MobRenderer.person(context, kind)

@@ -110,6 +110,7 @@ public final class Swings {
     static void tick() {
         ticks++;
         Motion.tick();
+        Draws.tick();
         if (ticks % 100 == 0) {
             FIGHTERS.values().removeIf(f -> ticks - f.seen > 400);
         }

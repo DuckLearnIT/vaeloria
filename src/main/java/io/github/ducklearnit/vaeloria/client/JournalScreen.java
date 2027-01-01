@@ -74,6 +74,9 @@ final class JournalScreen extends Screen {
         if (fencer()) {
             tab(g, "Sổ kiếm", left + (mage() ? 252 : 200), false);
         }
+        if (HunterBookScreen.open()) {
+            tab(g, "Sổ thợ săn", hunter(), false);
+        }
         g.fill(left + 8, top + 24, left + wide - 8, top + 25, Ui.BRONZE);
         List<String> rows = rows();
         int list = papers ? wide - 20 : 158, visible = (tall - 36) / ROW;
@@ -132,8 +135,12 @@ final class JournalScreen extends Screen {
         }
     }
 
+    private int hunter() {
+        return left + 200 + (mage() ? 52 : 0) + (fencer() ? 52 : 0);
+    }
+
     private static boolean fencer() {
-        return !ClientState.DATA.arts.isEmpty() || io.github.ducklearnit.vaeloria.combat.Blade.held(net.minecraft.client.Minecraft.getInstance().player) != null;
+        return ClientState.DATA.arts.keySet().stream().anyMatch(id -> io.github.ducklearnit.vaeloria.core.Art.ALL.containsKey(id) && io.github.ducklearnit.vaeloria.core.Art.sword(io.github.ducklearnit.vaeloria.core.Art.ALL.get(id).style())) || io.github.ducklearnit.vaeloria.combat.Blade.held(net.minecraft.client.Minecraft.getInstance().player) != null;
     }
 
     private void tab(GuiGraphics g, String text, int x, boolean on) {
@@ -146,6 +153,10 @@ final class JournalScreen extends Screen {
     @Override
     public boolean mouseClicked(double x, double y, int button) {
         if (y > top + 4 && y < top + 24) {
+            if (x > hunter() - 4 && HunterBookScreen.open()) {
+                minecraft.setScreen(new HunterBookScreen());
+                return true;
+            }
             if (x > left + (mage() ? 248 : 196) && fencer()) {
                 minecraft.setScreen(new BladeBookScreen());
                 return true;

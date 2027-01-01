@@ -35,7 +35,7 @@ def pho(art, at, place, text):
     doc('pho_'+art, 'Hình khắc trên đá', 'bia', place, text); cham('pho_'+art, at, 'Xem hình khắc cầm kiếm', f'doc:pho_{art} flag:pho:{art}', spark=True)
 pho('to_lieu', 'phong_trang', 'Gốc Phong Trắng', 'Ba hình người cầm liễu kiếm, khắc nông.\n\nMột hình đâm. Một hình cứa sang trái. Một hình đang né sang phải.\n\nCó vòng khuyết ở chỗ cái khiên: lưỡi kiếm uốn qua nó.')
 pho('mua_bui', 'mo_co', 'Mộ Cổ Kỵ Sĩ Đời Đầu', 'Một kỵ sĩ cầm liễu kiếm lao tới trước.\n\nBên cạnh có hai hình đâm giống hệt nhau và sáu chấm nhỏ.')
-pho('canh_cong', 'thap_canh', 'Tháp Canh Đổ', 'Khắc bằng mũi dao lên gạch, nét vội.\n\nMột hình hất lên. Một hình cứa sang phải. Một hình né sang trái.\n\nDưới chân là một thanh kiếm rơi.')
+pho('canh_cong', 'khac_thap', 'Tháp Canh Đổ', 'Khắc bằng mũi dao lên gạch, nét vội.\n\nMột hình hất lên. Một hình cứa sang phải. Một hình né sang trái.\n\nDưới chân là một thanh kiếm rơi.')
 pho('gio_luon', 'chan_cot', 'Chân Tổ Đại Bàng Đá', 'Ba hình người, xen giữa là hai kẻ địch.\n\nMột hình đâm, một hình né sang phải, một hình cứa sang trái.')
 pho('ran_nuoc', 'bl_quay', 'Bến Liễu, bờ kè', 'Khắc dưới mép kè, nước lên là ngập.\n\nMột hình cứa phải, một hình cứa trái, một hình lao tới trước. Kẻ địch bị quấn mất cổ tay.')
 pho('diem_mach', 'xom_hoang', 'Xóm Bỏ Hoang', 'Khắc trên cột nhà.\n\nMột hình đâm, một hình né lùi, một hình bổ xuống. Kẻ địch đứng im như tượng.')

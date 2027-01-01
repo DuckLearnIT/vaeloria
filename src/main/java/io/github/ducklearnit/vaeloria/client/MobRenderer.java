@@ -26,13 +26,13 @@ final class MobRenderer<M extends EntityModel<RpgMob>> extends LivingEntityRende
     MobRenderer(EntityRendererProvider.Context context, M model, MobKind kind, float size) {
         super(context, model, kind.width * 0.6f);
         this.size = size;
-        if (kind.look == MobKind.Look.GOLEM && kind == MobKind.GUARDIAN) {
+        if (kind == MobKind.GUARDIAN || kind == MobKind.SICK_STAG) {
             addLayer(new Glow<>(this, Vaeloria.id("textures/entity/mob/" + kind.skin + "_glow.png")));
         }
         texture = Vaeloria.id("textures/entity/" + (kind.look == MobKind.Look.HUMAN ? "npc/" : "mob/") + kind.skin + ".png");
     }
 
-    /** Khe mặt, chữ cổ và lõi ngực sáng cả trong bóng tối. */
+    /** Khe mặt, chữ cổ, lõi ngực và tinh thể sáng cả trong bóng tối. */
     private static final class Glow<M extends EntityModel<RpgMob>> extends net.minecraft.client.renderer.entity.layers.RenderLayer<RpgMob, M> {
         private final RenderType type;
 
