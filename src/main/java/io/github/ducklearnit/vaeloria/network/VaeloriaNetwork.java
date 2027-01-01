@@ -24,7 +24,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 /** Kênh mạng của mod. Máy khách chỉ gửi ý định, server quyết định rồi gửi số về để vẽ. */
 public final class VaeloriaNetwork {
     /** Đổi số này khi đổi nội dung gói tin, để hai bản mod khác nhau không vào chung thế giới. */
-    private static final String PROTOCOL = "6";
+    private static final String PROTOCOL = "7";
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             Vaeloria.id("main"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
     private static int nextId;
@@ -70,6 +70,18 @@ public final class VaeloriaNetwork {
 
     /** Một nhát kiếm cần diễn. {@code flags}: 1 đúng nhịp, 2 cả vòng, 4 chiêu, 8 đòn nặng. {@code typed} là chuỗi nhát đang nối. */
     public record Swing(int entity, byte style, byte cut, byte hand, byte flags, float reach, int time, String art, String typed) {}
+
+    /** Cung Thủ: một việc của tay, xem {@link io.github.ducklearnit.vaeloria.combat.Hunt.Act}. */
+    public record Hunting(byte act, int value) {}
+
+    /** Một người đang kéo, bắn, ném hay đặt bẫy, để diễn động tác. */
+    public record Aim(int entity, byte what, int value) {}
+
+    /** Ống tên của chính người chơi: đầu tên hay loại bẫy đang chọn, còn mấy cái, dao trong tay, nấc nỏ, số bẫy, kéo nhanh bao nhiêu lần, tuyệt kỹ còn bao lâu. */
+    public record Quiver(int pick, int stock, int knives, int notch, float wound, boolean twin, int traps, float haste, int calm, int shots, int wind) {}
+
+    /** Đường dấu chân quanh một ổ quái; không có điểm nào là xóa đi. */
+    public record Trail(String id, byte kind, int count, float[] points) {}
 
     private VaeloriaNetwork() {}
 
@@ -136,6 +148,35 @@ public final class VaeloriaNetwork {
                 io.github.ducklearnit.vaeloria.combat.Blade.act(p, acts[m.act], cuts[m.cut], m.hand);
             }
         });
+        toClient(Trail.class, (m, b) -> {
+            b.writeUtf(m.id).writeVarInt(m.kind).writeVarInt(m.count).writeVarInt(m.points.length);
+            for (float point : m.points) {
+                b.writeFloat(point);
+            }
+        }, b -> {
+            String id = b.readUtf();
+            byte kind = (byte) b.readVarInt();
+            int count = b.readVarInt();
+            float[] points = new float[b.readVarInt()];
+            for (int i = 0; i < points.length; i++) {
+                points[i] = b.readFloat();
+            }
+            return new Trail(id, kind, count, points);
+        }, ClientState::trail);
+        toServer(Hunting.class, (m, b) -> b.writeVarInt(m.act).writeVarInt(m.value), b -> new Hunting((byte) b.readVarInt(), b.readVarInt()), (p, m) -> {
+            var acts = io.github.ducklearnit.vaeloria.combat.Hunt.Act.values();
+            if (m.act >= 0 && m.act < acts.length) {
+                io.github.ducklearnit.vaeloria.combat.Hunt.act(p, acts[m.act], m.value);
+            }
+        });
+        toClient(Aim.class, (m, b) -> b.writeVarInt(m.entity).writeVarInt(m.what).writeVarInt(m.value), b -> new Aim(b.readVarInt(), (byte) b.readVarInt(), b.readVarInt()), ClientState::aim);
+        toClient(Quiver.class, (m, b) -> b.writeVarInt(m.pick).writeVarInt(m.stock).writeVarInt(m.knives).writeVarInt(m.notch).writeVarInt(m.traps).writeVarInt(m.calm).writeVarInt(m.shots).writeVarInt(m.wind)
+                .writeBoolean(m.twin).writeFloat(m.wound).writeFloat(m.haste), b -> {
+            int pick = b.readVarInt(), stock = b.readVarInt(), knives = b.readVarInt(), notch = b.readVarInt(), traps = b.readVarInt(), calm = b.readVarInt(), shots = b.readVarInt(), wind = b.readVarInt();
+            boolean twin = b.readBoolean();
+            float wound = b.readFloat();
+            return new Quiver(pick, stock, knives, notch, wound, twin, traps, b.readFloat(), calm, shots, wind);
+        }, ClientState::quiver);
         toServer(Choice.class, (m, b) -> b.writeVarInt(m.index), b -> new Choice(b.readVarInt()), (p, m) -> Dialogues.choose(p, m.index));
         toServer(Request.class, (m, b) -> b.writeUtf(m.verb).writeUtf(m.arg), b -> new Request(b.readUtf(64), b.readUtf(256)), Requests::handle);
         toServer(Action.class, (m, b) -> b.writeEnum(m.move).writeFloat(m.strafe).writeFloat(m.forward),

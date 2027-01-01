@@ -1,6 +1,7 @@
 package io.github.ducklearnit.vaeloria.client;
 
 import io.github.ducklearnit.vaeloria.combat.Blade;
+import io.github.ducklearnit.vaeloria.core.Art;
 import io.github.ducklearnit.vaeloria.magic.Magic;
 import java.util.ArrayList;
 import java.util.List;
@@ -18,10 +19,15 @@ final class Tabs {
 
     static {
         add("Sổ phép", () -> Magic.mage(ClientState.DATA), SpellBookScreen::new);
-        add("Sổ kiếm", () -> !ClientState.DATA.arts.isEmpty() || Blade.held(Minecraft.getInstance().player) != null, BladeBookScreen::new);
+        add("Sổ kiếm", () -> ClientState.DATA.arts.keySet().stream().anyMatch(Tabs::sword) || Blade.held(Minecraft.getInstance().player) != null, BladeBookScreen::new);
+        add("Sổ thợ săn", HunterBookScreen::open, HunterBookScreen::new);
     }
 
     private Tabs() {}
+
+    private static boolean sword(String id) {
+        return Art.ALL.containsKey(id) && Art.sword(Art.ALL.get(id).style());
+    }
 
     static void add(String name, BooleanSupplier when, Supplier<Screen> open) {
         ALL.add(new Tab(name, when, open));

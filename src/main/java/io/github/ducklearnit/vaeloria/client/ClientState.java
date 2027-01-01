@@ -73,6 +73,26 @@ public final class ClientState {
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> io.github.ducklearnit.vaeloria.client.fx.Swings.show(swing));
     }
 
+    /** Ống tên, số dao, nấc nỏ, số bẫy của chính mình. */
+    public static VaeloriaNetwork.Quiver quiver = new VaeloriaNetwork.Quiver(0, 999, 6, 0, 0, false, 0, 1, 0, 0, 0);
+    public static long quiverAt;
+    /** Tên chiêu vừa dùng, hiện dưới tâm ngắm. */
+    public static String lastArt = "";
+    public static long artAt;
+
+    public static void aim(VaeloriaNetwork.Aim aim) {
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> io.github.ducklearnit.vaeloria.client.fx.Draws.show(aim));
+    }
+
+    public static void trail(VaeloriaNetwork.Trail trail) {
+        Footprints.trail(trail);
+    }
+
+    public static void quiver(VaeloriaNetwork.Quiver now) {
+        quiver = now;
+        quiverAt = System.currentTimeMillis();
+    }
+
     public static void mana(VaeloriaNetwork.Mana now) {
         mana = now.mana();
         maxMana = now.max();
@@ -121,7 +141,12 @@ public final class ClientState {
             case "dodge" -> NUMBERS.add(new Number(effect.entity(), "Né", 0xFF9AD8F0, now, 0));
             case "parry" -> NUMBERS.add(new Number(effect.entity(), "Đỡ!", 0xFFFFFFFF, now, 0));
             case "tired" -> tiredAt = now;
-            default -> { }
+            default -> {
+                if (effect.kind().startsWith("art:")) {
+                    lastArt = effect.kind().substring(4);
+                    artAt = now;
+                }
+            }
         }
         NUMBERS.removeIf(number -> now - number.at() > 1100);
     }

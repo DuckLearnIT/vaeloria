@@ -31,7 +31,7 @@
    ]
   },
   "orin": {
-   "name": "Củi gỗ của Orin",
+   "name": "Củi gỗ và tên của Orin",
    "sells": [
     {
      "item": "minecraft:oak_log",
@@ -46,8 +46,36 @@
      "price": 1
     },
     {
-     "item": "minecraft:arrow",
-     "price": 1
+     "item": "vaeloria:tip_pierce*3",
+     "price": 9
+    },
+    {
+     "item": "vaeloria:tip_saw*3",
+     "price": 9
+    },
+    {
+     "item": "vaeloria:tip_rope*2",
+     "price": 8
+    },
+    {
+     "item": "vaeloria:tip_bell*2",
+     "price": 6
+    },
+    {
+     "item": "vaeloria:tip_smoke*2",
+     "price": 9
+    },
+    {
+     "item": "vaeloria:tip_oil*2",
+     "price": 9
+    },
+    {
+     "item": "vaeloria:tip_sap*2",
+     "price": 8
+    },
+    {
+     "item": "vaeloria:bowstring",
+     "price": 8
     }
    ]
   },
@@ -282,6 +310,56 @@
    "copper": 6,
    "cost": [
     "vaeloria:reed_fiber*1"
+   ]
+  },
+  {
+   "item": "vaeloria:hunter_shortbow",
+   "copper": 70,
+   "job": "job:cung_thu|side:cung_thu",
+   "cost": [
+    "vaeloria:solbrook_iron*2",
+    "vaeloria:reed_fiber*5",
+    "vaeloria:maple_resin*2"
+   ]
+  },
+  {
+   "item": "vaeloria:solbrook_longbow",
+   "copper": 90,
+   "job": "job:cung_thu|side:cung_thu",
+   "cost": [
+    "vaeloria:solbrook_iron*3",
+    "vaeloria:reed_fiber*5",
+    "vaeloria:maple_resin*3"
+   ]
+  },
+  {
+   "item": "vaeloria:whitestone_shortbow",
+   "copper": 240,
+   "when": "xuong_mo",
+   "job": "job:cung_thu|side:cung_thu",
+   "cost": [
+    "vaeloria:whitestone_ingot*4",
+    "vaeloria:iron_feather*1",
+    "vaeloria:maple_resin*3"
+   ]
+  },
+  {
+   "item": "vaeloria:whitestone_longbow",
+   "copper": 260,
+   "when": "xuong_mo",
+   "job": "job:cung_thu|side:cung_thu",
+   "cost": [
+    "vaeloria:whitestone_ingot*5",
+    "vaeloria:iron_feather*1",
+    "vaeloria:maple_resin*4"
+   ]
+  },
+  {
+   "item": "vaeloria:bowstring",
+   "copper": 6,
+   "job": "job:cung_thu|side:cung_thu",
+   "cost": [
+    "vaeloria:reed_fiber*2"
    ]
   }
  ]

@@ -58,10 +58,11 @@ final class Hud {
         }
         RpgData data = ClientState.DATA;
         Ui.gather(g, () -> {
-            if (!player.isSpectator()) {
+            if (!player.isSpectator() && !Curtain.down) {
                 vitals(g, mc.font, player, data, width, height);
                 Pen.render(g, mc.font, player, width, height);
                 Fence.render(g, mc.font, player, width, height, partial);
+                Archery.render(g, mc.font, player, width, height, partial);
             }
         });
         QuestHud.render(g, mc, player, data, width, height, partial);

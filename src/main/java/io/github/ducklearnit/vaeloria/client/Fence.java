@@ -80,7 +80,7 @@ final class Fence {
     }
 
     /** Cú bấm này dành cho khối hay người trước mặt chứ không phải để vung kiếm. */
-    private static boolean busy(LocalPlayer player, HitResult look, boolean right) {
+    static boolean busy(LocalPlayer player, HitResult look, boolean right) {
         if (look instanceof EntityHitResult hit) {
             return right && !(hit.getEntity() instanceof RpgMob);
         }
@@ -91,7 +91,7 @@ final class Fence {
         return false;
     }
 
-    private static boolean foe(LocalPlayer player) {
+    static boolean foe(LocalPlayer player) {
         return !player.level().getEntitiesOfClass(RpgMob.class, player.getBoundingBox().inflate(7), RpgMob::isAlive).isEmpty();
     }
 

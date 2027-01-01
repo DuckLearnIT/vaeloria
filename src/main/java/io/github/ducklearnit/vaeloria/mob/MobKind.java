@@ -42,7 +42,10 @@ public enum MobKind {
     GUARDIAN("Thạch Vệ Bạch Thành", Look.GOLEM, "guardian", 3.0f, 5.9f, 0.23, Rank.BOSS, null, 220,
             Move.slash("quet", 20, 5.4), new Move("nen", Shape.ARC, 18, 24, 6, 1.35f, true, 0),
             new Move("song_dia_chan", Shape.WAVE, 26, 34, 18, 1.3f, false, 0), new Move("da_roi", Shape.RAIN, 22, 40, 22, 1.1f, false, 7),
-            Move.heavy("dap_doi", 26, 6), Move.charge("xo_toi", 22, 14, 1.1f));
+            Move.heavy("dap_doi", 26, 6), Move.charge("xo_toi", 22, 14, 1.1f)),
+    /** Con hươu trong bài thử của Kaelen: tinh thể mọc trên sừng, bắn vỡ thì nó hết đau và bỏ đi. */
+    SICK_STAG("Hươu Bệnh", Look.STAG, "sick_stag", 1.5f, 2.3f, 0.33, Rank.ELITE, null, 90,
+            Move.charge("huc_gac", 20, 11, 1), Move.slash("da", 16, 3.0));
 
     public enum Look { HUMAN, BOAR, CRAWLER, STAG, GOLEM, WOLF, LEECH, TOAD, HAWK }
 

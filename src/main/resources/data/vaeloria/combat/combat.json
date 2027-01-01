@@ -19,6 +19,18 @@
       "styles": [
         "truong_phep"
       ]
+    },
+    "cung_thu": {
+      "name": "Cung Thủ",
+      "color": "9CC87A",
+      "about": "Nhịp thở, chỗ trúng và đầu tên: ba thứ quyết định một phát bắn.",
+      "styles": [
+        "truong_cung",
+        "doan_cung",
+        "phi_dao",
+        "no",
+        "tho_bay"
+      ]
     }
   },
   "styles": {
@@ -133,6 +145,76 @@
         "Giữ chuột trái: ghì kiếm lấy lực, đủ ba nấc.",
         "Nhả ra và vẩy chuột: chém theo hướng đó.",
         "Nhát tích đủ ăn được chỗ hở hết."
+      ]
+    },
+    "truong_cung": {
+      "name": "Trường cung",
+      "job": "cung_thu",
+      "kind": "hunt",
+      "reach": 3,
+      "power": 1,
+      "poise": 10,
+      "right": "none",
+      "use": [
+        "Giữ chuột phải: kéo cung. Vòng ngắm co vào thở ra, thả lúc nhỏ nhất.",
+        "Lăn chuột lúc đang kéo: đổi đầu tên.",
+        "Chuột trái khi quái áp sát: đạp ra."
+      ]
+    },
+    "doan_cung": {
+      "name": "Đoản cung",
+      "job": "cung_thu",
+      "kind": "hunt",
+      "reach": 3,
+      "power": 1,
+      "poise": 10,
+      "right": "none",
+      "use": [
+        "Giữ chuột phải: kéo cung, vừa chạy vừa bắn được.",
+        "Lăn chuột lúc đang kéo: đổi đầu tên.",
+        "Né ngang, né tới, nhảy, trượt: mỗi kiểu ra một chiêu."
+      ]
+    },
+    "phi_dao": {
+      "name": "Phi đao",
+      "job": "cung_thu",
+      "kind": "hunt",
+      "reach": 3,
+      "power": 1,
+      "poise": 10,
+      "right": "none",
+      "use": [
+        "Chuột phải: ném một dao. Giữ rồi thả: ba dao.",
+        "Chuột trái: gọi dao về, cắt trên đường bay.",
+        "Nhắm vào dao đang cắm rồi né: lướt tới đó."
+      ]
+    },
+    "no": {
+      "name": "Nỏ",
+      "job": "cung_thu",
+      "kind": "hunt",
+      "reach": 3,
+      "power": 1,
+      "poise": 10,
+      "right": "none",
+      "use": [
+        "Giữ chuột phải: nạp, đủ ba nấc.",
+        "Bấm chuột trái đúng lúc dây khớp nấc: nạp nhanh gấp đôi.",
+        "Chuột trái: bắn. Lăn chuột: đổi đầu tên."
+      ]
+    },
+    "tho_bay": {
+      "name": "Thợ bẫy",
+      "job": "cung_thu",
+      "kind": "hunt",
+      "reach": 3,
+      "power": 1,
+      "poise": 10,
+      "right": "none",
+      "use": [
+        "Giữ chuột phải rồi thả: phóng lao.",
+        "Ngồi xuống, chuột phải xuống đất: đặt bẫy. Lăn chuột: đổi loại bẫy.",
+        "Chuột trái: giật dây cho mọi bẫy bật lên."
       ]
     }
   },

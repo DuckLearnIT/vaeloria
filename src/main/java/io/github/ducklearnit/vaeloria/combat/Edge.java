@@ -6,7 +6,7 @@ import io.github.ducklearnit.vaeloria.mob.MobKind;
 import io.github.ducklearnit.vaeloria.mob.RpgMob;
 import net.minecraft.world.item.ItemStack;
 
-/** Độ sắc của lưỡi kiếm. Chém giáp và đá thì mòn, chém đúng chỗ hở thì gần như không; cùn hẳn cũng chỉ yếu đi một phần năm. */
+/** Độ sắc của lưỡi kiếm, và độ căng của dây cung. Chém giáp và đá thì mòn, chém đúng chỗ hở thì gần như không; cùn hẳn cũng chỉ yếu đi một phần năm. */
 public final class Edge {
     private static final String WORN = "vaeloria_edge";
     public static final int MAX = 1000;
@@ -15,7 +15,7 @@ public final class Edge {
     private Edge() {}
 
     public static boolean has(ItemStack stack) {
-        return stack.getItem() instanceof GearItem gear && Art.sword(gear.styleId());
+        return stack.getItem() instanceof GearItem gear && (Art.sword(gear.styleId()) || Hunt.strung(gear.styleId()));
     }
 
     public static int worn(ItemStack stack) {
@@ -63,7 +63,7 @@ public final class Edge {
     }
 
     /** Mặc giáp: đâm vào khe giáp thì tốt hơn chém. */
-    static boolean armored(MobKind kind) {
+    public static boolean armored(MobKind kind) {
         return kind.iron() || stony(kind);
     }
 }

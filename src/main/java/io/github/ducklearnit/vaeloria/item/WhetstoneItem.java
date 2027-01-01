@@ -17,15 +17,23 @@ import net.minecraft.world.level.Level;
 public final class WhetstoneItem extends LoreItem {
     private static final int TIME = 50;
 
+    /** Là cuộn dây cung: thay dây cho cung và nỏ thay vì mài kiếm. */
+    private final boolean string;
+
     public WhetstoneItem(Properties properties) {
-        super(properties);
+        this(properties, false);
     }
 
-    private static ItemStack dullest(Player player) {
+    public WhetstoneItem(Properties properties, boolean string) {
+        super(properties);
+        this.string = string;
+    }
+
+    private ItemStack dullest(Player player) {
         ItemStack worst = ItemStack.EMPTY;
         for (int i = 0; i < 9; i++) {
             ItemStack stack = player.getInventory().getItem(i);
-            if (Edge.has(stack) && Edge.worn(stack) > (worst.isEmpty() ? 0 : Edge.worn(worst))) {
+            if (Edge.has(stack) && string == io.github.ducklearnit.vaeloria.combat.Hunt.strung(((GearItem) stack.getItem()).styleId()) && Edge.worn(stack) > (worst.isEmpty() ? 0 : Edge.worn(worst))) {
                 worst = stack;
             }
         }
@@ -35,8 +43,8 @@ public final class WhetstoneItem extends LoreItem {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stone = player.getItemInHand(hand);
-        String no = dullest(player).isEmpty() ? "Kiếm trong thanh đồ còn sắc." : !player.isShiftKeyDown() ? "Ngồi xuống rồi hãy mài."
-                : !level.getEntitiesOfClass(RpgMob.class, player.getBoundingBox().inflate(12), m -> m.isAlive() && m.getTarget() == player).isEmpty() ? "Đang đánh nhau, chưa mài được." : null;
+        String no = dullest(player).isEmpty() ? string ? "Dây cung trong thanh đồ còn tốt." : "Kiếm trong thanh đồ còn sắc." : !player.isShiftKeyDown() ? string ? "Ngồi xuống rồi hãy thay dây." : "Ngồi xuống rồi hãy mài."
+                : !level.getEntitiesOfClass(RpgMob.class, player.getBoundingBox().inflate(12), m -> m.isAlive() && m.getTarget() == player).isEmpty() ? "Đang đánh nhau, chưa làm được." : null;
         if (no != null) {
             if (!level.isClientSide) {
                 player.displayClientMessage(Component.literal(no), true);
@@ -50,7 +58,7 @@ public final class WhetstoneItem extends LoreItem {
     @Override
     public void onUseTick(Level level, LivingEntity user, ItemStack stone, int left) {
         if (!level.isClientSide && left % 12 == 0) {
-            level.playSound(null, user.blockPosition(), SoundEvents.GRINDSTONE_USE, SoundSource.PLAYERS, 0.5f, 1.3f);
+            level.playSound(null, user.blockPosition(), string ? SoundEvents.LEASH_KNOT_PLACE : SoundEvents.GRINDSTONE_USE, SoundSource.PLAYERS, 0.5f, 1.3f);
         }
     }
 
@@ -58,8 +66,11 @@ public final class WhetstoneItem extends LoreItem {
     public ItemStack finishUsingItem(ItemStack stone, Level level, LivingEntity user) {
         if (user instanceof Player player && !level.isClientSide) {
             ItemStack blade = dullest(player);
-            Edge.whet(blade, 0.6f);
-            player.displayClientMessage(Component.literal(blade.getHoverName().getString() + ": còn sắc " + Math.round(Edge.left(blade) * 100) + "%"), true);
+            Edge.whet(blade, string ? 1 : 0.6f);
+            if (string) { // dây mới đã vuốt sáp, mưa không làm chùng
+                blade.getOrCreateTag().putBoolean("vaeloria_wax", true);
+            }
+            player.displayClientMessage(Component.literal(blade.getHoverName().getString() + (string ? ": đã thay dây mới, có vuốt sáp" : ": còn sắc " + Math.round(Edge.left(blade) * 100) + "%")), true);
             stone.shrink(1);
         }
         return stone;

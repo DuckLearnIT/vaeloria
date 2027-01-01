@@ -16,7 +16,7 @@ class ArtTest {
             assertEquals(8, Art.of(style).size(), style);
             assertNotNull(Art.ultimate(style), style);
         }
-        assertEquals(45, Art.ALL.size());
+        assertEquals(90, Art.ALL.size());
     }
 
     /** Hai chiêu cùng loại kiếm không trùng chuỗi, và không chuỗi nào nằm ở đuôi chuỗi khác nên không cướp của nhau. */

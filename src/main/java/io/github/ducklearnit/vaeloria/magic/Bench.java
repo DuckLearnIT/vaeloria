@@ -36,7 +36,7 @@ public final class Bench {
     public static boolean human;
     private static final org.slf4j.Logger LOG = com.mojang.logging.LogUtils.getLogger();
     private static final Deque<Job> JOBS = new ArrayDeque<>();
-    private static final int SPEED = 8;
+    private static final int SPEED = 24;
     private static final java.lang.reflect.Method TICK = net.minecraftforge.fml.util.ObfuscationReflectionHelper.findMethod(net.minecraft.server.MinecraftServer.class, "m_5705_", java.util.function.BooleanSupplier.class);
     private static boolean inside;
     private static long clock;
@@ -135,7 +135,7 @@ public final class Bench {
     /** Bắn một phép vào nhóm bốn con đứng yên: con giữa cách {@code far} khối, ba con sát quanh nó. */
     public static void cast(ServerPlayer player, String id, MobKind kind, float accuracy, double far) {
         ServerLevel level = player.serverLevel();
-        Vec3 home = player.position();
+        Vec3 home = ground(player);
         JOBS.add(new Job() {
             private final List<RpgMob> mobs = new ArrayList<>();
             private final double[] hurt = new double[4];
@@ -198,13 +198,16 @@ public final class Bench {
     /** Đo từng chiêu kiếm: chém liên tục vào bia đứng yên 12 giây, tính sát thương mỗi giây theo đơn vị một nhát thường. {@code count} bia đứng cụm. */
     public static void arts(ServerPlayer player, String plan, MobKind kind, int count) {
         ServerLevel level = player.serverLevel();
-        Vec3 home = player.position();
+        Vec3 home = ground(player);
         JOBS.add(new Job() {
             private final io.github.ducklearnit.vaeloria.combat.Fencer fencer = new io.github.ducklearnit.vaeloria.combat.Fencer(plan, false);
             private final List<RpgMob> mobs = new ArrayList<>();
             private final double[] hurt = new double[8];
             private double unit;
             private int tick;
+            private final io.github.ducklearnit.vaeloria.combat.Marksman marks = io.github.ducklearnit.vaeloria.combat.Hunt.held(player) == null ? null : new io.github.ducklearnit.vaeloria.combat.Marksman(plan, false);
+            /** Cung thì bia đứng xa hơn; Đá Lui và tuyệt kỹ quanh người thì vẫn đứng sát. */
+            private final double far = marks == null || plan.equals("chieu:da_lui") || plan.equals("tuyet") && !io.github.ducklearnit.vaeloria.combat.Hunt.CROSS.equals(io.github.ducklearnit.vaeloria.combat.Hunt.held(player)) ? 2.6 : 7;
 
             @Override
             public boolean tick() {
@@ -213,7 +216,7 @@ public final class Bench {
                     player.removeAllEffects();
                     for (int i = 0; i < count; i++) {
                         double a = i * Math.PI * 2 / Math.max(1, count - 1);
-                        mobs.add(spawn(level, kind, PlayerRpg.get(player).level, home.add(i == 0 ? 0 : Math.cos(a) * 1.5, 0, 2.6 + (i == 0 ? 0 : Math.abs(Math.sin(a)) * 1.2)), true));
+                        mobs.add(spawn(level, kind, PlayerRpg.get(player).level, home.add(i == 0 ? 0 : Math.cos(a) * 1.5, 0, far + (i == 0 ? 0 : Math.abs(Math.sin(a)) * 1.2)), true));
                     }
                     unit = Balance.damage(Damage.playerAttack(player), Balance.mobDefense(PlayerRpg.get(player).level));
                 }
@@ -227,15 +230,24 @@ public final class Bench {
                 if (tick % 20 == 0) { // chiêu hất, đẩy thì đặt bia về chỗ cũ
                     for (int i = 0; i < mobs.size(); i++) {
                         double a = i * Math.PI * 2 / Math.max(1, count - 1);
-                        mobs.get(i).teleportTo(home.x + (i == 0 ? 0 : Math.cos(a) * 1.5), home.y, home.z + 2.6 + (i == 0 ? 0 : Math.abs(Math.sin(a)) * 1.2));
+                        mobs.get(i).teleportTo(home.x + (i == 0 ? 0 : Math.cos(a) * 1.5), home.y, home.z + far + (i == 0 ? 0 : Math.abs(Math.sin(a)) * 1.2));
                     }
                 }
                 player.teleportTo(level, home.x, home.y, home.z, 0, 8);
                 if (plan.equals("tuyet")) { // một lần tuyệt kỹ, tính tổng
                     if (tick == 6) {
                         PlayerRpg.get(player).van = 100;
-                        io.github.ducklearnit.vaeloria.combat.Blade.ultimate(player, null);
+                        if (marks != null) {
+                            io.github.ducklearnit.vaeloria.combat.Hunt.ultimate(player);
+                        } else {
+                            io.github.ducklearnit.vaeloria.combat.Blade.ultimate(player, null);
+                        }
                     }
+                    if (marks != null && tick > 7 && io.github.ducklearnit.vaeloria.combat.Hunt.strung(io.github.ducklearnit.vaeloria.combat.Hunt.held(player)) && !io.github.ducklearnit.vaeloria.combat.Hunt.CROSS.equals(io.github.ducklearnit.vaeloria.combat.Hunt.held(player)) && tick < 130) {
+                        marks.tick(player, near);
+                    }
+                } else if (tick > 5 && marks != null) {
+                    marks.tick(player, near);
                 } else if (tick > 5) {
                     fencer.tick(player, near, true);
                 }
@@ -247,7 +259,7 @@ public final class Bench {
                     all += h;
                 }
                 double per = plan.equals("tuyet") ? 1 : 12;
-                LOG.info(String.format(Locale.ROOT, "CHIEU %s x%d mot %.2f tong %.2f chem %d chieu %d", plan, count, hurt[0] / unit / per, all / unit / per, fencer.cuts, fencer.arts));
+                LOG.info(String.format(Locale.ROOT, "CHIEU %s x%d mot %.2f tong %.2f chem %d chieu %d", plan, count, hurt[0] / unit / per, all / unit / per, marks != null ? marks.shots : fencer.cuts, fencer.arts));
                 sweep(level, home);
                 return false;
             }
@@ -271,13 +283,21 @@ public final class Bench {
         }
     }
 
+    private static Vec3 base = Vec3.ZERO;
+
+    /** Gốc của sân. Đang có trận chạy thì người chơi đang lùi, lấy chỗ đó làm gốc thì các trận sau trôi dần ra mép. */
+    private static Vec3 ground(ServerPlayer player) {
+        base = JOBS.isEmpty() ? player.position() : base;
+        return base;
+    }
+
     /**
      * Máy tự đánh tới khi hạ hết quái. {@code plan} là "kiem" hoặc danh sách phép theo thứ tự ưu tiên, cách nhau bằng dấu phẩy.
      * {@code draw} là số tick để vẽ xong một nét.
      */
     public static void duel(ServerPlayer player, String name, String plan, MobKind kind, int count, int draw, float accuracy) {
         ServerLevel level = player.serverLevel();
-        Vec3 home = player.position();
+        Vec3 home = ground(player);
         JOBS.add(new Job() {
             private final List<RpgMob> mobs = new ArrayList<>();
             private int tick;
@@ -287,7 +307,8 @@ public final class Bench {
             private int casts;
             private float start;
             private MobKind.Move dodged;
-            private final boolean sword = plan.matches("(kiem|bam|chieu:.*)-?");
+            private final io.github.ducklearnit.vaeloria.combat.Marksman marks = io.github.ducklearnit.vaeloria.combat.Hunt.held(player) == null ? null : new io.github.ducklearnit.vaeloria.combat.Marksman(plan, human);
+            private final boolean sword = marks == null && plan.matches("(kiem|bam|chieu:.*)-?");
             private final io.github.ducklearnit.vaeloria.combat.Fencer fencer = sword ? new io.github.ducklearnit.vaeloria.combat.Fencer(plan, human) : null;
             private final double away = 8;
             private final int rank = PlayerRpg.get(player).level;
@@ -329,6 +350,7 @@ public final class Bench {
                     LOG.info(String.format(Locale.ROOT, (human ? "DUELN" : "DUEL") + " %s %s x%d cap%d %.1fs mau%.0f%% phep%d mana%.0f", name, kind.name(), count, PlayerRpg.get(player).level, tick / 20.0,
                             lost / player.getMaxHealth() * 100, casts, state.mana));
                     sweep(level, home);
+                    player.teleportTo(level, home.x, home.y, home.z, 0, 5);
                     return false;
                 }
                 RpgMob near = mobs.stream().min(Comparator.comparingDouble(m -> m.distanceToSqr(player))).get();
@@ -348,6 +370,21 @@ public final class Bench {
                     Vec3 step = to.multiply(-1, 0, -1).normalize().scale(0.2);
                     player.teleportTo(level, player.getX() + step.x, home.y, player.getZ() + step.z, yaw, pitch);
                     ready = Math.max(ready, tick + 3);
+                    return true;
+                }
+                if (marks != null) {
+                    if (player.position().distanceTo(home) > 22) {
+                        Vec3 shift = home.subtract(player.position());
+                        mobs.forEach(m -> m.teleportTo(m.getX() + shift.x, home.y, m.getZ() + shift.z));
+                        player.teleportTo(level, home.x, home.y, home.z, yaw, pitch);
+                    }
+                    double gap = near.distanceTo(player), back = danger ? 0.24 : gap < 7 ? 0.11 : 0;
+                    Vec3 step = to.multiply(-1, 0, -1).normalize().scale(back);
+                    player.teleportTo(level, player.getX() + step.x, home.y, player.getZ() + step.z, yaw, pitch);
+                    if (tick >= ready) {
+                        marks.tick(player, near);
+                        casts = marks.shots;
+                    }
                     return true;
                 }
                 if (!sword && danger && near.move() != dodged) {

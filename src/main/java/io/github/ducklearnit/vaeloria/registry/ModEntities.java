@@ -38,6 +38,10 @@ public final class ModEntities {
             EntityType.Builder.<PropEntity>of(PropEntity::new, MobCategory.MISC).sized(1, 1).clientTrackingRange(5).updateInterval(3).noSave().build("spell_prop"));
     public static final RegistryObject<EntityType<PlayerArrow>> ARROW = TYPES.register("arrow", () ->
             EntityType.Builder.<PlayerArrow>of(PlayerArrow::new, MobCategory.MISC).sized(0.5f, 0.5f).clientTrackingRange(5).updateInterval(20).noSave().build("arrow"));
+    public static final RegistryObject<EntityType<io.github.ducklearnit.vaeloria.combat.Shaft>> SHAFT = TYPES.register("shaft", () ->
+            EntityType.Builder.<io.github.ducklearnit.vaeloria.combat.Shaft>of(io.github.ducklearnit.vaeloria.combat.Shaft::new, MobCategory.MISC).sized(0.25f, 0.25f).clientTrackingRange(7).updateInterval(20).noSave().build("shaft"));
+    public static final RegistryObject<EntityType<io.github.ducklearnit.vaeloria.combat.Snare>> SNARE = TYPES.register("snare", () ->
+            EntityType.Builder.<io.github.ducklearnit.vaeloria.combat.Snare>of(io.github.ducklearnit.vaeloria.combat.Snare::new, MobCategory.MISC).sized(0.9f, 0.3f).clientTrackingRange(5).updateInterval(20).noSave().build("snare"));
     public static final RegistryObject<EntityType<SeatEntity>> SEAT = TYPES.register("seat", () ->
             EntityType.Builder.<SeatEntity>of(SeatEntity::new, MobCategory.MISC).sized(0.1f, 0.1f).clientTrackingRange(4).noSave().build("seat"));
     public static final RegistryObject<EntityType<LanternHorse>> HORSE = TYPES.register("lantern_horse", () ->

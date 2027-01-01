@@ -278,6 +278,31 @@
   "near": 30,
   "quest": "duong_kiem:4-5"
  },
+ "enc_huou_benh": {
+  "at": "enc_huou_benh",
+  "spread": 4,
+  "level": 3,
+  "mobs": [
+   "sick_stag*1"
+  ],
+  "days": 0,
+  "near": 28,
+  "quest": "dau_huou:2-3",
+  "trail": [
+   300,
+   612,
+   298,
+   628,
+   296,
+   644,
+   288,
+   660,
+   280,
+   676,
+   272,
+   688
+  ]
+ },
  "enc_maple_stag_0": {
   "at": "enc_maple_stag_0",
   "spread": 9,

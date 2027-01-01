@@ -69,12 +69,18 @@ public final class NpcData {
         String dev = System.getProperty("vaeloria.baked");
         if (dev != null) {
             try (Reader reader = Files.newBufferedReader(Path.of(dev, "anchors.json"))) {
-                return GSON.fromJson(reader, type.getType());
+                return more(GSON.fromJson(reader, type.getType()));
             } catch (IOException e) {
                 throw new UncheckedIOException(e);
             }
         }
-        return read("/data/vaeloria/world/baked/anchors.json", type);
+        return more(read("/data/vaeloria/world/baked/anchors.json", type));
+    }
+
+    /** Điểm của cốt truyện đặt ngoài trời, không thuộc công trình nào nên không nằm trong phần dựng sẵn. */
+    private static Map<String, double[]> more(Map<String, double[]> baked) {
+        read("/data/vaeloria/story/anchors.json", new TypeToken<LinkedHashMap<String, double[]>>() {}).forEach(baked::putIfAbsent);
+        return baked;
     }
 
     public static <T> T read(String path, TypeToken<T> type) {

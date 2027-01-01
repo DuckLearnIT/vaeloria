@@ -280,7 +280,7 @@
   "spark": true
  },
  "pho_canh_cong": {
-  "at": "thap_canh",
+  "at": "khac_thap",
   "prompt": "Xem hình khắc cầm kiếm",
   "act": "doc:pho_canh_cong flag:pho:canh_cong",
   "spark": true
