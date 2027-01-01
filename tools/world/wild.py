@@ -5,7 +5,7 @@ from kit import *
 from house import cottage, garden, path, tree, bush, scatter, cart
 from regions import INDEX, T
 from solbrook import vein
-_z = np.load('/home/user/work/map/map.npz'); REGION, WALL = _z['region'], _z['wall']
+_z = np.load(WORK+'/map.npz'); REGION, WALL = _z['region'], _z['wall']
 LAND = ('solbrook', 'wheat', 'willow', 'maple', 'windhill', 'reedmarsh', 'whitestone')
 LEVEL = dict(solbrook=1, wheat=3, willow=4, maple=5, windhill=6, reedmarsh=8, whitestone=9)
 PICKED = []; PLAN = []

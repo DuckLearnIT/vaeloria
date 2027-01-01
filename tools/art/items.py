@@ -1,5 +1,5 @@
 """Icon 16x16, model và tên tiếng Việt của mọi vật phẩm. Chạy: python3 items.py"""
-import json, os
+import json, os, tempfile
 from PIL import Image, ImageDraw
 from skins import hexc, shade
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../src/main/resources/assets/vaeloria')
@@ -141,4 +141,4 @@ vein('solbrook_vein', '7c7a78', 'b0543c', 'Vỉa Sắt Solbrook', 'ffb080'); vei
 json.dump(lang, open(L, 'w'), ensure_ascii=False, indent=2)
 im = Image.new('RGBA', (16*14, 16*4), (90, 90, 90, 255))
 for k, i in enumerate(N): t = Image.open(f'{A}/textures/item/{i}.png'); im.alpha_composite(t, (k % 14*16, k//14*16))
-im.resize((16*14*5, 16*4*5), 0).save('/tmp/icons.png'); print(len(N))
+im.resize((16*14*5, 16*4*5), 0).save(os.path.join(tempfile.gettempdir(), 'icons.png')); print(len(N))

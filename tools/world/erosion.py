@@ -2,7 +2,8 @@
 import ctypes, os, subprocess
 import numpy as np
 from scipy import ndimage as nd
-HERE = os.path.dirname(os.path.abspath(__file__)); SO = '/home/user/work/map/erode.so'
+from paths import WORK
+HERE = os.path.dirname(os.path.abspath(__file__)); SO = WORK+'/erode.so'
 if not os.path.exists(SO) or os.path.getmtime(SO) < os.path.getmtime(HERE+'/erode.c'):
     os.makedirs(os.path.dirname(SO), exist_ok=True); subprocess.run(['gcc', '-O3', '-march=native', '-ffast-math', '-shared', '-fPIC', '-o', SO, HERE+'/erode.c', '-lm'], check=True)
 lib = ctypes.CDLL(SO); F = np.ctypeslib.ndpointer(np.float32, flags='C'); B = np.ctypeslib.ndpointer(np.uint8, flags='C'); c = ctypes

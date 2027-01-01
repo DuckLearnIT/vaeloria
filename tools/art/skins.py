@@ -1,5 +1,5 @@
 """Vẽ skin 64x64 cho NPC và quái dạng người. Toàn bộ do mã này vẽ, không lấy từ nguồn nào."""
-import os, zlib, struct, colorsys
+import os, tempfile, zlib, struct, colorsys
 import numpy as np
 from PIL import Image
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../src/main/resources/assets/vaeloria/textures/entity/npc'); os.makedirs(OUT, exist_ok=True)
@@ -245,7 +245,7 @@ if __name__ == '__main__':
         _, _, _, _, tone, eye, hc, hs, bd, fem, old = v[:11]; o_ = dict(O[v[11]]); o_.setdefault('boots', '3a2a20'); make(k, tone, eye, hc, hs, bd, f=dict(female=bool(fem), old=bool(old)), **o_)
     im = Image.new('RGBA', (64*8, 64*3)); 
     for i, n in enumerate(sorted(os.listdir(OUT))[:24]): im.paste(Image.open(f'{OUT}/{n}'), (i % 8*64, i//8*64))
-    im.save('/tmp/skins.png')
+    im.save(os.path.join(tempfile.gettempdir(), 'skins.png'))
     # quái dạng người còn lại và lớp giáp của người chơi
     make('rorik', 'tan', '8a5a2a', '6a2a1c', 'messy', 3, f=dict(stern=True, scar=True), shirt='4a3a34', armor='5a5652', pants='2e2824', cloak='8a2e26', gloves='2a201a', belt='c8a24c', boots='241c18')
     s = Skin('tomb_husk'); face(s, 'dead', 'a8d8f0', '4a5a62', old=True, stern=True); outfit(s, 'dead', shirt='4a4440', armor='6a6458', pants='3a3632', boots='2e2a28', sleeves=9, patch=True, belt='3a3026', cloak='5a3a34', gloves='4a4640'); hat(s, 'helm', '6a6458')

@@ -1,7 +1,8 @@
 import sys, numpy as np, json
+from paths import WORK
 from PIL import Image, ImageDraw, ImageFont
 from regions import *
-m = np.load('/home/user/work/map/map.npz'); H = m['H'].astype(np.float32); bm = m['bm']
+m = np.load(WORK+'/map.npz'); H = m['H'].astype(np.float32); bm = m['bm']
 COL = dict(solbrook='8fb765', wheat='d9b84a', willow='7fae5c', maple='c4502e', windhill='a9b56a', reedmarsh='6f8152', whitestone='c9cdb4', tea='6fa653', bamboo='4f9a4a', mistriver='6d9a7c', redkiln='b0664a', jadekarst='5c9c86', lanternlake='87a07a', torii='8296a3', redgorge='b4583a', nomad='bfae62', datepalm='9bb452', claybazaar='cfa877', quicksand='e6cf8c', saltflat='eeeae0', amberheart='d99a3c', snowpine='a9c4c4', hotspring='7fb48e', whitehunt='e9f1f4', icebay='bcdbe8', runeplateau='9aa7b8', bellglacier='cfe4f2', hearth='8d97a4', brokenwood='6e6a4c', saltbones='d8cdb6', frostvale='b4cbd6', bonefield='a59f92', rift='6a4a8c', storm='2f5d86', river='3f86b4', road='e8d9b0', town='f2ecd8')
 lut = np.array([[int(COL[i][k:k+2], 16) for k in (0, 2, 4)] for i in IDS], np.float32)
 x0, z0, x1, z1 = map(int, sys.argv[2:6]) if len(sys.argv) > 5 else (-HALF, -HALF, HALF, HALF)

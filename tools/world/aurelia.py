@@ -122,7 +122,7 @@ def bachthanh(w):
 
 def roads(w):
     """Lát đường cái Aurelia, bắc cầu đá qua sông, đặt đèn và cột mốc."""
-    R = [np.array(p) for a, b, p in json.load(open('/home/user/work/map/roads.json')) if a in ('solbrook', 'dongvang', 'benlieu') or (a, b) in (('bachthanh', 'tramay'), ('bachthanh', 'deosuong'))]
+    R = [np.array(p) for a, b, p in json.load(open(WORK+'/roads.json')) if a in ('solbrook', 'dongvang', 'benlieu') or (a, b) in (('bachthanh', 'tramay'), ('bachthanh', 'deosuong'))]
     T_ = [(1090, -480, 60), (787, -342, 52), (930, -40, 34), (716, 350, 100)]
     if w.dry: return {}
     from scipy.ndimage import gaussian_filter1d

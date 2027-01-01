@@ -5,8 +5,9 @@ from PIL import Image
 from scipy import ndimage as nd
 from regions import *
 from noise import fbm, value
+from paths import WORK
 OUTD = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../src/main/resources/data/vaeloria/world')
-WORK = '/home/user/work/map'; os.makedirs(WORK, exist_ok=True); os.makedirs(OUTD, exist_ok=True)
+os.makedirs(OUTD, exist_ok=True)
 S = SIZE; sh = (S, S)
 Z, X = np.mgrid[-HALF:HALF, -HALF:HALF].astype(np.float32)
 smooth = lambda e0, e1, x: (lambda t: t*t*(3-2*t))(np.clip((x-e0)/(e1-e0), 0, 1))
