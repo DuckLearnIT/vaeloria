@@ -94,7 +94,7 @@ film('xa_mach', 'fx_vein', 24, [
  SOLB_1, SOLB_2],
  dict(ban=cast(HERO, key(0, Q, 'van', 90, look=(562.8, 19.3, 1096.5)), key(4.0, Q, None, -160, look=(565.5, 21, 1094.5)), key(9.6, Q, hide=True)), **SOLB),
  hide=('hilda', 'orin', 'dan_ba', 'dan_nho_a'), music='none', fades=[(8.6, .8, .9, 1.2)], noises=[noise(.3, 'block.grindstone.use', .6, .6), noise(2.1, 'block.grindstone.use', .6, .7), noise(4.6, 'block.beacon.activate', .8)],
- sparks=[spark(4.7, 'ERUPT', 'WATER', VEIN[0], 1.6), spark(5.2, 'LINE', 'WATER', VEIN[0], 1, VEIN[1], 12), spark(6.2, 'LINE', 'WATER', VEIN[0], 1, VEIN[1], 12), spark(7.2, 'LINE', 'WATER', VEIN[0], 1, VEIN[1], 12)],
+ sparks=[spark(4.65, 'ERUPT', 'WATER', VEIN[0], 2.3), spark(4.85, 'BURST', 'LIGHT', VEIN[0], 2.0), *[spark(4.95+i*.48, 'LINE', 'WATER' if i % 2 == 0 else 'LIGHT', (VEIN[0][0]+(i % 3-1)*.16, VEIN[0][1], VEIN[0][2]), 1.9, (VEIN[1][0]+(i % 3-1)*.12, VEIN[1][1], VEIN[1][2]), 16) for i in range(7)]],
  mists=[mist(-5, 9.8, (565.5, 18.5, 1097), (6, 1.4, 8), (0, .05, .2), alpha=.45, count=24)])
 gio('xa_mach', [loi(11.6, 'Hilda', 'Sáng rồi à? Sao người tôi lạnh thế này?', 62)], _0=4.5, _1=4.5, _2=-1, _3=4.6, _4=-1, _5=-1, _6=9.5, _7=9.55, _8=(17.0, dict(value=100)))
 # ---------------------------------------------------------------- 6. Cửa Đập Cổ mở
