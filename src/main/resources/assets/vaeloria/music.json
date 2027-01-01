@@ -1,0 +1,67 @@
+{
+ "tracks": {
+  "village": {
+   "sound": "vaeloria:music.village",
+   "title": "Trong làng",
+   "by": "Vaeloria"
+  },
+  "city": {
+   "sound": "vaeloria:music.city",
+   "title": "Kinh đô",
+   "by": "Vaeloria"
+  },
+  "wild": {
+   "sound": "vaeloria:music.wild",
+   "title": "Ngoài đồng",
+   "by": "Vaeloria"
+  }
+ },
+ "scenes": {
+  "hush": {
+   "day": [],
+   "rest": [
+    5,
+    5
+   ]
+  },
+  "village": {
+   "day": [
+    "village"
+   ],
+   "rest": [
+    60,
+    180
+   ],
+   "gain": 0.7
+  },
+  "city": {
+   "day": [
+    "city"
+   ],
+   "rest": [
+    60,
+    180
+   ],
+   "gain": 0.7
+  },
+  "wild": {
+   "day": [
+    "wild"
+   ],
+   "rest": [
+    60,
+    180
+   ],
+   "gain": 0.6
+  }
+ },
+ "zones": [],
+ "towns": {
+  "*village": "village",
+  "*town": "village",
+  "*capital": "city"
+ },
+ "regions": {},
+ "kingdoms": {},
+ "foes": {}
+}
