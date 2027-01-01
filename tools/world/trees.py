@@ -75,7 +75,7 @@ def birch(seed, h):
         t.leafball(bx, y+1, bz, 1.5+.7*f, 1.3, .8)
     t.leafball(dx*h, h, dz*h, 1.7, 2.2, .85); return t
 def willow(seed, h, rad=1.3):
-    t = broadleaf(seed, 'oak', 'oak', h, rad, h*.75, spread=1.0, ball=(2.6, 1.7), split=(3, 4)); r = t.r
+    t = broadleaf(seed, 'natures_spirit:willow', 'natures_spirit:willow', h, rad, h*.75, spread=1.0, ball=(2.6, 1.7), split=(3, 4)); r = t.r
     for (x, y, z), s in list(t.b.items()):
         if 'leaves' in s and (x, y-1, z) not in t.b and x*x+z*z > 9 and r.random() < .5:
             for k in range(1, r.randint(3, 7)):
@@ -101,14 +101,15 @@ def log_(seed, wood='oak'):
     for i in range(n): t.b[i-n//2, 0, 0] = f'{wood}_log[axis=x]'; (t.b.__setitem__((i-n//2, 1, 0), 'moss_carpet') if t.r.random() < .5 else None)
     return t
 STONE = ['stone', 'andesite', 'stone', 'mossy_cobblestone', 'cobblestone', 'stone']; WHITE = ['calcite', 'diorite', 'calcite', 'calcite', 'diorite']
-R_ = range
+R_ = range; NS = 'natures_spirit:'     # phong và liễu dùng khối của mod Nature's Spirit
+MAPLE = [NS+c+'_maple' for c in ('red', 'orange', 'yellow', 'orange')]
 SPECIES = {
  'oak':        [broadleaf(s, 'oak', 'oak', h, 1.05, h*.55, .85) for s, h in ((1, 11), (2, 12), (3, 13), (4, 10))],
  'oak_old':    [broadleaf(s, 'oak', 'oak', h, 1.9, h*.72, .95, (3.1, 2.2), (3, 4)) for s, h in ((11, 17), (12, 19), (13, 16))],
  'oak_small':  [broadleaf(s, 'oak', 'oak', 7, .6, 4, .8, (2.2, 1.7), roots=False) for s in R_(21, 25)],
  'birch':      [birch(s, h) for s, h in ((31, 11), (32, 13), (33, 14), (34, 10))],
- 'maple':      [broadleaf(s, 'dark_oak', 'oak', h, 1.05, h*.52, .7, (2.7, 2.2), low=.5) for s, h in ((41, 13), (42, 15), (43, 14), (44, 12))],
- 'maple_old':  [broadleaf(s, 'dark_oak', 'oak', h, 1.9, h*.68, .85, (3.1, 2.4), (3, 4)) for s, h in ((51, 20), (52, 22), (53, 18))],
+ 'maple':      [broadleaf(s, NS+'maple', MAPLE[s % 4], h, 1.05, h*.52, .7, (2.7, 2.2), low=.5) for s, h in ((41, 13), (42, 15), (43, 14), (44, 12))],
+ 'maple_old':  [broadleaf(s, NS+'maple', MAPLE[s % 2], h, 1.9, h*.68, .85, (3.1, 2.4), (3, 4)) for s, h in ((51, 20), (52, 22), (53, 18))],
  'willow':     [willow(s, h) for s, h in ((61, 13), (62, 15), (63, 12))],
  'spruce':     [conifer(s, 'spruce', 'spruce', h, .8, w) for s, h, w in ((71, 17, 4.2), (72, 21, 4.8), (73, 14, 3.6), (74, 19, 4.0))],
  'spruce_old': [conifer(s, 'spruce', 'spruce', h, 1.6, w, .22) for s, h, w in ((81, 30, 6.5), (82, 34, 7))],

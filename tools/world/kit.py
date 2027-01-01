@@ -3,10 +3,23 @@ import gzip, io, os, re, shutil, struct, zlib
 import numpy as np
 from functools import lru_cache
 from paths import WORK
-HALF = 1536
+from regions import HALF
 DIRS = ['north', 'east', 'south', 'west']; VEC = dict(north=(0, -1), east=(1, 0), south=(0, 1), west=(-1, 0))
 opp = lambda d: DIRS[(DIRS.index(d)+2) % 4]; cw = lambda d: DIRS[(DIRS.index(d)+1) % 4]; ccw = lambda d: DIRS[(DIRS.index(d)+3) % 4]
-_m = np.load(WORK+'/map.npz'); HM = _m['H']; BM = _m['bm']; RIVER = _m['river']; ROADD = _m['road']
+_m = np.load(WORK+'/map.npz')
+class Khung:
+    """Một lớp của bản đồ, đọc bằng tọa độ viết trong file công trình. Mỗi cụm công trình đã được dời đi một đoạn (gian.py),
+    nên lúc dựng cụm nào thì doi(cụm) đặt độ lệch OFF, tọa độ viết tay trong file không phải đổi."""
+    OFF = (0, 0)      # (dx, dz)
+    def __init__(s, a): s.a = a
+    @staticmethod
+    def _k(k):
+        mv = lambda q, d: slice(None if q.start is None else q.start+d, None if q.stop is None else q.stop+d, q.step) if isinstance(q, slice) else q+d
+        return mv(k[0], Khung.OFF[1]), mv(k[1], Khung.OFF[0])
+    def __getitem__(s, k): return s.a[s._k(k)]
+    def __setitem__(s, k, v): s.a[s._k(k)] = v
+    dtype = property(lambda s: s.a.dtype)
+HM, BM, RIVER, ROADD = (Khung(_m[k]) for k in ('H', 'bm', 'river', 'road'))
 
 @lru_cache(None)
 def parse(s):
@@ -53,6 +66,13 @@ class Patch(Mix):
 class World:
     def __init__(self): self.dry = False; self.sites = {}; self.pads = []; self.lines = []; self.clear()
     def clear(self): self.b = {}; self.data = {}; self.ent = []; self.vars = {}
+    def gop(self, o, dx, dz):
+        """Nhập một cụm đã dựng ở tọa độ riêng vào thế giới chung, dời đi (dx, dz)."""
+        m = lambda k: (k[0]+dx, k[1], k[2]+dz); self.b.update((m(k), v) for k, v in o.b.items()); self.data.update((m(k), v) for k, v in o.data.items())
+        tile = lambda d: re.sub(r'Tile([XZ]):(-?\d+)', lambda q: f'Tile{q[1]}:{int(q[2])+(dx if q[1] == "X" else dz)}', d)
+        self.ent += [(x+dx, y, z+dz, tile(d)) for x, y, z, d in o.ent]
+        for g, (wh, d) in o.vars.items(): self.vars.setdefault(g, (wh, {}))[1].update((m(k), v) for k, v in d.items())
+        self.pads += [(a+dx, b+dz, c+dx, e+dz, *t) for a, b, c, e, *t in o.pads]
     def sw(self, group, when, x, y, z, off, on):
         """Khối đổi theo cốt truyện: bình thường là off, khi điều kiện when đúng thì thành on."""
         if self.dry: return

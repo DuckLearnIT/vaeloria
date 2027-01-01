@@ -5,6 +5,8 @@ from kit import *
 from house import cottage, garden, path, tree, bush, scatter, cart
 from regions import INDEX, T
 from solbrook import vein
+import gian
+XAY = None      # cột đã có công trình, build.py đưa vào
 _z = np.load(WORK+'/map.npz'); REGION, WALL = _z['region'], _z['wall']
 LAND = ('solbrook', 'wheat', 'willow', 'maple', 'windhill', 'reedmarsh', 'whitestone')
 LEVEL = dict(solbrook=1, wheat=3, willow=4, maple=5, windhill=6, reedmarsh=8, whitestone=9)
@@ -12,10 +14,11 @@ PICKED = []; PLAN = []
 def spots(ids, n, rng, slope=5, road=(9, 60), river=9, apart=95, half=8):
     """Chọn n chỗ tương đối phẳng, khô, xa làng, cách đường một quãng vừa phải."""
     ids = (ids,) if isinstance(ids, str) else ids; base = np.isin(REGION, [INDEX[i] for i in ids]) & ~maximum_filter(WALL, 33)
-    base &= (RIVER > river) & (ROADD > road[0]) & (ROADD < road[1]) & (HM > 65)
-    for t in T.values():
-        x, z = t[3]; r = t[4]+50; base[max(0, z-r+HALF):z+r+HALF, max(0, x-r+HALF):x+r+HALF] = False
-    k = 2*half+1; rough = maximum_filter(HM, k)-minimum_filter(HM, k); out = []
+    base &= (RIVER.a > river) & (ROADD.a > road[0]) & (ROADD.a < road[1]) & (HM.a > 65)
+    if XAY is not None: base &= ~XAY
+    for t in (t for t in T.values() if t[1] == 'aurelia'):
+        x, z = map(int, gian.toi([t[3]])[0]); r = t[4]+50; base[max(0, z-r+HALF):z+r+HALF, max(0, x-r+HALF):x+r+HALF] = False
+    k = 2*half+1; rough = maximum_filter(HM.a, k)-minimum_filter(HM.a, k); out = []
     for limit in range(slope, slope*4, 2):      # chỗ phẳng trước, thiếu thì nhận chỗ dốc hơn
         zz, xx = np.nonzero(base & (rough <= limit)); order = rng.permutation(len(zz))[:4000]
         for i in order:
@@ -114,14 +117,14 @@ def pale(w, x, z, r):
 def layout(w):
     A = {}
     if w.dry:
-        import diadanh; PICKED[:] = [(868, -238), (1084, 446), (1000, 290), (1000, 322), (842, -668), (795, -283)]+[v for v in vars(diadanh).values() if isinstance(v, tuple) and len(v) == 2 and all(isinstance(q, int) for q in v)]; PLAN.clear(); g = np.random.default_rng(77)
-        for i, (x, z) in enumerate(spots(LAND, 8, g, 3, (6, 26), half=5, apart=130)): PLAN.append(('shelter', x, z, i))
-        for i, (x, z) in enumerate(spots(LAND, 9, g, 5, (12, 90), half=9, apart=130)): PLAN.append(('home', x, z, i))
-        for k, ids, n, sl, rd in (('lumber', ('maple', 'windhill'), 3, 5, (14, 999)), ('lumber', ('solbrook', 'wheat'), 3, 5, (14, 200)), ('resin', 'maple', 6, 9, (12, 999)), ('pale', 'whitestone', 5, 9, (15, 999)), ('iron', ('solbrook', 'wheat', 'windhill', 'willow'), 8, 9, (15, 400)),
-                                  ('camp', LAND, 11, 4, (20, 300)), ('ruin', LAND, 9, 7, (25, 500))):
+        import diadanh; PICKED[:] = [(868, -238), (1084, 446), (1000, 290), (1000, 322), (842, -668), (795, -283)]+[v for v in vars(diadanh).values() if isinstance(v, tuple) and len(v) == 2 and all(isinstance(q, int) for q in v)]; PICKED[:] = [(round(a), round(b)) for a, b in gian.toi(PICKED)]; PLAN.clear(); g = np.random.default_rng(77)
+        for i, (x, z) in enumerate(spots(LAND, 18, g, 3, (6, 26), half=5, apart=130)): PLAN.append(('shelter', x, z, i))
+        for i, (x, z) in enumerate(spots(LAND, 20, g, 5, (12, 90), half=9, apart=130)): PLAN.append(('home', x, z, i))
+        for k, ids, n, sl, rd in (('lumber', ('maple', 'windhill'), 7, 5, (14, 999)), ('lumber', ('solbrook', 'wheat'), 7, 5, (14, 200)), ('resin', 'maple', 14, 9, (12, 999)), ('pale', 'whitestone', 11, 9, (15, 999)), ('iron', ('solbrook', 'wheat', 'windhill', 'willow'), 18, 9, (15, 400)),
+                                  ('camp', LAND, 25, 4, (20, 300)), ('ruin', LAND, 20, 7, (25, 500))):
             for x, z in spots(ids, n, g, sl, rd, apart=80): PLAN.append((k, x, z, sum(p[0] == k for p in PLAN)))
-        for i, (x, z) in enumerate(spots('maple', 2, g, 8, (40, 999), 9, 70, 9)): PLAN.append(('mob:maple:stag', x, z, i))
-        for rid, n, mobs in (('solbrook', 7, 'boar'), ('wheat', 6, 'boar'), ('willow', 6, 'crawler'), ('maple', 6, 'wolf'), ('windhill', 5, 'boar'), ('reedmarsh', 7, 'crawler'), ('whitestone', 6, 'boar')):
+        for i, (x, z) in enumerate(spots('maple', 5, g, 8, (40, 999), 9, 70, 9)): PLAN.append(('mob:maple:stag', x, z, i))
+        for rid, n, mobs in (('solbrook', 16, 'boar'), ('wheat', 14, 'boar'), ('willow', 14, 'crawler'), ('maple', 14, 'wolf'), ('windhill', 11, 'boar'), ('reedmarsh', 16, 'crawler'), ('whitestone', 14, 'boar')):
             for i, (x, z) in enumerate(spots(rid, n, g, 8, (18, 999), 4, 56, 4)): PLAN.append(('mob:'+rid+':'+mobs, x, z, i))
     for k, x, z, i in PLAN:
         r = random.Random(x*31+z)

@@ -1,11 +1,11 @@
-"""Vẽ tờ bản đồ tay 1536x1536 từ dữ liệu địa hình thật: nền giấy, bóng núi, đường, nhà. Aurelia vẽ rõ, vùng chưa tới phủ sương.
+"""Vẽ tờ bản đồ tay từ dữ liệu địa hình thật: nền giấy, bóng núi, đường, nhà. Aurelia vẽ rõ, vùng chưa tới phủ sương.
 Chạy sau world/build.py: python3 mapsheet.py"""
 import os, sys, struct, gzip, glob
 import numpy as np
 from PIL import Image, ImageFilter
 from scipy import ndimage as nd
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE+'/../world')
-from regions import INDEX, R
+from regions import INDEX, R, SIZE, HALF
 from paths import WORK
 m = np.load(WORK+'/map.npz'); H = np.load(WORK+'/H_final.npy').astype(np.float32); reg, road, river = m['region'], m['road'].astype(np.float32), m['river'].astype(np.float32)
 H, reg, road, river = (np.rot90(a, -1).copy() for a in (H, reg, road, river))      # sang khung thật
@@ -31,7 +31,7 @@ for f in glob.glob(os.environ.get('BAKED', HERE+'/../../src/main/resources/data/
         for _ in range(n):
             q, y, ln, p = struct.unpack_from('>BhhH', b, o); o += 7
             if not soft[p]:
-                X, Z = cx*16+(q >> 4)+1536, cz*16+(q & 15)+1536
+                X, Z = cx*16+(q >> 4)+HALF, cz*16+(q & 15)+HALF
                 if y+ln-1 > H[Z, X]+4: house[Z, X] = True
         n, = struct.unpack_from('>i', b, o); o += 4
         for _ in range(n): o += 6; ln, = struct.unpack_from('>i', b, o); o += 4+ln
@@ -40,8 +40,8 @@ for f in glob.glob(os.environ.get('BAKED', HERE+'/../../src/main/resources/data/
 house = nd.binary_opening(house, iterations=1); rim = nd.binary_dilation(house, iterations=1) & ~house; c[np.roll(house, (2, 2), (0, 1)) & ~house] *= .72; c[rim] = hx('4a2e1e'); c[house] = hx('b5654a')*(.92+.16*((np.indices(H.shape).sum(0)//3 % 2)[house])[:, None])
 # sương giấy ngoài Aurelia
 own = np.isin(reg, [INDEX[k] for k, v in R.items() if v[1] == 'aurelia']); own = nd.binary_closing(own | (nd.distance_transform_edt(~own) < 40)); f = np.clip(nd.gaussian_filter((~own).astype(np.float32), 26)*1.15, 0, 1)[..., None]
-rng = np.random.default_rng(5); cloud = nd.zoom(nd.gaussian_filter(rng.random((97, 97)), 1.6), 32, order=1)[:3072, :3072]; cloud = (cloud-cloud.min())/(cloud.max()-cloud.min()); paper = hx('cdbb93')*(.86+.22*cloud)[..., None]
+rng = np.random.default_rng(5); cloud = nd.zoom(nd.gaussian_filter(rng.random((SIZE//32+1, SIZE//32+1)), 1.6), 32, order=1)[:SIZE, :SIZE]; cloud = (cloud-cloud.min())/(cloud.max()-cloud.min()); paper = hx('cdbb93')*(.86+.22*cloud)[..., None]
 c = c*(1-.82*f)+paper*.82*f
 c *= (.97+.06*nd.gaussian_filter(rng.random(H.shape), .8))[..., None]; c = c*np.array([1.02, 1, .95])
-im = Image.fromarray(np.clip(c, 0, 255).astype(np.uint8)).resize((1536, 1536), Image.LANCZOS).quantize(200, dither=Image.Dither.NONE)
-os.makedirs(HERE+'/../../src/main/resources/assets/vaeloria/textures/gui', exist_ok=True); im.save(HERE+'/../../src/main/resources/assets/vaeloria/textures/gui/map.png', optimize=True); im.convert('RGB').crop((960, 400, 1536, 1200)).save(WORK+'/map.png')
+im = Image.fromarray(np.clip(c, 0, 255).astype(np.uint8)).resize((SIZE//2, SIZE//2), Image.LANCZOS).quantize(200, dither=Image.Dither.NONE)
+os.makedirs(HERE+'/../../src/main/resources/assets/vaeloria/textures/gui', exist_ok=True); im.save(HERE+'/../../src/main/resources/assets/vaeloria/textures/gui/map.png', optimize=True); im.convert('RGB').crop((SIZE*5//16, SIZE//8, SIZE//2, SIZE*2//5)).save(WORK+'/map.png')

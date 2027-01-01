@@ -13,33 +13,63 @@
       "entries": [
        {
         "data": {
-         "Name": "minecraft:dandelion"
+         "Name": "natures_spirit:bluebell"
         },
         "weight": 3
        },
        {
         "data": {
-         "Name": "minecraft:cornflower"
+         "Name": "natures_spirit:anemone"
+        },
+        "weight": 2
+       },
+       {
+        "data": {
+         "Name": "natures_spirit:yellow_wildflower"
         },
         "weight": 3
+       },
+       {
+        "data": {
+         "Name": "natures_spirit:purple_wildflower"
+        },
+        "weight": 2
        },
        {
         "data": {
          "Name": "minecraft:oxeye_daisy"
         },
-        "weight": 3
+        "weight": 2
        },
        {
         "data": {
-         "Name": "minecraft:azure_bluet"
+         "Name": "minecraft:cornflower"
         },
-        "weight": 2
+        "weight": 1
        },
        {
         "data": {
          "Name": "minecraft:poppy"
         },
-        "weight": 2
+        "weight": 1
+       },
+       {
+        "data": {
+         "Name": "natures_spirit:foxglove",
+         "Properties": {
+          "half": "lower"
+         }
+        },
+        "weight": 1
+       },
+       {
+        "data": {
+         "Name": "natures_spirit:lavender",
+         "Properties": {
+          "half": "lower"
+         }
+        },
+        "weight": 1
        }
       ]
      }

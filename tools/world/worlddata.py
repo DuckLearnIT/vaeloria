@@ -75,9 +75,13 @@ for t in trees.SPECIES: put(GEN+f'/configured_feature/{t}.json', {'type': 'vaelo
 def patch(name, items, tries=48, xz=7):
     put(GEN+f'/configured_feature/{name}.json', {'type': 'minecraft:random_patch', 'config': dict(tries=tries, xz_spread=xz, y_spread=3, feature={'feature': {'type': 'minecraft:simple_block', 'config': {'to_place': provider(items)}},
         'placement': [{'type': 'minecraft:block_predicate_filter', 'predicate': {'type': 'minecraft:matching_blocks', 'blocks': 'minecraft:air'}}]})})
-patch('flowers_meadow', [('dandelion', 3), ('cornflower', 3), ('oxeye_daisy', 3), ('azure_bluet', 2), ('poppy', 2)], 40, 6); patch('flowers_field', [('poppy', 4), ('cornflower', 2), ('dandelion', 2)], 24, 5)
-patch('flowers_white', [('oxeye_daisy', 4), ('azure_bluet', 4), ('white_tulip', 2), ('lily_of_the_valley', 1)], 36, 6); patch('grass_mix', [('grass', 6), ('fern', 1)], 40, 7)
-patch('reeds', [('tall_grass[half=lower]', 3), ('large_fern[half=lower]', 1)], 60, 6); patch('leaflitter', [('dead_bush', 1), ('grass', 3)], 14, 6); patch('mushrooms', [('red_mushroom', 1), ('brown_mushroom', 2)], 20, 5)
+N = 'natures_spirit:'      # cỏ hoa của mod Nature's Spirit trộn với loại sẵn có
+patch('flowers_meadow', [(N+'bluebell', 3), (N+'anemone', 2), (N+'yellow_wildflower', 3), (N+'purple_wildflower', 2), ('oxeye_daisy', 2), ('cornflower', 1), ('poppy', 1), (N+'foxglove[half=lower]', 1), (N+'lavender[half=lower]', 1)], 40, 6)
+patch('flowers_field', [('poppy', 4), ('cornflower', 2), (N+'yellow_wildflower', 3), (N+'oat_grass', 4), (N+'tall_oat_grass[half=lower]', 3)], 28, 5)
+patch('flowers_white', [('oxeye_daisy', 3), ('azure_bluet', 2), ('white_tulip', 1), (N+'white_heather', 3), (N+'purple_heather', 2), (N+'dwarf_blossoms', 1)], 36, 6)
+patch('grass_mix', [('grass', 6), ('fern', 1), (N+'melic_grass', 2), (N+'lush_fern', 1), (N+'tall_melic_grass[half=lower]', 1)], 40, 7)
+patch('reeds', [(N+'cattail[half=lower]', 3), (N+'sedge_grass', 3), (N+'tall_sedge_grass[half=lower]', 2)], 60, 6)
+patch('leaflitter', [(N+'flaxen_fern', 2), (N+'scorched_grass', 1), ('dead_bush', 1), ('grass', 2)], 14, 6); patch('mushrooms', [('red_mushroom', 1), ('brown_mushroom', 2)], 20, 5)
 reed = lambda k: provider(f'vaeloria:{k}[facing=north]')
 put(GEN+'/configured_feature/reed_tall.json', {'type': 'minecraft:random_patch', 'config': dict(tries=70, xz_spread=6, y_spread=2, feature={'feature': {'type': 'minecraft:block_column', 'config': {'direction': 'up', 'prioritize_tip': True, 'allowed_placement': {'type': 'minecraft:matching_blocks', 'blocks': 'minecraft:air'},
     'layers': [{'height': {'type': 'minecraft:uniform', 'value': {'min_inclusive': 1, 'max_inclusive': 3}}, 'provider': reed('reed')}, {'height': 1, 'provider': reed('reed_top')}]}},
