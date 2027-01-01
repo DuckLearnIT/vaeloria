@@ -39,6 +39,26 @@ final class Ambience {
 
     private Ambience() {}
 
+    /** Nhạc của cutscene thay nhạc đang chạy; null là trả lại như thường. {@code "none"} là lặng nhạc. */
+    static void score(String track) {
+        Minecraft mc = Minecraft.getInstance();
+        scored = track != null;
+        if (track == null) {
+            silence = Math.max(silence, 300);
+            return;
+        }
+        if (music != null) {
+            mc.getSoundManager().stop(music);
+            music = null;
+        }
+        if (!track.equals("none")) {
+            music = SimpleSoundInstance.forMusic(sound("music." + track));
+            mc.getSoundManager().play(music);
+        }
+    }
+
+    private static boolean scored;
+
     static void wheel(net.minecraft.world.phys.Vec3 at, boolean water, float speed) {
         if (listener != null) {
             int slot = water ? 0 : 1;
@@ -115,12 +135,12 @@ final class Ambience {
             music = null;
             silence = 1200 + random.nextInt(2400);
         }
-        if (music != null && hushed) {
+        if (music != null && hushed && !scored) {
             mc.getSoundManager().stop(music);
             music = null;
             silence = 1500;
         }
-        if (music == null && !hushed && --silence <= 0) {
+        if (music == null && !hushed && !scored && --silence <= 0) {
             WorldMap.Town town = map.townAt(pos.getX(), pos.getZ(), 10);
             String track = town == null ? "wild" : town.kind().equals("capital") ? "city" : "village";
             music = SimpleSoundInstance.forMusic(sound("music." + track));

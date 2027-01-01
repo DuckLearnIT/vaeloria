@@ -39,7 +39,7 @@ quest('cong_co', 'Cống Ngầm Cổ', 'lyra', 'Bức thư Vaelen để lại ch
  st('doc', 'hiep_uoc', 'Đọc nửa bản hiệp ước', at='tu_da'),
  st('talk', 'lyra', 'Nói chuyện với Lyra')], level=1, main=True, xp=820, copper=140, items=['willow_tonic*2'], set=['cong_xong'], next='sanh_trang')
 quest('sanh_trang', 'Sảnh Đá Trắng', 'aldric', 'Hai dấu sáp đỏ: Aurelia và Kazenori. Người duy nhất ở Bạch Thành có thể trả lời là Tể tướng Aldric.', [
- st('reach', 'bt_plaza', 'Lên kinh đô Bạch Thành', radius=26, set=['l_bt']),
+ st('reach', 'bt_plaza', 'Lên kinh đô Bạch Thành', radius=26, play='toi_bach_thanh', set=['l_bt']),
  st('talk', 'sybil', 'Xin quản gia Sybil cho vào Sảnh Trắng', set=['l_sanh']),
  st('talk', 'aldric', 'Đưa bản hiệp ước cho Tể tướng Aldric', take=['cassian_letter'], give=['vault_sigil'], play='mo_san')], main=True, xp=320, copper=60, next='duoi_dat')
 quest('duoi_dat', 'Dưới Chân Cung Điện Trắng', 'aldric', 'Cầu thang mở ra ngay trước ngai. Bên dưới là thứ mà Triều đại Dệt Trời để lại.', [
@@ -184,6 +184,7 @@ play('khi_tan', B_(0, 'sound', text='minecraft:item.firecharge.use', at='chau_3'
 play('khi_tan_2', B_(0, 'sound', text='minecraft:item.firecharge.use', at='chau_4', value=150), B_(.6, 'cue', text='shake', value=25), B_(.6, 'sound', text='minecraft:block.iron_trapdoor.open', at='enc_kho', value=200), sub(.4, '', 'Bể lắng sáng bừng. Song sắt phía cuối rút lên. Có tiếng người bên trong.', 90))
 play('xem_bang', sub(.2, '', 'Tấm bảng ghi theo ngày, nét phấn mỗi dòng một yếu hơn. Dòng cuối chỉ còn nửa chữ.', 100), sub(5.8, '', 'Hồ sơ bệnh án ghim phía sau dẫn tới một hộc tủ đá khóa kín bên tường.', 80), B_(1, 'accept', text='cong_co') if 0 else B_(1, 'sound', text='vaeloria:event.hush', at='benh_an', value=40))
 play('mo_tu', B_(0, 'sound', text='minecraft:block.anvil.land', at='tu_da', value=100), B_(.3, 'set', text='tu_da_mo'), sub(.4, '', 'Một nhát, đúng mạch đá. Mặt tủ nứt làm đôi. Bên trong là một cuộn da cháy góc, hai dấu sáp đỏ.', 110))
+play('toi_bach_thanh', B_(5.2, 'title', who='Kinh đô Aurelia', text='Bạch Thành', value=100), sub(13.0, 'Lyra', 'Đẹp nhỉ. Giờ đi tìm người nói dối nào.', 66))
 play('mo_san', sub(.5, 'Aldric', 'Sybil. Cho mọi người lui ra.', 50), B_(3, 'cue', text='shake', value=60), B_(3, 'sound', text='minecraft:block.piston.contract', at='regent', value=250), B_(3.2, 'set', text='ham_mo'), sub(4, '', 'Bông lúa khắc giữa sàn tách làm đôi. Gió lạnh thổi lên từ một cầu thang đá trắng.', 100), sub(9.4, 'Lyra', 'Ba trăm năm uống trà ngay trên miệng nó…', 80))
 play('tuong_xong', B_(0, 'cue', text='shake', value=40), sub(.3, '', 'Tám kỵ sĩ đá cùng nhìn về một phía, lần đầu tiên sau ba trăm năm.', 80), B_(1.5, 'sound', text='minecraft:block.end_portal_frame.fill', at='cua_an', value=200), sub(4.5, '', 'Khe vàng trên cửa ấn sáng lên. Phiến đá đen trượt sang hai bên.', 80))
 play('thay_tru', B_(0, 'sound', text='vaeloria:event.bell', at='fx_tru', value=90), B_(0, 'cue', text='hush'), sub(6, '', 'Một cây kim bạc cắm xuyên từ trần xuống lòng đất. Quanh chân nó, đá trắng đã hóa thành cát xám.', 110))

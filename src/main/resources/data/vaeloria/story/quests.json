@@ -254,7 +254,8 @@
     "type": "reach",
     "target": "ham3",
     "text": "Xuống đáy giếng",
-    "radius": 13
+    "radius": 13,
+    "play": "gieng_day"
    },
    {
     "type": "talk",
@@ -617,7 +618,8 @@
     "radius": 26,
     "set": [
      "l_bt"
-    ]
+    ],
+    "play": "toi_bach_thanh"
    },
    {
     "type": "talk",

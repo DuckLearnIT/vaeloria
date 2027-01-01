@@ -76,7 +76,7 @@ public final class NpcManager {
         if (current != null) {
             NpcEntity entity = current;
             if (!station.equals(entity.station())) {
-                entity.go(station, at, level.getNearestPlayer(entity, WATCH) != null && level.isPositionEntityTicking(BlockPos.containing(at[0], at[1], at[2])));
+                entity.go(station, at, !io.github.ducklearnit.vaeloria.story.Films.rolling() && level.getNearestPlayer(entity, WATCH) != null && level.isPositionEntityTicking(BlockPos.containing(at[0], at[1], at[2])));
             } else {
                 entity.hold();
             }

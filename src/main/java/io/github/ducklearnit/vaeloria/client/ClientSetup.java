@@ -91,6 +91,7 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void onRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.NPC.get(), NpcRenderer::new);
+        event.registerEntityRenderer(ModEntities.FILM_ACTOR.get(), FilmActorRenderer::new);
         event.registerEntityRenderer(ModEntities.SEAT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.HORSE.get(), LanternHorseRenderer::new);
         event.registerBlockEntityRenderer(io.github.ducklearnit.vaeloria.registry.ModBlocks.WHEEL.get(), WheelRenderer::new);

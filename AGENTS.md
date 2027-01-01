@@ -24,6 +24,7 @@ Các quyết định khác nằm ở `docs/quyet-dinh.md`.
 | Phần | Người làm | File đang bị giữ |
 |---|---|---|
 | Cung Thủ, rồi Tiên Phong, Trị Liệu Sư, theo đúng thứ tự. Kiếm Sĩ đã xong ở bản 0.5.0 | Claude của Hoa | `combat/`, `item/`, `mob/`, `core/`, `network/`, `client/ClientInput`, `client/Fence`, `client/fx`, `data/vaeloria/combat/`, `tools/art/items.py`, `tools/art/swords.py`, `tools/sword`, `tools/bow` |
+| Cutscene Hồi 1 và Hồi 2, nhánh `cutscene`. Đọc `docs/CUTSCENE.md` trước | Một AI khác của Hoa | `client/Film*.java`, `client/Curtain.java`, `npc/FilmActor.java`, `story/Films.java`, `story/Director.java`, `tools/story/films.py`, `tools/story/canh.py`, `tools/story/khoi.py`, `data/vaeloria/story/films.json`, giờ của các việc trong `plays.json` |
 | Viết lại toàn bộ thoại | Một AI khác của Hoa | chữ trong `tools/story/*.py` và `cot-truyen/` |
 
 Đừng sửa file đang bị giữ. Cần đổi một dòng trong đó thì ghi vào pull request, đừng sửa luôn. Trước khi bắt đầu, xem các pull request đang mở để không làm trùng.
@@ -100,6 +101,8 @@ Mã Java ở `src/main/java/io/github/ducklearnit/vaeloria`. Đầu mỗi file c
 | `tools/world/worlddata.py` | cả `data/vaeloria/worldgen/` và `data/minecraft/worldgen/` |
 | `tools/world/build.py` | `data/vaeloria/world/baked/` và `height.png` bản cuối |
 | `tools/story/story.py` | cả `data/vaeloria/story/` |
+| `tools/story/films.py` (`story.py` gọi sẵn) | `data/vaeloria/story/films.json`, từ các cảnh viết trong `canh.py`. Dời công trình hay đổi `anchors.json`, `variants.json` thì phải chạy lại |
+| `tools/art/film.py` | `textures/fx/film_mist.png` |
 | `tools/art/mapsheet.py` | `textures/gui/map.png` |
 | `tools/magic/spells.py` | `data/vaeloria/combat/spells.json` |
 | `tools/sword/arts.py` (chạy từ gốc repo) | `data/vaeloria/combat/arts.json`: 40 chiêu và 5 tuyệt kỹ của Kiếm Sĩ |
@@ -139,6 +142,7 @@ python3 mapsheet.py
 - **Phép:** thêm một dòng `p(...)` trong `tools/magic/spells.py`, sửa con số ở dòng `assert len(spells)`, rồi chạy file đó. Ý nghĩa từng tham số ghi ở đầu file. Cách ra mới thì thêm một hàm trong `magic/Ops.java` và đăng ký bằng `OPS.put`. Hình ảnh thêm ở `client/fx`.
 - **Chiêu kiếm:** thêm một dòng `a(...)` trong `tools/sword/arts.py` rồi chạy file đó. Cách ra chiêu thêm trong `combat/Forms.java`. Động tác cả người ở `client/fx/Motion.java`, vệt kiếm ở `client/fx/Steel.java`. Chiêu của các nghề chưa làm vẫn nằm ở `combat.json`, mục `skills`.
 - **Vật phẩm:** đăng ký trong `registry/ModItems.java`, rồi thêm `add('ma_mon', hình, 'Tên', 'Mô tả')` trong `tools/art/items.py`. Chạy `items.py`, sau đó `staffs.py`. Hai file này đang bị giữ, xem mục 2.
+- **Cutscene:** viết trong `tools/story/canh.py`, hướng dẫn đủ ở `docs/CUTSCENE.md`. Việc trong `plays.json` không được xóa hay chèn vào giữa, chỉ nối vào cuối.
 - **Người dân:** cách nhanh nhất là thêm một dòng vào bảng `FOLK` trong `tools/story/townsfolk.py`, gồm cả dáng vẻ lẫn ba câu thoại. Chạy `tools/art/skins.py` rồi `story.py`. Nhân vật có việc riêng thì dùng `npc(...)` như trong `people.py` và vẽ skin bằng `make(...)` trong `skins.py`.
 - **Chỗ đứng:** mọi tọa độ có tên đều do `tools/world` đặt ra và ghi vào `baked/anchors.json`. Thêm điểm mới trong hàm `layout` của file địa danh, rồi chạy `build.py`.
 - **Nhiệm vụ:** `quest(...)` với các bước `st(loại, mục tiêu, chữ)`. Xem mẫu ở `act1.py`. Nhiệm vụ kiểm lại sự thật của thế giới, nên người chơi làm trước khi nhận vẫn tính.
@@ -174,6 +178,7 @@ Lệnh hay dùng trong game:
 | `/rpgdebug job phap_su` | Đổi nghề |
 | `/rpgdebug quest <mã> <bước>` | Nhảy tới bước nhiệm vụ, `1000` là xong |
 | `/rpgdebug flag <tên> true` | Bật cờ cốt truyện |
+| `/rpgdebug phim <cảnh>` | Chạy lại một cutscene. Thêm số tick ở cuối thì đứng hình ở đó |
 | `/rpgdebug phep <mã>` | Phóng thử một phép |
 | `/rpgdebug do <phép> <quái> <số>` | Máy đo sát thương, kết quả ghi trong log |
 
@@ -183,6 +188,7 @@ Lệnh hay dùng trong game:
 
 - `docs/00-ke-hoach-tong.md`: kế hoạch cả dự án.
 - `docs/phap-su.md`, `kiem-si.md`, `cung-thu.md`, `tien-phong.md`, `tri-lieu-su.md`: thiết kế 5 class đã duyệt.
+- `docs/CUTSCENE.md`: cách làm cutscene, cảnh nào xong, cảnh nào còn.
 - `docs/viec-treo.md`: lỗi và chỗ còn lệch nhau.
 - `lore/Vaeloria_Lore_Library/00_INDEX.md`: mục lục lore.
 - `cot-truyen/`: cốt truyện 5 hồi và 1.267 câu chữ trong game.

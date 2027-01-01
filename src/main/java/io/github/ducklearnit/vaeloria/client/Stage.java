@@ -69,6 +69,9 @@ final class Stage {
     private Stage() {}
 
     static void cue(VaeloriaNetwork.Cue cue) {
+        if (Film.cue(cue)) {
+            return;
+        }
         switch (cue.kind()) {
             case "sub" -> LINES.add(new Line(cue.who(), cue.text(), cue.value()));
             case "title" -> {
@@ -186,8 +189,11 @@ final class Stage {
             dark = 1;
             want = ClientState.world("w1") ? 0.12f : 0.4f;
         }
+        if (Film.filming()) {
+            want *= 0.45f; // trong cutscene đã có sương tự vẽ, màn sương của thế giới chỉ làm nền
+        }
         mistOld = mist;
-        mist += (want - mist) * 0.025f;
+        mist += (want - mist) * (Film.filming() ? 0.2f : 0.025f);
     }
 
     private static float mist(double partial) {
@@ -212,7 +218,7 @@ final class Stage {
         if (m > 0.01f) {
             Minecraft mc = Minecraft.getInstance();
             float day = Mth.clamp(Mth.cos(mc.level.getTimeOfDay(1) * Mth.TWO_PI) * 2 + 0.5f, 0, 1);
-            float light = dark > 0 ? 0.16f : 0.34f + 0.42f * day;
+            float light = dark > 0 ? 0.16f : (Film.filming() ? 0.2f : 0.34f) + 0.42f * day;
             event.setRed(Mth.lerp(m, event.getRed(), light * 0.92f));
             event.setGreen(Mth.lerp(m, event.getGreen(), light * 0.98f));
             event.setBlue(Mth.lerp(m, event.getBlue(), light * 1.06f));
@@ -231,7 +237,7 @@ final class Stage {
     /** Hạt nhỏ quanh người: vệt sương, tro, đom đóm chiều hội, mạch sáng dưới hầm. */
     private static void motes(Minecraft mc, LocalPlayer player) {
         var random = mc.level.random;
-        if (mist > 0.25f && player.tickCount % 2 == 0) {
+        if (mist > 0.25f && player.tickCount % 2 == 0 && !Film.filming()) {
             mc.level.addParticle(dark > 0 ? ParticleTypes.ASH : ParticleTypes.CLOUD, player.getX() + random.nextGaussian() * 9, player.getY() + random.nextDouble() * 3, player.getZ() + random.nextGaussian() * 9, 0.02, 0, 0.01);
         }
         Vec3 vein = NpcData.position("fx_vein");
@@ -262,7 +268,7 @@ final class Stage {
                 lantern.z = plaza.z + Math.sin(a) * r;
                 lantern.ground = WorldMap.get().height((int) Math.floor(lantern.x), (int) Math.floor(lantern.z)) + 1;
                 lantern.y = Math.max(lantern.ground, 65) + 1.6;
-                lantern.wait = fall ? 0 : i == 0 ? 0 : 50 + (int) (Math.pow(random.nextDouble(), 0.8) * 420);
+                lantern.wait = fall ? 0 : i == 0 ? 0 : 40 + (int) (Math.pow(random.nextDouble(), 0.8) * 200);
                 lantern.speed = 0.045 + random.nextDouble() * 0.05;
                 lantern.sway = random.nextDouble() * 6.28;
                 lantern.drift = 0.006 + random.nextDouble() * 0.012;
@@ -370,6 +376,46 @@ final class Stage {
     }
 
     // ---- lớp phủ ----
+
+    /** Màn sương và màn tối của thế giới, nằm dưới khung phim. */
+    static void filmUnder(GuiGraphics g, int width, int height, float partial) {
+        if (mist > 0.02f && dark == 0) {
+            g.fill(0, 0, width, height, (int) (30 * mist) << 24 | 0xAAB4C0);
+        }
+        if (fadeAge >= 0) {
+            float t = (fadeAge + partial) / fadeLength;
+            float alpha = Mth.clamp(Math.min(t * 4, (1 - t) * 3.2f), 0, 1);
+            g.flush(); // chữ của giao diện phải nằm dưới màn đen
+            g.fill(0, 0, width, height, (int) (alpha * 255) << 24);
+        }
+    }
+
+    /** Lời thoại nằm gọn trong dải đen dưới, tên cảnh ở góc trái. */
+    static void filmText(GuiGraphics g, Font font, int width, int height, int bar, float partial) {
+        if (title != null && titleAge < title.ticks) {
+            float t = Math.min((titleAge + partial) / 20f, (title.ticks - titleAge - partial) / 20f);
+            int alpha = Mth.clamp((int) (t * 255), 5, 255) << 24, x = Math.round(width * 0.06f), y = height - bar - 46;
+            g.fill(x - 8, y - 2, x - 7, y + 32, 0xE0B563 | alpha);
+            g.drawString(font, title.who, x, y, 0xE0B563 | alpha);
+            g.pose().pushPose();
+            g.pose().translate(x, y + 13, 0);
+            g.pose().scale(2, 2, 1);
+            g.drawString(font, title.text, 0, 0, 0xF6EEDD | alpha);
+            g.pose().popPose();
+        }
+        if (!LINES.isEmpty()) {
+            Line line = LINES.get(0);
+            int alpha = Mth.clamp((int) (Math.min((lineAge + partial) / 5f, (line.ticks - lineAge - partial) / 6f) * 255), 5, 255) << 24;
+            List<FormattedCharSequence> rows = font.split(Component.literal(line.text), Math.min(440, width - 80));
+            int head = line.who.isEmpty() ? 0 : 12, tall = head + rows.size() * 11, y = height - bar + Math.max(3, (bar - tall) / 2);
+            if (head > 0) {
+                Ui.centered(g, font, line.who, width / 2, y, 0xE0B563 | alpha);
+            }
+            for (int i = 0; i < rows.size(); i++) {
+                g.drawString(font, rows.get(i), (width - font.width(rows.get(i))) / 2, y + head + i * 11, 0xF6EEDD | alpha);
+            }
+        }
+    }
 
     static void render(GuiGraphics g, Font font, int width, int height, float partial) {
         if (mist > 0.02f && dark == 0) {
