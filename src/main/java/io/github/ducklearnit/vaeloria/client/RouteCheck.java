@@ -98,7 +98,7 @@ final class RouteCheck {
         double dx = p[next] - player.getX(), dz = p[next + 2] - player.getZ();
         player.setYRot((float) Math.toDegrees(Math.atan2(dz, dx)) - 90);
         player.setXRot(20);
-        keys.keyJump.setDown(player.isInWater() || p[next + 1] > player.getY() + 0.6 || player.horizontalCollision);
+        keys.keyJump.setDown(player.isInWater() || p[next + 1] > player.getY() + (player.onClimbable() ? 0.1 : 0.6) || player.horizontalCollision);
         Use.Act act = Use.act();
         if (act != null && (act.verb().equals("Mở cửa") || act.verb().equals("Mở cổng")) && player.tickCount % 8 == 0) {
             act.run().run();
