@@ -454,3 +454,110 @@ def cong_lang(w, A):
     for z in range(-6, 7): f.p(-1, 7, z, stairs('spruce', 'east')); f.p(1, 7, z, stairs('spruce', 'west')); f.p(0, 8, z, slab('spruce'))
     for z in (-2, 2): f.p(0, 5, z, 'lantern[hanging=true]')
     f.p(0, 5, 0, 'chain[axis=y]'); f.sign(-1, 2, -4, 'west', ['Làng Solbrook', 'lập năm 322', '38 người', 'mời vào'], 'dark_oak')
+# ---- BỐ CỤC ----
+C = (1054, -480)          # ô Cây Đèn, tâm quảng trường. Không dời.
+def dat(w, A, ten, ham, x, z, rot, y=None, **k):
+    """Đặt một nhà và gom mốc của nó. Mốc door, inside, stall, bed0.. được thêm tên nhà ở trước, mốc khác giữ nguyên tên."""
+    f = Frame(w, x, y, z, rot); ham(f, **k)
+    for a, v in f.anchors.items(): A[f'{ten}_{a}' if a in ('door', 'inside', 'stall') or a.startswith('bed') else a] = v
+def dat_nha_dan(w, A, ten, x, z, rot, kieu, **k):
+    """Nhà dân: mốc nào cũng thêm tên nhà ở trước."""
+    f = Frame(w, x, None, z, rot, kieu); nha_dan(f, **k); A.update({f'{ten}_{a}': v for a, v in f.anchors.items()})
+DUONG = [                 # (các điểm tim đường, bề rộng)
+    ([(1010, -442), (1026, -452), (1041, -464), (1050, -474)], 4),                                              # đường cái vào làng, qua cổng
+    ([(1058, -480), (1072, -479), (1086, -478)], 4), ([(1100, -474), (1108, -472), (1122, -478), (1125, -491)], 3),   # quảng trường, cầu đá, nhà nguyện
+    ([(1064, -488), (1072, -489)], 5),                                                                         # ra Bậc Thả Đèn
+    ([(1046, -489), (1042, -495), (1042, -508), (1041, -520), (1040, -534), (1041, -543)], 3),                 # ngõ lò rèn lên xóm trên, tới cầu ván trên
+    ([(1060, -543), (1068, -543), (1078, -542), (1092, -542), (1104, -528), (1110, -522)], 3),                 # bờ nam: nhà Orin, mạch sắt
+    ([(1063, -544), (1066, -556), (1061, -560)], 2),                                                           # lối lên Cối Trên
+    ([(1110, -522), (1120, -514), (1132, -509), (1134, -520)], 3), ([(1126, -491), (1134, -500), (1133, -510)], 2),  # nghĩa trang, nhà nguyện
+    ([(1108, -472), (1116, -466), (1124, -464), (1125, -450), (1128, -436), (1133, -430), (1133, -420), (1127, -416)], 3),   # xóm dưới, tới cầu ván dưới
+    ([(1055, -470), (1057, -458), (1058, -446), (1072, -437), (1082, -442), (1088, -446)], 3),                 # quảng trường xuống nhà Lyra
+    ([(1086, -462), (1087, -450), (1085, -440)], 2), ([(1072, -437), (1079, -434)], 2),                        # bến giặt, nhà 5
+    ([(1084, -438), (1088, -424), (1098, -418), (1106, -416)], 2), ([(1079, -478), (1086, -466)], 2)]          # ra cầu ván dưới, xuống bến giặt
+def nen_va_duong(w, A):
+    """Sân quảng trường, mọi con đường, Cây Đèn, và các nền phải san trước."""
+    if w.dry: w.pad(C[0]-12, C[1]-12, C[0]+13, C[1]+13, w.natural(C[0]-9, C[1]-9, C[0]+9, C[1]+9), 9, True)
+    G = w.ground(*C)
+    for x in range(C[0]-13, C[0]+14):
+        for z in range(C[1]-13, C[1]+14):
+            d = np.hypot(x-C[0]-.5, z-C[1]-.5)
+            if d < 11.5+h(x, 0, z)*1.4: w.put(x, G, z, PLAZA if int(d) not in (6, 11) else 'polished_andesite' if h(x, 8, z) < .8 else 'andesite')
+    for diem, rong in DUONG: path(w, diem, rong)
+    lantern_tree(w, C[0], C[1])
+    path(w, [(1140, -512), (1146, -500)], 2)
+    if w.dry:
+        w.pad(1032, -506, 1040, -496, w.natural(1033, -505, 1040, -497), 4); w.sites[1064, -494, 2] = w.sites[1061, -494, 2] = 68      # lò rèn phải đứng ở y 68, cảnh phim bám vào
+        w.sites['crypt'] = y = w.natural(1130, -530, 1142, -518); w.pad(1129, -532, 1143, -517, y)
+        w.sites[1126, -500, 0] = y = w.natural(1120, -506, 1132, -494)+1; w.pad(1119, -507, 1133, -493, y-1, 7, True)
+        w.pad(1068, -475, 1072, -471, w.natural(1068, -475, 1072, -471), 3)
+def cac_nha(w, A):
+    dat(w, A, 'forge', lo_ren, 1064, -494, 2)
+    g = Frame(w, 1061, 68, -494, 2); xuong_ren(g); A.update(g.anchors)          # xưởng cũ đứng đúng chỗ cũ
+    dat(w, A, 'inn', quan_tro, 1040, -491, 1)
+    dat(w, A, 'lyra', nha_lyra, 1091, -442, 3)
+    dat(w, A, 'shrine', shrine, 1126, -500, 0)
+    dat(w, A, 'mill', coi_lon, 1111, -462, 0)
+    dat(w, A, 'well', well, 1070, -473, 0, w.ground(1070, -473))
+    dat(w, A, 'stable', stable, 1040, -452, 0)
+    dat(w, A, 'baker', lo_banh, 1060, -465, 0)
+    dat(w, A, 'healer', duoc_su, 1028, -508, 1)
+    dat(w, A, 'elder', truong_lang, 1117, -482, 2)
+    dat_nha_dan(w, A, 'h1', 1037, -531, 1, OAKY(roof='spruce', wall=PLASTER2), nghe='zZU', seed=52, ridge='z', steep=True)
+    dat_nha_dan(w, A, 'h2', 1072, -538, 0, OAKY(roof='dark_oak', wall=OCHRE, trim='spruce'), nghe='IAF', seed=61, rem='green')
+    dat_nha_dan(w, A, 'h3', 1128, -461, 3, OAKY(roof='brick', roofblock='bricks', trim='dark_oak'), nghe='GdR', seed=73, nho=1, rem='cream')
+    dat_nha_dan(w, A, 'h4', 1132, -443, 3, OAKY(roof='spruce', wall=PLASTER), nghe='XXy', seed=84, ridge='z', steep=True, rem='blue')
+    dat_nha_dan(w, A, 'h5', 1074, -432, 0, OAKY(roof='mangrove', wall=OCHRE, trim='dark_oak'), nghe='MMC', seed=95, rem='cream')
+    dat(w, A, 'coi_tren', mill_small, 1055, -556, 0, seed=0)
+    dat(w, A, 'coi_duoi', mill_small, 1123, -428, 0, seed=1)
+def ven_suoi(w, A):
+    vein(w, 1100, -534); cau_ca(w, A); hoc_da(w, A); san_tap(w, A); trai_doi(w, A)
+MOC = dict(               # mốc đứng ngoài trời: tên=(x, z, hướng nhìn); y tự lấy theo mặt đất
+    lantern_tree=(1054, -474, 180), lyra_square=(1059, -475, 60), plaza_a=(1049, -475, 210), plaza_b=(1051, -473, 160), iron_vein=(1100, -526, 180), lyra_suoi=(1068, -496, 270),
+    cho_ham=(1134, -536, 200), bo_cui=(1085, -531, 90), dan_nhac=(1062, -477, 100), vuon=(1065, -439, 0), ben_giat=(1090, -461, 270), gieng_lang=(1072, -475, 20), ghe_cay=(1050, -480, 90),
+    truong_lang_dem=(1050, -474, 250), vaelen_dem=(1063, -484, 120), ngo_lo_ren=(1052, -490, 0), cua_lang=(1030, -456, 225), may_dem=(1061, -472, 30))
+def moc_ngoai_troi(w, A):
+    for ten, (x, z, huong) in MOC.items(): A[ten] = [x+.5, w.ground(x, z)+1, z+.5, huong]
+    bridge(w, 1083, -478, 1101, -474)
+    A['sach_nho'] = A['baker_inside']; A['lyra_inside'] = A['lyra']; A['healer_bed1'] = A['healer_bed0']
+    fr = Frame(w, 1085, 0, -531); fr.p(1, w.ground(1086, -531)+1, 0, log('spruce_log'))          # thớt bổ củi và đống củi của Orin
+    for i in range(4): fr.p(2+i % 2, w.ground(1087+i % 2, -530+i//2)+1, 1+i//2, log('spruce_log', 'x'))
+def vuon_va_cau(w, A):
+    garden(Frame(w, 1059, 0, -437), 0, 0, 12, 9, gate=(6, 0), seed=1); garden(Frame(w, 1139, 0, -474), 0, 0, 9, 7, seed=2, gate=(0, 3)); garden(Frame(w, 1016, 0, -530), 0, 0, 10, 8, seed=3, gate=(10, 4))
+    garden(Frame(w, 1070, 0, -527), 0, 0, 10, 7, seed=4, gate=(0, 3), crops=('sweet_berry_bush[age=3]', 'carrots[age=7]'))
+    cau_van(w, 1041, -543, 1060, -543); cau_van(w, 1106, -416, 1127, -416)
+    if not w.dry: bac_tha_den(w, A); ong_lo(w, A); cong_lang(w, A)
+    ruong(w, 1090, -437, 1104, -427)
+    stall(Frame(w, 1064, 0, -484, 3), 'yellow', ('cake', 'pumpkin')); fr = Frame(w, 1047, 0, -470, 0); stall(fr, 'light_blue', ('melon', 'barrel[facing=up]', 'pumpkin')); A['market_stall'] = fr.anchors['stall']
+def nghia_trang(w, A):
+    dat(w, A, 'crypt', crypt_gate, 1136, -528, 0, w.sites.get('crypt', 69)); graves(w, 1118, -536, 4, 3); graves(w, 1142, -536, 3, 3, 8)
+    Frame(w, 0, 0, 0).fence([(1114, -540), (1156, -540), (1156, -518), (1114, -518), (1114, -540)], 'dark_oak', gate={(1132, -518), (1133, -518)})
+COT_DEN = ((1034, -460), (1046, -467), (1078, -482), (1082, -475), (1105, -476), (1122, -481), (1044, -492), (1039, -512), (1060, -452), (1084, -446), (1126, -456), (1130, -440), (1066, -549), (1083, -545), (1100, -538), (1130, -511), (1122, -511))
+CAY = ((1024, -541, 'oak', 7, 3), (1092, -500, 'oak', 8, 4), (1092, -518, 'birch', 8, 2), (1084, -522, 'birch', 7, 2), (1143, -487, 'oak', 7, 3), (1100, -486, 'oak', 7, 3), (1078, -452, 'oak', 6, 3), (1016, -480, 'oak', 8, 4),
+       (1108, -514, 'dark_oak', 8, 3), (1150, -510, 'dark_oak', 9, 3), (1108, -540, 'spruce', 8, 2), (1148, -456, 'oak', 7, 3), (1046, -432, 'oak', 7, 3), (1142, -432, 'birch', 7, 2), (1030, -428, 'birch', 8, 2), (1080, -506, 'cherry', 6, 3))
+BUI = ((1077, -484), (1080, -470), (1052, -462), (1037, -494), (1100, -494), (1126, -474), (1094, -470), (1096, -484), (1066, -508), (1044, -526))
+def cay_va_den(w, A):
+    for x, z in COT_DEN: Frame(w, 0, 0, 0).lamppost(x, z, 3, 'spruce')
+    for i, (x, z, loai, cao, r) in enumerate(CAY): tree(w, x, z, loai, cao, r, i)
+    if not w.dry: hoi_den(w, C, w.ground(*C), A)
+    for i in range(3):      # vườn táo sau nhà nuôi ong
+        for j in range(3): tree(w, 1066+i*6, -418+j*6, 'oak', 4, 2, i*3+j, leaves='flowering_azalea' if (i+j) % 2 else 'azalea')
+    for i, (x, z) in enumerate(BUI): bush(w, x, z, ['azalea_leaves', 'flowering_azalea_leaves', 'oak_leaves'][i % 3], i)
+    scatter(w, 1026, -544, 1156, -414, .2, seed=1, ok=lambda x, z: (x-1090)**2+(z+480)**2 < 70**2)
+    retain(w, 1010, -562, 1166, -404)
+def den_theo_truyen(w, A):
+    """Chỗ người chơi tỉnh dậy, sáu người áo tro, và ba đợt đèn sáng lại theo truyện."""
+    gx, gy, gz, _ = A['garrick']; A['start'] = [gx+2.7, gy, gz+.9, math.degrees(math.atan2(2.7, -.9)) % 360]
+    for i, k in enumerate(('plaza_a', 'may_dem', 'lyra_square', 'ngo_lo_ren', 'inn_door', 'forge_door')): A[f'ao_tro_{i}'] = A[k]
+    ren = lambda x, y, z: 1042 < x < 1066 and -508 < z < -491
+    tro = lambda x, y, z: 1023 < x < 1044 and -493 < z < -467
+    thuc = lambda x, z: (1036 <= x <= 1062 and -462 < z < -440) or (1101 < x < 1119 and -494 < z < -475) or (1088 < x < 1105 and -454 < z < -440) or (1117 < x < 1135 and -509 < z < -491)      # chuồng ngựa, trưởng làng, Lyra, nhà nguyện: không tắt
+    cot = lambda x, y, z: w.b.get((x, y-1, z), '').endswith('_fence') or 'chain' in w.b.get((x, y+1, z), '') or w.b.get((x, y-1, z), '').startswith('stone_brick_wall')
+    lang_ = lambda x, y, z: 1016 < x < 1150 and -562 < z < -410 and y > 60 and not thuc(x, z) and not (1112 < x < 1158 and z < -512)
+    w.dim('lua_lo_ren', '!morning|seal_4', ren); w.dim('den_quan_tro', '!mist !morning|w1', tro)
+    w.dim('den_duong', '!mist !morning|w1', lambda x, y, z: lang_(x, y, z) and cot(x, y, z)); w.dim('den_nha', '!mist !morning|seal_1', lang_)
+def layout(w):
+    """Thứ tự dưới đây là thứ tự đè lên nhau, đừng đổi."""
+    A = {}
+    for buoc in (nen_va_duong,): buoc(w, A)
+    return A
