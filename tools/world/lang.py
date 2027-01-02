@@ -192,3 +192,54 @@ Wb....+....fOO#
     for x in (1, 13): f.box(x, 0, -2, x, 3, -2, 'spruce_fence')
     step(f, 5, 8, -1); f.p(7, 0, 12, stairs('cobblestone', 'north')); f.p(7, -1, 12, 'cobblestone')
     f.sign(4, 4, -1, 'north', ['Lò Bánh', 'Vỏ Tro', '', ''], 'oak', True); f.p(10, 4, -1, 'lantern[hanging=true]'); f.mark('door', 6, 0, -3, 180); f.mid = 6
+def nha_kinh(f, x0, z0, x1, z1):
+    """Nhà kính khung gỗ: lòng trồng thuốc, mái kính một dốc dựa vào tường nhà."""
+    f.foundation(x0, z0, x1, z1, floor='coarse_dirt', clear=7)
+    for x in range(x0, x1+1):
+        h_ = 3+(x-x0)//2
+        for z in range(z0, z1+1):
+            canh = x == x0 or z in (z0, z1); cot = z in (z0, z1) and x in (x0, x1-1) or x == x0 and z == (z0+z1)//2
+            if canh: f.p(x, 1, z, f.s.base); f.box(x, 2, z, x, h_, z, log('stripped_spruce_log') if cot else 'glass')
+            f.p(x, h_+1, z, slab('spruce') if z in (z0, z1) else 'glass')
+    zc = (z0+z1)//2
+    for x in range(x0+1, x1+1):
+        for z in range(z0+1, z1):
+            if z != zc: f.p(x, 1, z, ('moss_block', 'grass_block')[(x+z) % 2]); f.p(x, 2, z, ('fern', 'allium', 'sweet_berry_bush[age=2]', 'lily_of_the_valley', 'blue_orchid')[(x*2+z) % 5])
+            else: f.p(x, 0, z, 'packed_mud')
+    f.p(x1-1, 4, zc, 'lantern[hanging=true]')
+def duoc_su(f):
+    """Nhà Dược Sư Elara, 13x11 cộng nhà kính 6x5 ở hông trái (x âm)."""
+    f.s = OAKY(wall=OCHRE, roof='mangrove', trim='spruce', shutter='warped'); y2, mai = than(f, 13, 11, 5, 5, clear=30); thang_l(f, 10, 8, 1, 2, 3, 'east', 'north', m='spruce', lan='spruce_fence')
+    mat_bang(f, 1, """
+#WWW#DD#WWWW#
+#V...oo....e#
+#V..........W
+=....kkkk...W
+#.....1.....W
+#V..v...*.SS#
+#p........SS#
+#q..tt....SS#
+#V..c.ooSSSS#
+#V....ooSSSS#
+##WW###D#WW##
+""", moc={'1': ('inside', 180)}, huong={'k': 'north'}, rem='green', ten='dược sư tầng 1')
+    mat_bang(f, y2, """
+#WW##WWW##WW#
+#Bbn..%l..ll#
+W.....+.....W
+Ww.rr.%...ooW
+#a....%.*.oo#
+#%%%%%%..fOO#
+#N....%..fOO#
+WV..*.+.ffOO#
+#C....%fOOOO#
+#C.l..%fOOOO#
+##WW##|##WW##
+""", rem='cream', tham=('green', 'lime'), ten='dược sư tầng 2')
+    for x, z in ((2, 6), (4, 6), (2, 9), (4, 9)): f.p(x, y2+3, z, 'vaeloria:herbs_ceiling[facing=north]')
+    for x in range(1, 12, 2): f.p(x, 4, -1, 'vaeloria:hook_herbs[facing=north]') if x not in (5,) else None
+    f.gable(0, 0, 12, 10, mai, ridge='x'); dau_hoi(f, 13, 11, mai); nha_kinh(f, -6, 1, -1, 5)
+    for x in (1, 8): f.flowerbox(x, 2, 0, 'north', 3, ('allium', 'azure_bluet', 'lily_of_the_valley'))
+    f.box(4, 5, -2, 7, 5, -1, slab('mangrove')); [(f.p(x, 0, -2, f.s.base), f.box(x, 1, -2, x, 4, -2, 'spruce_fence')) for x in (4, 7)]
+    step(f, 5, 6, -1); f.p(7, 0, 11, stairs('cobblestone', 'north')); f.p(7, -1, 11, 'cobblestone')
+    f.sign(8, 4, -1, 'north', ['Dược Sư', 'Elara', '', ''], 'spruce', True); f.p(6, 4, -1, 'lantern[hanging=true]'); f.mark('door', 5, 0, -3, 180)
