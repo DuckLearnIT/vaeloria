@@ -342,3 +342,29 @@ Wb.Y.%ffOO#
     if not nho: f.box(4, 4, -2, 6, 4, -1, slab(s.roof if s.roof != 'deepslate_tile' else 'spruce')); f.p(6, 3, -1, 'lantern[hanging=true]')
     for x in (1, 7): f.flowerbox(x, 2, 0, 'north', 3, BLOOM)
     f.mark('door', 5, 0, -2, 180); f.top = top
+def coi_lon(f):
+    """Cối xay nước: thân đá, guồng gỗ quay theo suối ở phía tây (x âm)."""
+    f.s = Style(wall=PLASTER2, base=COBBLE, post='stripped_spruce_log', beam='spruce_log', roof='spruce', trim='dark_oak', plank='spruce', door='spruce')
+    f.foundation(0, 0, 9, 9, clear=28); f.storey(0, 1, 0, 9, 5, 9, wall=COBBLE, post='stripped_spruce_log', every=9); f.box(1, 0, 1, 8, 0, 8, 'spruce_planks'); f.box(1, 5, 1, 8, 5, 8, 'spruce_planks')
+    f.storey(0, 6, 0, 9, 9, 9, every=3); f.box(1, 9, 1, 8, 9, 8, 'spruce_planks'); top = f.gable(0, 0, 9, 9, 10, ridge='z', steep=True)
+    f.door(6, 1, 0, 'north'); step(f, 5, 7, -1); f.window(2, 2, 0, 'north', 2, 2); f.window(1, 7, 0, 'north', 2, 2, shutters=False); f.window(7, 7, 0, 'north', 1, 2); f.window(9, 2, 4, 'east', 2, 2); f.window(9, 7, 4, 'east', 2, 2); f.window(4, 7, 9, 'south', 2, 2)
+    for zz in (0, 9): f.box(4, 11, zz, 5, 12, zz, 'glass_pane'); f.box(3, 13, zz, 6, 13, zz, log('spruce_log', 'x'))
+    f.box(4, 16, -3, 4, 16, 0, log('spruce_log', 'z')); f.p(4, 15, -3, 'chain[axis=y]'); f.p(4, 14, -3, 'chain[axis=y]'); f.p(4, 13, -3, 'barrel[facing=up]')
+    # guồng nước bán kính 5, trục ở y=0
+    wheel(f, -3, 0, 4)
+    # bánh răng và cối đá bên trong
+    f.box(1, 0, 4, 3, 0, 4, 'spruce_planks'); f.box(1, 1, 4, 2, 1, 4, log('stripped_dark_oak_log', 'x'))
+    for a, b in ((-1, 0), (1, 0), (0, -1), (0, 1), (1, 1), (1, -1), (-1, 1), (-1, -1)): f.p(2, 2+a, 4+b, 'spruce_trapdoor[facing=east,half=bottom,open=true]') if 2+a > 0 else None
+    f.box(3, 1, 4, 3, 5, 4, log('stripped_dark_oak_log')); f.box(3, 6, 4, 3, 6, 4, 'smooth_stone')
+    for a in (2, 3, 4):
+        for b in (3, 4, 5): f.p(a, 6, b, 'smooth_stone_slab[type=bottom]' if (a, b) != (3, 4) else 'smooth_stone'); f.p(a, 7, b, 'stone_slab[type=bottom]' if (a, b) != (3, 4) else 'hopper[facing=down]')
+    o, lo, chan, dau = thang_l(f, 7, 7, 1, 2, 3, 'east', 'north', m='dark_oak')
+    R = Room(f, 1, 1, 8, 8, 1, 71, 4); R.door(6, 1, 'north'); R.rect(1, 3, 3, 5); R.used |= o | set(chan) | set(dau); R.kit('miller'); R.kit('small_kitchen'); R.kit('miller', items=['sack', 'sack']); R.lamp(5, 4); R.table('spruce')
+    U = Room(f, 1, 1, 8, 8, 6, 72, 3); U.rect(2, 3, 4, 5); U.used |= o | set(dau) | {(a+VEC[d][0], b+VEC[d][1]) for a, b in lo for d in DIRS}
+    for a, b in lo:
+        for d in DIRS:
+            c = (a+VEC[d][0], b+VEC[d][1])
+            if c not in lo and c not in dau and 1 <= c[0] <= 8 and 1 <= c[1] <= 8: f.p(c[0], 6, c[1], 'dark_oak_fence')
+    f.bed(2, 6, 1, 'west', 'yellow'); f.bed(1, 6, 7, 'south', 'red'); f.bed(2, 6, 7, 'south', 'blue'); U.used |= {(1, 1), (2, 1), (1, 7), (1, 8), (2, 7), (2, 8)}; f.p(1, 6, 6, 'vaeloria:toy_horse[facing=east]'); f.p(4, 6, 1, 'vaeloria:nightstand_dark_oak[facing=south]'); U.lamp(6, 2)
+    f.sign(4, 3, 4, 'east', ['M', '', '', ''], 'dark_oak')
+    f.mark('miller', 5, 1, 5, 0)
