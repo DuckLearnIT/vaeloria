@@ -20,5 +20,9 @@
     "fabric-api": "*",
     "handcrafted": "*",
     "natures_spirit": "*"
+  },
+  "suggests": {
+    "terrain_slabs": "*",
+    "smooth_steps": "*"
   }
 }

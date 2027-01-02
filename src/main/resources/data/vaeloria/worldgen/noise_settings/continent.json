@@ -1,5 +1,5 @@
 {
- "aquifers_enabled": true,
+ "aquifers_enabled": false,
  "default_block": {
   "Name": "minecraft:stone"
  },
@@ -39,46 +39,8 @@
    "kind": "terrain"
   },
   "final_density": {
-   "type": "minecraft:min",
-   "argument1": {
-    "type": "vaeloria:map",
-    "kind": "terrain"
-   },
-   "argument2": {
-    "type": "minecraft:max",
-    "argument1": {
-     "type": "minecraft:interpolated",
-     "argument": {
-      "type": "minecraft:add",
-      "argument1": {
-       "type": "minecraft:add",
-       "argument1": {
-        "type": "minecraft:abs",
-        "argument": {
-         "type": "minecraft:noise",
-         "noise": "vaeloria:cave_a",
-         "xz_scale": 1.0,
-         "y_scale": 1.6
-        }
-       },
-       "argument2": {
-        "type": "minecraft:abs",
-        "argument": {
-         "type": "minecraft:noise",
-         "noise": "vaeloria:cave_b",
-         "xz_scale": 1.0,
-         "y_scale": 1.6
-        }
-       }
-      },
-      "argument2": -0.13
-     }
-    },
-    "argument2": {
-     "type": "vaeloria:map",
-     "kind": "cave_limit"
-    }
-   }
+   "type": "vaeloria:map",
+   "kind": "terrain"
   }
  },
  "surface_rule": {

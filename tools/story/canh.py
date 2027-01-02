@@ -81,8 +81,8 @@ moc('fx_vein', 565.5, 18, 1094.5); Q = (564.6, 18, 1096.5)
 VEIN = [(565.5, 18, 1094.5), (565.5, 25.5, 1094.5)]
 # Làng nằm theo mốc khác với đáy giếng, nên đổi tọa độ làng về tọa độ của cảnh.
 LANG = lambda x, y, z: (x-473.5+AN['lantern_tree'][0]-DOI[0], y-68+AN['lantern_tree'][1]-DOI[1], z-1054.5+AN['lantern_tree'][2]-DOI[2])
-HI, OR, DB, NH = LANG(485.7, 75.25, 1039.95), LANG(480.9, 68, 1045.0), LANG(484.3, 68, 1047.4), LANG(478.4, 68, 1048.4)
-SOLB_1 = shot(9.9, [LANG(484.7, 76.35, 1037.6), LANG(484.9, 76.3, 1037.9)], [LANG(485.7, 76.1, 1040.0), LANG(485.7, 76.15, 1040.0)], (58, 52))
+HI, OR, DB, NH = P('inn_bed0', -.8, .25, -.55), LANG(480.9, 68, 1045.0), LANG(484.3, 68, 1047.4), LANG(478.4, 68, 1048.4)
+SOLB_1 = shot(9.9, [P('inn_bed0', -1.8, 1.35, -2.9), P('inn_bed0', -1.6, 1.3, -2.6)], [P('inn_bed0', -.8, 1.1, -.5), P('inn_bed0', -.8, 1.15, -.5)], (58, 52))
 SOLB_2 = shot(16.0, [LANG(483.6, 69.5, 1052.4), LANG(482.6, 69.7, 1051.6)], [LANG(481.0, 69.6, 1044.5), LANG(481.0, 69.7, 1044.5)], (60, 54))
 SOLB = dict(hilda=cast('npc:hilda', key(0, HI, hide=True), key(9.9, HI, 'vua_tinh', 180, cut=True), slim=True),
  orin=cast('npc:orin', key(0, OR, hide=True), key(16.0, LANG(480.5, 68, 1043.6), None, 0, cut=True), key(18.2, LANG(480.9, 68, 1046.6), 'che_mat', 10, look=LANG(482, 76, 1060))),

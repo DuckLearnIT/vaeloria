@@ -3139,7 +3139,7 @@
    ]
   },
   "_cung_hai": {
-   "text": "Bắn vỡ cục tinh thể thì nó hết đau, tự đi. Không bắn nổi thì hạ nó, cũng đỡ khổ cho nó.\n\nMà phải tìm ra đã. Xuống dốc phía đông, nhìn đất. Mũi guốc chỉ về đâu là nó ở đó.",
+   "text": "Bắn vỡ cục tinh thể thì nó hết đau, tự đi. Không bắn nổi thì hạ nó, cũng đỡ khổ cho nó.\n\nMà phải tìm ra đã. Xuống dốc phía đông nam, nhìn đất. Mũi guốc chỉ về đâu là nó ở đó.",
    "options": [
     {
      "say": "Để tôi đi tìm.",
@@ -3149,7 +3149,7 @@
   },
   "cung_d": {
    "when": "dau_huou:2-3",
-   "text": "Dấu chân ở dốc phía đông. Nhìn kỹ một dấu là biết mấy con, đi lâu chưa.",
+   "text": "Dấu chân ở dốc phía đông nam. Nhìn kỹ một dấu là biết mấy con, đi lâu chưa.",
    "options": [
     {
      "say": "Tôi mất cung rồi.",

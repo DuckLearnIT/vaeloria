@@ -226,20 +226,21 @@ def path(w, pts, width=3, mat=PATH, edge=None, smooth_=True):
         y = w.ground(a, b)
         if y < 63 or (a, y, b) in w.b and 'stone' in w.b[a, y, b]: continue
         w.put(a, y, b, mat)
-        for d in DIRS:      # chỗ lên bậc thì lát bậc đá thấp cho dễ đi
+        for d in DIRS:      # chỗ lên bậc thì lát bậc đá thấp cho dễ đi (tránh đặt chặn trước cửa nhà)
             dx, dz = VEC[d]; c = (a+dx, b+dz)
-            if c in done and w.ground(*c) == y+1 and (a, y+1, b) not in w.b and (a-dx, b-dz) in done and w.ground(a-dx, b-dz) <= y:
+            if not w.near_door(a, b, 3) and c in done and w.ground(*c) == y+1 and (a, y+1, b) not in w.b and (a-dx, b-dz) in done and w.ground(a-dx, b-dz) <= y:
                 w.put(a, y+1, b, stairs('cobblestone' if h(a, 5, b) < .6 else 'stone_brick', d)); break
     return done
 def retain(w, x0, z0, x1, z1, mat=COBBLE):
-    """Kè đá ở chỗ đất trong làng rơi từ 2 khối trở lên."""
+    """Kè đá ở chỗ đất trong làng rơi từ 2 khối trở lên, tránh hành lang cửa nhà và không rải đá rêu trên mặt cỏ phẳng."""
     if w.dry: return
     for x in range(x0, x1):
         for z in range(z0, z1):
+            if w.near_door(x, z, 3): continue
             g = w.ground(x, z); lo = min(w.ground(x+a, z+b) for a, b in VEC.values())
             if g-lo >= 2 and g < 200 and (x, g, z) not in w.b:
                 for y in range(max(lo+1, g-9), g): w.put(x, y, z, mat)
-                if h(x, 6, z) < .35 and (x, g+1, z) not in w.b: w.put(x, g, z, 'mossy_cobblestone')
+                if g-lo >= 3 and h(x, 6, z) < .25 and (x, g+1, z) not in w.b: w.put(x, g, z, 'mossy_cobblestone')
 def tree(w, x, z, kind='oak', hgt=6, r=3, seed=0, y=None, leaves=None, lanterns=0):
     """Cây dựng tay: gốc loe, cành, tán không tròn đều."""
     if w.dry or any(a-3 < x < c+3 and b-3 < z < d+3 for a, b, c, d, _, _, rd in w.pads if not rd): return
@@ -261,10 +262,13 @@ def scatter(w, x0, z0, x1, z1, density=.16, plants=None, seed=0, ok=None):
                 y = w.ground(x, z)
                 if y >= 63 and (x, y, z) not in w.b and (x, y+1, z) not in w.b and BM[z+HALF, x+HALF] != 0 and RIVER[z+HALF, x+HALF] > .5 and (ok is None or ok(x, z)): w.put(x, y+1, z, m)
 def bush(w, x, z, leaf='azalea_leaves', seed=0):
+    if w.dry or w.near_door(x, z, 3): return
+    if any(a-1 <= x <= c+1 and b-1 <= z <= d+1 for a, b, c, d, _, _, rd in w.pads if not rd): return
     y = w.ground(x, z)+1
+    if w.b.get((x, y-1, z), '').split('[')[0] in ('dirt_path', 'stone_bricks', 'andesite', 'polished_andesite', 'cobblestone', 'gravel'): return
     for a, b, c in ((0, 0, 0), (1, 0, 0), (0, 0, 1), (-1, 0, 0), (0, 0, -1), (0, 1, 0), (1, 0, 1)):
         if (a, b, c) == (0, 0, 0) or h(x+a, b, z+c, seed) < .6:
-            if (x+a, y+b, z+c) not in w.b and w.ground(x+a, z+c)+1 <= y+b: w.put(x+a, y+b, z+c, leaf+'[persistent=true]')
+            if not w.near_door(x+a, z+c, 2) and (x+a, y+b, z+c) not in w.b and w.ground(x+a, z+c)+1 <= y+b: w.put(x+a, y+b, z+c, leaf+'[persistent=true]')
 def cart(f, x, y, z, load='hay_block[axis=x]'):
     for i in range(3): f.p(x+i, y+1, z, 'spruce_slab[type=bottom]'); f.p(x+i, y+1, z+1, 'spruce_slab[type=bottom]')
     for i in (0, 2):

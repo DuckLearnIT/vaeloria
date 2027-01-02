@@ -5,7 +5,7 @@
 # Hệ số giãn khoảng cách mỗi chiều. Muốn đổi cỡ đại lục thì chỉ sửa GIAN (nên là bội của 0,125), rồi chạy lại từ worldmap.py.
 # Mọi tọa độ viết tay trong tools/world vẫn theo bản vẽ gốc 3072; gian.py lo việc dời từng cụm tới chỗ mới, nhà cửa giữ nguyên cỡ.
 import os
-GIAN = 1 if os.environ.get('GOC') else 1.5
+GIAN = 1 if os.environ.get('GOC') else 2.0
 GOC_SIZE = 3072
 SIZE = int(round(GOC_SIZE * GIAN))
 HALF = SIZE // 2
@@ -14,10 +14,10 @@ K = dict(aurelia=(1, 0, 1), kazenori=(0, -1, -1), qasir=(0, 1, 1), skjold=(-1, 0
 
 # id: (tên, vương quốc, cấp thấp, cấp cao, (u, v) các điểm gieo, đáy thung lũng, độ nhô của núi đồi, độ gắt vách 0..1, dự phòng)
 R = {
- 'solbrook':   ('Thung lũng Solbrook', 'aurelia', 1, 4, [(1080, -480), (1190, -560)], 66, 46, 0.1, 0),
- 'wheat':      ('Đồng Lúa Vàng', 'aurelia', 3, 6, [(790, -350), (900, -260), (690, -300)], 67, 20, 0, 0),
- 'willow':     ('Sông Liễu', 'aurelia', 4, 7, [(930, -30), (760, -90), (1130, -60)], 65, 16, 0, 0),
- 'maple':      ('Rừng Phong Lâm', 'aurelia', 5, 8, [(1190, 210), (1080, 260)], 69, 74, 0.3, 0),
+ 'solbrook':   ('Thung lũng Solbrook', 'aurelia', 1, 4, [(1080, -480), (1190, -560)], 66, 32, 0.08, 0),
+ 'wheat':      ('Đồng Lúa Vàng', 'aurelia', 3, 6, [(790, -350), (900, -260), (690, -300)], 67, 13, 0, 0),
+ 'willow':     ('Sông Liễu', 'aurelia', 4, 7, [(930, -30), (760, -90), (1130, -60)], 65, 11, 0, 0),
+ 'maple':      ('Rừng Phong Lâm', 'aurelia', 5, 8, [(1190, 210), (1080, 260)], 69, 60, 0.25, 0),
  'windhill':   ('Cao Nguyên Cối Gió', 'aurelia', 6, 9, [(520, -200), (560, -60)], 78, 82, 0.85, 0),
  'reedmarsh':  ('Đầm Sậy', 'aurelia', 7, 10, [(1080, 560), (1190, 480)], 64, 5, 0, 0),
  'whitestone': ('Đồi Đá Trắng', 'aurelia', 8, 12, [(700, 340), (820, 470), (560, 200)], 72, 88, 0.75, 0),
@@ -29,15 +29,15 @@ R = {
  'lanternlake':('Đầm Đèn Giấy', 'kazenori', 16, 19, [(560, 250)], 64, 8, 0, 0),
  'torii':      ('Đỉnh Torii', 'kazenori', 18, 22, [(520, -160)], 88, 135, 0.6, 0),
  'redgorge':   ('Hẻm Đá Đỏ', 'qasir', 20, 23, [(1120, -460)], 72, 92, 1, 0),
- 'nomad':      ('Thảo Nguyên Du Mục', 'qasir', 21, 24, [(840, -380)], 70, 26, 0, 0),
- 'datepalm':   ('Vườn Chà Là', 'qasir', 22, 26, [(1150, 0)], 66, 14, 0, 0),
- 'claybazaar': ('Đất Chợ Vòm', 'qasir', 24, 27, [(780, 0)], 70, 24, 0.4, 0),
- 'quicksand':  ('Biển Cát Lún', 'qasir', 26, 30, [(1090, 480)], 70, 14, 0, 0),
+ 'nomad':      ('Thảo Nguyên Du Mục', 'qasir', 21, 24, [(840, -380)], 70, 18, 0, 0),
+ 'datepalm':   ('Vườn Chà Là', 'qasir', 22, 26, [(1150, 0)], 66, 10, 0, 0),
+ 'claybazaar': ('Đất Chợ Vòm', 'qasir', 24, 27, [(780, 0)], 70, 16, 0.35, 0),
+ 'quicksand':  ('Biển Cát Lún', 'qasir', 26, 30, [(1090, 480)], 70, 10, 0, 0),
  'saltflat':   ('Đồng Muối Trắng', 'qasir', 27, 30, [(800, 420)], 67, 3, 0, 0),
  'amberheart': ('Lòng Hổ Phách', 'qasir', 29, 34, [(520, 80)], 72, 60, 0.8, 0),
  'snowpine':   ('Rừng Thông Tuyết', 'skjold', 32, 35, [(1100, 420)], 70, 72, 0.3, 0),
  'hotspring':  ('Thung Suối Nóng', 'skjold', 33, 36, [(850, 430)], 69, 56, 0.4, 0),
- 'whitehunt':  ('Đồng Săn Trắng', 'skjold', 34, 38, [(780, 60)], 72, 24, 0, 0),
+ 'whitehunt':  ('Đồng Săn Trắng', 'skjold', 34, 38, [(780, 60)], 72, 16, 0, 0),
  'icebay':     ('Vịnh Băng', 'skjold', 36, 40, [(1200, -20)], 65, 34, 0.6, 0),
  'runeplateau':('Cao Nguyên Rune', 'skjold', 37, 41, [(900, -380)], 86, 84, 0.95, 0),
  'bellglacier':('Sông Băng Chuông', 'skjold', 39, 43, [(1130, -430)], 78, 120, 0.6, 0),

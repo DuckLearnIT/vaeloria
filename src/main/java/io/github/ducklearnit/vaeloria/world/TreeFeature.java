@@ -20,6 +20,7 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
@@ -77,12 +78,43 @@ public final class TreeFeature extends Feature<TreeFeature.Config> {
         BlockPos base = context.origin();
         RandomSource random = context.random();
         BlockState ground = level.getBlockState(base.below());
-        boolean rock = context.config().species.startsWith("boulder");
-        if (WorldMap.get().townAt(base.getX(), base.getZ(), 6) != null || !level.getFluidState(base).isEmpty()
+        String species = context.config().species;
+        boolean rock = species.startsWith("boulder");
+        WorldMap map = WorldMap.get();
+        if (map.townAt(base.getX(), base.getZ(), 10) != null || !level.getFluidState(base).isEmpty()
+                || ground.getBlock() instanceof SlabBlock
                 || !(ground.is(BlockTags.DIRT) || rock && ground.is(BlockTags.BASE_STONE_OVERWORLD))) {
             return false;
         }
-        Shape[] shapes = Shapes.ALL.get(context.config().species);
+        // Chặn tuyệt đối cây, bụi, tảng đá, khúc gỗ sinh gần nhà rìa làng, nhà lẻ ngoài hoang dã, cầu hoặc đường cái.
+        int clear = species.equals("log") || species.startsWith("bush") ? 4 : 6;
+        int bx = base.getX(), bz = base.getZ();
+        for (int dx = -clear; dx <= clear; dx += 2) {
+            for (int dz = -clear; dz <= clear; dz += 2) {
+                int qx = bx + dx, qz = bz + dz;
+                if (BakedWorld.built(qx, qz)) {
+                    return false;
+                }
+                if (Math.abs(dx) <= 4 && Math.abs(dz) <= 4) {
+                    String reg = map.regionId(qx, qz);
+                    if (reg.equals("road") || reg.equals("town") || reg.equals("river")) {
+                        return false;
+                    }
+                }
+            }
+        }
+        // Đá tảng và khúc gỗ chỉ đặt trên nền đủ phẳng để không treo lơ lửng nửa thân trên dốc.
+        int centerH = map.height(bx, bz);
+        int minH = centerH, maxH = centerH;
+        for (int[] off : new int[][] {{-2, 0}, {2, 0}, {0, -2}, {0, 2}}) {
+            int h = map.height(bx + off[0], bz + off[1]);
+            minH = Math.min(minH, h);
+            maxH = Math.max(maxH, h);
+        }
+        if (maxH - minH > (rock || species.equals("log") ? 1 : 3)) {
+            return false;
+        }
+        Shape[] shapes = Shapes.ALL.get(species);
         Shape shape = shapes[random.nextInt(shapes.length)];
         Rotation turn = Rotation.getRandom(random);
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
