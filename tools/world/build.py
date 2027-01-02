@@ -1,12 +1,12 @@
 """Dựng mọi công trình rồi ghi ra data/vaeloria/world/baked. Chạy: python3 build.py"""
 import json, math, os, importlib
 from kit import *
-import solbrook, places, diadanh, aurelia, hoi2, kinhdo, wild, duongxa
+import solbrook, lang, places, diadanh, aurelia, hoi2, kinhdo, wild, duongxa
 OUT = os.environ.get('BAKED', os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../src/main/resources/data/vaeloria/world/baked'))
 import gian
 # Mỗi cụm dựng bằng tọa độ viết tay của riêng nó rồi dời cả cụm sang chỗ mới. Thứ tự trong cụm là thứ tự đè lên nhau.
 CUM = dict(
-    solbrook=(solbrook.layout, places.layout, hoi2.vuonthuoc), dongvang=(diadanh.trai, aurelia.dongvang, hoi2.dongcan, hoi2.vetlon),
+    solbrook=((lang if os.environ.get('LANG_MOI') else solbrook).layout, places.layout, hoi2.vuonthuoc), dongvang=(diadanh.trai, aurelia.dongvang, hoi2.dongcan, hoi2.vetlon),
     benlieu=(aurelia.benlieu, hoi2.ngap), cuadap=(diadanh.cuadap, hoi2.dapdo), rungphong=(diadanh.phong, hoi2.vethuou), coigio=(diadanh.coigio, hoi2.vetung),
     damsay=(diadanh.damsay, hoi2.cong, hoi2.vetcoc), moda=(diadanh.moda,), bachthanh=(aurelia.bachthanh, hoi2.hamtrang, hoi2.hocvien, hoi2.xuongduc, kinhdo.layout), deosuong=(hoi2.deosuong,))
 def dung(w, fns):
@@ -47,7 +47,7 @@ for v in anchors.values():       # chỗ người đứng thì cỏ bị giẫm 
             for z in range(Z-2, Z+3):
                 if abs(x-X)+abs(z-Z) < 4 and w.ground(x, z) in (Y-2, Y-1, Y):
                     for y in (Y-1, Y, Y+1, Y+2):
-                        if y > w.ground(x, z) and w.b.get((x, y, z), 'grass').split('[')[0] in PLANTS: w.b[x, y, z] = 'air'
+                        if y > max(62, w.ground(x, z)) and w.b.get((x, y, z), 'grass').split('[')[0] in PLANTS: w.b[x, y, z] = 'air'
 import orient, modpack
 w.save(OUT); json.dump({k: orient.point(v) for k, v in anchors.items()}, open(OUT+'/anchors.json', 'w'), indent=0); modpack.run(OUT)
 from PIL import Image
