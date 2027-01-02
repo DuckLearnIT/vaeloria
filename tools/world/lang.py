@@ -314,3 +314,31 @@ W..rrr*.ooW
     f.p(9, 2, 12, 'lantern[hanging=false]'); f.p(7, 1, 11, 'vaeloria:stool_spruce[facing=south]'); f.p(8, 1, 11, 'vaeloria:easel_map[facing=north]')
     for i, k in enumerate(('red_wool', 'white_wool') * 4): f.p(10, i-6, 12, k) if f.ground(10, 12) < i-6 else None      # thước đo nước sơn đỏ trắng
     step(f, 4, 6, -1); f.sign(3, 3, -1, 'north', ['Lyra', 'vẽ bản đồ', 'đo nước thuê', ''], 'birch', True); f.p(7, 3, -1, 'lantern[hanging=true]'); f.mark('door', 5, 0, -2, 180)
+def nha_dan(f, nghe='zZU', seed=1, nho=0, ridge='x', steep=False, rem='red'):
+    """Nhà dân 11x9. nghe là ba chữ đồ nghề đặt ở góc phải phòng dưới. Lầu chia buồng cha mẹ và buồng con."""
+    s = f.s; y2, mai = than(f, 11, 9, 5, 5, nho=nho, da=seed % 2 == 0, clear=28); thang_l(f, 8, 6, 1, 2, 3, 'east', 'north', w=1, m=s.trim, lan=s.trim+'_fence', day=s.plank+'_planks')
+    mat_bang(f, 1, """
+#WWW#D#WWW#
+#h...o..%s%s#
+#H...o9..%s#
+#h.ttt...S#
+W..ccc...S#
+W....*...S#
+#sq.....SS#
+#pu.ooSSSS#
+##WW###W###
+""" % tuple(nghe), moc={'9': ('inside', 180)}, rem=rem, seed=seed, ten='nhà dân tầng 1')
+    mat_bang(f, y2, ("" if not nho else "##WWW#WWW##\n")+("##WWW#WWW##" if not nho else "#....%....#")+"""
+#nBB.%.w.o#
+#.bb.+...oW
+Ww...%.*fOW
+#%%%%%..fO#
+#B...+..fO#
+Wb.Y.%ffOO#
+#Bb.n%OOOO#
+##WW###W###
+""", goc=(0, -nho), rem=rem, seed=seed, ten='nhà dân tầng 2')
+    top = f.gable(0, -nho, 10, 8, mai, ridge=ridge, steep=steep); dau_hoi(f, 11, 9, mai, ridge, nho); ong_khoi(f, top+2); step(f, 4, 6, -1); f.p(6, 4 if nho else 3, -1, 'lantern[hanging=true]')
+    if not nho: f.box(4, 4, -2, 6, 4, -1, slab(s.roof if s.roof != 'deepslate_tile' else 'spruce')); f.p(6, 3, -1, 'lantern[hanging=true]')
+    for x in (1, 7): f.flowerbox(x, 2, 0, 'north', 3, BLOOM)
+    f.mark('door', 5, 0, -2, 180); f.top = top
