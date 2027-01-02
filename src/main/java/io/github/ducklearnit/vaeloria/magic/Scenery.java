@@ -8,6 +8,7 @@ import io.github.ducklearnit.vaeloria.mob.RpgMob;
 import io.github.ducklearnit.vaeloria.registry.ModBlocks;
 import io.github.ducklearnit.vaeloria.rules.WorldRules;
 import io.github.ducklearnit.vaeloria.story.Travel;
+import io.github.ducklearnit.vaeloria.world.Continent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -28,7 +29,13 @@ public final class Scenery {
 
     /** Được đổi tạm khối ở đây không. */
     public static boolean free(ServerLevel level, BlockPos pos) {
-        if (level.dimension() != Level.OVERWORLD || WorldRules.locked(pos)) {
+        if (level.dimension() != Level.OVERWORLD) {
+            return false;
+        }
+        if (!Continent.is(level)) {
+            return true;
+        }
+        if (WorldRules.locked(pos)) {
             return false;
         }
         Vec3 at = Vec3.atCenterOf(pos);

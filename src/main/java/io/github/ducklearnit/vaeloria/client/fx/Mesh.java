@@ -8,7 +8,6 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
@@ -161,15 +160,15 @@ final class Mesh {
 
     void put(PoseStack pose, MultiBufferSource buffers, int light) {
         Matrix4f at = pose.last().pose();
-        Matrix3f turn = pose.last().normal();
+        PoseStack.Pose turn = pose.last();
         VertexConsumer out = buffers.getBuffer(clear ? RenderType.entityTranslucent(Shapes.ROCK) : RenderType.entityCutoutNoCull(Shapes.ROCK));
         int shine = bright ? LightTexture.FULL_BRIGHT : LightTexture.pack(Math.max(clear ? 11 : 6, LightTexture.block(light)), LightTexture.sky(light));
         for (int i = 0; i < n; i += 11) {
-            out.vertex(at, d[i], d[i + 1], d[i + 2]).color(d[i + 8], d[i + 9], d[i + 10], 1).uv(d[i + 3], d[i + 4]).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(shine);
+            out.addVertex(at, d[i], d[i + 1], d[i + 2]).setColor(d[i + 8], d[i + 9], d[i + 10], 1).setUv(d[i + 3], d[i + 4]).setOverlay(OverlayTexture.NO_OVERLAY).setLight(shine);
             if (bright) { // tự sáng thì không có mặt nào tối
-                out.normal(0, 1, 0).endVertex();
+                out.setNormal(0, 1, 0);
             } else {
-                out.normal(turn, d[i + 5], d[i + 6], d[i + 7]).endVertex();
+                out.setNormal(turn, d[i + 5], d[i + 6], d[i + 7]);
             }
         }
     }

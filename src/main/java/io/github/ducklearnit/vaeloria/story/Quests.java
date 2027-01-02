@@ -1,9 +1,10 @@
 package io.github.ducklearnit.vaeloria.story;
 
 import com.google.gson.reflect.TypeToken;
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
 import io.github.ducklearnit.vaeloria.npc.NpcData;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.TickEvent;
 import io.github.ducklearnit.vaeloria.rpg.PlayerRpg;
 import io.github.ducklearnit.vaeloria.rpg.RpgData;
 import java.util.LinkedHashMap;
@@ -19,12 +20,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /** Máy chạy nhiệm vụ. Bước nào cũng hỏi lại sự thật của thế giới nên làm trước khi nhận vẫn tính. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID)
 public final class Quests {
     /**
      * Loại bước: talk (nói chuyện), kill (hạ quái), collect (có đủ vật phẩm), reach (tới nơi),
@@ -57,6 +54,19 @@ public final class Quests {
         Quest quest = ALL.get(id);
         return quest != null && !data.quests.containsKey(id) && data.level >= quest.level
                 && (quest.requires == null || quest.requires.stream().allMatch(need -> need.startsWith("f:") ? world.test(need.substring(2)) : data.done(need)));
+    }
+
+    private static java.util.Set<String> chained;
+
+    /** Người giao việc này đang chờ người chơi tới hỏi. Việc tự nối sau việc khác thì không tính, kẻo lộ trước cốt truyện. */
+    public static boolean offered(RpgData data, java.util.function.Predicate<String> world, String id) {
+        if (chained == null) {
+            java.util.Set<String> next = new java.util.HashSet<>();
+            ALL.values().forEach(quest -> next.add(quest.next));
+            chained = next;
+        }
+        Quest quest = ALL.get(id);
+        return quest != null && quest.giver != null && !quest.main && !chained.contains(id) && available(data, world, id);
     }
 
     public static void accept(ServerPlayer player, String id) {

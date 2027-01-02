@@ -143,7 +143,7 @@ final class Forms {
 
     private static void quake(Form f, Vec3 at, double radius) {
         Fx.send(f.level(), Fx.Kind.QUAKE, null, null, at, at, radius, 0, f.player);
-        sound(f, SoundEvents.GENERIC_EXPLODE, 0.4f, 1.3f);
+        sound(f, SoundEvents.GENERIC_EXPLODE.value(), 0.4f, 1.3f);
         sound(f, SoundEvents.ANVIL_LAND, 0.25f, 0.6f);
     }
 
@@ -237,7 +237,7 @@ final class Forms {
         RUNS.put("bach_quang", f -> {
             f.s.busyUntil = f.player.tickCount + 24;
             PlayerCombat.state(f.player).safeUntil = f.player.tickCount + 24;
-            sound(f, SoundEvents.TRIDENT_RIPTIDE_1, 0.7f, 1.5f);
+            sound(f, SoundEvents.TRIDENT_RIPTIDE_1.value(), 0.7f, 1.5f);
             Zones.start(f.player, 21, tick -> {
                 if (tick % 4 != 0 || tick / 4 >= 5) {
                     return;
@@ -351,17 +351,17 @@ final class Forms {
         // ---- kiếm rút vỏ: k là lực rút
         RUNS.put("nhat_tram", f -> {
             f.show(Cut.LEFT, 0, 8, f.art.arg("reach", 5), 14);
-            sound(f, SoundEvents.TRIDENT_THROW, 0.9f, 1.7f);
+            sound(f, SoundEvents.TRIDENT_THROW.value(), 0.9f, 1.7f);
             return strike(f, f.art.arg("reach", 5), f.art.arg("cone", 0.5f), f.power(), f.power() * 0.32f, 0.3, 3, null).size();
         });
         RUNS.put("la_roi", f -> {
             f.show(Cut.RIGHT, 0, 2, f.art.arg("reach", 4), 14);
-            sound(f, SoundEvents.TRIDENT_THROW, 0.9f, 1.5f);
+            sound(f, SoundEvents.TRIDENT_THROW.value(), 0.9f, 1.5f);
             return strike(f, f.art.arg("reach", 4), -1, f.power(), f.power() * 0.75f, 0.3, 3, null).size();
         });
         RUNS.put("doan_mua", f -> {
             f.show(Cut.DOWN, 0, 0, 3.6f, 14);
-            sound(f, SoundEvents.TRIDENT_THROW, 0.9f, 1.3f);
+            sound(f, SoundEvents.TRIDENT_THROW.value(), 0.9f, 1.3f);
             double far = f.art.arg("far", 13);
             Vec3 from = f.player.position().add(0, 0.1, 0), look = f.look();
             fly(f, Fx.Kind.CRESCENT, from, look, far, 11, 1.1);
@@ -369,7 +369,7 @@ final class Forms {
         });
         RUNS.put("nguoc_trang", f -> {
             f.show(Cut.UP, 0, 8, 4, 14);
-            sound(f, SoundEvents.TRIDENT_THROW, 0.9f, 1.8f);
+            sound(f, SoundEvents.TRIDENT_THROW.value(), 0.9f, 1.8f);
             int guard = f.art.ticks("guard", 9);
             f.s.cutArrows = f.player.tickCount + guard;
             Zones.start(f.player, guard, tick -> sever(f));
@@ -378,7 +378,7 @@ final class Forms {
         RUNS.put("xuyen_suong", f -> {
             Vec3 from = f.player.position(), to = Skills.landing(f.player, f.art.arg("dash", 6.5f));
             f.show(Cut.THRUST, 0, 8, (float) from.distanceTo(to), 14);
-            sound(f, SoundEvents.TRIDENT_RIPTIDE_1, 0.5f, 1.8f);
+            sound(f, SoundEvents.TRIDENT_RIPTIDE_1.value(), 0.5f, 1.8f);
             Vec3 way = to.subtract(from).multiply(1, 0, 1);
             double length = Math.max(0.1, way.length());
             List<LivingEntity> crossed = new ArrayList<>();
@@ -406,7 +406,7 @@ final class Forms {
         RUNS.put("don_nhip", f -> {
             RpgMob foe = Blade.threat(f.player);
             f.show(f.cut, 0, 8, 4.4f, 14);
-            sound(f, SoundEvents.TRIDENT_THROW, 1, 1.6f);
+            sound(f, SoundEvents.TRIDENT_THROW.value(), 1, 1.6f);
             if (foe == null) {
                 return 0;
             }
@@ -452,11 +452,11 @@ final class Forms {
             PlayerCombat.state(f.player).safeUntil = f.player.tickCount + delay + 6;
             f.show(Cut.LEFT, 0, 10, (float) radius, delay + 12);
             io.github.ducklearnit.vaeloria.network.VaeloriaNetwork.send(f.player, new io.github.ducklearnit.vaeloria.network.VaeloriaNetwork.Cue("dark", "", "", delay + 2));
-            sound(f, SoundEvents.ARMOR_EQUIP_IRON, 1, 0.6f);
+            sound(f, SoundEvents.ARMOR_EQUIP_IRON.value(), 1, 0.6f);
             Vec3 at = f.player.position().add(f.look().scale(2));
             List<LivingEntity> all = around(f, at, radius);
             Zones.later(f.player, delay, () -> {
-                sound(f, SoundEvents.TRIDENT_THUNDER, 0.35f, 2);
+                sound(f, SoundEvents.TRIDENT_THUNDER.value(), 0.35f, 2);
                 sound(f, SoundEvents.GLASS_BREAK, 0.8f, 0.7f);
                 for (int i = 0; i < all.size(); i++) {
                     LivingEntity t = all.get(i);
@@ -554,7 +554,7 @@ final class Forms {
             int most = Math.max(f.art.ticks("hits", 6), Math.min(12, 2 * around(f, f.player.position(), f.art.arg("radius", 9)).size()));
             f.s.busyUntil = f.player.tickCount + most * 4 + 2;
             PlayerCombat.state(f.player).safeUntil = f.player.tickCount + most * 4 + 6;
-            sound(f, SoundEvents.TRIDENT_RIPTIDE_2, 0.6f, 1.4f);
+            sound(f, SoundEvents.TRIDENT_RIPTIDE_2.value(), 0.6f, 1.4f);
             Vec3 home = f.player.position();
             Zones.start(f.player, most * 4, tick -> {
                 if (tick % 4 != 0) {

@@ -1,14 +1,14 @@
 # Vaeloria: Dư Âm Đại Lục
 
-Mod RPG tiếng Việt cho Minecraft Java 1.20.1, chạy trên Forge 47.4.32 và Java 17. Không cần mod nào khác.
+Mod RPG tiếng Việt cho Minecraft Java 1.21.1, chạy trên Fabric và Java 21. Không cần mod nào khác.
 
-Bản hiện tại là 0.5.0. Có vương quốc Aurelia với hồi 1 và hồi 2, 88 nhân vật, 22 nhiệm vụ, class Pháp Sư với 100 phép vẽ tay và class Kiếm Sĩ với 5 loại kiếm, 40 chiêu. Cung Thủ đang được làm.
+Bản hiện tại là 0.8.0. Có vương quốc Aurelia với hồi 1 và hồi 2, class Pháp Sư với 100 phép vẽ tay, class Kiếm Sĩ với 5 loại kiếm và 40 chiêu, class Cung Thủ với 5 loại vũ khí và 40 chiêu, class Tiên Phong với khiên và vũ khí nặng.
 
 **AI hoặc người muốn làm cùng:** đọc [AGENTS.md](AGENTS.md) trước. Trong đó có luật của dự án, phần nào đang có người làm và việc nào còn trống.
 
 ## Chơi
 
-Cài Forge 47.4.32 cho Minecraft 1.20.1, bỏ jar vào thư mục `mods`, tạo thế giới mới với kiểu Default.
+Cài Fabric Loader cho Minecraft 1.21.1, bỏ jar này cùng Fabric API, Handcrafted (kèm Resourceful Lib) và Nature's Spirit (kèm TerraBlender, Lithostitched) vào thư mục `mods`, tạo thế giới mới với kiểu **Lục địa Vaeloria** (đã chọn sẵn). Các kiểu khác là Minecraft thường. Máy chủ riêng thì đặt `level-type=vaeloria\:luc_dia` trong `server.properties`.
 
 | Phím | Việc |
 |---|---|
@@ -32,7 +32,7 @@ Mở thẻ Actions, chọn lần chạy mới nhất có dấu xanh, kéo xuốn
 ./gradlew build
 ```
 
-Cần JDK 17 và JDK 25. Jar nằm trong `build/libs`, bỏ qua file đuôi `-dev`.
+Cần JDK 21. Jar nằm trong `build/libs`.
 
 ## Trong repo có gì
 

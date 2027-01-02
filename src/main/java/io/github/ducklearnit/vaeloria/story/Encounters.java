@@ -1,13 +1,17 @@
 package io.github.ducklearnit.vaeloria.story;
 
 import com.google.gson.reflect.TypeToken;
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.core.Balance;
 import io.github.ducklearnit.vaeloria.mob.MobKind;
 import io.github.ducklearnit.vaeloria.mob.RpgMob;
 import io.github.ducklearnit.vaeloria.npc.NpcData;
+import io.github.ducklearnit.vaeloria.platform.LivingDeathEvent;
+import io.github.ducklearnit.vaeloria.platform.ServerStoppedEvent;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.TickEvent;
 import io.github.ducklearnit.vaeloria.registry.ModEntities;
 import io.github.ducklearnit.vaeloria.rpg.PlayerRpg;
+import io.github.ducklearnit.vaeloria.world.Continent;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -18,24 +22,18 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
-import net.minecraftforge.event.server.ServerStoppedEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /** Các nhóm quái đặt sẵn. Nhóm chỉ hiện khi có người tới gần, dọn sạch thì nghỉ vài ngày rồi trở lại. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID)
 public final class Encounters {
     private static final long DAY = 24000;
 
     /**
      * {@code mobs} viết dạng "deserter*3". {@code days} là số ngày nghỉ, 0 là một lần rồi thôi.
      * {@code when} và {@code flag}: điều kiện xuất hiện và cờ thế giới bật khi dọn sạch.
+     * {@code trail}: đường dấu chân dẫn vào ổ, từng cặp x và z.
      */
-    public record Encounter(String at, float spread, int level, List<String> mobs, int days, String when, String flag, float near, String quest) {
+    public record Encounter(String at, float spread, int level, List<String> mobs, int days, String when, String flag, float near, String quest, float[] trail) {
         /** Nhóm của bài thử nghề: chỉ hiện khi có người ở gần đang làm đúng bước đó, làm lại bao nhiêu lần cũng được. */
         boolean wanted(ServerLevel level, Vec3 at, double range) {
             return quest == null || level.players().stream().anyMatch(p -> p.isAlive() && p.position().distanceToSqr(at) < range * range && Dialogues.holds(p, quest));
@@ -49,7 +47,7 @@ public final class Encounters {
 
     @SubscribeEvent
     public static void onTick(TickEvent.LevelTickEvent event) {
-        if (event.phase == TickEvent.Phase.END && event.level instanceof ServerLevel level && level.dimension() == Level.OVERWORLD && level.getGameTime() % 20 == 7) {
+        if (event.phase == TickEvent.Phase.END && event.level instanceof ServerLevel level && Continent.is(level) && level.getGameTime() % 20 == 7) {
             FIXED.forEach((id, encounter) -> {
                 Vec3 at = NpcData.position(encounter.at);
                 if (at != null) {
@@ -98,13 +96,33 @@ public final class Encounters {
         ALIVE.put(id, spawned);
     }
 
+    public interface Lair {
+        void at(String id, Encounter encounter, Vec3 at);
+    }
+
+    /** Các ổ ngoài trời quanh người chơi mà lúc này đang có quái, hoặc sẽ có khi tới gần. */
+    public static void wild(ServerPlayer player, double range, Lair each) {
+        ServerLevel level = player.serverLevel();
+        WorldStory story = WorldStory.get(level);
+        FIXED.forEach((id, encounter) -> {
+            Vec3 at = NpcData.position(encounter.at);
+            double far = encounter.trail == null ? range : range + 90;
+            if (at == null || at.distanceToSqr(player.position()) > far * far || encounter.quest == null && (story.has("cleared:" + id) || story.waiting("enc:" + id, level.getGameTime()))
+                    || encounter.quest != null && !Dialogues.holds(player, encounter.quest) || !Flags.holds(encounter.when, Flags.world(level, story::has))
+                    || at.y + 6 < io.github.ducklearnit.vaeloria.world.WorldMap.get().height((int) at.x, (int) at.z)) {
+                return;
+            }
+            each.at(id, encounter, at);
+        });
+    }
+
     private static Vec3 spot(ServerLevel level, Vec3 at, float spread, RpgMob mob, RandomSource random) {
         for (int tries = 0; tries < 24; tries++) {
             double a = random.nextDouble() * Math.PI * 2, r = Math.sqrt(random.nextDouble()) * spread;
             BlockPos.MutableBlockPos pos = BlockPos.containing(at.x + Math.cos(a) * r, at.y + 3, at.z + Math.sin(a) * r).mutable();
             for (int down = 0; down < 7; down++, pos.move(0, -1, 0)) {
                 if (level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), net.minecraft.core.Direction.UP)
-                        && level.noCollision(mob.getType().getAABB(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5))) {
+                        && level.noCollision(mob.getType().getSpawnAABB(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5))) {
                     return Vec3.atBottomCenterOf(pos);
                 }
             }
@@ -125,6 +143,16 @@ public final class Encounters {
             Quests.event(player, "kill", mob.kind().id());
             PlayerRpg.addXp(player, Balance.mobXp(mob.level_(), mob.kind().rank));
         }
+        cleared(level, mob);
+    }
+
+    /** Con vật được cứu chứ không bị hạ: nhóm coi như đã dọn xong, còn nó thì tự bỏ đi. */
+    public static void spared(ServerLevel level, RpgMob mob) {
+        cleared(level, mob);
+        mob.encounter = "";
+    }
+
+    private static void cleared(ServerLevel level, RpgMob mob) {
         List<RpgMob> group = ALIVE.get(mob.encounter);
         if (group == null || group.stream().anyMatch(other -> other != mob && other.isAlive())) {
             return;

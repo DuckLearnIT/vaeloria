@@ -1,45 +1,47 @@
 package io.github.ducklearnit.vaeloria.rpg;
 
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.core.Balance;
 import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
-import net.minecraft.core.Direction;
+import io.github.ducklearnit.vaeloria.platform.EventPriority;
+import io.github.ducklearnit.vaeloria.platform.PlayerEvent;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.CapabilityManager;
-import net.minecraftforge.common.capabilities.CapabilityToken;
-import net.minecraftforge.common.capabilities.ICapabilitySerializable;
-import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.event.AttachCapabilitiesEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
-/** Gắn {@link RpgData} vào người chơi, lưu cùng người chơi và gửi về máy khách mỗi khi đổi. */
-public final class PlayerRpg implements ICapabilitySerializable<CompoundTag> {
-    private static final Capability<PlayerRpg> CAPABILITY = CapabilityManager.get(new CapabilityToken<>() {});
+/** {@link RpgData} gắn trên người chơi, lưu cùng người chơi và gửi về máy khách mỗi khi đổi. */
+public final class PlayerRpg {
+    private static final String KEY = "vaeloria:progress";
+    /** Chỗ bản Forge 1.20.1 từng cất tiến trình. */
+    private static final String OLD = "ForgeCaps";
 
-    /**
-     * Không gọi invalidate cho ô này: lệnh đó không đảo ngược được, còn {@link Events#onClone}
-     * vẫn phải đọc nó sau khi người chơi chết. Forge đã tự chặn việc đọc từ người chơi đã bị xóa.
-     */
-    private final LazyOptional<PlayerRpg> self = LazyOptional.of(() -> this);
-    private final RpgData data = new RpgData();
+    /** Mixin của người chơi cài cái này. */
+    public interface Holder {
+        RpgData vaeloria$data();
+    }
 
     private PlayerRpg() {}
 
     public static RpgData get(Player player) {
-        return player.getCapability(CAPABILITY).map(holder -> holder.data).orElseGet(RpgData::new);
+        return ((Holder) player).vaeloria$data();
+    }
+
+    public static void save(Player player, CompoundTag tag) {
+        tag.put(KEY, get(player).save());
+    }
+
+    public static void load(Player player, CompoundTag tag) {
+        if (tag.contains(KEY, Tag.TAG_COMPOUND)) {
+            get(player).load(tag.getCompound(KEY));
+        } else if (tag.getCompound(OLD).contains(KEY, Tag.TAG_COMPOUND)) {
+            get(player).load(tag.getCompound(OLD).getCompound(KEY));
+        }
     }
 
     /** Gửi lại dữ liệu và chỉnh máu tối đa. Gọi sau mỗi lần sửa {@link RpgData}. */
@@ -68,52 +70,17 @@ public final class PlayerRpg implements ICapabilitySerializable<CompoundTag> {
         changed(player);
     }
 
-    @Override
-    public <T> LazyOptional<T> getCapability(Capability<T> capability, Direction side) {
-        return CAPABILITY.orEmpty(capability, self);
-    }
-
-    @Override
-    public CompoundTag serializeNBT() {
-        return data.save();
-    }
-
-    @Override
-    public void deserializeNBT(CompoundTag tag) {
-        data.load(tag);
-    }
-
-    @Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
-    public static final class Registration {
-        private Registration() {}
-
-        @SubscribeEvent
-        public static void onRegisterCapabilities(RegisterCapabilitiesEvent event) {
-            event.register(PlayerRpg.class);
-        }
-    }
-
-    @Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID)
     public static final class Events {
         private Events() {}
-
-        @SubscribeEvent
-        public static void onAttach(AttachCapabilitiesEvent<Entity> event) {
-            if (event.getObject() instanceof Player) {
-                event.addCapability(Vaeloria.id("progress"), new PlayerRpg());
-            }
-        }
 
         /** Khi hồi sinh game tạo người chơi mới, nên phải chép tiến trình sang. */
         @SubscribeEvent(priority = EventPriority.HIGH)
         public static void onClone(PlayerEvent.Clone event) {
-            event.getOriginal().reviveCaps();
-            CompoundTag old = get(event.getOriginal()).save();
-            event.getOriginal().invalidateCaps();
-            get(event.getEntity()).load(old);
+            get(event.getEntity()).load(get(event.getOriginal()).save());
         }
 
-        @SubscribeEvent
+        /** Chạy trước các phần khác, vì chúng gọi {@link #changed} làm máu tối đa tăng trước khi kịp biết đây là người mới. */
+        @SubscribeEvent(priority = EventPriority.HIGH)
         public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
             if (event.getEntity() instanceof ServerPlayer player) {
                 boolean fresh = player.getMaxHealth() < 100;

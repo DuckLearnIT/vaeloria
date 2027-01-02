@@ -1,12 +1,15 @@
 package io.github.ducklearnit.vaeloria.story;
 
 import com.google.gson.reflect.TypeToken;
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.combat.PlayerCombat;
 import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
 import io.github.ducklearnit.vaeloria.npc.NpcData;
+import io.github.ducklearnit.vaeloria.platform.PlayerEvent;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.TickEvent;
 import io.github.ducklearnit.vaeloria.rpg.PlayerRpg;
 import io.github.ducklearnit.vaeloria.rpg.RpgData;
+import io.github.ducklearnit.vaeloria.world.Continent;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
@@ -16,13 +19,8 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /** Đền nghỉ: tới gần là mở, dùng làm điểm hồi sinh và dịch chuyển giữa các đền đã mở. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID)
 public final class Travel {
     /** Mã là tên điểm mốc, giá trị là tên hiện cho người chơi. */
     public static final Map<String, String> SHRINES = NpcData.read("/data/vaeloria/story/shrines.json", new TypeToken<LinkedHashMap<String, String>>() {});
@@ -52,7 +50,7 @@ public final class Travel {
 
     @SubscribeEvent
     public static void onTick(TickEvent.PlayerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player) || player.tickCount % 20 != 3) {
+        if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player) || player.tickCount % 20 != 3 || !Continent.is(player.level())) {
             return;
         }
         RpgData data = PlayerRpg.get(player);
@@ -83,7 +81,7 @@ public final class Travel {
 
     public static void go(ServerPlayer player, String id) {
         Vec3 at = NpcData.position(id);
-        if (at == null || !SHRINES.containsKey(id) || !PlayerRpg.get(player).places.contains(id)) {
+        if (at == null || !Continent.is(player.level()) || !SHRINES.containsKey(id) || !PlayerRpg.get(player).places.contains(id)) {
             return;
         }
         if (PlayerCombat.fighting(player)) {
@@ -98,7 +96,7 @@ public final class Travel {
     /** Hồi sinh ở đền gần nhất đã mở, mất 10% đồng. */
     @SubscribeEvent
     public static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player && !event.isEndConquered()) {
+        if (event.getEntity() instanceof ServerPlayer player && !event.isEndConquered() && Continent.is(player.level())) {
             RpgData data = PlayerRpg.get(player);
             int lost = data.copper / 10;
             data.copper -= lost;

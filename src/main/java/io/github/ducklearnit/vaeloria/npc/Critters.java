@@ -1,9 +1,13 @@
 package io.github.ducklearnit.vaeloria.npc;
 
 import com.google.gson.reflect.TypeToken;
-import io.github.ducklearnit.vaeloria.Vaeloria;
+import io.github.ducklearnit.vaeloria.platform.EntityJoinLevelEvent;
+import io.github.ducklearnit.vaeloria.platform.ServerStoppedEvent;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.TickEvent;
 import io.github.ducklearnit.vaeloria.story.Flags;
 import io.github.ducklearnit.vaeloria.story.WorldStory;
+import io.github.ducklearnit.vaeloria.world.Continent;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -18,17 +22,10 @@ import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.WaterAnimal;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.EntityJoinLevelEvent;
-import net.minecraftforge.event.server.ServerStoppedEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /** Gia súc, chó mèo, cá: chỉ có mặt khi người chơi ở gần, đi xa thì cất đi, không bao giờ ghi xuống đĩa. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID)
 public final class Critters {
     private static final String TAG = "vaeloria_ambient";
 
@@ -41,7 +38,7 @@ public final class Critters {
 
     @SubscribeEvent
     public static void onTick(TickEvent.LevelTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level) || level.dimension() != Level.OVERWORLD || HERDS.isEmpty()) {
+        if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level) || !Continent.is(level) || HERDS.isEmpty()) {
             return;
         }
         // Mỗi tick chỉ xét một bầy.

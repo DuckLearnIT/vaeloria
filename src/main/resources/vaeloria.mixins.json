@@ -1,0 +1,39 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "io.github.ducklearnit.vaeloria.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BlockItemMixin",
+    "BlockStateMixin",
+    "ChunkGeneratorMixin",
+    "EntitySectionMixin",
+    "ExplosionMixin",
+    "FarmBlockMixin",
+    "LivingEntityMixin",
+    "MinecraftServerMixin",
+    "MobMixin",
+    "PistonBaseBlockMixin",
+    "PlayerListMixin",
+    "PlayerMixin",
+    "ServerPlayerMixin"
+  ],
+  "client": [
+    "client.CreateWorldScreenMixin",
+    "client.FogRendererMixin",
+    "client.GameRendererMixin",
+    "client.GuiMixin",
+    "client.ItemInHandRendererMixin",
+    "client.KeyMappingMixin",
+    "client.LevelRendererMixin",
+    "client.LivingEntityRendererMixin",
+    "client.LocalPlayerMixin",
+    "client.MinecraftMixin",
+    "client.MouseHandlerMixin",
+    "client.SoundEngineMixin",
+    "client.ToastComponentMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

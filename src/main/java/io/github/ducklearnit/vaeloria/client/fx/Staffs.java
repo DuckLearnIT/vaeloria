@@ -1,7 +1,5 @@
 package io.github.ducklearnit.vaeloria.client.fx;
 
-import static io.github.ducklearnit.vaeloria.client.fx.Mesh.*;
-
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
@@ -19,14 +17,15 @@ import java.util.Map;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderStateShard;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
+import static io.github.ducklearnit.vaeloria.client.fx.Mesh.*;
 
 /**
  * Hình cây trượng: thân chạm trổ, đầu lớn, tinh thể lơ lửng có vành sáng xoay quanh. Trượng sáng dần khi vẽ phép và khi giữ phép chờ phóng.
@@ -297,7 +296,7 @@ public final class Staffs extends BlockEntityWithoutLevelRenderer {
     }
 
     private static void corner(VertexConsumer out, float x, float y, float z, float u, float v, int color, float alpha, float heat) {
-        out.vertex(x, y, z).uv(u, v).color(color >> 16 & 255, color >> 8 & 255, color & 255, (int) (Mth.clamp(alpha, 0, 1) * 255)).uv2(0, 20 | (int) (heat * 127) << 8).endVertex();
+        out.addVertex(x, y, z).setUv(u, v).setColor(color >> 16 & 255, color >> 8 & 255, color & 255, (int) (Mth.clamp(alpha, 0, 1) * 255)).setUv2(0, 20 | (int) (heat * 127) << 8);
     }
 
     /** Ô sáng nằm trong mặt phẳng ngang của {@code pose}. */
@@ -311,7 +310,7 @@ public final class Staffs extends BlockEntityWithoutLevelRenderer {
     }
 
     private static int tier(ItemStack stack) {
-        String name = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(stack.getItem()).getPath();
+        String name = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
         return name.startsWith("whitestone") ? 2 : name.startsWith("solbrook") ? 1 : 0;
     }
 
@@ -327,7 +326,7 @@ public final class Staffs extends BlockEntityWithoutLevelRenderer {
             GEMS[core] = gem(core);
         }
         Minecraft mc = Minecraft.getInstance();
-        float partial = mc.getFrameTime(), time = mc.level == null ? 0 : (mc.level.getGameTime() % 100000) + partial;
+        float partial = mc.getTimer().getGameTimeDeltaPartialTick(true), time = mc.level == null ? 0 : (mc.level.getGameTime() % 100000) + partial;
         boolean held = mc.player != null && mc.player.getMainHandItem() == stack && !small;
         float glow = held ? Hands.glow(partial) : 0;
         int hue = HUES[core], ring = hue;

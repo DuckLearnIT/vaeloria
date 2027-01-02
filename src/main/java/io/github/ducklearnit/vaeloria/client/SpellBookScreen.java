@@ -67,7 +67,7 @@ final class SpellBookScreen extends Screen {
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
-        renderBackground(g);
+        renderTransparentBackground(g);
         Ui.panel(g, left, top, wide, tall);
         spots.clear();
         g.drawString(font, "Nhiệm vụ", left + 12, top + 10, Ui.MUTED);
@@ -303,7 +303,7 @@ final class SpellBookScreen extends Screen {
     }
 
     @Override
-    public boolean mouseScrolled(double x, double y, double amount) {
+    public boolean mouseScrolled(double x, double y, double sideways, double amount) {
         scroll -= (int) Math.signum(amount);
         return true;
     }

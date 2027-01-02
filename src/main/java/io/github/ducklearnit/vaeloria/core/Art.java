@@ -13,7 +13,9 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Một chiêu kiếm: một chuỗi nhát chém thật. Số liệu sinh ra từ tools/sword/arts.py.
+ * Một chiêu. Của Kiếm Sĩ là một chuỗi nhát chém thật, số liệu sinh ra từ tools/sword/arts.py.
+ * Của Tiên Phong cũng là tình huống, số liệu sinh ra từ tools/guard/holds.py.
+ * Của Cung Thủ là một tình huống, {@code keys} tả bằng lời, số liệu sinh ra từ tools/bow/hunts.py.
  *
  * @param keys  chuỗi nhát, rỗng là tuyệt kỹ; né trái, phải, tới, lùi ghi là {@code < > ^ v}
  * @param hint  câu trong kiếm phổ, gợi thứ tự chứ không nói thẳng
@@ -27,10 +29,16 @@ public record Art(String id, String name, String style, String keys, String abou
     public static final String[] RANKS = {"Mới học", "Quen tay", "Thuần", "Tinh", "Nhập thần"};
 
     static {
-        try (Reader in = new InputStreamReader(Art.class.getResourceAsStream("/data/vaeloria/combat/arts.json"), StandardCharsets.UTF_8)) {
+        read("arts");
+        ALL.values().forEach(a -> SWORDS.add(a.style));
+        read("hunts");
+        read("holds");
+    }
+
+    private static void read(String file) {
+        try (Reader in = new InputStreamReader(Art.class.getResourceAsStream("/data/vaeloria/combat/" + file + ".json"), StandardCharsets.UTF_8)) {
             Map<String, Art> read = new Gson().fromJson(in, new TypeToken<LinkedHashMap<String, Art>>() {}.getType());
             read.forEach((id, a) -> ALL.put(id, new Art(id, a.name, a.style, a.keys, a.about, a.hint, a.stamina, a.learn, a.args)));
-            ALL.values().forEach(a -> SWORDS.add(a.style));
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }

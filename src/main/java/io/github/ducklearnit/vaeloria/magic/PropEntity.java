@@ -3,8 +3,6 @@ package io.github.ducklearnit.vaeloria.magic;
 import io.github.ducklearnit.vaeloria.npc.NpcEntity;
 import io.github.ducklearnit.vaeloria.registry.ModEntities;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -17,7 +15,6 @@ import net.minecraft.world.entity.Pose;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.network.NetworkHooks;
 
 /** Tường băng, cột đá, gai, cây do phép dựng lên. Không lưu đĩa, hết giờ thì lún xuống rồi mất. */
 public final class PropEntity extends Entity {
@@ -41,7 +38,7 @@ public final class PropEntity extends Entity {
         return put(level, prop, at, scale, life, level.random.nextFloat() * 360);
     }
 
-    static PropEntity put(ServerLevel level, String prop, Vec3 at, float scale, int life, float yaw) {
+    public static PropEntity put(ServerLevel level, String prop, Vec3 at, float scale, int life, float yaw) {
         PropEntity entity = new PropEntity(ModEntities.PROP.get(), level);
         entity.entityData.set(PROP, prop);
         entity.entityData.set(SCALE, scale);
@@ -115,10 +112,10 @@ public final class PropEntity extends Entity {
     }
 
     @Override
-    protected void defineSynchedData() {
-        entityData.define(PROP, "");
-        entityData.define(LIFE, 100);
-        entityData.define(SCALE, 1f);
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        builder.define(PROP, "");
+        builder.define(LIFE, 100);
+        builder.define(SCALE, 1f);
     }
 
     @Override
@@ -136,9 +133,9 @@ public final class PropEntity extends Entity {
     }
 
     @Override
-    public void lerpTo(double x, double y, double z, float yaw, float pitch, int steps, boolean teleport) {
+    public void lerpTo(double x, double y, double z, float yaw, float pitch, int steps) {
         if (getDeltaMovement().lengthSqr() > 1e-6 || tickCount < 2) {
-            super.lerpTo(x, y, z, yaw, pitch, steps, teleport);
+            super.lerpTo(x, y, z, yaw, pitch, steps);
         } else {
             goal = new Vec3(x, y, z);
         }
@@ -181,9 +178,4 @@ public final class PropEntity extends Entity {
 
     @Override
     protected void addAdditionalSaveData(CompoundTag tag) {}
-
-    @Override
-    public Packet<ClientGamePacketListener> getAddEntityPacket() {
-        return NetworkHooks.getEntitySpawningPacket(this);
-    }
 }

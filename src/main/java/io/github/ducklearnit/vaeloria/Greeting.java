@@ -1,26 +1,25 @@
 package io.github.ducklearnit.vaeloria;
 
 import io.github.ducklearnit.vaeloria.npc.NpcData;
+import io.github.ducklearnit.vaeloria.platform.PlayerEvent;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
 import io.github.ducklearnit.vaeloria.rpg.PlayerRpg;
 import io.github.ducklearnit.vaeloria.story.Quests;
 import io.github.ducklearnit.vaeloria.story.WorldStory;
+import io.github.ducklearnit.vaeloria.world.Continent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /** Lời chào và đồ khởi đầu của người mới vào thế giới lần đầu. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID)
 public final class Greeting {
     private Greeting() {}
 
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player && PlayerRpg.get(player).flags.add("welcomed")) {
+        if (event.getEntity() instanceof ServerPlayer player && Continent.is(player.level()) && PlayerRpg.get(player).flags.add("welcomed")) {
             double[] start = NpcData.anchor("start");
             player.connection.teleport(start[0], start[1], start[2], (float) start[3], 0);
             player.setRespawnPosition(Level.OVERWORLD, BlockPos.containing(start[0], start[1], start[2]), (float) start[3], true, false);

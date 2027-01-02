@@ -3,7 +3,6 @@ package io.github.ducklearnit.vaeloria.combat;
 import io.github.ducklearnit.vaeloria.core.CombatData;
 import io.github.ducklearnit.vaeloria.core.Element;
 import io.github.ducklearnit.vaeloria.registry.ModEntities;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Entity;
@@ -84,7 +83,7 @@ public final class PlayerArrow extends AbstractArrow {
     }
 
     @Override
-    protected ItemStack getPickupItem() {
+    protected ItemStack getDefaultPickupItem() {
         return ItemStack.EMPTY;
     }
 

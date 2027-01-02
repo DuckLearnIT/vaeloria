@@ -48,7 +48,37 @@ public final class Fx {
         /** Bóng nắng đứng lại. */
         GHOST,
         /** Nhát của quái: {@code time} là hướng. */
-        CLAW
+        CLAW,
+        /** Mũi tên trúng thịt: {@code time} gộp chỗ trúng và đầu tên. */
+        SHAFT,
+        /** Sợi dây căng giữa hai điểm trong {@code time} tick; có thực thể thì đầu kia đi theo nó. */
+        TETHER,
+        /** Đám khói đặc đứng lại {@code time} tick. */
+        SMOKE,
+        /** Vũng dầu, nhựa hay bóng bị ghim trên đất. */
+        SPLAT,
+        /** Tiếng chuông lan ra. */
+        CHIME,
+        /** Hổ phách nổ. */
+        BLAST,
+        /** Dao bay vòng quanh người. */
+        SWALLOWS,
+        /** Lưới dây giăng khắp một vùng. */
+        NET,
+        /** Đòn nặng chạm khiên: vòng lực lan ra từ chỗ chạm; {@code time} là nấc lực. */
+        CLANG,
+        /** Vật cùn nện trúng. */
+        THUD,
+        /** Vòng lửa lò rèn tỏa ra trên đất. */
+        FORGE,
+        /** Bức tường khiên: {@code size} nửa chiều dài, đứng {@code time} tick, quay mặt theo to. */
+        WALL,
+        /** Giáo hay rìu bay từ at tới to: {@code size} 0 giáo bay đi, 1 rìu bay đi, 2 giáo về, 3 rìu về. */
+        THROW,
+        /** Bão cát cuốn vào giữa. */
+        SANDEYE,
+        /** Một đợt nước chạy về phía to: {@code size} nửa bề ngang, {@code time} cao mấy phần mười khối. */
+        SWELL
     }
 
     private static final double RANGE = 72;
@@ -60,6 +90,9 @@ public final class Fx {
     }
 
     public static void send(ServerLevel level, Kind kind, Element one, Element two, Vec3 at, Vec3 to, double size, int time, Entity entity) {
+        if ((one == Element.FIRE || two == Element.FIRE) && kind != Kind.PUFF && kind != Kind.TRAIL && kind != Kind.CAST) {
+            io.github.ducklearnit.vaeloria.combat.Hunt.spark(level, kind == Kind.LINE ? to : at, size);
+        }
         VaeloriaNetwork.sendAround(level, at, RANGE, new VaeloriaNetwork.Show((byte) kind.ordinal(), id(one), id(two), at, to, (float) size, time, entity == null ? -1 : entity.getId()));
     }
 

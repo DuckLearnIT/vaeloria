@@ -38,6 +38,7 @@ Log của game ở `/tmp/prod.log`, của Gradle ở `/tmp/build.log`.
 | `draw.py`, `tay.py` | Vẽ phép và đánh kiếm bằng chuột như người thật |
 | `danh.sh`, `tran.sh`, `dau.sh` | Đo thời gian hạ quái |
 | `phim.sh`, `gal.sh`, `mau.sh` | Quay và chụp phép |
+| `canh-anh.sh`, `canh-video.sh`, `tieng.py` | Cutscene: tờ ảnh ở nhiều giây, quay cả cảnh, ghép tiếng. Xem `docs/CUTSCENE.md` |
 | `dohinh.sh`, `fps.sh` | Đo độ mượt, cần đặt `JVM_THEM=-Dvaeloria.meter=true` trước khi mở game |
 
 Biến `JVM_THEM` thêm cờ cho Java lúc mở game. `-Dvaeloria.baked=<repo>/.work/baked` cho game đọc công trình bản nháp do `dev.sh` dựng, khỏi build lại jar.

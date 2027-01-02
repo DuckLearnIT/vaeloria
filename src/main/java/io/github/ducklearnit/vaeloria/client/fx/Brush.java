@@ -1,11 +1,12 @@
 package io.github.ducklearnit.vaeloria.client.fx;
 
 import com.mojang.blaze3d.platform.GlStateManager;
-import com.mojang.blaze3d.platform.TextureUtil;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.BufferUploader;
+import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.blaze3d.vertex.MeshData;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import io.github.ducklearnit.vaeloria.Vaeloria;
@@ -21,6 +22,7 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Matrix4fStack;
 import org.joml.Vector3f;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
@@ -46,10 +48,14 @@ public final class Brush {
     static final int SHINE = 6;
     static final int SOFT = 7;
 
-    private final BufferBuilder solids = new BufferBuilder(1 << 16);
-    private final BufferBuilder sprites = new BufferBuilder(1 << 17);
-    private final BufferBuilder streaks = new BufferBuilder(1 << 16);
+    private final ByteBufferBuilder solidsRoom = new ByteBufferBuilder(1 << 16);
+    private BufferBuilder solids;
+    private final ByteBufferBuilder spritesRoom = new ByteBufferBuilder(1 << 17);
+    private BufferBuilder sprites;
+    private final ByteBufferBuilder streaksRoom = new ByteBufferBuilder(1 << 16);
+    private BufferBuilder streaks;
     private final BufferBuilder[] circles = new BufferBuilder[Element.values().length];
+    private final ByteBufferBuilder[] circleRooms = new ByteBufferBuilder[circles.length];
     private boolean open;
     private boolean loaded;
     private double cx;
@@ -88,7 +94,7 @@ public final class Brush {
 
     Brush() {
         for (int i = 0; i < circles.length; i++) {
-            circles[i] = new BufferBuilder(1 << 12);
+            circleRooms[i] = new ByteBufferBuilder(1 << 12);
         }
     }
 
@@ -122,11 +128,11 @@ public final class Brush {
         day = level == null ? 0 : level.getBrightness(net.minecraft.world.level.LightLayer.SKY, camera.getBlockPosition()) / 15f * Mth.clamp((level.getSkyDarken(1) - 0.2f) / 0.8f, 0, 1);
         right.set(camera.getLeftVector()).negate();
         up.set(camera.getUpVector());
-        solids.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.PARTICLE);
-        sprites.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.PARTICLE);
-        streaks.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.PARTICLE);
-        for (BufferBuilder circle : circles) {
-            circle.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.PARTICLE);
+        solids = new BufferBuilder(solidsRoom, VertexFormat.Mode.QUADS, DefaultVertexFormat.PARTICLE);
+        sprites = new BufferBuilder(spritesRoom, VertexFormat.Mode.QUADS, DefaultVertexFormat.PARTICLE);
+        streaks = new BufferBuilder(streaksRoom, VertexFormat.Mode.QUADS, DefaultVertexFormat.PARTICLE);
+        for (int i = 0; i < circles.length; i++) {
+            circles[i] = new BufferBuilder(circleRooms[i], VertexFormat.Mode.QUADS, DefaultVertexFormat.PARTICLE);
         }
         quads = 0;
         open = true;
@@ -147,9 +153,9 @@ public final class Brush {
             }
             return;
         }
-        PoseStack view = RenderSystem.getModelViewStack();
-        view.pushPose();
-        view.mulPoseMatrix(pose.last().pose());
+        Matrix4fStack view = RenderSystem.getModelViewStack();
+        view.pushMatrix();
+        view.mul(pose.last().pose());
         RenderSystem.applyModelViewMatrix();
         RenderSystem.setShader(() -> shader);
         RenderSystem.enableBlend();
@@ -167,19 +173,19 @@ public final class Brush {
         RenderSystem.depthMask(true);
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableBlend();
-        view.popPose();
+        view.popMatrix();
         RenderSystem.applyModelViewMatrix();
     }
 
     private static void drop(BufferBuilder buffer) {
-        BufferBuilder.RenderedBuffer done = buffer.endOrDiscardIfEmpty();
+        MeshData done = buffer.build();
         if (done != null) {
-            done.release();
+            done.close();
         }
     }
 
     private static void draw(BufferBuilder buffer, ResourceLocation texture) {
-        BufferBuilder.RenderedBuffer done = buffer.endOrDiscardIfEmpty();
+        MeshData done = buffer.build();
         if (done != null) {
             RenderSystem.setShaderTexture(0, texture);
             BufferUploader.drawWithShader(done);
@@ -197,7 +203,7 @@ public final class Brush {
     }
 
     private static void put(BufferBuilder out, double x, double y, double z, float u, float v, int color, float alpha, int erode, int kind) {
-        out.vertex(x, y, z).uv(u, v).color(color >> 16 & 255, color >> 8 & 255, color & 255, (int) (Mth.clamp(alpha, 0, 1) * 255)).uv2(erode, kind).endVertex();
+        out.addVertex((float) x, (float) y, (float) z).setUv(u, v).setColor(color >> 16 & 255, color >> 8 & 255, color & 255, (int) (Mth.clamp(alpha, 0, 1) * 255)).setUv2(erode, kind);
     }
 
     double distance(double x, double y, double z) {

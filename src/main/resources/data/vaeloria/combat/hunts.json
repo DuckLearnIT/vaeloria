@@ -1,0 +1,589 @@
+{
+ "nin_tho": {
+  "name": "Nín Thở",
+  "style": "truong_cung",
+  "keys": "Chờ vòng ngắm nhỏ nhất lần thứ hai rồi mới thả",
+  "about": "Mũi tên nặng hơn và con trúng khựng nửa giây.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 1.2,
+   "slow": 12.0
+  }
+ },
+ "quy_ban": {
+  "name": "Quỳ Bắn",
+  "style": "truong_cung",
+  "keys": "Ngồi xuống, kéo căng rồi thả",
+  "about": "Tay vững, tên bay xa và đau hơn.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 1.14
+  }
+ },
+ "da_lui": {
+  "name": "Đá Lui",
+  "style": "truong_cung",
+  "keys": "Quái áp sát thì bấm chuột trái",
+  "about": "Đạp nó ra và nhảy lùi một bước.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 0.5,
+   "push": 1.6,
+   "back": 0.75,
+   "poise": 22.0
+  }
+ },
+ "xuyen_hang": {
+  "name": "Xuyên Hàng",
+  "style": "truong_cung",
+  "keys": "Ngồi bắn khi hai con đứng thẳng hàng",
+  "about": "Mũi tên đi xuyên hết hàng.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "count": 3.0,
+   "keep": 0.85
+  }
+ },
+ "cau_vong": {
+  "name": "Cầu Vồng",
+  "style": "truong_cung",
+  "keys": "Ngắm lên trời, kéo căng rồi thả",
+  "about": "Sáu mũi tên rơi xuống đầu đám quái phía trước.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 0.36,
+   "count": 6.0,
+   "radius": 3.2
+  }
+ },
+ "dong_dinh": {
+  "name": "Đóng Đinh",
+  "style": "truong_cung",
+  "keys": "Bắn khi quái đứng sát tường hay thân cây",
+  "about": "Ghim nó vào đó một lúc.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "root": 36.0
+  }
+ },
+ "ten_noi_ten": {
+  "name": "Tên Nối Tên",
+  "style": "truong_cung",
+  "keys": "Bắn trúng lại đúng chỗ vừa trúng",
+  "about": "Mũi sau đau hơn mũi trước, tối đa hai lần.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "more": 0.16,
+   "time": 200.0
+  }
+ },
+ "don_duong": {
+  "name": "Đón Đường",
+  "style": "truong_cung",
+  "keys": "Bắn trước mặt con đang chạy",
+  "about": "Nó vấp tên mà ngã.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "stun": 28.0,
+   "power": 1.1
+  }
+ },
+ "mot_hoi": {
+  "name": "Một Hơi",
+  "style": "truong_cung",
+  "keys": "",
+  "about": "Nín một hơi dài năm giây: chỗ yếu của quái sáng lên, ba mũi kế không bao giờ run.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "time": 100.0,
+   "count": 3.0,
+   "power": 1.7
+  }
+ },
+ "ba_mui_lien": {
+  "name": "Ba Mũi Liền",
+  "style": "doan_cung",
+  "keys": "Né ngang rồi bắn ngay",
+  "about": "Ba mũi nối đuôi nhau.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 0.5,
+   "count": 3.0
+  }
+ },
+ "xoay_nguoi": {
+  "name": "Xoay Người",
+  "style": "doan_cung",
+  "keys": "Né tới, vòng ra sau lưng quái rồi bắn",
+  "about": "Mũi tên vào lưng đau hơn hẳn.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 1.35
+  }
+ },
+ "nhay_ban": {
+  "name": "Nhảy Bắn",
+  "style": "doan_cung",
+  "keys": "Kéo cung lúc đang ở trên không",
+  "about": "Rơi chậm lại, bắn hai mũi.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 0.72,
+   "count": 2.0
+  }
+ },
+ "chay_vong": {
+  "name": "Chạy Vòng",
+  "style": "doan_cung",
+  "keys": "Vừa chạy ngang vừa bắn liên tục",
+  "about": "Càng bắn tay càng nhanh.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "faster": 0.08,
+   "most": 5.0
+  }
+ },
+ "truot_goi": {
+  "name": "Trượt Gối",
+  "style": "doan_cung",
+  "keys": "Đang chạy nhanh thì ngồi xuống",
+  "about": "Trượt dài trên gối, đạn bay qua đầu, mũi bắn lúc trượt đau hơn.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 1.2,
+   "speed": 0.95,
+   "time": 14.0
+  }
+ },
+ "ngoai_lai": {
+  "name": "Ngoái Lại",
+  "style": "doan_cung",
+  "keys": "Trên lưng ngựa, ngắm ra sau mà bắn",
+  "about": "Kẻ đuổi theo ăn trọn.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 1.3
+  }
+ },
+ "ba_ngon": {
+  "name": "Ba Ngón",
+  "style": "doan_cung",
+  "keys": "Kéo căng rồi giữ thêm một nhịp",
+  "about": "Ba mũi xòe ra như ba ngón tay.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 0.6,
+   "count": 3.0,
+   "spread": 9.0
+  }
+ },
+ "rut_ten_cu": {
+  "name": "Rút Tên Cũ",
+  "style": "doan_cung",
+  "keys": "Chạy sát qua con đang cắm tên",
+  "about": "Giật tên ra, vết thương toác thêm.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 0.2
+  }
+ },
+ "gio_cuon": {
+  "name": "Gió Cuốn",
+  "style": "doan_cung",
+  "keys": "",
+  "about": "Sáu giây chạy như gió, kéo cung nhanh gấp đôi và không tốn sức.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "time": 120.0
+  }
+ },
+ "phi_thang": {
+  "name": "Phi Thẳng",
+  "style": "phi_dao",
+  "keys": "Bấm nhanh chuột phải",
+  "about": "Một dao bay thẳng.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 0.34
+  }
+ },
+ "xoe_quat": {
+  "name": "Xòe Quạt",
+  "style": "phi_dao",
+  "keys": "Giữ chuột phải rồi thả",
+  "about": "Ba dao một lúc.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 0.55,
+   "count": 3.0,
+   "spread": 8.0
+  }
+ },
+ "goi_dao": {
+  "name": "Gọi Dao",
+  "style": "phi_dao",
+  "keys": "Chuột trái",
+  "about": "Dao bay về tay, cắt mọi thứ trên đường về.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 0.5
+  }
+ },
+ "theo_dao": {
+  "name": "Theo Dao",
+  "style": "phi_dao",
+  "keys": "Nhắm vào một con dao đang cắm rồi bấm né",
+  "about": "Lướt tới chỗ con dao.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "far": 16.0
+  }
+ },
+ "nay_tuong": {
+  "name": "Nảy Tường",
+  "style": "phi_dao",
+  "keys": "Ném dao vào đá",
+  "about": "Dao bật ra tìm con gần nhất.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 0.8,
+   "far": 9.0
+  }
+ },
+ "day_manh": {
+  "name": "Dây Mảnh",
+  "style": "phi_dao",
+  "keys": "Hai dao cắm xuống đất gần nhau",
+  "about": "Sợi dây giữa hai dao làm quái vấp.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "far": 6.0,
+   "stun": 24.0,
+   "power": 0.3
+  }
+ },
+ "cam_bong": {
+  "name": "Cắm Bóng",
+  "style": "phi_dao",
+  "keys": "Dao cắm xuống ngay chân quái",
+  "about": "Cắm vào cái bóng, nó đi chậm hẳn.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "slow": 60.0
+  }
+ },
+ "chup_dao": {
+  "name": "Chụp Dao",
+  "style": "phi_dao",
+  "keys": "Bấm chuột phải đúng lúc dao về tới tay",
+  "about": "Bắt được đà, dao ném tiếp mạnh hơn.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 1.5
+  }
+ },
+ "dan_en": {
+  "name": "Đàn Én",
+  "style": "phi_dao",
+  "keys": "",
+  "about": "Sáu dao bay vòng quanh người rồi cùng lao ra.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "time": 50.0,
+   "power": 0.5,
+   "last": 1.0
+  }
+ },
+ "ban_gan": {
+  "name": "Bắn Gần",
+  "style": "no",
+  "keys": "Nạp một nấc",
+  "about": "Mũi ngắn, hất quái lùi lại.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 0.72,
+   "push": 1.6,
+   "far": 9.0
+  }
+ },
+ "pha_giap": {
+  "name": "Phá Giáp",
+  "style": "no",
+  "keys": "Nạp hai nấc",
+  "about": "Nứt giáp, đòn sau đau hơn.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 1.6,
+   "crack": 90.0
+  }
+ },
+ "ten_ho_phach": {
+  "name": "Tên Hổ Phách",
+  "style": "no",
+  "keys": "Nạp đủ ba nấc",
+  "about": "Mũi tên cắm vào rồi mới nổ.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 2.0,
+   "burst": 1.15,
+   "radius": 2.6,
+   "delay": 24.0
+  }
+ },
+ "nap_nhip": {
+  "name": "Nạp Nhịp",
+  "style": "no",
+  "keys": "Bấm chuột trái đúng lúc dây khớp nấc",
+  "about": "Lên luôn nấc kế, khỏi phải kéo.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "window": 3.0
+  }
+ },
+ "tua_no": {
+  "name": "Tựa Nỏ",
+  "style": "no",
+  "keys": "Đứng sau bức tường thấp mà bắn",
+  "about": "Nỏ có chỗ tựa, không giật, mũi đi thẳng và đau hơn.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 1.16
+  }
+ },
+ "giat_lui": {
+  "name": "Giật Lùi",
+  "style": "no",
+  "keys": "Né lùi rồi bắn",
+  "about": "Lực giật đẩy mình ra xa thêm.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "back": 0.9,
+   "power": 1.08
+  }
+ },
+ "hai_canh": {
+  "name": "Hai Cánh",
+  "style": "no",
+  "keys": "Đủ ba nấc rồi giữ nạp thêm một nhịp",
+  "about": "Hai mũi bay một lượt.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 0.62,
+   "spread": 5.0,
+   "extra": 14.0
+  }
+ },
+ "ban_neo": {
+  "name": "Bắn Neo",
+  "style": "no",
+  "keys": "Bắn bằng Tên Dây",
+  "about": "Mũi neo giữ con quái, hoặc kéo mình tới chỗ nó cắm.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "time": 70.0
+  }
+ },
+ "mat_troi_nho": {
+  "name": "Mặt Trời Nhỏ",
+  "style": "no",
+  "keys": "",
+  "about": "Một mũi hổ phách lớn, hai giây sau nổ rộng.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 5.2,
+   "radius": 5.5,
+   "delay": 40.0
+  }
+ },
+ "bay_kep": {
+  "name": "Bẫy Kẹp",
+  "style": "tho_bay",
+  "keys": "Ngồi xuống, chuột phải xuống đất",
+  "about": "Kẹp chân con đầu tiên giẫm vào.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 1.1,
+   "root": 44.0
+  }
+ },
+ "phong_lao": {
+  "name": "Phóng Lao",
+  "style": "tho_bay",
+  "keys": "Giữ chuột phải rồi thả",
+  "about": "Cây lao nặng, trúng đau.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 1.9
+  }
+ },
+ "giat_day": {
+  "name": "Giật Dây",
+  "style": "tho_bay",
+  "keys": "Chuột trái",
+  "about": "Mọi bẫy đang đặt bật lên cùng lúc.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 0.8,
+   "radius": 2.4
+  }
+ },
+ "day_treo": {
+  "name": "Dây Treo",
+  "style": "tho_bay",
+  "keys": "Đặt dưới cành cây hay mái che",
+  "about": "Treo ngược nó lên.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 0.8,
+   "lift": 40.0
+  }
+ },
+ "ho_chong": {
+  "name": "Hố Chông",
+  "style": "tho_bay",
+  "keys": "Đặt trên đất mềm",
+  "about": "Con giẫm vào sụp chân, chảy máu. Hố tự lấp lại.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "power": 1.25,
+   "bleed": 0.14,
+   "time": 4.0
+  }
+ },
+ "moi_thom": {
+  "name": "Mồi Thơm",
+  "style": "tho_bay",
+  "keys": "Đặt ở chỗ thoáng",
+  "about": "Quái quanh đó mò tới ăn.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "radius": 14.0,
+   "time": 120.0
+  }
+ },
+ "lao_neo": {
+  "name": "Lao Neo",
+  "style": "tho_bay",
+  "keys": "Phóng lao lúc vòng ngắm nhỏ nhất",
+  "about": "Sợi dây buộc nó vào chỗ trúng, chạy không thoát.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "far": 4.0,
+   "time": 90.0
+  }
+ },
+ "lua_thu": {
+  "name": "Lùa Thú",
+  "style": "tho_bay",
+  "keys": "Phóng trúng con đang yếu",
+  "about": "Nó hoảng, chạy thẳng về phía cái bẫy gần nhất.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "below": 0.4,
+   "time": 60.0
+  }
+ },
+ "bai_san": {
+  "name": "Bãi Săn",
+  "style": "tho_bay",
+  "keys": "",
+  "about": "Tám giây, cả vùng quanh bạn giăng đầy dây bẫy.",
+  "hint": "",
+  "stamina": 0,
+  "learn": [],
+  "args": {
+   "time": 160.0,
+   "radius": 8.0,
+   "power": 0.66,
+   "every": 26.0
+  }
+ }
+}

@@ -14,13 +14,17 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.zip.GZIPInputStream;
 import net.minecraft.commands.arguments.blocks.BlockStateParser;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.nbt.TagParser;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -97,7 +101,36 @@ public final class BakedWorld {
     private static CompoundTag readTag(DataInputStream in) throws IOException, CommandSyntaxException {
         byte[] text = new byte[in.readInt()];
         in.readFully(text);
-        return TagParser.parseTag(new String(text, StandardCharsets.UTF_8));
+        CompoundTag tag = TagParser.parseTag(new String(text, StandardCharsets.UTF_8));
+        modern(tag);
+        return tag;
+    }
+
+    private static final Map<String, String> PATTERNS = Map.of("ts", "minecraft:stripe_top", "mr", "minecraft:rhombus", "cre", "minecraft:creeper", "gru", "minecraft:gradient_up");
+
+    /** Script dựng thế giới ghi đồ vật và cờ theo kiểu 1.20.1, ở đây đổi sang kiểu của 1.21. */
+    private static void modern(Tag tag) {
+        if (tag instanceof ListTag list) {
+            list.forEach(BakedWorld::modern);
+        } else if (tag instanceof CompoundTag all) {
+            if (all.contains("id") && all.contains("Count")) {
+                all.putInt("count", all.getByte("Count"));
+                all.remove("Count");
+            }
+            if (all.contains("Patterns")) {
+                ListTag patterns = new ListTag();
+                all.getList("Patterns", Tag.TAG_COMPOUND).forEach(entry -> {
+                    CompoundTag old = (CompoundTag) entry, now = new CompoundTag();
+                    String code = old.getString("Pattern");
+                    now.putString("pattern", Objects.requireNonNull(PATTERNS.get(code), () -> "Họa tiết cờ chưa có trong PATTERNS: " + code));
+                    now.putString("color", DyeColor.byId(old.getInt("Color")).getSerializedName());
+                    patterns.add(now);
+                });
+                all.remove("Patterns");
+                all.put("patterns", patterns);
+            }
+            all.getAllKeys().forEach(key -> modern(all.get(key)));
+        }
     }
 
     static InputStream open(String name) throws IOException {

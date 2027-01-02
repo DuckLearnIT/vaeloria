@@ -126,6 +126,10 @@ public final class Steel {
 
     /** Diễn một nhát của người chơi. */
     static void swing(Entity who, VaeloriaNetwork.Swing m) {
+        swing(who, m, HUES[Mth.clamp(m.style(), 0, 4)]);
+    }
+
+    static void swing(Entity who, VaeloriaNetwork.Swing m, int[] hue) {
         Cut cut = Cut.values()[m.cut()];
         int style = Mth.clamp(m.style(), 0, 4);
         boolean first = Hands.firstPerson(who), around = (m.flags() & 2) != 0, art = (m.flags() & 4) != 0, heavy = (m.flags() & 8) != 0, low = (m.flags() & 16) != 0;
@@ -138,9 +142,8 @@ public final class Steel {
         Vec3 home = new Vec3(0, who.getEyeHeight() - (first ? 0.34 : 0.45), 0).add(look.scale(first ? 0.12 : 0));
         int life = Math.max(7, Math.min(13, m.time())), hand = m.hand() & 1;
         float sweep = style == Swings.DAI ? 5 : style == Swings.SONG ? 2.6f : 3.4f;
-        int[] hue = HUES[style];
         if (cut == Cut.THRUST && !around) {
-            thrust(who, home, look, right, up, style, reach, bright, life);
+            thrust(who, home, look, right, up, style, reach, bright, life, hue);
             return;
         }
         double tilt = switch (cut) {
@@ -184,8 +187,7 @@ public final class Steel {
     }
 
     /** Nhát đâm: một mũi sáng lao ra, không khí co lại quanh mũi. */
-    private static void thrust(Entity who, Vec3 home, Vec3 look, Vec3 right, Vec3 up, int style, float reach, float bright, int life) {
-        int[] hue = HUES[style];
+    private static void thrust(Entity who, Vec3 home, Vec3 look, Vec3 right, Vec3 up, int style, float reach, float bright, int life, int[] hue) {
         Vec3 start = home.add(right.scale(0.18)).add(0, -0.05, 0);
         float wide = style == Swings.DAI ? 0.3f : style == Swings.LIEU ? 0.11f : style == Swings.RUT ? 0.07f : 0.14f;
         add(new Live(life) {

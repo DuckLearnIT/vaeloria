@@ -4,9 +4,10 @@ import io.github.ducklearnit.vaeloria.core.Art;
 import io.github.ducklearnit.vaeloria.item.GearItem;
 import io.github.ducklearnit.vaeloria.mob.MobKind;
 import io.github.ducklearnit.vaeloria.mob.RpgMob;
+import io.github.ducklearnit.vaeloria.platform.ItemData;
 import net.minecraft.world.item.ItemStack;
 
-/** Độ sắc của lưỡi kiếm. Chém giáp và đá thì mòn, chém đúng chỗ hở thì gần như không; cùn hẳn cũng chỉ yếu đi một phần năm. */
+/** Độ sắc của lưỡi kiếm, và độ căng của dây cung. Chém giáp và đá thì mòn, chém đúng chỗ hở thì gần như không; cùn hẳn cũng chỉ yếu đi một phần năm. */
 public final class Edge {
     private static final String WORN = "vaeloria_edge";
     public static final int MAX = 1000;
@@ -15,11 +16,11 @@ public final class Edge {
     private Edge() {}
 
     public static boolean has(ItemStack stack) {
-        return stack.getItem() instanceof GearItem gear && Art.sword(gear.styleId());
+        return stack.getItem() instanceof GearItem gear && (Art.sword(gear.styleId()) || Hunt.strung(gear.styleId()) || Bulwark.dents(gear.styleId()));
     }
 
     public static int worn(ItemStack stack) {
-        return stack.hasTag() ? Math.min(MAX, stack.getTag().getInt(WORN)) : 0;
+        return Math.min(MAX, ItemData.read(stack).getInt(WORN));
     }
 
     /** Còn sắc bao nhiêu phần, từ 0 tới 1. */
@@ -38,18 +39,29 @@ public final class Edge {
 
     static void wear(ItemStack stack, int amount) {
         if (has(stack) && amount > 0) {
-            stack.getOrCreateTag().putInt(WORN, Math.min(MAX, worn(stack) + amount));
+            ItemData.edit(stack, tag -> tag.putInt(WORN, Math.min(MAX, tag.getInt(WORN) + amount)));
         }
     }
 
+    /** Đòn nặng của boss để lại một vết riêng trên khiên, nắn rồi vẫn còn. */
+    static void scar(ItemStack stack) {
+        ItemData.edit(stack, tag -> tag.putInt("vaeloria_scars", Math.min(6, tag.getInt("vaeloria_scars") + 1)));
+    }
+
+    public static int scars(ItemStack stack) {
+        return ItemData.read(stack).getInt("vaeloria_scars");
+    }
+
     public static void whet(ItemStack stack, float part) {
-        if (has(stack) && stack.hasTag()) {
+        if (has(stack) && ItemData.has(stack)) {
             int worn = Math.max(0, Math.round(worn(stack) - MAX * part));
-            if (worn == 0) {
-                stack.getTag().remove(WORN);
-            } else {
-                stack.getTag().putInt(WORN, worn);
-            }
+            ItemData.edit(stack, tag -> {
+                if (worn == 0) {
+                    tag.remove(WORN);
+                } else {
+                    tag.putInt(WORN, worn);
+                }
+            });
         }
     }
 
@@ -63,7 +75,7 @@ public final class Edge {
     }
 
     /** Mặc giáp: đâm vào khe giáp thì tốt hơn chém. */
-    static boolean armored(MobKind kind) {
+    public static boolean armored(MobKind kind) {
         return kind.iron() || stony(kind);
     }
 }

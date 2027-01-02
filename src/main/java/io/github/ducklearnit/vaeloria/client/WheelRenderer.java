@@ -16,7 +16,6 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.InventoryMenu;
-import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
 /** Guồng nước và cánh quạt gió quay thật, dựng từ các thanh gỗ. */
@@ -36,7 +35,7 @@ final class WheelRenderer implements BlockEntityRenderer<WheelBlock.Hub> {
     }
 
     private static TextureAtlasSprite sprite(String id) {
-        return Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(new ResourceLocation("block/" + id));
+        return Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(ResourceLocation.parse("block/" + id));
     }
 
     @Override
@@ -125,7 +124,7 @@ final class WheelRenderer implements BlockEntityRenderer<WheelBlock.Hub> {
     /** Hộp chữ nhật lát bằng ảnh khối, tự lặp ảnh mỗi 1 khối để vân gỗ không bị kéo giãn. */
     static void box(PoseStack pose, VertexConsumer out, TextureAtlasSprite sprite, float x0, float y0, float z0, float x1, float y1, float z1, int light) {
         Matrix4f m = pose.last().pose();
-        Matrix3f n = pose.last().normal();
+        PoseStack.Pose n = pose.last();
         for (float a = y0; a < y1 - 1e-4f; a += 1) {
             float b = Math.min(y1, a + 1), v0 = 0, v1 = (b - a) * 16;
             for (float s = x0; s < x1 - 1e-4f; s += 1) {
@@ -149,9 +148,9 @@ final class WheelRenderer implements BlockEntityRenderer<WheelBlock.Hub> {
         }
     }
 
-    private static void face(VertexConsumer out, Matrix4f m, Matrix3f n, TextureAtlasSprite sprite, float x0, float y0, float z0, float x1, float y1, float z1,
+    private static void face(VertexConsumer out, Matrix4f m, PoseStack.Pose n, TextureAtlasSprite sprite, float x0, float y0, float z0, float x1, float y1, float z1,
                              float x2, float y2, float z2, float x3, float y3, float z3, float u, float v, int nx, int ny, int nz, int light) {
-        float u0 = sprite.getU(0), u1 = sprite.getU(u), v0 = sprite.getV(0), v1 = sprite.getV(v);
+        float u0 = sprite.getU(0), u1 = sprite.getU(u / 16), v0 = sprite.getV(0), v1 = sprite.getV(v / 16); // từ 1.20.2 getU tính theo phần, không theo điểm ảnh
         // Khối tự phát tối theo hướng mặt giống cách game đánh bóng khối.
         float shade = ny > 0 ? 1 : ny < 0 ? 0.55f : nz != 0 ? 0.82f : 0.66f;
         put(out, m, n, x0, y0, z0, u0, v1, shade, nx, ny, nz, light);
@@ -160,7 +159,7 @@ final class WheelRenderer implements BlockEntityRenderer<WheelBlock.Hub> {
         put(out, m, n, x3, y3, z3, u0, v0, shade, nx, ny, nz, light);
     }
 
-    private static void put(VertexConsumer out, Matrix4f m, Matrix3f n, float x, float y, float z, float u, float v, float shade, int nx, int ny, int nz, int light) {
-        out.vertex(m, x, y, z).color(shade, shade, shade, 1).uv(u, v).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light == 0 ? LightTexture.FULL_BRIGHT : light).normal(n, nx, ny, nz).endVertex();
+    private static void put(VertexConsumer out, Matrix4f m, PoseStack.Pose n, float x, float y, float z, float u, float v, float shade, int nx, int ny, int nz, int light) {
+        out.addVertex(m, x, y, z).setColor(shade, shade, shade, 1).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light == 0 ? LightTexture.FULL_BRIGHT : light).setNormal(n, nx, ny, nz);
     }
 }

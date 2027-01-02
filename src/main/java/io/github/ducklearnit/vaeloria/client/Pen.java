@@ -1,6 +1,5 @@
 package io.github.ducklearnit.vaeloria.client;
 
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.core.Element;
 import io.github.ducklearnit.vaeloria.core.Glyph;
 import io.github.ducklearnit.vaeloria.core.Strokes;
@@ -8,29 +7,26 @@ import io.github.ducklearnit.vaeloria.magic.Magic;
 import io.github.ducklearnit.vaeloria.magic.Spell;
 import io.github.ducklearnit.vaeloria.mob.RpgMob;
 import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.TickEvent;
+import io.github.ducklearnit.vaeloria.platform.client.MovementInputUpdateEvent;
 import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ButtonBlock;
 import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.LeverBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.MovementInputUpdateEvent;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /** Ngọn bút của Pháp Sư: giữ chuột phải thì camera đứng yên, chuột di tới đâu nét sáng theo tới đó, thả ra là xong một nét. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID, value = Dist.CLIENT)
 final class Pen {
     private static final int LIMIT = 240;
     /** Xê dịch dưới chừng này độ thì chưa tính là một điểm mới. */
@@ -84,9 +80,9 @@ final class Pen {
     }
 
     /** Khối bấm vào thì có chuyện xảy ra: cửa, rương, bếp, nút. */
-    private static boolean usable(LocalPlayer player, BlockHitResult hit) {
+    static boolean usable(LocalPlayer player, BlockHitResult hit) {
         Block block = player.level().getBlockState(hit.getBlockPos()).getBlock();
-        return block instanceof DoorBlock || block instanceof TrapDoorBlock || block instanceof FenceGateBlock || block instanceof ButtonBlock || block instanceof LeverBlock || block instanceof BaseEntityBlock;
+        return block instanceof DoorBlock || block instanceof TrapDoorBlock || block instanceof FenceGateBlock || block instanceof ButtonBlock || block instanceof LeverBlock || block instanceof EntityBlock;
     }
 
     private static double[] now() {

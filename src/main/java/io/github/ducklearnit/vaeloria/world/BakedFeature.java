@@ -62,7 +62,7 @@ public final class BakedFeature extends Feature<NoneFeatureConfiguration> {
         tile.data().forEach((where, tag) -> {
             BlockEntity entity = level.getBlockEntity(where);
             if (entity != null) {
-                entity.load(tag.copy());
+                entity.loadWithComponents(tag.copy(), level.registryAccess());
             }
         });
         for (BakedWorld.Spawn spawn : tile.entities()) {

@@ -53,7 +53,7 @@ final class StaffScreen extends Screen {
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
-        renderBackground(g);
+        renderTransparentBackground(g);
         Ui.panel(g, left, top, WIDE, TALL);
         g.drawString(font, title, left + 12, top + 9, Ui.GOLD);
         String purse = ClientState.DATA.copper + " đồng";

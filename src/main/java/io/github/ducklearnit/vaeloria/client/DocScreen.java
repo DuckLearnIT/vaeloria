@@ -48,7 +48,7 @@ final class DocScreen extends Screen {
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
-        renderBackground(g);
+        renderTransparentBackground(g);
         int x = (width - wide) / 2, y = (height - tall) / 2;
         int ink = stone() ? 0xFFDAD8CE : 0xFF3B2A18, soft = stone() ? 0xFF9A9A90 : 0xFF8A6E4A;
         if (stone()) {
@@ -99,7 +99,7 @@ final class DocScreen extends Screen {
     }
 
     @Override
-    public boolean mouseScrolled(double x, double y, double amount) {
+    public boolean mouseScrolled(double x, double y, double sideways, double amount) {
         turn(amount < 0 ? 1 : -1);
         return true;
     }

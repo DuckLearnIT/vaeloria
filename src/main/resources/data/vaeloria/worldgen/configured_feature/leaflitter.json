@@ -13,15 +13,27 @@
       "entries": [
        {
         "data": {
+         "Name": "natures_spirit:flaxen_fern"
+        },
+        "weight": 2
+       },
+       {
+        "data": {
+         "Name": "natures_spirit:scorched_grass"
+        },
+        "weight": 1
+       },
+       {
+        "data": {
          "Name": "minecraft:dead_bush"
         },
         "weight": 1
        },
        {
         "data": {
-         "Name": "minecraft:grass"
+         "Name": "minecraft:short_grass"
         },
-        "weight": 3
+        "weight": 2
        }
       ]
      }

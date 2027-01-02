@@ -5,12 +5,13 @@ import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.magic.Bench;
 import io.github.ducklearnit.vaeloria.magic.Magic;
 import io.github.ducklearnit.vaeloria.magic.Spell;
 import io.github.ducklearnit.vaeloria.mob.MobKind;
 import io.github.ducklearnit.vaeloria.npc.NpcData;
+import io.github.ducklearnit.vaeloria.platform.RegisterCommandsEvent;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
 import io.github.ducklearnit.vaeloria.rpg.PlayerRpg;
 import io.github.ducklearnit.vaeloria.story.Encounters;
 import io.github.ducklearnit.vaeloria.story.Quests;
@@ -26,12 +27,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.RegisterCommandsEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /** Lệnh thử nghiệm, chỉ dành cho người có quyền cheat. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID)
 public final class RpgDebugCommand {
     private RpgDebugCommand() {}
 
@@ -50,6 +47,18 @@ public final class RpgDebugCommand {
                 .then(Commands.literal("rebuild")
                         .then(Commands.argument("chunks", IntegerArgumentType.integer(0, 12))
                                 .executes(RpgDebugCommand::rebuild)))
+                .then(Commands.literal("phim") // chạy một cutscene; thêm số tick thì đứng hình ở đó để soi khung
+                        .then(Commands.argument("film", StringArgumentType.word())
+                                .suggests((context, builder) -> SharedSuggestionProvider.suggest(io.github.ducklearnit.vaeloria.story.Films.names(), builder))
+                                .executes(context -> {
+                                    io.github.ducklearnit.vaeloria.story.Director.replay(context.getSource().getLevel(), StringArgumentType.getString(context, "film"));
+                                    return 1;
+                                })
+                                .then(Commands.argument("tick", IntegerArgumentType.integer(0, 2000)).executes(context -> {
+                                    io.github.ducklearnit.vaeloria.network.VaeloriaNetwork.send(context.getSource().getPlayerOrException(), new io.github.ducklearnit.vaeloria.network.VaeloriaNetwork.Cue("film_still", "",
+                                            StringArgumentType.getString(context, "film"), IntegerArgumentType.getInteger(context, "tick")));
+                                    return 1;
+                                }))))
                 .then(Commands.literal("level")
                         .then(Commands.argument("level", IntegerArgumentType.integer(1, 45)).executes(RpgDebugCommand::level)))
                 .then(Commands.literal("copper")
@@ -96,6 +105,10 @@ public final class RpgDebugCommand {
                         .then(Commands.argument("plan", StringArgumentType.string())
                                 .then(Commands.argument("kind", StringArgumentType.word())
                                         .then(Commands.argument("count", IntegerArgumentType.integer(0, 9)).executes(RpgDebugCommand::bench)))))
+                .then(Commands.literal("luc").executes(context -> { // dồn đầy lực cho vũ khí Tiên Phong
+                    io.github.ducklearnit.vaeloria.combat.Bulwark.full(context.getSource().getPlayerOrException());
+                    return 1;
+                }))
                 .then(Commands.literal("van")
                         .then(Commands.argument("van", IntegerArgumentType.integer(0, 100)).executes(RpgDebugCommand::van)))
                 .then(Commands.literal("quest")
@@ -188,7 +201,7 @@ public final class RpgDebugCommand {
         }
         MobKind kind = MobKind.valueOf(StringArgumentType.getString(context, "kind").toUpperCase(java.util.Locale.ROOT));
         if (plan.startsWith("kiem:")) { // đo từng chiêu của loại kiếm đang cầm
-            String style = io.github.ducklearnit.vaeloria.combat.Blade.held(player);
+            String style = io.github.ducklearnit.vaeloria.combat.Bulwark.held(player) != null ? io.github.ducklearnit.vaeloria.combat.Bulwark.held(player) : io.github.ducklearnit.vaeloria.combat.Hunt.held(player) != null ? io.github.ducklearnit.vaeloria.combat.Hunt.held(player) : io.github.ducklearnit.vaeloria.combat.Blade.held(player);
             Bench.arts(player, "bam", kind, count);
             io.github.ducklearnit.vaeloria.core.Art.of(style).forEach(a -> Bench.arts(player, "chieu:" + a.id(), kind, count));
             Bench.arts(player, "tuyet", kind, count);

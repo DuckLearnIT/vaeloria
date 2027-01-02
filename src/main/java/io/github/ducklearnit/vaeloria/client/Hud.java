@@ -1,38 +1,25 @@
 package io.github.ducklearnit.vaeloria.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.combat.PlayerCombat;
 import io.github.ducklearnit.vaeloria.combat.Training;
 import io.github.ducklearnit.vaeloria.core.Balance;
 import io.github.ducklearnit.vaeloria.core.CombatData;
 import io.github.ducklearnit.vaeloria.magic.Magic;
 import io.github.ducklearnit.vaeloria.mob.RpgMob;
-import io.github.ducklearnit.vaeloria.npc.NpcData;
 import io.github.ducklearnit.vaeloria.rpg.RpgData;
-import io.github.ducklearnit.vaeloria.story.Quests;
+import io.github.ducklearnit.vaeloria.world.Continent;
 import io.github.ducklearnit.vaeloria.world.WorldMap;
 import java.util.Iterator;
-import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.network.chat.Component;
-import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RenderGuiOverlayEvent;
-import net.minecraftforge.client.gui.overlay.ForgeGui;
-import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
-/** Máu, thể lực, Vân, la bàn, nhiệm vụ đang theo, thanh boss, tên vùng và thông báo. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID, value = Dist.CLIENT)
+/** Máu, thể lực, Vân, thanh boss, tên vùng. Phần chỉ dẫn nhiệm vụ nằm ở {@link QuestHud}. */
 final class Hud {
     private static float shownHealth = -1;
     private static String region = "";
@@ -42,17 +29,7 @@ final class Hud {
 
     private Hud() {}
 
-    /** Ẩn máu, giáp, đói và kinh nghiệm của game gốc. */
-    @SubscribeEvent
-    public static void onVanilla(RenderGuiOverlayEvent.Pre event) {
-        var id = event.getOverlay().id();
-        if (id.equals(VanillaGuiOverlay.PLAYER_HEALTH.id()) || id.equals(VanillaGuiOverlay.ARMOR_LEVEL.id()) || id.equals(VanillaGuiOverlay.FOOD_LEVEL.id())
-                || id.equals(VanillaGuiOverlay.EXPERIENCE_BAR.id()) || id.equals(VanillaGuiOverlay.MOUNT_HEALTH.id()) || id.equals(VanillaGuiOverlay.JUMP_BAR.id())) {
-            event.setCanceled(true);
-        }
-    }
-
-    static void render(ForgeGui gui, GuiGraphics g, float partial, int width, int height) {
+    static void render(GuiGraphics g, float partial, int width, int height) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
         if (player == null || mc.options.hideGui) {
@@ -64,23 +41,18 @@ final class Hud {
         }
         RpgData data = ClientState.DATA;
         Ui.gather(g, () -> {
-            if (!player.isSpectator()) {
+            if (!player.isSpectator() && !Curtain.down) {
                 vitals(g, mc.font, player, data, width, height);
                 Pen.render(g, mc.font, player, width, height);
                 Fence.render(g, mc.font, player, width, height, partial);
+                Archery.render(g, mc.font, player, width, height, partial);
+                Brace.render(g, mc.font, player, width, height, partial);
             }
-            compass(g, mc.font, player, data, width, partial);
         });
-        if (!mc.options.renderDebug) {
-            MapArt.mini(g, mc, player, data, width, partial);
-        }
+        QuestHud.render(g, mc, player, data, width, height, partial);
         Ui.gather(g, () -> {
-            if (!mc.options.renderDebug) {
-                tracker(g, mc.font, data, width);
-            }
             boss(g, mc, player, width);
             numbers(g, mc, width, height, partial);
-            notices(g, mc.font, width);
             title(g, mc.font, player, width, height);
         });
         Stage.render(g, mc.font, width, height, partial);
@@ -166,102 +138,6 @@ final class Hud {
         g.pose().popPose();
     }
 
-    private static void compass(GuiGraphics g, Font font, LocalPlayer player, RpgData data, int width, float partial) {
-        int cx = width / 2, half = 90;
-        g.fillGradient(cx - half, 4, cx + half, 16, 0x90101218, 0x40101218);
-        g.fill(cx - half, 16, cx + half, 17, 0x808C6A3A);
-        float yaw = Mth.wrapDegrees(player.getViewYRot(partial));
-        String[] names = {"N", "TN", "T", "TB", "B", "ĐB", "Đ", "ĐN"};
-        for (int i = 0; i < 8; i++) {
-            mark(g, font, names[i], Mth.wrapDegrees(i * 45 - yaw), cx, half, i % 2 == 0 ? Ui.INK : 0xFF8E8672, 6);
-        }
-        Vec3 goal = goal(data);
-        if (goal != null) {
-            float angle = (float) Math.toDegrees(Math.atan2(goal.z - player.getZ(), goal.x - player.getX())) - 90;
-            float off = Mth.clamp(Mth.wrapDegrees(angle - yaw), -84, 84);
-            int x = cx + Math.round(off / 90 * half);
-            g.pose().pushPose();
-            g.pose().translate(x, 17, 0);
-            g.pose().mulPose(Axis.ZP.rotationDegrees(45));
-            g.fill(-3, -3, 3, 3, 0xFF3A2A10);
-            g.fill(-2, -2, 2, 2, Ui.GOLD);
-            g.pose().popPose();
-            int distance = (int) Math.sqrt(goal.distanceToSqr(player.position()));
-            if (distance > 6) {
-                small(g, font, distance + " m", x, 22, Ui.GOLD, true);
-            }
-        }
-        g.fill(cx, 13, cx + 1, 17, Ui.GOLD);
-    }
-
-    private static void mark(GuiGraphics g, Font font, String text, float off, int cx, int half, int color, int y) {
-        if (Math.abs(off) < 86) {
-            int fade = (int) (255 * (1 - Math.abs(off) / 90)) << 24;
-            g.drawString(font, text, cx + Math.round(off / 90 * half) - font.width(text) / 2, y, color & 0xFFFFFF | Math.max(fade, 0x18000000), false);
-        }
-    }
-
-    /** Nơi cần tới của bước đang theo: điểm ghi riêng, hoặc chỗ của người cần gặp. */
-    static Vec3 goal(RpgData data) {
-        Quests.Stage stage = Quests.stage(data, data.tracked);
-        if (stage == null) {
-            return null;
-        }
-        if (stage.at() != null) {
-            return NpcData.position(stage.at());
-        }
-        if (stage.type().equals("talk") && NpcData.NPCS.containsKey(stage.target())) {
-            NpcData.Npc npc = NpcData.NPCS.get(stage.target());
-            NpcData.Station station = npc.now(Minecraft.getInstance().level, flag -> data.flags.contains("world:" + flag));
-            return station == null ? null : NpcData.position(station.at());
-        }
-        return stage.type().equals("reach") ? NpcData.position(stage.target()) : null;
-    }
-
-    private static float calm = 1;
-
-    /** Đang có quái nhắm vào mình ở gần: bảng nhiệm vụ thu lại còn một dòng mờ sát mép. */
-    private static boolean fighting() {
-        LocalPlayer player = Minecraft.getInstance().player;
-        return !player.level().getEntitiesOfClass(RpgMob.class, player.getBoundingBox().inflate(11), m -> m.isAlive() && (m.isAggressive() || m.move() != null)).isEmpty();
-    }
-
-    private static void tracker(GuiGraphics g, Font font, RpgData data, int width) {
-        Quests.Quest quest = Quests.ALL.get(data.tracked);
-        Quests.Stage stage = Quests.stage(data, data.tracked);
-        if (quest == null || stage == null) {
-            return;
-        }
-        String text = stage.text() + (stage.amount() > 1 ? " (" + Math.min(stage.amount(), count(data, stage)) + "/" + stage.amount() + ")" : "");
-        List<FormattedCharSequence> lines = font.split(Component.literal(text), 150);
-        int x = width - 164, y = 96;
-        calm = Mth.clamp(calm + (fighting() ? -0.06f : 0.03f), 0, 1);
-        if (calm < 0.5f) {
-            String name = font.plainSubstrByWidth(quest.name(), 110);
-            g.drawString(font, name, width - 6 - font.width(name), y, (quest.main() ? Ui.GOLD : Ui.TEAL) & 0xFFFFFF | 0x60000000, false);
-            return;
-        }
-        g.fillGradient(x - 6, y - 5, width, y + 14 + lines.size() * 10, 0x70101218, 0x30101218);
-        g.fill(x - 6, y - 5, x - 5, y + 14 + lines.size() * 10, quest.main() ? Ui.GOLD : Ui.TEAL);
-        g.drawString(font, font.plainSubstrByWidth(quest.name(), 158), x, y, quest.main() ? Ui.GOLD : Ui.TEAL);
-        for (int i = 0; i < lines.size(); i++) {
-            g.drawString(font, lines.get(i), x, y + 12 + i * 10, Ui.INK);
-        }
-    }
-
-    static int count(RpgData data, Quests.Stage stage) {
-        if (stage.type().equals("collect")) {
-            LocalPlayer player = Minecraft.getInstance().player;
-            return player == null ? 0 : player.getInventory().countItem(Quests.parse(stage.target()).getItem());
-        }
-        for (var entry : data.counts.entrySet()) {
-            if (Quests.stage(data, entry.getKey()) == stage) {
-                return entry.getValue();
-            }
-        }
-        return 0;
-    }
-
     private static void boss(GuiGraphics g, Minecraft mc, LocalPlayer player, int width) {
         RpgMob boss = null;
         for (Entity entity : mc.level.entitiesForRendering()) {
@@ -311,26 +187,10 @@ final class Hud {
         }
     }
 
-    private static void notices(GuiGraphics g, Font font, int width) {
-        long now = System.currentTimeMillis();
-        ClientState.NOTICES.removeIf(notice -> now - notice.at() > 5200);
-        int y = 74;
-        for (ClientState.Notice notice : ClientState.NOTICES) {
-            float age = (now - notice.at()) / 1000f;
-            float slide = age < 0.3f ? 1 - age / 0.3f : age > 4.8f ? (age - 4.8f) / 0.4f : 0;
-            int wide = Math.min(270, Math.max(font.width(notice.title()), font.width(notice.detail())) + 20), x = -Math.round(slide * (wide + 10)) + 6;
-            List<FormattedCharSequence> lines = font.split(notice.detail(), 190);
-            int tall = 18 + lines.size() * 10;
-            Ui.panel(g, x, y, wide, tall);
-            g.drawString(font, notice.title(), x + 9, y + 5, Ui.GOLD);
-            for (int i = 0; i < lines.size(); i++) {
-                g.drawString(font, lines.get(i), x + 9, y + 16 + i * 10, Ui.INK);
-            }
-            y += tall + 4;
-        }
-    }
-
     private static void title(GuiGraphics g, Font font, LocalPlayer player, int width, int height) {
+        if (!Continent.is(player.level())) {
+            return;
+        }
         WorldMap map = WorldMap.get();
         int x = player.getBlockX(), z = player.getBlockZ();
         WorldMap.Town town = map.townAt(x, z, 0);

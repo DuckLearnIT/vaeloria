@@ -280,7 +280,7 @@
   "spark": true
  },
  "pho_canh_cong": {
-  "at": "thap_canh",
+  "at": "khac_thap",
   "prompt": "Xem hình khắc cầm kiếm",
   "act": "doc:pho_canh_cong flag:pho:canh_cong",
   "spark": true
@@ -313,6 +313,42 @@
   "at": "mo_da",
   "prompt": "Xem hình khắc cầm kiếm",
   "act": "doc:pho_ha_son flag:pho:ha_son",
+  "spark": true
+ },
+ "so_kho": {
+  "at": "yen_xe",
+  "prompt": "Xem cuốn sổ kẹp dưới yên xe",
+  "act": "doc:so_kho",
+  "spark": true
+ },
+ "thu_deo": {
+  "at": "vuon_ban",
+  "prompt": "Xem tờ giấy kẹp dưới chén trà",
+  "act": "doc:thu_deo",
+  "spark": true
+ },
+ "bg_1": {
+  "at": "ong_ban_do",
+  "prompt": "Xem mảnh giấy kẹp trong ống bản đồ",
+  "act": "doc:bg_1",
+  "spark": true
+ },
+ "bg_2": {
+  "at": "sach_cam",
+  "prompt": "Xem mảnh giấy rơi dưới kệ",
+  "act": "doc:bg_2",
+  "spark": true
+ },
+ "bg_3": {
+  "at": "giay_covat",
+  "prompt": "Xem mảnh giấy lót dưới đồ cổ",
+  "act": "doc:bg_3",
+  "spark": true
+ },
+ "so_chi": {
+  "at": "hoi_dong_so",
+  "prompt": "Xem sổ chi trên bàn",
+  "act": "doc:so_chi",
   "spark": true
  }
 }

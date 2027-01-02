@@ -3,15 +3,15 @@ package io.github.ducklearnit.vaeloria.block;
 import io.github.ducklearnit.vaeloria.registry.ModEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityDimensions;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.network.NetworkHooks;
 
 /** Chỗ ngồi vô hình trên ghế, tự biến mất khi người ngồi đứng dậy. */
 public final class SeatEntity extends Entity {
@@ -42,9 +42,10 @@ public final class SeatEntity extends Entity {
         }
     }
 
+    /** Người chơi có điểm ngồi cao 0,6 tính từ gót; cộng 0,25 để mông vừa chạm mặt ghế. */
     @Override
-    public double getPassengersRidingOffset() {
-        return 0;
+    protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions size, float scale) {
+        return passenger instanceof Player ? new Vec3(0, 0.25, 0) : Vec3.ZERO;
     }
 
     @Override
@@ -54,7 +55,7 @@ public final class SeatEntity extends Entity {
     }
 
     @Override
-    protected void defineSynchedData() {}
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {}
 
     @Override
     protected void readAdditionalSaveData(CompoundTag tag) {}
@@ -65,10 +66,5 @@ public final class SeatEntity extends Entity {
     @Override
     public boolean shouldBeSaved() {
         return false;
-    }
-
-    @Override
-    public Packet<ClientGamePacketListener> getAddEntityPacket() {
-        return NetworkHooks.getEntitySpawningPacket(this);
     }
 }

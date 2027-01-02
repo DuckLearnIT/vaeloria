@@ -1,14 +1,12 @@
 package io.github.ducklearnit.vaeloria.magic;
 
 import io.github.ducklearnit.vaeloria.combat.PlayerCombat;
-import io.github.ducklearnit.vaeloria.combat.Skills;
 import io.github.ducklearnit.vaeloria.core.Element;
 import io.github.ducklearnit.vaeloria.core.Glyph;
 import io.github.ducklearnit.vaeloria.mob.RpgMob;
 import io.github.ducklearnit.vaeloria.rpg.PlayerRpg;
 import io.github.ducklearnit.vaeloria.rpg.RpgData;
 import io.github.ducklearnit.vaeloria.story.Quests;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;

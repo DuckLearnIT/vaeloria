@@ -243,7 +243,7 @@ public final class Skills {
                 level.sendParticles(dust, at.x + Math.cos(a) * r, at.y + 0.15, at.z + Math.sin(a) * r, 3, 0.15, 0.3, 0.15, 0.1);
             }
         }
-        PlayerCombat.sound(player, SoundEvents.GENERIC_EXPLODE, 0.5f, 1.2f);
+        PlayerCombat.sound(player, SoundEvents.GENERIC_EXPLODE.value(), 0.5f, 1.2f);
         PlayerCombat.sound(player, SoundEvents.ANVIL_LAND, 0.35f, 0.7f);
         around(player, at, radius, strike, push);
         player.resetAttackStrengthTicker();

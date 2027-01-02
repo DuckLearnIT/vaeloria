@@ -43,7 +43,7 @@ final class NpcRenderer extends LivingEntityRenderer<NpcEntity, PersonModel<NpcE
         model = npc.slim() ? slim : wide;
         super.render(entity, yaw, partial, pose, buffers, light);
         double distance = entityRenderDispatcher.distanceToSqr(entity);
-        if (distance > 32 * 32) {
+        if (distance > 32 * 32 || Curtain.down) { // cutscene không có chữ trên đầu
             return;
         }
         gap = (float) Math.sqrt(distance);
@@ -60,7 +60,8 @@ final class NpcRenderer extends LivingEntityRenderer<NpcEntity, PersonModel<NpcE
                 text(pose, buffers, entity.asleep() ? "Đang Tĩnh Miên" : entity.inBed() ? "Đang ngủ" : npc.title(), top - 0.05f, 0.015f, 0xFFB9AE98, 0);
             }
         }
-        if (marker > 0 && entity.bubble().isEmpty()) {
+        boolean goal = GuideConfig.marks() && Guide.goal() != null && Guide.goal().who() == entity; // đã có dấu nhiệm vụ rồi
+        if (marker > 0 && !goal && !Curtain.down && entity.bubble().isEmpty()) {
             float bob = Mth.sin((entity.tickCount + partial) * 0.12f) * 0.05f;
             text(pose, buffers, marker == 1 ? "!" : "?", top + 0.78f + bob, 0.06f, marker == 1 ? 0xFFFFC83D : 0xFF7FE0E8, 0);
         }
@@ -83,7 +84,7 @@ final class NpcRenderer extends LivingEntityRenderer<NpcEntity, PersonModel<NpcE
         pose.translate(0, y + lines.size() * 0.19f, 0);
         pose.mulPose(entityRenderDispatcher.cameraOrientation());
         float size = 0.019f * near();
-        pose.scale(-size, -size, size);
+        pose.scale(size, -size, -size); // từ 1.21 hướng camera xoay thêm nửa vòng quanh trục đứng
         Matrix4f matrix = pose.last().pose();
         for (int i = 0; i < lines.size(); i++) {
             getFont().drawInBatch(lines.get(i), -getFont().width(lines.get(i)) / 2f, i * 10, 0xFFFFFFFF, false, matrix, buffers, Font.DisplayMode.NORMAL, 0xB0101218, LightTexture.FULL_BRIGHT);
@@ -96,7 +97,7 @@ final class NpcRenderer extends LivingEntityRenderer<NpcEntity, PersonModel<NpcE
         pose.translate(0, y, 0);
         pose.mulPose(entityRenderDispatcher.cameraOrientation());
         float shown = size * near();
-        pose.scale(-shown, -shown, shown);
+        pose.scale(shown, -shown, -shown);
         Matrix4f matrix = pose.last().pose();
         Font font = getFont();
         font.drawInBatch(text, -font.width(text) / 2f, 0, color, false, matrix, buffers, Font.DisplayMode.NORMAL, back, LightTexture.FULL_BRIGHT);
@@ -110,8 +111,8 @@ final class NpcRenderer extends LivingEntityRenderer<NpcEntity, PersonModel<NpcE
     }
 
     @Override
-    protected void setupRotations(NpcEntity entity, PoseStack pose, float age, float yaw, float partial) {
-        super.setupRotations(entity, pose, age, yaw, partial);
+    protected void setupRotations(NpcEntity entity, PoseStack pose, float age, float yaw, float partial, float grown) {
+        super.setupRotations(entity, pose, age, yaw, partial, grown);
         switch (entity.stance()) {
             case "tinhmien" -> {
                 pose.translate(0, 0.14, -0.9);

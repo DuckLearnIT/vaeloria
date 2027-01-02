@@ -1,13 +1,15 @@
 package io.github.ducklearnit.vaeloria.combat;
 
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.core.CombatData;
 import io.github.ducklearnit.vaeloria.core.Element;
 import io.github.ducklearnit.vaeloria.item.GearItem;
-import io.github.ducklearnit.vaeloria.magic.Magic;
 import io.github.ducklearnit.vaeloria.item.RpgShield;
+import io.github.ducklearnit.vaeloria.magic.Magic;
 import io.github.ducklearnit.vaeloria.mob.RpgMob;
 import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
+import io.github.ducklearnit.vaeloria.platform.PlayerEvent;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.TickEvent;
 import io.github.ducklearnit.vaeloria.rpg.PlayerRpg;
 import io.github.ducklearnit.vaeloria.rpg.RpgData;
 import io.github.ducklearnit.vaeloria.story.Quests;
@@ -25,13 +27,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /** Thể lực, né, đỡ, khiên và các đòn theo vũ khí của người chơi. Trạng thái chỉ sống trong phiên chơi. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID)
 public final class PlayerCombat {
     /** PARRY là chuột phải, BASIC là chuột trái của vũ khí bắn xa, SKILL là chiêu riêng. */
     public enum Move { DODGE, PARRY, HEAVY, ULTIMATE, BASIC, SKILL, LET_GO }
@@ -51,6 +48,8 @@ public final class PlayerCombat {
         public Element element = Element.FIRE;
         int restAt;
         public int safeUntil;
+        /** Lần né gần nhất mà cổ vật đã tính. */
+        public int safeSeen;
         int parryUntil;
         int parryReady;
         int combo;
@@ -132,7 +131,7 @@ public final class PlayerCombat {
                 }
             }
             case ULTIMATE -> {
-                if (!Blade.ultimate(player, state)) {
+                if (!Blade.ultimate(player, state) && !Hunt.ultimate(player) && !Bulwark.ultimate(player)) {
                     use(player, state, style, Training.ultimate(PlayerRpg.get(player), style));
                 }
             }
@@ -193,7 +192,7 @@ public final class PlayerCombat {
 
     /** Chuột trái của vũ khí bắn xa. Vũ khí kéo dây thì chuột trái là đòn gạt ở tầm gần. */
     private static void basic(ServerPlayer player, State state, CombatData.Style style) {
-        if (style.melee() || player.tickCount < state.basicReady || player.isUsingItem()) {
+        if (style.melee() || style.kind().equals("hunt") || style.kind().equals("hold") || player.tickCount < state.basicReady || player.isUsingItem()) {
             return;
         }
         if (style.kind().equals("bow")) {
@@ -225,7 +224,10 @@ public final class PlayerCombat {
     }
 
     private static void dodge(ServerPlayer player, State state, float strafe, float forward) {
-        if (!spend(player, state, Blade.dodgeCost(player, Training.trait(player, "dodge_cost", 25)))) {
+        if (Hunt.dodging(player) || Bulwark.dodging(player)) {
+            return;
+        }
+        if (!spend(player, state, Bulwark.dodgeCost(player, Blade.dodgeCost(player, Training.trait(player, "dodge_cost", 25))))) {
             return;
         }
         player.stopUsingItem();
@@ -239,6 +241,8 @@ public final class PlayerCombat {
         Quests.event(player, "dodge", "any");
         sound(player, SoundEvents.PHANTOM_FLAP, 0.5f, 1.7f);
         io.github.ducklearnit.vaeloria.magic.Fx.send(player.serverLevel(), io.github.ducklearnit.vaeloria.magic.Fx.Kind.STEP, null, null, player.position(), player.position().add(dir), 1, 0, player);
+        Bulwark.dodge(player, strafe == 0 && forward == 0 ? -1 : forward);
+        Hunt.dodge(player, strafe, dir == ahead.scale(-1) || strafe == 0 && forward == 0 ? -1 : forward);
         Blade.dodge(player, strafe, dir == ahead.scale(-1) || strafe == 0 && forward == 0 ? -1 : forward);
     }
 
@@ -391,7 +395,7 @@ public final class PlayerCombat {
             return;
         }
         State state = state(player);
-        boolean holding = player.isUsingItem() && player.getUseItem().getItem() instanceof RpgShield;
+        boolean holding = player.isUsingItem() && player.getUseItem().getItem() instanceof RpgShield || Bulwark.guarding(player);
         if (player.tickCount >= state.restAt && state.stamina < MAX_STAMINA) {
             state.stamina = Math.min(MAX_STAMINA, state.stamina + (player.tickCount < state.boostUntil ? 2.6f : 1.5f) * (holding ? 0.35f : 1));
         }
@@ -415,6 +419,8 @@ public final class PlayerCombat {
     public static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
         STATES.remove(event.getEntity().getUUID());
         Blade.forget(event.getEntity());
+        Hunt.forget(event.getEntity());
+        Bulwark.forget(event.getEntity());
     }
 
     @SubscribeEvent

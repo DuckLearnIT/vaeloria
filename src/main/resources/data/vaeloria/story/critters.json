@@ -116,5 +116,59 @@
   "type": "minecraft:rabbit",
   "count": 2,
   "spread": 3
+ },
+ {
+  "at": "ngua_1",
+  "type": "minecraft:horse",
+  "count": 1,
+  "spread": 0
+ },
+ {
+  "at": "ngua_2",
+  "type": "minecraft:horse",
+  "count": 1,
+  "spread": 0
+ },
+ {
+  "at": "ngua_3",
+  "type": "minecraft:horse",
+  "count": 1,
+  "spread": 0
+ },
+ {
+  "at": "nt_quang",
+  "type": "minecraft:cat",
+  "count": 2,
+  "spread": 8
+ },
+ {
+  "at": "vuon_ho",
+  "type": "minecraft:tropical_fish",
+  "count": 3,
+  "spread": 2
+ },
+ {
+  "at": "qn_1_ngua",
+  "type": "minecraft:horse",
+  "count": 1,
+  "spread": 0
+ },
+ {
+  "at": "qn_2_ngua",
+  "type": "minecraft:horse",
+  "count": 1,
+  "spread": 0
+ },
+ {
+  "at": "phao_dai_san",
+  "type": "minecraft:horse",
+  "count": 1,
+  "spread": 2
+ },
+ {
+  "at": "ham_nguc",
+  "type": "minecraft:bat",
+  "count": 2,
+  "spread": 2
  }
 ]

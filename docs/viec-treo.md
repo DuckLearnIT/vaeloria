@@ -32,8 +32,8 @@ Chụp ngày 1/1/2027, theo jar 0.4.1, sửa lại một phần theo 0.5.0. Bả
 |---|---|---|---|---|
 | Rorik Hai Đao, Mẹ Bọ Đầm Lầy và Thạch Bộc chưa xuất hiện ở đâu | Quái và boss | Có đủ chiêu và đồ rơi nhưng không có điểm xuất hiện | Không có trong lore | Hoa chọn đặt chúng vào bản đồ hoặc bỏ |
 | 12 món đồ khác có mã mà chưa dùng | Vật phẩm | Ví dụ bản đồ của Lyra, tay quay cửa đập và ngựa gỗ |  | Gắn vào nhiệm vụ hoặc bỏ |
-| Hai chiêu cùng tên Khóa Tay | Class | Chưa làm | Xích chùy của Tiên Phong và Kim châm của Trị Liệu Sư | Đổi tên một chiêu |
-| Tên Mắt Bão dùng hai lần | Class | Một phép của Pháp Sư | Tuyệt kỹ Xích chùy của Tiên Phong | Đổi tên tuyệt kỹ |
+| Hai chiêu cùng tên Khóa Tay | Class | Xong ở 0.7.0 | Xích chùy của Tiên Phong và Kim châm của Trị Liệu Sư | Chiêu Xích chùy nay tên Quấn Tay |
+| Tên Mắt Bão dùng hai lần | Class | Một phép của Pháp Sư | Tuyệt kỹ Xích chùy của Tiên Phong | Xong ở 0.7.0: tuyệt kỹ nay tên Tâm Bão Cát |
 
 ## Mã, thiết kế và lore lệch nhau
 

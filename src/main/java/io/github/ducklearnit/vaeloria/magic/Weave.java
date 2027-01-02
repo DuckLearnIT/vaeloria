@@ -162,6 +162,6 @@ final class Weave {
     }
 
     void sound(Vec3 at, String sound, float volume, float pitch) {
-        level().playSound(null, at.x, at.y, at.z, net.minecraft.sounds.SoundEvent.createVariableRangeEvent(new net.minecraft.resources.ResourceLocation(sound)), SoundSource.PLAYERS, volume, pitch);
+        level().playSound(null, at.x, at.y, at.z, net.minecraft.sounds.SoundEvent.createVariableRangeEvent(net.minecraft.resources.ResourceLocation.parse(sound)), SoundSource.PLAYERS, volume, pitch);
     }
 }

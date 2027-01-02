@@ -25,6 +25,7 @@ final class Requests {
                 case "upgrade" -> Trade.upgrade(player, Integer.parseInt(arg));
                 case "mount" -> Mounts.call(player);
                 case "touch" -> io.github.ducklearnit.vaeloria.story.Interacts.touch(player, arg);
+                case "film_skip" -> io.github.ducklearnit.vaeloria.story.Films.skip(player);
                 case "travel" -> Travel.go(player, arg);
                 case "spell" -> Spellcraft.pick(player, arg.substring(0, arg.indexOf(':')), Integer.parseInt(arg.substring(arg.indexOf(':') + 1)));
                 case "engrave" -> Spellcraft.engrave(player, arg);

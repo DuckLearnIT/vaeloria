@@ -7,6 +7,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Equipable;
 import net.minecraft.world.item.Item;
@@ -21,7 +22,7 @@ public final class RpgShield extends Item implements GearItem, Equipable {
     private final int quality;
 
     public RpgShield(int tier, int quality) {
-        super(new Item.Properties().stacksTo(1).setNoRepair());
+        super(new Item.Properties().stacksTo(1));
         this.tier = tier;
         this.quality = quality;
     }
@@ -65,7 +66,7 @@ public final class RpgShield extends Item implements GearItem, Equipable {
     }
 
     @Override
-    public int getUseDuration(ItemStack stack) {
+    public int getUseDuration(ItemStack stack, LivingEntity user) {
         return 72000;
     }
 
@@ -75,7 +76,7 @@ public final class RpgShield extends Item implements GearItem, Equipable {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Level level, List<Component> lines, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, Item.TooltipContext level, List<Component> lines, TooltipFlag flag) {
         lines.add(Component.translatable("tooltip.vaeloria.tier", tier).withStyle(ChatFormatting.GRAY));
         lines.add(Component.literal("Chặn " + Math.round(block(stack) * 100) + "% sát thương từ phía trước").withStyle(ChatFormatting.GOLD));
         lines.add(Component.literal("Cầm tay trái, giữ chuột phải để giơ. Vừa giơ lên đúng lúc đòn tới là đỡ trọn.").withStyle(ChatFormatting.GRAY));

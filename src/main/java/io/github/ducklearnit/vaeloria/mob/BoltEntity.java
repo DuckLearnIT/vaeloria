@@ -1,9 +1,8 @@
 package io.github.ducklearnit.vaeloria.mob;
 
 import io.github.ducklearnit.vaeloria.registry.ModEntities;
-import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -49,8 +48,8 @@ public final class BoltEntity extends Projectile {
     }
 
     @Override
-    protected void defineSynchedData() {
-        entityData.define(ELEMENT, -1);
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        builder.define(ELEMENT, -1);
     }
 
     @Override

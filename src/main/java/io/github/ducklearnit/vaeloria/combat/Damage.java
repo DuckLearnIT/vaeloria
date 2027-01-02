@@ -1,33 +1,31 @@
 package io.github.ducklearnit.vaeloria.combat;
 
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.core.Balance;
 import io.github.ducklearnit.vaeloria.core.CombatData;
 import io.github.ducklearnit.vaeloria.item.GearItem;
 import io.github.ducklearnit.vaeloria.mob.MobKind;
 import io.github.ducklearnit.vaeloria.mob.RpgMob;
 import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
+import io.github.ducklearnit.vaeloria.platform.AttackEntityEvent;
+import io.github.ducklearnit.vaeloria.platform.CriticalHitEvent;
+import io.github.ducklearnit.vaeloria.platform.Event;
+import io.github.ducklearnit.vaeloria.platform.EventPriority;
+import io.github.ducklearnit.vaeloria.platform.LivingAttackEvent;
+import io.github.ducklearnit.vaeloria.platform.LivingDamageEvent;
+import io.github.ducklearnit.vaeloria.platform.LivingHurtEvent;
+import io.github.ducklearnit.vaeloria.platform.LivingKnockBackEvent;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
 import io.github.ducklearnit.vaeloria.rpg.PlayerRpg;
 import io.github.ducklearnit.vaeloria.story.Quests;
-import net.minecraft.core.particles.ParticleTypes;
+import io.github.ducklearnit.vaeloria.world.Continent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.event.entity.living.LivingAttackEvent;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
-import net.minecraftforge.event.entity.living.LivingKnockBackEvent;
-import net.minecraftforge.event.entity.player.AttackEntityEvent;
-import net.minecraftforge.event.entity.player.CriticalHitEvent;
-import net.minecraftforge.eventbus.api.Event;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /** Thay hoàn toàn công thức sát thương gốc bằng công thức ở {@link Balance}. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID)
 public final class Damage {
     private static final double CRIT = 0.05;
     /** Đòn thường vừa đánh có đủ lực không: 1 là đủ hồi. */
@@ -62,7 +60,9 @@ public final class Damage {
     /** Bỏ đòn chí mạng khi nhảy của game gốc. */
     @SubscribeEvent
     public static void onVanillaCrit(CriticalHitEvent event) {
-        event.setResult(Event.Result.DENY);
+        if (!plain(event.getEntity())) {
+            event.setResult(Event.Result.DENY);
+        }
     }
 
     @SubscribeEvent(priority = EventPriority.HIGH)
@@ -75,6 +75,11 @@ public final class Damage {
             return;
         }
         PlayerCombat.state(player).fightUntil = player.tickCount + 160;
+        int held = PlayerCombat.dodging(player) ? 0 : Bulwark.block(player, hit);
+        if (held > 0) {
+            event.setCanceled(held == 1);
+            return;
+        }
         int guard = PlayerCombat.dodging(player) ? 0 : Blade.parry(player, hit);
         if (guard > 0) {
             event.setCanceled(true);
@@ -82,6 +87,10 @@ public final class Damage {
                 PlayerCombat.perfect(player, PlayerCombat.state(player), hit.mob());
                 hit.mob().parriedBy(player);
             }
+            return;
+        }
+        if (Hunt.sliding(player) && (hit.move().shape() == MobKind.Shape.SHOT || hit.move().parry())) {
+            event.setCanceled(true);
             return;
         }
         if (PlayerCombat.dodging(player)) {
@@ -108,15 +117,28 @@ public final class Damage {
         if (target instanceof Player player) {
             RpgMob.MobHit hit = RpgMob.MobHit.current;
             if (hit != null) {
-                event.setAmount((float) Balance.damage(hit.mob().attackValue() * hit.move().power(), playerDefense(player)) * PlayerCombat.shelter(player) * Blade.stance(player));
-            } else {
+                event.setAmount((float) Balance.damage(hit.mob().attackValue() * hit.move().power(), playerDefense(player)) * PlayerCombat.shelter(player) * Blade.stance(player) * Bulwark.sheltered(player, hit.mob()));
+            } else if (Continent.is(player.level())) {
                 // Ngã, lửa, chết đuối: giữ đúng tỉ lệ so với 20 máu của game gốc.
                 event.setAmount(event.getAmount() * player.getMaxHealth() / 20);
             }
             return;
         }
-        if (event.getSource().getEntity() instanceof ServerPlayer player && event.getSource().getDirectEntity() == player) {
+        if (event.getSource().getEntity() instanceof ServerPlayer player && event.getSource().getDirectEntity() == player && (target instanceof RpgMob || !plain(player))) {
             fromPlayer(event, player, target);
+        }
+    }
+
+    /** Ở thế giới thường, đồ của game gốc (kiếm gỗ, rìu kim cương) giữ nguyên sát thương của nó. */
+    private static boolean plain(Player player) {
+        return Strike.current == null && PlayerCombat.style(player) == null && !Continent.is(player.level());
+    }
+
+    /** Thế giới thường: người có nhiều máu hơn 20 nên đòn phải nhân lên, nhân sau giáp để giáp của game gốc vẫn chặn đúng phần của nó. */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onPlainDamage(LivingDamageEvent event) {
+        if (event.getEntity() instanceof Player player && RpgMob.MobHit.current == null && !Continent.is(player.level()) && !event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            event.setAmount(event.getAmount() * player.getMaxHealth() / 20);
         }
     }
 
@@ -177,7 +199,7 @@ public final class Damage {
     /** Vết cháy, chảy máu và ánh đèn không xô quái đi. */
     @SubscribeEvent
     public static void onKnockback(LivingKnockBackEvent event) {
-        if (Strike.current != null && Strike.current.pulse() || event.getEntity() instanceof Player player && Blade.braced(player)) {
+        if (Strike.current != null && Strike.current.pulse() || event.getEntity() instanceof Player player && (Blade.braced(player) || Bulwark.rooted(player))) {
             event.setCanceled(true);
         } else if (Strike.current != null && Strike.current.poise() < 10) { // nhát nhẹ không xô quái ra khỏi tầm kiếm
             event.setStrength(event.getStrength() * 0.3f);

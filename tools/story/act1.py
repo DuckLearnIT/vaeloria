@@ -32,7 +32,7 @@ quest('gieng_sau', 'Hầm Mộ Giếng Sâu', 'lyra', 'Hầm mộ sau nghĩa tra
  st('doc', 'nhiet_do', 'Tìm giấy tờ của Hội Tịch Mạch ở tầng mộ', at='doc_nhietdo'),
  st('reach', 'ham2', 'Tìm lối xuống tầng hai', radius=10),
  st('flag', 'van_xong', 'Mở 3 van đồng theo chiều nước chảy, ít khoanh đồng trước', at='van_1'),
- st('reach', 'ham3', 'Xuống đáy giếng', radius=13),
+ st('reach', 'ham3', 'Xuống đáy giếng', radius=9, play='gieng_day'),
  st('talk', 'vaelen', 'Đối mặt Đội trưởng Vaelen'),
  st('flag', 'vaelen_down', 'Đánh bại Vaelen', at='vaelen'),
  st('talk', 'vaelen', 'Nghe Vaelen nói', give=['well_key', 'cassian_letter']),
@@ -160,6 +160,7 @@ play('xem_bia', B_(0, 'sound', text='minecraft:block.moss.break', at='bia_reu_1'
 play('xem_huong', B_(0, 'sound', text='minecraft:block.fire.extinguish', at='huong_ban', value=60), sub(.3, '', 'Tro trong lư còn ấm. Dây kéo chuông không có. Đêm qua chẳng ai gióng nó cả.', 90), sub(5.2, '', 'Dưới chân chuông, một ống đồng cắm thẳng xuống sườn đồi, về phía Giếng Cổ.', 100))
 play('xem_gieng', B_(0, 'sound', text='vaeloria:event.hush', at='fx_well', value=70), sub(.3, '', 'Hơi lạnh phả lên từng nhịp, đều như có ai đang thở. Rất sâu bên dưới, đồng rền lên khe khẽ.', 100), sub(5.8, '', 'Dấu bùn từ thành giếng đi về phía nghĩa trang. Lyra đang vẫy bạn ở cửa hầm mộ.', 90))
 play('sua_xe', B_(0, 'sound', text='minecraft:block.anvil.use', at='lantern_cart', value=120), sub(.4, '', 'Trục vào khớp. Thanh sắt nẹp vừa khít, như thể Garrick đã đo sẵn cho đôi tay bạn.', 90), B_(1, 'set', text='xe_xong'))
+play('gieng_day', sub(7.0, 'Vaelen', 'Cả làng ngủ. Chỉ mình cậu xuống được tới đây.', 70), sub(12.6, 'Vaelen', 'Cất kiếm đã. Ta muốn nói chuyện trước.', 70))
 play('vaelen_2', B_(0, 'cue', text='shake', value=30), B_(0, 'sound', text='minecraft:block.glass.break', at='vaelen', value=150), sub(.2, '', 'Vaelen cắm kiếm xuống mạch băng dưới đáy giếng. Lưỡi kiếm phủ sương Buốt.', 70), sub(4, '', 'Viền đỏ là sóng băng: né bằng Alt trái, đừng đỡ.', 80))
 play('vaelen_di', B_(.5, 'sub', who='Vaelen', text='Cassian… không phải kẻ ác, cậu bé. Đó mới là điều—', value=70), B_(3.6, 'puff', at='vaelen', value=70), B_(3.7, 'sound', text='vaeloria:event.hush', at='vaelen'), B_(4, 'set', text='vaelen_di'), sub(4.4, '', 'Một luồng sương dịch chuyển kéo Vaelen biến mất khỏi đáy giếng.', 80))
 play('van_xong', B_(0, 'cue', text='shake', value=40), sub(.2, '', 'Ba khoanh đồng rền lên cùng lúc. Nước đen rút khỏi cầu thang.', 80), B_(1.5, 'set', text='van_xong'), B_(1.5, 'sound', text='minecraft:entity.generic.splash', at='buong_xa', value=200))

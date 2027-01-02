@@ -1,7 +1,5 @@
 package io.github.ducklearnit.vaeloria.client.fx;
 
-import static io.github.ducklearnit.vaeloria.client.fx.Mesh.*;
-
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -11,13 +9,14 @@ import java.util.Map;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.registries.ForgeRegistries;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
+import static io.github.ducklearnit.vaeloria.client.fx.Mesh.*;
 
 /**
  * Hình năm loại kiếm. Gốc tọa độ ở chỗ tay nắm, trục y dọc theo lưỡi, bản lưỡi nằm trong mặt phẳng xy, một đơn vị là một khối.
@@ -53,7 +52,7 @@ public final class Swords extends BlockEntityWithoutLevelRenderer {
     }
 
     static String id(ItemStack stack) {
-        return ForgeRegistries.ITEMS.getKey(stack.getItem()).getPath();
+        return BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
     }
 
     static Look look(ItemStack stack) {
@@ -356,7 +355,7 @@ public final class Swords extends BlockEntityWithoutLevelRenderer {
         float[][] uv = {{u0, v1}, {u1, v1}, {u1, v0}, {u0, v0}};
         for (int i = 0; i < 4; i++) {
             at.transformPosition(p[i]);
-            out.vertex(p[i].x, p[i].y, p[i].z).uv(uv[i][0], uv[i][1]).color(color >> 16 & 255, color >> 8 & 255, color & 255, (int) (Mth.clamp(alpha, 0, 1) * 255)).uv2(0, 20 | (int) (heat * 127) << 8).endVertex();
+            out.addVertex(p[i].x, p[i].y, p[i].z).setUv(uv[i][0], uv[i][1]).setColor(color >> 16 & 255, color >> 8 & 255, color & 255, (int) (Mth.clamp(alpha, 0, 1) * 255)).setUv2(0, 20 | (int) (heat * 127) << 8);
         }
     }
 

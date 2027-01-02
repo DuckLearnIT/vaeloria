@@ -26,13 +26,13 @@ final class MobRenderer<M extends EntityModel<RpgMob>> extends LivingEntityRende
     MobRenderer(EntityRendererProvider.Context context, M model, MobKind kind, float size) {
         super(context, model, kind.width * 0.6f);
         this.size = size;
-        if (kind.look == MobKind.Look.GOLEM && kind == MobKind.GUARDIAN) {
+        if (kind == MobKind.GUARDIAN || kind == MobKind.SICK_STAG) {
             addLayer(new Glow<>(this, Vaeloria.id("textures/entity/mob/" + kind.skin + "_glow.png")));
         }
         texture = Vaeloria.id("textures/entity/" + (kind.look == MobKind.Look.HUMAN ? "npc/" : "mob/") + kind.skin + ".png");
     }
 
-    /** Khe mặt, chữ cổ và lõi ngực sáng cả trong bóng tối. */
+    /** Khe mặt, chữ cổ, lõi ngực và tinh thể sáng cả trong bóng tối. */
     private static final class Glow<M extends EntityModel<RpgMob>> extends net.minecraft.client.renderer.entity.layers.RenderLayer<RpgMob, M> {
         private final RenderType type;
 
@@ -43,7 +43,7 @@ final class MobRenderer<M extends EntityModel<RpgMob>> extends LivingEntityRende
 
         @Override
         public void render(PoseStack pose, MultiBufferSource buffers, int light, RpgMob mob, float limb, float amount, float partial, float age, float yaw, float pitch) {
-            getParentModel().renderToBuffer(pose, buffers.getBuffer(type), LightTexture.FULL_BRIGHT, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, 1, 1, 1, 1);
+            getParentModel().renderToBuffer(pose, buffers.getBuffer(type), LightTexture.FULL_BRIGHT, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
         }
     }
 
@@ -82,13 +82,13 @@ final class MobRenderer<M extends EntityModel<RpgMob>> extends LivingEntityRende
         super.render(mob, yaw, partial, pose, buffers, light);
         mob.hurtTime = hurt;
         glyph(mob, partial);
-        if (mob.boss() || !mob.isAlive() || entityRenderDispatcher.distanceToSqr(mob) > 18 * 18 || Minecraft.getInstance().options.hideGui) {
+        if (Curtain.down || mob.boss() || !mob.isAlive() || entityRenderDispatcher.distanceToSqr(mob) > 18 * 18 || Minecraft.getInstance().options.hideGui) {
             return;
         }
         pose.pushPose();
         pose.translate(0, mob.getBbHeight() + 0.45, 0);
         pose.mulPose(entityRenderDispatcher.cameraOrientation());
-        pose.scale(-0.02f, -0.02f, 0.02f);
+        pose.scale(0.02f, -0.02f, -0.02f); // từ 1.21 hướng camera xoay thêm nửa vòng quanh trục đứng
         Matrix4f matrix = pose.last().pose();
         int gap = mob.level_() - ClientState.DATA.level;
         String name = "C" + mob.level_() + "  " + mob.kind().title;
@@ -113,7 +113,7 @@ final class MobRenderer<M extends EntityModel<RpgMob>> extends LivingEntityRende
     private static void quad(MultiBufferSource buffers, Matrix4f matrix, float x0, float y0, float x1, float y1, int color, float z) {
         var buffer = buffers.getBuffer(RenderType.textBackground());
         for (float[] p : new float[][] {{x0, y0}, {x0, y1}, {x1, y1}, {x1, y0}}) {
-            buffer.vertex(matrix, p[0], p[1], z).color(color).uv2(LightTexture.FULL_BRIGHT).endVertex();
+            buffer.addVertex(matrix, p[0], p[1], z).setColor(color).setLight(LightTexture.FULL_BRIGHT);
         }
     }
 

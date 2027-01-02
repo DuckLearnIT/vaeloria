@@ -1,16 +1,17 @@
 package io.github.ducklearnit.vaeloria.magic;
 
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.combat.Care;
 import io.github.ducklearnit.vaeloria.combat.PlayerCombat;
-import io.github.ducklearnit.vaeloria.combat.Skills;
-import io.github.ducklearnit.vaeloria.combat.Training;
-import io.github.ducklearnit.vaeloria.core.CombatData;
 import io.github.ducklearnit.vaeloria.core.Element;
 import io.github.ducklearnit.vaeloria.core.Glyph;
 import io.github.ducklearnit.vaeloria.core.Strokes;
 import io.github.ducklearnit.vaeloria.item.StaffItem;
 import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
+import io.github.ducklearnit.vaeloria.platform.LivingFallEvent;
+import io.github.ducklearnit.vaeloria.platform.PlayerEvent;
+import io.github.ducklearnit.vaeloria.platform.ServerStoppedEvent;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.TickEvent;
 import io.github.ducklearnit.vaeloria.rpg.PlayerRpg;
 import io.github.ducklearnit.vaeloria.rpg.RpgData;
 import io.github.ducklearnit.vaeloria.story.Quests;
@@ -20,7 +21,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -29,15 +29,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.living.LivingFallEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.event.server.ServerStoppedEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /** Vẽ phép: nhận nét, giữ vòng phép, trả mana, tính thành thạo rồi giao cho {@link Ops}. Server quyết định tất cả. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID)
 public final class Magic {
     public static final String JOB = "phap_su";
     /** Đang học thử với Soren thì cũng vẽ được. */
@@ -417,7 +410,7 @@ public final class Magic {
     private static void backfire(ServerPlayer player, Element element, float part) {
         player.setHealth(Math.max(1, player.getHealth() - player.getMaxHealth() * part));
         Fx.at(player.serverLevel(), Fx.Kind.BURST, element, null, player.position().add(0, 0.9, 0), 1.6);
-        PlayerCombat.sound(player, SoundEvents.GENERIC_EXPLODE, 0.6f, 1.4f);
+        PlayerCombat.sound(player, SoundEvents.GENERIC_EXPLODE.value(), 0.6f, 1.4f);
         player.push(-player.getLookAngle().x * 0.5, 0.25, -player.getLookAngle().z * 0.5);
         player.hurtMarked = true;
     }

@@ -2725,6 +2725,1015 @@
    }
   ]
  },
+ "halden": {
+  "name": "Bà Halden",
+  "title": "Bán giáp trụ",
+  "skin": "halden",
+  "slim": true,
+  "scale": 0.96,
+  "stations": [
+   {
+    "at": "nt_b2_bed0",
+    "pose": "ngu",
+    "from": 13302,
+    "to": 23201
+   },
+   {
+    "at": "bt_plaza",
+    "pose": "dao",
+    "when": "!t:rain",
+    "from": 11302,
+    "to": 13302
+   },
+   {
+    "at": "cho_giap",
+    "pose": "folded"
+   }
+  ]
+ },
+ "joska": {
+  "name": "Joska",
+  "title": "Bán vũ khí",
+  "skin": "joska",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "nt_b2_bed1",
+    "pose": "ngu",
+    "from": 13439,
+    "to": 23269
+   },
+   {
+    "at": "bt_plaza",
+    "pose": "dao",
+    "when": "!t:rain",
+    "from": 11439,
+    "to": 13439
+   },
+   {
+    "at": "bt_plaza",
+    "pose": "dao",
+    "when": "!t:rain",
+    "from": 5739,
+    "to": 6839
+   },
+   {
+    "at": "cho_vukhi",
+    "pose": "hips"
+   }
+  ]
+ },
+ "mirel": {
+  "name": "Mirel",
+  "title": "Bán thảo dược",
+  "skin": "mirel",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "nt_b1_bed0",
+    "pose": "ngu",
+    "from": 13576,
+    "to": 23338
+   },
+   {
+    "at": "inn_guest_bachthanh",
+    "pose": "dao",
+    "when": "!t:rain",
+    "from": 11576,
+    "to": 13576
+   },
+   {
+    "at": "cho_thuoc",
+    "pose": "work"
+   }
+  ]
+ },
+ "anwar": {
+  "name": "Anwar",
+  "title": "Buôn đá quý",
+  "skin": "anwar",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "hoi_tn_bed0",
+    "pose": "ngu",
+    "from": 13713,
+    "to": 23406
+   },
+   {
+    "at": "bt_plaza",
+    "pose": "dao",
+    "when": "!t:rain",
+    "from": 11713,
+    "to": 13713
+   },
+   {
+    "at": "bt_plaza",
+    "pose": "dao",
+    "when": "!t:rain",
+    "from": 6013,
+    "to": 7113
+   },
+   {
+    "at": "cho_daquy",
+    "pose": "folded"
+   }
+  ]
+ },
+ "tobin": {
+  "name": "Tobin",
+  "title": "Nguyên liệu hiếm",
+  "skin": "tobin",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "bt_w5_bed0",
+    "pose": "ngu",
+    "from": 13850,
+    "to": 23475
+   },
+   {
+    "at": "bt_plaza",
+    "pose": "dao",
+    "when": "!t:rain",
+    "from": 11850,
+    "to": 13850
+   },
+   {
+    "at": "cho_hiem",
+    "pose": "hips"
+   }
+  ]
+ },
+ "zeki": {
+  "name": "Zeki",
+  "title": "Hàng phương xa",
+  "skin": "zeki",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "bt_w5_bed1",
+    "pose": "ngu",
+    "from": 13987,
+    "to": 23543
+   },
+   {
+    "at": "inn_guest_bachthanh",
+    "pose": "dao",
+    "when": "!t:rain",
+    "from": 11987,
+    "to": 13987
+   },
+   {
+    "at": "bt_plaza",
+    "pose": "dao",
+    "when": "!t:rain",
+    "from": 6287,
+    "to": 7387
+   },
+   {
+    "at": "cho_xa"
+   }
+  ]
+ },
+ "ottilie": {
+  "name": "Ottilie",
+  "title": "Giữ két Nhà Băng",
+  "skin": "ottilie",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "bang_gui",
+    "pose": "read"
+   }
+  ]
+ },
+ "corvin": {
+  "name": "Corvin",
+  "title": "Đổi tiền",
+  "skin": "corvin",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "nt_d1_bed0",
+    "pose": "ngu",
+    "from": 13561,
+    "to": 23330
+   },
+   {
+    "at": "bt_plaza",
+    "pose": "dao",
+    "when": "!t:rain",
+    "from": 11561,
+    "to": 13561
+   },
+   {
+    "at": "bt_plaza",
+    "pose": "dao",
+    "when": "!t:rain",
+    "from": 5861,
+    "to": 6961
+   },
+   {
+    "at": "bang_doi",
+    "pose": "work"
+   }
+  ]
+ },
+ "sabel": {
+  "name": "Sabel",
+  "title": "Người gõ búa",
+  "skin": "sabel",
+  "slim": true,
+  "scale": 0.96,
+  "stations": [
+   {
+    "at": "loren_bed0",
+    "pose": "ngu",
+    "from": 13698,
+    "to": 23399
+   },
+   {
+    "at": "inn_guest_bachthanh",
+    "pose": "dao",
+    "when": "!t:rain",
+    "from": 11698,
+    "to": 13698
+   },
+   {
+    "at": "dau_gia"
+   }
+  ]
+ },
+ "tarn": {
+  "name": "Tarn",
+  "title": "Quầy Hội Mạo Hiểm",
+  "skin": "tarn",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "hoi_maohiem",
+    "pose": "folded"
+   }
+  ]
+ },
+ "ysolt": {
+  "name": "Ysolt",
+  "title": "Trưởng Hội Mạo Hiểm",
+  "skin": "ysolt",
+  "slim": true,
+  "scale": 0.96,
+  "voice": "linh",
+  "stations": [
+   {
+    "at": "truong_maohiem",
+    "pose": "read",
+    "hand": "minecraft:iron_sword"
+   }
+  ]
+ },
+ "merrow": {
+  "name": "Merrow",
+  "title": "Quầy Hội Thương Nhân",
+  "skin": "merrow",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "nt_d1_bed1",
+    "pose": "ngu",
+    "from": 13409,
+    "to": 23254
+   },
+   {
+    "at": "inn_guest_bachthanh",
+    "pose": "dao",
+    "when": "!t:rain",
+    "from": 11409,
+    "to": 13409
+   },
+   {
+    "at": "bt_plaza",
+    "pose": "dao",
+    "when": "!t:rain",
+    "from": 5709,
+    "to": 6809
+   },
+   {
+    "at": "hoi_thuongnhan",
+    "pose": "read"
+   }
+  ]
+ },
+ "hesk": {
+  "name": "Hesk",
+  "title": "Quầy Hội Thợ Rèn",
+  "skin": "hesk",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "hoi_tr_bed0",
+    "pose": "ngu",
+    "from": 13546,
+    "to": 23323
+   },
+   {
+    "at": "bt_plaza",
+    "pose": "dao",
+    "when": "!t:rain",
+    "from": 11546,
+    "to": 13546
+   },
+   {
+    "at": "hoi_thoren",
+    "pose": "hips"
+   }
+  ]
+ },
+ "dagny": {
+  "name": "Dagny",
+  "title": "Trưởng Lò Rèn Hoàng Gia",
+  "skin": "dagny",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "nt_d4_bed2",
+    "pose": "ngu",
+    "from": 13683,
+    "to": 23391
+   },
+   {
+    "at": "bt_plaza",
+    "pose": "dao",
+    "when": "!t:rain",
+    "from": 11683,
+    "to": 13683
+   },
+   {
+    "at": "bt_plaza",
+    "pose": "dao",
+    "when": "!t:rain",
+    "from": 5983,
+    "to": 7083
+   },
+   {
+    "at": "tho_hoang_gia",
+    "pose": "hammer"
+   }
+  ]
+ },
+ "tuck": {
+  "name": "Tuck",
+  "title": "Thợ phụ lò rèn",
+  "skin": "tuck",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "nt_d4_bed0",
+    "pose": "ngu",
+    "from": 13820,
+    "to": 23460
+   },
+   {
+    "at": "inn_guest_bachthanh",
+    "pose": "dao",
+    "when": "!t:rain",
+    "from": 11820,
+    "to": 13820
+   },
+   {
+    "at": "tho_phu",
+    "pose": "work"
+   }
+  ]
+ },
+ "brannoc": {
+  "name": "Brannoc",
+  "title": "Quản khí doanh trại",
+  "skin": "brannoc",
+  "slim": false,
+  "scale": 0.96,
+  "voice": "linh",
+  "stations": [
+   {
+    "at": "quan_khi",
+    "pose": "folded",
+    "hand": "minecraft:iron_sword"
+   }
+  ]
+ },
+ "marcella": {
+  "name": "Marcella",
+  "title": "Thầy dạy đánh",
+  "skin": "marcella",
+  "slim": true,
+  "scale": 1,
+  "voice": "linh",
+  "stations": [
+   {
+    "at": "thay_tap",
+    "pose": "folded",
+    "hand": "minecraft:iron_sword"
+   }
+  ]
+ },
+ "linh_nt1": {
+  "name": "Bastien",
+  "title": "Lính mới",
+  "skin": "linh_nt1",
+  "slim": false,
+  "scale": 1,
+  "voice": "linh",
+  "stations": [
+   {
+    "at": "linh_tap1",
+    "pose": "hammer",
+    "hand": "minecraft:iron_sword"
+   }
+  ]
+ },
+ "linh_nt2": {
+  "name": "Petra",
+  "title": "Lính mới",
+  "skin": "linh_nt2",
+  "slim": true,
+  "scale": 1,
+  "voice": "linh",
+  "stations": [
+   {
+    "at": "linh_tap2",
+    "pose": "hammer",
+    "hand": "minecraft:iron_sword"
+   }
+  ]
+ },
+ "gorm": {
+  "name": "Gorm",
+  "title": "Cai ngục",
+  "skin": "gorm",
+  "slim": false,
+  "scale": 1,
+  "voice": "linh",
+  "stations": [
+   {
+    "at": "cai_nguc",
+    "pose": "folded",
+    "hand": "minecraft:iron_sword"
+   }
+  ]
+ },
+ "linh_ham": {
+  "name": "Ulf",
+  "title": "Lính gác hầm",
+  "skin": "linh_ham",
+  "slim": false,
+  "scale": 1,
+  "voice": "linh",
+  "stations": [
+   {
+    "at": "linh_ham",
+    "pose": "guard"
+   }
+  ]
+ },
+ "tu_a": {
+  "name": "Gã say",
+  "title": "Tù nhân",
+  "skin": "tu_a",
+  "slim": false,
+  "scale": 0.96,
+  "stations": [
+   {
+    "at": "buong_2b",
+    "pose": "sit"
+   }
+  ]
+ },
+ "tu_b": {
+  "name": "Kẻ móc túi",
+  "title": "Tù nhân",
+  "skin": "tu_b",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "buong_3n",
+    "pose": "folded"
+   }
+  ]
+ },
+ "maelis": {
+  "name": "Maelis",
+  "title": "Viện trưởng Học Viện",
+  "skin": "maelis",
+  "slim": true,
+  "scale": 0.96,
+  "stations": [
+   {
+    "at": "hoc_bed0",
+    "pose": "ngu",
+    "from": 13653,
+    "to": 23376
+   },
+   {
+    "at": "inn_guest_bachthanh",
+    "pose": "dao",
+    "when": "!t:rain",
+    "from": 11653,
+    "to": 13653
+   },
+   {
+    "at": "bt_plaza",
+    "pose": "dao",
+    "when": "!t:rain",
+    "from": 5953,
+    "to": 7053
+   },
+   {
+    "at": "vien_truong",
+    "pose": "read"
+   }
+  ]
+ },
+ "corin": {
+  "name": "Corin",
+  "title": "Thầy dạy vẽ phép",
+  "skin": "corin",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "trai_bed1",
+    "pose": "ngu",
+    "from": 13790,
+    "to": 23445
+   },
+   {
+    "at": "bt_plaza",
+    "pose": "dao",
+    "when": "!t:rain",
+    "from": 11790,
+    "to": 13790
+   },
+   {
+    "at": "thay_phep",
+    "pose": "point"
+   }
+  ]
+ },
+ "wilma": {
+  "name": "Wilma",
+  "title": "Giữ sách Học Viện",
+  "skin": "wilma",
+  "slim": true,
+  "scale": 0.96,
+  "stations": [
+   {
+    "at": "trai_bed3",
+    "pose": "ngu",
+    "from": 13927,
+    "to": 23513
+   },
+   {
+    "at": "bt_plaza",
+    "pose": "dao",
+    "when": "!t:rain",
+    "from": 11927,
+    "to": 13927
+   },
+   {
+    "at": "bt_plaza",
+    "pose": "dao",
+    "when": "!t:rain",
+    "from": 6227,
+    "to": 7327
+   },
+   {
+    "at": "thu_thu_hv",
+    "pose": "read"
+   }
+  ]
+ },
+ "pell": {
+  "name": "Pell",
+  "title": "Phục chế cổ vật",
+  "skin": "pell",
+  "slim": false,
+  "scale": 0.96,
+  "stations": [
+   {
+    "at": "trai_bed5",
+    "pose": "ngu",
+    "from": 13364,
+    "to": 23232
+   },
+   {
+    "at": "inn_guest_bachthanh",
+    "pose": "dao",
+    "when": "!t:rain",
+    "from": 11364,
+    "to": 13364
+   },
+   {
+    "at": "che_covat",
+    "pose": "work"
+   }
+  ]
+ },
+ "hocvien_a": {
+  "name": "Nils",
+  "title": "Học trò vẽ phép",
+  "skin": "hocvien_a",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "trai_bed0",
+    "pose": "ngu",
+    "from": 13501,
+    "to": 23300
+   },
+   {
+    "at": "bt_plaza",
+    "pose": "dao",
+    "when": "!t:rain",
+    "from": 11501,
+    "to": 13501
+   },
+   {
+    "at": "bt_plaza",
+    "pose": "dao",
+    "when": "!t:rain",
+    "from": 5801,
+    "to": 6901
+   },
+   {
+    "at": "hoc_tro1",
+    "pose": "read"
+   }
+  ]
+ },
+ "hocvien_b": {
+  "name": "Imke",
+  "title": "Học trò vẽ phép",
+  "skin": "hocvien_b",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "trai_bed2",
+    "pose": "ngu",
+    "from": 13638,
+    "to": 23369
+   },
+   {
+    "at": "bt_plaza",
+    "pose": "dao",
+    "when": "!t:rain",
+    "from": 11638,
+    "to": 13638
+   },
+   {
+    "at": "hoc_tro2",
+    "pose": "folded"
+   }
+  ]
+ },
+ "rowena": {
+  "name": "Rowena",
+  "title": "Giám đấu",
+  "skin": "rowena",
+  "slim": true,
+  "scale": 1,
+  "voice": "linh",
+  "stations": [
+   {
+    "at": "giam_dau",
+    "pose": "hips"
+   }
+  ]
+ },
+ "so_dau": {
+  "name": "Lambert",
+  "title": "Ghi sổ đấu trường",
+  "skin": "so_dau",
+  "slim": false,
+  "scale": 0.96,
+  "stations": [
+   {
+    "at": "so_dau",
+    "pose": "read"
+   }
+  ]
+ },
+ "lisette": {
+  "name": "Lisette",
+  "title": "Bán vé Nhà Hát",
+  "skin": "lisette",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "nt_n7_bed2",
+    "pose": "ngu",
+    "from": 13349,
+    "to": 23224
+   },
+   {
+    "at": "bt_plaza",
+    "pose": "dao",
+    "when": "!t:rain",
+    "from": 11349,
+    "to": 13349
+   },
+   {
+    "at": "bt_plaza",
+    "pose": "dao",
+    "when": "!t:rain",
+    "from": 5649,
+    "to": 6749
+   },
+   {
+    "at": "ban_ve",
+    "pose": "folded"
+   }
+  ]
+ },
+ "florian": {
+  "name": "Florian",
+  "title": "Kép chính",
+  "skin": "florian",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "trai_bed7",
+    "pose": "ngu",
+    "from": 13486,
+    "to": 23293
+   },
+   {
+    "at": "inn_guest_bachthanh",
+    "pose": "dao",
+    "when": "!t:rain",
+    "from": 11486,
+    "to": 13486
+   },
+   {
+    "at": "kep_hat",
+    "pose": "point"
+   }
+  ]
+ },
+ "nerine": {
+  "name": "Nerine",
+  "title": "Giữ phục trang",
+  "skin": "nerine",
+  "slim": true,
+  "scale": 0.96,
+  "stations": [
+   {
+    "at": "nt_n8_bed0",
+    "pose": "ngu",
+    "from": 13623,
+    "to": 23361
+   },
+   {
+    "at": "bt_plaza",
+    "pose": "dao",
+    "when": "!t:rain",
+    "from": 11623,
+    "to": 13623
+   },
+   {
+    "at": "bt_plaza",
+    "pose": "dao",
+    "when": "!t:rain",
+    "from": 5923,
+    "to": 7023
+   },
+   {
+    "at": "hau_truong",
+    "pose": "work"
+   }
+  ]
+ },
+ "hobb": {
+  "name": "Hobb",
+  "title": "Trưởng Trạm Xe",
+  "skin": "hobb",
+  "slim": false,
+  "scale": 0.96,
+  "stations": [
+   {
+    "at": "tram_truong",
+    "pose": "folded"
+   }
+  ]
+ },
+ "jute": {
+  "name": "Jute",
+  "title": "Phu xe",
+  "skin": "jute",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "trai_bed4",
+    "pose": "ngu",
+    "from": 13897,
+    "to": 23498
+   },
+   {
+    "at": "inn_guest_bachthanh",
+    "pose": "dao",
+    "when": "!t:rain",
+    "from": 11897,
+    "to": 13897
+   },
+   {
+    "at": "bt_plaza",
+    "pose": "dao",
+    "when": "!t:rain",
+    "from": 6197,
+    "to": 7297
+   },
+   {
+    "at": "phu_xe",
+    "pose": "work"
+   }
+  ]
+ },
+ "hanae": {
+  "name": "Hanae",
+  "title": "Sứ giả Kazenori",
+  "skin": "hanae",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "su_gia",
+    "pose": "folded"
+   }
+  ]
+ },
+ "edmar": {
+  "name": "Edmar",
+  "title": "Người làm vườn",
+  "skin": "edmar",
+  "slim": false,
+  "scale": 0.96,
+  "stations": [
+   {
+    "at": "bt_f5_bed0",
+    "pose": "ngu",
+    "from": 13471,
+    "to": 23285
+   },
+   {
+    "at": "bt_plaza",
+    "pose": "dao",
+    "when": "!t:rain",
+    "from": 11471,
+    "to": 13471
+   },
+   {
+    "at": "bt_plaza",
+    "pose": "dao",
+    "when": "!t:rain",
+    "from": 5771,
+    "to": 6871
+   },
+   {
+    "at": "lam_vuon",
+    "pose": "work"
+   }
+  ]
+ },
+ "linh_gb1": {
+  "name": "Hugo",
+  "title": "Vệ binh Cổng Bắc Ngoại Thành",
+  "skin": "linh_gb1",
+  "slim": false,
+  "scale": 1,
+  "voice": "linh",
+  "stations": [
+   {
+    "at": "gB_guard_l",
+    "pose": "guard",
+    "hand": "minecraft:iron_sword"
+   }
+  ]
+ },
+ "linh_gb2": {
+  "name": "Senna",
+  "title": "Vệ binh Cổng Bắc Ngoại Thành",
+  "skin": "linh_gb2",
+  "slim": true,
+  "scale": 1,
+  "voice": "linh",
+  "stations": [
+   {
+    "at": "gB_guard_r",
+    "pose": "guard",
+    "hand": "minecraft:iron_sword"
+   }
+  ]
+ },
+ "linh_gt1": {
+  "name": "Otto",
+  "title": "Vệ binh Cổng Tây",
+  "skin": "linh_gt1",
+  "slim": false,
+  "scale": 1,
+  "voice": "linh",
+  "stations": [
+   {
+    "at": "gT_guard_l",
+    "pose": "guard",
+    "hand": "minecraft:iron_sword"
+   }
+  ]
+ },
+ "linh_vuon": {
+  "name": "Cerys",
+  "title": "Lính gác vườn",
+  "skin": "linh_vuon",
+  "slim": true,
+  "scale": 1,
+  "voice": "linh",
+  "stations": [
+   {
+    "at": "linh_vuon",
+    "pose": "guard",
+    "hand": "minecraft:iron_sword"
+   }
+  ]
+ },
+ "tre_nt": {
+  "name": "Lutz",
+  "title": "Cậu bé Ngoại Thành",
+  "skin": "tre_nt",
+  "slim": false,
+  "scale": 0.7,
+  "voice": "tre",
+  "stations": [
+   {
+    "at": "nt_d2_bed0",
+    "pose": "ngu",
+    "from": 13456,
+    "to": 23278
+   },
+   {
+    "at": "nt_tre",
+    "pose": "choi"
+   }
+  ]
+ },
+ "rao_nt": {
+  "name": "Greer",
+  "title": "Người rao tin",
+  "skin": "rao_nt",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "nt_d1_bed2",
+    "pose": "ngu",
+    "from": 13593,
+    "to": 23346
+   },
+   {
+    "at": "bt_plaza",
+    "pose": "dao",
+    "when": "!t:rain",
+    "from": 11593,
+    "to": 13593
+   },
+   {
+    "at": "bt_plaza",
+    "pose": "dao",
+    "when": "!t:rain",
+    "from": 5893,
+    "to": 6993
+   },
+   {
+    "at": "nt_rao",
+    "pose": "point"
+   }
+  ]
+ },
  "kaelen": {
   "name": "Kaelen",
   "title": "Kẻ săn dấu vết",
@@ -2770,6 +3779,237 @@
    {
     "at": "doi_bia_reu",
     "pose": "read"
+   }
+  ]
+ },
+ "ivo": {
+  "name": "Ivo",
+  "title": "Kế toán",
+  "skin": "jonas",
+  "slim": false,
+  "scale": 1,
+  "voice": "rieng",
+  "stations": [
+   {
+    "at": "khach_thuongnhan",
+    "pose": "folded",
+    "when": "ivo_thoat"
+   },
+   {
+    "at": "buong_2n",
+    "pose": "sit"
+   }
+  ]
+ },
+ "td_1_linh": {
+  "name": "Hạ sĩ Renn",
+  "title": "Trưởng tiền đồn",
+  "skin": "linh_nt1",
+  "slim": false,
+  "scale": 1,
+  "voice": "linh",
+  "stations": [
+   {
+    "at": "td_1_linh",
+    "pose": "guard",
+    "hand": "minecraft:iron_sword"
+   }
+  ]
+ },
+ "td_2_linh": {
+  "name": "Hạ sĩ Ada",
+  "title": "Trưởng tiền đồn",
+  "skin": "linh_nt2",
+  "slim": true,
+  "scale": 1,
+  "voice": "linh",
+  "stations": [
+   {
+    "at": "td_2_linh",
+    "pose": "guard",
+    "hand": "minecraft:iron_sword"
+   }
+  ]
+ },
+ "td_3_linh": {
+  "name": "Hạ sĩ Knut",
+  "title": "Trưởng tiền đồn",
+  "skin": "linh_gb1",
+  "slim": false,
+  "scale": 1,
+  "voice": "linh",
+  "stations": [
+   {
+    "at": "td_3_linh",
+    "pose": "guard",
+    "hand": "minecraft:iron_sword"
+   }
+  ]
+ },
+ "td_4_linh": {
+  "name": "Hạ sĩ Vera",
+  "title": "Trưởng tiền đồn",
+  "skin": "linh_gb2",
+  "slim": true,
+  "scale": 1,
+  "voice": "linh",
+  "stations": [
+   {
+    "at": "td_4_linh",
+    "pose": "guard",
+    "hand": "minecraft:iron_sword"
+   }
+  ]
+ },
+ "pd_chi_huy": {
+  "name": "Đại úy Torvald",
+  "title": "Chỉ huy Pháo Đài Gió Mòn",
+  "skin": "roderic",
+  "slim": false,
+  "scale": 1,
+  "voice": "linh",
+  "stations": [
+   {
+    "at": "phao_dai",
+    "pose": "folded"
+   }
+  ]
+ },
+ "pd_linh1": {
+  "name": "Lính pháo đài",
+  "skin": "cadoc",
+  "slim": false,
+  "scale": 1,
+  "voice": "linh",
+  "stations": [
+   {
+    "at": "phao_dai_linh1",
+    "pose": "guard",
+    "hand": "minecraft:iron_sword"
+   }
+  ]
+ },
+ "pd_linh2": {
+  "name": "Lính pháo đài",
+  "skin": "osric",
+  "slim": false,
+  "scale": 1,
+  "voice": "linh",
+  "stations": [
+   {
+    "at": "phao_dai_linh2",
+    "pose": "guard",
+    "hand": "minecraft:iron_sword"
+   }
+  ]
+ },
+ "pd_bep": {
+  "name": "Lính nấu bếp",
+  "skin": "gaston",
+  "slim": false,
+  "scale": 1,
+  "voice": "linh",
+  "stations": [
+   {
+    "at": "phao_dai_bep",
+    "pose": "work"
+   }
+  ]
+ },
+ "qn_1_chu": {
+  "name": "Marta",
+  "title": "Chủ quán nghỉ",
+  "skin": "runa",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "qn_1_innkeeper",
+    "pose": "hips"
+   }
+  ]
+ },
+ "qn_2_chu": {
+  "name": "Ruben",
+  "title": "Chủ quán nghỉ",
+  "skin": "sander",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "qn_2_innkeeper",
+    "pose": "hips"
+   }
+  ]
+ },
+ "tho_san_a": {
+  "name": "Brida",
+  "title": "Thợ săn",
+  "skin": "greta",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "qn_1_cho",
+    "pose": "folded",
+    "from": 12000,
+    "to": 24000
+   },
+   {
+    "at": "san_1",
+    "pose": "work"
+   }
+  ]
+ },
+ "so_cung": {
+  "name": "Sơ Lene",
+  "title": "Người giữ đền",
+  "skin": "ilse",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "shrine_keeper_ngoaithanh",
+    "pose": "pray"
+   }
+  ]
+ },
+ "dorian": {
+  "name": "Ngài Dorian",
+  "title": "Coi việc đường sá",
+  "skin": "dell",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "hoi_dong",
+    "pose": "folded"
+   }
+  ]
+ },
+ "ingrid": {
+  "name": "Bà Ingrid",
+  "title": "Coi kho lúa",
+  "skin": "marn",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "hoi_dong_2",
+    "pose": "hips"
+   }
+  ]
+ },
+ "petra": {
+  "name": "Nadia",
+  "title": "Hầu phòng",
+  "skin": "odette",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "hoang_gia",
+    "pose": "work"
    }
   ]
  }

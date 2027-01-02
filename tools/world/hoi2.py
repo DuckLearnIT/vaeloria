@@ -331,9 +331,9 @@ def deosuong(w):
         for k in range(-9, 10): x, z = GX-20-i*3, GZ+8+k; g = w.ground(x, z); (w.put(x, g+1, z, 'azalea_leaves[persistent=true]') if h(x, 2, z) < .9 and (x, g+1, z) not in w.b else None)
     return A
 # ------------------------------------------------------------------ dấu vết tinh anh
-def dauvet(w):
-    A = {}; bx, bz = 868, -238; tx, tz = 1084, 446
-    if w.dry: w.pad(bx-9, bz-9, bx+9, bz+9, w.natural(bx-6, bz-6, bx+6, bz+6), 7, True); w.pad(tx-10, tz-10, tx+10, tz+10, 64, 6, True); w.pad(991, 313, 1009, 331, 66, 7, True); return A
+def vetlon(w):
+    A = {}; bx, bz = 868, -238
+    if w.dry: w.pad(bx-9, bz-9, bx+9, bz+9, w.natural(bx-6, bz-6, bx+6, bz+6), 7, True); return A
     # Lợn Rừng Đá Cuội: luống lúa cày nát thành vệt thẳng, mảnh đá vôi rơi dọc đường, hang đá cuối vệt
     p0, p1 = (838, -274), (862, -244); n = 60
     for i in range(n+1):
@@ -349,12 +349,20 @@ def dauvet(w):
         a, b = round(math.cos(an)*9), round(math.sin(an)*9)
         for p, q in disk(1.6): [w.put(bx+a+p, G+y, bz+b+q, Patch(('calcite', 3), ('cobblestone', 3), ('mossy_cobblestone', 2), ('andesite', 2), cell=2)) for y in range(0, 1+int(3.4*h(a+p, 2, b+q)))]
     A['vet_lon_1'] = pt(w, 846, -264); A['vet_lon_2'] = pt(w, 857, -250); A['enc_lonchua'] = [bx+.5, G+1, bz+.5, 0]
+    return A
+def vetcoc(w):
+    A = {}; tx, tz = 1084, 446
+    if w.dry: w.pad(tx-10, tz-10, tx+10, tz+10, 64, 6, True); return A
     # Cóc Bùn: vũng nước cạn sủi bọt xám ngay cửa xả
     for a, b in disk(10):
         d = math.hypot(a, b)+1.5*soft(tx+a, tz+b, 4, 5); x, z = tx+a, tz+b
         if d < 10: w.put(x, 64, z, Patch(('mud', 5), ('clay', 1), ('packed_mud', 1), ('gravel', 1), cell=3)); w.put(x, 65, z, NUOC if d < 8.6 else 'air'); [w.put(x, y, z, 'air') for y in range(66, 70)]
         if 8.2 < d < 10 and h(x, 4, z) < .5: w.put(x, 65, z, F_('reed')); w.put(x, 66, z, F_('reed_top'))
     A['vet_coc_1'] = pt(w, 1098, 432); A['vet_coc_2'] = pt(w, 1088, 436); A['enc_coc'] = [tx+.5, 65, tz+.5, 0]
+    return A
+def vethuou(w):
+    A = {}
+    if w.dry: w.pad(991, 313, 1009, 331, 66, 7, True); return A
     # Hươu Gai: lá phong bị gai đóng thành hàng trên ba thân cây
     s = [1040, 236]
     for i, (x, z) in enumerate(((1010, 276), (990, 290), (1008, 303))):
@@ -368,8 +376,12 @@ def dauvet(w):
         an = k*math.tau/10+.2
         if 4.2 < an < 5.2: continue
         a, b = round(math.cos(an)*9), round(math.sin(an)*9); [w.put(hx+a, g+q, hz+b, log('stripped_mangrove_log') if q < 3 else 'mangrove_roots') for q in range(1, 3+k % 3)]; w.put(hx+a+1, g+1, hz+b, 'mangrove_roots')
-    # Ưng Cánh Sắt: ổ ở miệng mỏ sắt hoàng gia
-    A['enc_ung'] = pt(w, QUARRY[0]-6, QUARRY[1]+4); A['vet_ung_2'] = pt(w, TOWER[0]+4, TOWER[1]+9); g = w.ground(TOWER[0]+4, TOWER[1]+9); w.put(TOWER[0]+4, g+1, TOWER[1]+9, 'light_gray_carpet'); return A
+    return A
+def vetung(w):
+    A = {}
+    if w.dry: return A
+    # Ưng Cánh Sắt: lông rơi dưới chân tháp, ổ ở miệng mỏ sắt hoàng gia (diadanh.moda)
+    A['vet_ung_2'] = pt(w, TOWER[0]+4, TOWER[1]+9); g = w.ground(TOWER[0]+4, TOWER[1]+9); w.put(TOWER[0]+4, g+1, TOWER[1]+9, 'light_gray_carpet'); return A
 def dapdo(w):
     """Ba tay quay và ba bầu đo nước trong nhà máy trục; nắp hầm bật mở khi đủ ba chìa."""
     A = {}
@@ -394,7 +406,3 @@ def vuonthuoc(w):
             k = h(x, 4, z)
             if (x+z*2) % 5 == 0 and k < .85: w.put(x, g, z, 'coarse_dirt'); w.sw('vuon_xanh', 'vuon_xanh', x, g+1, z, 'fern', 'blue_orchid' if k < .5 else 'cornflower'); w.sw('vuon_xanh', 'vuon_xanh', x, g+2, z, 'air', 'light[level=8]' if k < .3 else 'air'); n += 1
     print('  vườn', n); A['vuon_elara'] = pt(w, 1016, -496); return A
-def layout(w):
-    A = {}
-    for fn in (dapdo, vuonthuoc, cong, hamtrang, hocvien, xuongduc, ngap, dongcan, deosuong, dauvet): A.update(fn(w))
-    return A

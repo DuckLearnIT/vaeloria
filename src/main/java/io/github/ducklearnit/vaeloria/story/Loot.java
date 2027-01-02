@@ -1,6 +1,5 @@
 package io.github.ducklearnit.vaeloria.story;
 
-import io.github.ducklearnit.vaeloria.core.Balance;
 import io.github.ducklearnit.vaeloria.mob.MobKind;
 import io.github.ducklearnit.vaeloria.mob.RpgMob;
 import io.github.ducklearnit.vaeloria.rpg.PlayerRpg;

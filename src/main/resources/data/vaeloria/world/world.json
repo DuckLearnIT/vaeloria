@@ -43,8 +43,8 @@
    "name": "Làng Solbrook",
    "kingdom": "aurelia",
    "kind": "village",
-   "x": 480,
-   "z": 1090,
+   "x": 737,
+   "z": 1645,
    "y": 68,
    "radius": 62,
    "shape": "valley"
@@ -53,8 +53,8 @@
    "name": "Làng Đồng Vàng",
    "kingdom": "aurelia",
    "kind": "village",
-   "x": 340,
-   "z": 790,
+   "x": 514,
+   "z": 1183,
    "y": 71,
    "radius": 56,
    "shape": "valley"
@@ -63,8 +63,8 @@
    "name": "Thị trấn Bến Liễu",
    "kingdom": "aurelia",
    "kind": "town",
-   "x": 40,
-   "z": 930,
+   "x": 61,
+   "z": 1394,
    "y": 67,
    "radius": 74,
    "shape": "valley"
@@ -73,8 +73,8 @@
    "name": "Kinh đô Bạch Thành",
    "kingdom": "aurelia",
    "kind": "capital",
-   "x": -350,
-   "z": 716,
+   "x": -526,
+   "z": 1071,
    "y": 94,
    "radius": 118,
    "shape": "hill"
@@ -83,8 +83,8 @@
    "name": "Làng Trà Mây",
    "kingdom": "kazenori",
    "kind": "village",
-   "x": 1080,
-   "z": 470,
+   "x": 1619,
+   "z": 704,
    "y": 78,
    "radius": 56,
    "shape": "valley"
@@ -93,8 +93,8 @@
    "name": "Làng Chài Sương",
    "kingdom": "kazenori",
    "kind": "village",
-   "x": 1060,
-   "z": -60,
+   "x": 1589,
+   "z": -89,
    "y": 66,
    "radius": 56,
    "shape": "valley"
@@ -103,8 +103,8 @@
    "name": "Thị trấn Đèn Giấy",
    "kingdom": "kazenori",
    "kind": "town",
-   "x": 640,
-   "z": -300,
+   "x": 959,
+   "z": -449,
    "y": 66,
    "radius": 74,
    "shape": "valley"
@@ -113,8 +113,8 @@
    "name": "Kinh đô Torii",
    "kingdom": "kazenori",
    "kind": "capital",
-   "x": 560,
-   "z": 170,
+   "x": 839,
+   "z": 254,
    "y": 118,
    "radius": 118,
    "shape": "hill"
@@ -123,8 +123,8 @@
    "name": "Tiền đồn Du Mục",
    "kingdom": "qasir",
    "kind": "village",
-   "x": -860,
-   "z": 390,
+   "x": -1289,
+   "z": 584,
    "y": 78,
    "radius": 56,
    "shape": "valley"
@@ -133,8 +133,8 @@
    "name": "Làng Chà Là",
    "kingdom": "qasir",
    "kind": "village",
-   "x": -1130,
-   "z": -10,
+   "x": -1694,
+   "z": -14,
    "y": 70,
    "radius": 56,
    "shape": "valley"
@@ -143,7 +143,7 @@
    "name": "Thị trấn Chợ Vòm",
    "kingdom": "qasir",
    "kind": "town",
-   "x": -800,
+   "x": -1199,
    "z": 0,
    "y": 74,
    "radius": 74,
@@ -153,8 +153,8 @@
    "name": "Kinh đô Hổ Phách",
    "kingdom": "qasir",
    "kind": "capital",
-   "x": -500,
-   "z": -90,
+   "x": -749,
+   "z": -134,
    "y": 78,
    "radius": 110,
    "shape": "hill"
@@ -163,8 +163,8 @@
    "name": "Tiền đồn Thông",
    "kingdom": "skjold",
    "kind": "village",
-   "x": -430,
-   "z": -1060,
+   "x": -644,
+   "z": -1589,
    "y": 78,
    "radius": 56,
    "shape": "valley"
@@ -173,8 +173,8 @@
    "name": "Làng Suối Nóng",
    "kingdom": "skjold",
    "kind": "village",
-   "x": -380,
-   "z": -740,
+   "x": -569,
+   "z": -1109,
    "y": 74,
    "radius": 56,
    "shape": "valley"
@@ -184,7 +184,7 @@
    "kingdom": "skjold",
    "kind": "town",
    "x": 0,
-   "z": -1120,
+   "z": -1679,
    "y": 67,
    "radius": 74,
    "shape": "valley"
@@ -193,11 +193,21 @@
    "name": "Pháo đài Lò Sưởi",
    "kingdom": "skjold",
    "kind": "capital",
-   "x": 60,
-   "z": -540,
+   "x": 89,
+   "z": -809,
    "y": 112,
    "radius": 110,
    "shape": "hill"
+  },
+  "ngoaithanh": {
+   "name": "Ngoại Thành",
+   "kingdom": "aurelia",
+   "kind": "quarter",
+   "x": -527,
+   "z": 874,
+   "y": 91,
+   "radius": 132,
+   "shape": "valley"
   }
  },
  "gates": {
@@ -205,12 +215,12 @@
    "name": "Đèo Sương",
    "points": [
     [
-     668,
-     843
+     1009,
+     1262
     ],
     [
-     832,
-     724
+     1244,
+     1088
     ]
    ],
    "opens": "kazenori"
@@ -219,12 +229,12 @@
    "name": "Đèo Cát",
    "points": [
     [
-     -714,
-     840
+     -1070,
+     1259
     ],
     [
-     -833,
-     667
+     -1249,
+     1000
     ]
    ],
    "opens": "qasir"
@@ -233,12 +243,12 @@
    "name": "Đèo Băng",
    "points": [
     [
-     -838,
-     -642
+     -1256,
+     -962
     ],
     [
-     -667,
-     -833
+     -1000,
+     -1249
     ]
    ],
    "opens": "skjold"

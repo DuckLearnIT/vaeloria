@@ -23,6 +23,9 @@ public final class Affinity {
     private Affinity() {}
 
     public static boolean vein(ServerPlayer player) {
+        if (!io.github.ducklearnit.vaeloria.world.Continent.is(player.level())) {
+            return false;
+        }
         for (String name : VEINS) {
             Vec3 at = NpcData.position(name);
             if (at != null && at.distanceToSqr(player.position()) < 14 * 14) {

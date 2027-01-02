@@ -19,7 +19,7 @@ public final class RpgArmor extends Item implements GearItem, Equipable {
     private final String look;
 
     public RpgArmor(int tier, int quality, String look) {
-        super(new Item.Properties().stacksTo(1).setNoRepair());
+        super(new Item.Properties().stacksTo(1));
         this.tier = tier;
         this.quality = quality;
         this.look = look;
@@ -60,7 +60,7 @@ public final class RpgArmor extends Item implements GearItem, Equipable {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Level level, List<Component> lines, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, Item.TooltipContext level, List<Component> lines, TooltipFlag flag) {
         describe(stack, lines);
     }
 

@@ -51,17 +51,22 @@ final class StoryActions {
             case "lend" -> { // đồ tập: ai đã có rồi thì thôi
                 if (Quests.countItem(player, "vaeloria:" + arg) == 0) {
                     Quests.give(player, "vaeloria:" + arg);
-                    player.level().playSound(null, player.blockPosition(), net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_LEATHER, net.minecraft.sounds.SoundSource.PLAYERS, 1, 1);
+                    player.level().playSound(null, player.blockPosition(), net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_LEATHER.value(), net.minecraft.sounds.SoundSource.PLAYERS, 1, 1);
                 }
             }
             case "art" -> {
                 io.github.ducklearnit.vaeloria.core.Art art = io.github.ducklearnit.vaeloria.core.Art.ALL.get(arg);
-                io.github.ducklearnit.vaeloria.combat.Blade.learn(player, art, "Người lính chỉ cho bạn.");
+                io.github.ducklearnit.vaeloria.combat.Blade.learn(player, art, io.github.ducklearnit.vaeloria.combat.Bulwark.is(art.style()) ? "Ông Harek chỉ cho bạn." : io.github.ducklearnit.vaeloria.combat.Hunt.is(art.style()) ? "Kaelen chỉ cho bạn." : "Người lính chỉ cho bạn.");
             }
+            case "sluice" -> Sluice.start(player);
             case "yard" -> Yard.borrow(player, arg);
             case "spar" -> Yard.spar(player, arg);
             case "give" -> Quests.give(player, "vaeloria:" + arg);
-            default -> throw new IllegalArgumentException("Chưa có hành động hội thoại " + verb);
+            default -> { // các dịch vụ trong kinh đô nằm ở gói city
+                if (!io.github.ducklearnit.vaeloria.city.City.act(player, verb, arg)) {
+                    throw new IllegalArgumentException("Chưa có hành động hội thoại " + verb);
+                }
+            }
         }
     }
 }

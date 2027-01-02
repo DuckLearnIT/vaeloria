@@ -18,13 +18,14 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.OpenDoorGoal;
 import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.level.pathfinder.Path;
+import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.Vec3;
 
 /** Một nhân vật có chỗ theo giờ và theo cốt truyện, tự đi bộ giữa các chỗ. Không lưu ra đĩa: {@link NpcManager} luôn đặt lại theo danh sách. */
@@ -32,9 +33,13 @@ public final class NpcEntity extends PathfinderMob {
     private static final EntityDataAccessor<String> ID = SynchedEntityData.defineId(NpcEntity.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<String> STANCE = SynchedEntityData.defineId(NpcEntity.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<String> BUBBLE = SynchedEntityData.defineId(NpcEntity.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<Boolean> SHELTER = SynchedEntityData.defineId(NpcEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> CHATTING = SynchedEntityData.defineId(NpcEntity.class, EntityDataSerializers.BOOLEAN);
     /** Các dáng của người trong Tĩnh Miên. */
     private static final Set<String> STILL = Set.of("tinhmien", "tinhmien_giuong", "tinhmien_dung", "guc");
+    private static final Set<String> SHELTERABLE = Set.of("dao", "choi", "work", "sweep", "tend", "write", "read", "carry", "grind", "fish", "lantern", "play_lute", "folded");
     private static final double WALK = 0.5;
+    public static final String ROAD_EVENT_TAG = "vaeloria_roadevent";
 
     private NpcData.Station station;
     private Vec3 home = Vec3.ZERO;
@@ -45,6 +50,8 @@ public final class NpcEntity extends PathfinderMob {
     private int tries;
     private int bubbleTicks;
     private int roam;
+    private int chatTicks;
+    private Vec3 chatTarget;
     private Vec3 lastSpot = Vec3.ZERO;
     long greetedAt = -9999;
 
@@ -52,14 +59,14 @@ public final class NpcEntity extends PathfinderMob {
         super(type, level);
         setInvulnerable(true);
         setPersistenceRequired();
-        setMaxUpStep(1);
+        getAttribute(Attributes.STEP_HEIGHT).setBaseValue(1);
         if (getNavigation() instanceof GroundPathNavigation ground) {
             ground.setCanOpenDoors(true);
             ground.setMaxVisitedNodesMultiplier(4);
         }
-        setPathfindingMalus(BlockPathTypes.WATER, 16);
-        setPathfindingMalus(BlockPathTypes.DANGER_FIRE, 16);
-        setPathfindingMalus(BlockPathTypes.DAMAGE_FIRE, -1);
+        setPathfindingMalus(PathType.WATER, 16);
+        setPathfindingMalus(PathType.DANGER_FIRE, 16);
+        setPathfindingMalus(PathType.DAMAGE_FIRE, -1);
     }
 
     @Override
@@ -69,7 +76,61 @@ public final class NpcEntity extends PathfinderMob {
 
     void setup(String id) {
         entityData.set(ID, id);
-        setCustomName(Component.literal(NpcData.NPCS.get(id).name()));
+        NpcData.Npc npc = NpcData.lookup(id);
+        setCustomName(Component.literal(npc == null ? id : npc.name()));
+    }
+
+    /** Đặt NPC tạm cho sự kiện ven đường: không lưu đĩa và tự xóa khi người chơi đi xa. */
+    public void setupRoadEvent(String eventId, double[] at, String pose, String hand) {
+        String id = "ev:" + eventId;
+        entityData.set(ID, id);
+        NpcData.Npc npc = NpcData.lookup(id);
+        setCustomName(Component.literal(npc == null ? eventId : npc.name()));
+        addTag(ROAD_EVENT_TAG);
+        station = new NpcData.Station(null, 0, 0, "", pose, hand);
+        home = new Vec3(at[0], at[1], at[2]);
+        homeYaw = (float) at[3];
+        settle();
+    }
+
+    public boolean isRoadEvent() {
+        return npcId().startsWith("ev:");
+    }
+
+    public boolean sheltering() {
+        return entityData.get(SHELTER);
+    }
+
+    public boolean chatting() {
+        return entityData.get(CHATTING);
+    }
+
+    /** Tạm dừng đi lại và quay mặt về phía người đang nói chuyện cặp. */
+    public void faceChat(NpcEntity other, int ticks) {
+        if (other == null || asleep() || inBed()) {
+            return;
+        }
+        chatTarget = other.position();
+        chatTicks = Math.max(chatTicks, ticks);
+        entityData.set(CHATTING, true);
+        if (roams(stance()) || walking) {
+            getNavigation().stop();
+        }
+    }
+
+    /** Ánh xạ dáng {@code work} chung sang đúng việc của từng người ở Aurelia. */
+    public static String resolveWorkPose(String id, String rawPose) {
+        if (!"work".equals(rawPose) || id == null) {
+            return rawPose == null ? "" : rawPose;
+        }
+        return switch (id) {
+            case "hilda" -> "sweep";
+            case "dan_anh", "bram", "linh_c" -> "carry";
+            case "dan_ruong", "dan_co", "berta", "dan_banh", "gaston", "linh_b" -> "tend";
+            case "elara", "greta", "dan_det", "noor" -> "write";
+            case "dan_da" -> "grind";
+            default -> "work";
+        };
     }
 
     NpcData.Station station() {
@@ -104,15 +165,19 @@ public final class NpcEntity extends PathfinderMob {
         walking = false;
         getNavigation().stop();
         setDeltaMovement(Vec3.ZERO);
-        String pose = station.pose() == null ? "" : station.pose();
-        boolean loose = roams(pose);
+        String pose = resolveWorkPose(npcId(), station.pose());
+        boolean loose = !isRoadEvent() && roams(pose);
         setNoGravity(!loose);
         moveTo(home.x, home.y, home.z, homeYaw, 0);
         setYHeadRot(homeYaw);
         setYBodyRot(homeYaw);
         entityData.set(STANCE, pose);
-        setItemSlot(EquipmentSlot.MAINHAND, station.hand() == null ? ItemStack.EMPTY
-                : new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.tryParse(station.hand()))));
+        if (station.hand() == null || station.hand().isBlank()) {
+            setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+        } else {
+            ResourceLocation key = ResourceLocation.tryParse(station.hand());
+            setItemSlot(EquipmentSlot.MAINHAND, key == null ? ItemStack.EMPTY : new ItemStack(BuiltInRegistries.ITEM.get(key)));
+        }
     }
 
     private static boolean roams(String pose) {
@@ -140,7 +205,7 @@ public final class NpcEntity extends PathfinderMob {
     }
 
     public NpcData.Npc npc() {
-        return NpcData.NPCS.get(npcId());
+        return NpcData.lookup(npcId());
     }
 
     public String stance() {
@@ -157,11 +222,13 @@ public final class NpcEntity extends PathfinderMob {
     }
 
     @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        entityData.define(ID, "");
-        entityData.define(STANCE, "");
-        entityData.define(BUBBLE, "");
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(ID, "");
+        builder.define(STANCE, "");
+        builder.define(BUBBLE, "");
+        builder.define(SHELTER, false);
+        builder.define(CHATTING, false);
     }
 
     @Override
@@ -173,18 +240,40 @@ public final class NpcEntity extends PathfinderMob {
         if (bubbleTicks > 0 && --bubbleTicks == 0) {
             entityData.set(BUBBLE, "");
         }
+        if (chatTicks > 0 && --chatTicks == 0) {
+            chatTarget = null;
+            entityData.set(CHATTING, false);
+        }
+        if (tickCount % 10 == 0) {
+            boolean shelter = level().isRaining() && !asleep() && !inBed()
+                    && SHELTERABLE.contains(stance()) && level().canSeeSky(blockPosition().above());
+            if (shelter != entityData.get(SHELTER)) {
+                entityData.set(SHELTER, shelter);
+            }
+        }
         if (asleep() || inBed() || station == null) {
+            return;
+        }
+        if (chatTicks > 0 && chatTarget != null) {
+            faceTarget(chatTarget);
             return;
         }
         if (walking) {
             walk();
             return;
         }
-        if (roams(stance())) {
+        if (!isRoadEvent() && roams(stance())) {
             roam();
             return;
         }
         stand();
+    }
+
+    private void faceTarget(Vec3 target) {
+        getLookControl().setLookAt(target.x, target.y + 1.4, target.z, 25, 25);
+        float yaw = (float) Math.toDegrees(Math.atan2(target.z - getZ(), target.x - getX())) - 90;
+        setYBodyRot(Mth.approachDegrees(yBodyRot, yaw, 9));
+        setYRot(yBodyRot);
     }
 
     private void walk() {
@@ -242,6 +331,17 @@ public final class NpcEntity extends PathfinderMob {
             swing(InteractionHand.MAIN_HAND, true);
             level().playSound(null, blockPosition(), SoundEvents.WOOD_HIT, SoundSource.NEUTRAL, 0.7f, 0.8f + random.nextFloat() * 0.2f);
         }
+        if (near != null && near.distanceToSqr(this) < 144) {
+            if (pose.equals("sweep") && tickCount % 32 == 0) {
+                level().playSound(null, blockPosition(), SoundEvents.GRASS_STEP, SoundSource.NEUTRAL, 0.16f, 0.9f + random.nextFloat() * 0.15f);
+            } else if (pose.equals("tend") && tickCount % 48 == 0) {
+                level().playSound(null, blockPosition(), SoundEvents.CROP_PLANTED, SoundSource.NEUTRAL, 0.14f, 1.0f + random.nextFloat() * 0.2f);
+            } else if (pose.equals("write") && tickCount % 90 == 0) {
+                level().playSound(null, blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.NEUTRAL, 0.16f, 0.95f + random.nextFloat() * 0.15f);
+            } else if (pose.equals("grind") && tickCount % 44 == 0) {
+                level().playSound(null, blockPosition(), SoundEvents.GRINDSTONE_USE, SoundSource.NEUTRAL, 0.12f, 1.1f + random.nextFloat() * 0.15f);
+            }
+        }
     }
 
     @Override
@@ -252,7 +352,11 @@ public final class NpcEntity extends PathfinderMob {
                 walkTicks = 0;
                 getLookControl().setLookAt(player, 90, 90);
             }
-            io.github.ducklearnit.vaeloria.story.Dialogues.open(serverPlayer, this);
+            if (isRoadEvent()) {
+                io.github.ducklearnit.vaeloria.story.RoadEvents.interact(serverPlayer, this);
+            } else {
+                io.github.ducklearnit.vaeloria.story.Dialogues.open(serverPlayer, this);
+            }
         }
         return hand == InteractionHand.MAIN_HAND ? InteractionResult.sidedSuccess(level().isClientSide) : InteractionResult.PASS;
     }
@@ -291,7 +395,7 @@ public final class NpcEntity extends PathfinderMob {
     }
 
     @Override
-    public boolean canBeLeashed(Player player) {
+    public boolean canBeLeashed() {
         return false;
     }
 

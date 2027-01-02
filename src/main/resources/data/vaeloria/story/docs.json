@@ -179,5 +179,59 @@
   "pages": [
    "Thợ đá khắc chơi lúc nghỉ trưa.\n\nMột hình hất lên, một hình bổ xuống, một hình chém sang phải. Người trong hình đang ở trên không."
   ]
+ },
+ "so_kho": {
+  "title": "Sổ kho, trang gấp góc",
+  "kind": "giay",
+  "place": "Trạm Xe Bốn Ngả",
+  "pages": [
+   "Ngày mùng ba. Giấy ghi gửi mười xe lúa.\n\nCổng thành đếm được sáu.",
+   "Ngày mười một. Giấy ghi mười hai xe.\n\nCổng thành đếm được bảy.",
+   "Tôi hỏi phó kho Dreis. Ông ấy bảo tôi đếm nhầm.\n\nTôi đếm lại ba lần rồi."
+  ]
+ },
+ "thu_deo": {
+  "title": "Bản thảo thư, chưa gửi",
+  "kind": "thu",
+  "place": "Vườn Thượng Uyển",
+  "pages": [
+   "Kính gửi sứ giả,\n\nVề việc mở lại Đèo Sương, chúng tôi đang xem xét.",
+   "(gạch đi) Chúng tôi không có đủ lính để giữ đèo.\n\n(gạch đi) Chúng tôi không biết sương từ đâu tới.",
+   "Chúng tôi đang xem xét."
+  ]
+ },
+ "bg_1": {
+  "title": "Bài giảng, mảnh thứ nhất",
+  "kind": "giay",
+  "place": "Học Viện Mạch Thuật",
+  "pages": [
+   "Mạch chảy dưới đất như nước chảy dưới băng. Ta vẽ phép là khoét một lỗ nhỏ trên băng.\n\n(chữ bên lề) Khoét nhiều lỗ quá thì sao?"
+  ]
+ },
+ "bg_2": {
+  "title": "Bài giảng, mảnh thứ hai",
+  "kind": "giay",
+  "place": "Học Viện Mạch Thuật",
+  "pages": [
+   "Vòng tròn giữ cho lỗ không rộng thêm. Vẽ xong phải khép vòng.\n\n(chữ bên lề) Thầy không trả lời câu hỏi của tôi."
+  ]
+ },
+ "bg_3": {
+  "title": "Bài giảng, mảnh thứ ba",
+  "kind": "giay",
+  "place": "Học Viện Mạch Thuật",
+  "pages": [
+   "Ai hỏi nhiều thì ra ngoài sân mà tự vẽ.\n\n(chữ bên lề) Tôi ra sân. Vẽ xong thì tuyết quanh vòng tròn tan hết, mà trong vòng thì không."
+  ]
+ },
+ "so_chi": {
+  "title": "Sổ chi của Hội đồng",
+  "kind": "so",
+  "place": "Cung Bạch Thành",
+  "pages": [
+   "Còn lại trong quỹ: đủ cho một việc.\n\nKhông đủ cho hai việc. Đã đếm lại.",
+   "Sửa đường cái: xe chạy nhanh hơn, tiền xe rẻ đi.\n\nMở kho lúa: quán dọc đường có gạo, người đi đường ngủ rẻ hơn.",
+   "(ghi nhỏ ở góc) Họp lần thứ mười bốn. Trà nguội."
+  ]
  }
 }

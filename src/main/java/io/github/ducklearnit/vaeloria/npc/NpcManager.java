@@ -1,22 +1,19 @@
 package io.github.ducklearnit.vaeloria.npc;
 
-import io.github.ducklearnit.vaeloria.Vaeloria;
+import io.github.ducklearnit.vaeloria.platform.ServerStoppedEvent;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.TickEvent;
 import io.github.ducklearnit.vaeloria.registry.ModEntities;
 import io.github.ducklearnit.vaeloria.story.WorldStory;
+import io.github.ducklearnit.vaeloria.world.Continent;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.Level;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.server.ServerStoppedEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /** Giữ cho mỗi NPC có đúng một bản, đúng chỗ theo giờ, đúng trạng thái cốt truyện. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID)
 public final class NpcManager {
     private static final double WATCH = 44;
 
@@ -41,7 +38,7 @@ public final class NpcManager {
 
     @SubscribeEvent
     public static void onLevelTick(TickEvent.LevelTickEvent event) {
-        if (event.phase == TickEvent.Phase.END && event.level instanceof ServerLevel level && level.dimension() == Level.OVERWORLD) {
+        if (event.phase == TickEvent.Phase.END && event.level instanceof ServerLevel level && Continent.is(level)) {
             // Chia đều cả danh sách ra 20 tick để không dồn việc vào một nhịp.
             int slot = (int) (level.getGameTime() % 20), i = 0;
             for (var entry : NpcData.NPCS.entrySet()) {
@@ -76,7 +73,7 @@ public final class NpcManager {
         if (current != null) {
             NpcEntity entity = current;
             if (!station.equals(entity.station())) {
-                entity.go(station, at, level.getNearestPlayer(entity, WATCH) != null && level.isPositionEntityTicking(BlockPos.containing(at[0], at[1], at[2])));
+                entity.go(station, at, !io.github.ducklearnit.vaeloria.story.Films.rolling() && level.getNearestPlayer(entity, WATCH) != null && level.isPositionEntityTicking(BlockPos.containing(at[0], at[1], at[2])));
             } else {
                 entity.hold();
             }

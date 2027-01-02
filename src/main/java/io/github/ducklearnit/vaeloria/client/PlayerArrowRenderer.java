@@ -6,7 +6,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 
 final class PlayerArrowRenderer extends ArrowRenderer<PlayerArrow> {
-    private static final ResourceLocation TEXTURE = new ResourceLocation("textures/entity/projectiles/arrow.png");
+    private static final ResourceLocation TEXTURE = ResourceLocation.parse("textures/entity/projectiles/arrow.png");
 
     PlayerArrowRenderer(EntityRendererProvider.Context context) {
         super(context);

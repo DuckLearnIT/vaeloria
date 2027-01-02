@@ -57,7 +57,8 @@ put(GEN+'/noise/cave_a.json', dict(firstOctave=-6, amplitudes=[1.0, .5])); put(G
 put(GEN+'/noise_settings/continent.json', dict(aquifers_enabled=True, default_block=st('stone'), default_fluid=st('water[level=0]'), disable_mob_generation=False, legacy_random_source=False,
     noise=dict(height=384, min_y=-64, size_horizontal=1, size_vertical=2), ore_veins_enabled=False, sea_level=SEA, spawn_target=[], noise_router=router, surface_rule=surface))
 dims = {'minecraft:overworld': {'type': 'minecraft:overworld', 'generator': {'type': 'minecraft:noise', 'settings': 'vaeloria:continent', 'biome_source': {'type': 'vaeloria:continent', 'biomes': ['vaeloria:'+i for i in IDS]}}}}
-put(ROOT+'/minecraft/worldgen/world_preset/normal.json', {'dimensions': dims})
+# kiểu thế giới riêng, không đè lên kiểu Mặc định của game
+put(GEN+'/world_preset/luc_dia.json', {'dimensions': dims}); put(ROOT+'/minecraft/tags/worldgen/world_preset/normal.json', {'values': ['vaeloria:luc_dia']})
 
 # ---------- cây cỏ
 def simple(s, w=1): return {'data': {'type': 'minecraft:simple_state_provider', 'state': st(s)}, 'weight': w}
@@ -75,12 +76,16 @@ for t in trees.SPECIES: put(GEN+f'/configured_feature/{t}.json', {'type': 'vaelo
 def patch(name, items, tries=48, xz=7):
     put(GEN+f'/configured_feature/{name}.json', {'type': 'minecraft:random_patch', 'config': dict(tries=tries, xz_spread=xz, y_spread=3, feature={'feature': {'type': 'minecraft:simple_block', 'config': {'to_place': provider(items)}},
         'placement': [{'type': 'minecraft:block_predicate_filter', 'predicate': {'type': 'minecraft:matching_blocks', 'blocks': 'minecraft:air'}}]})})
-patch('flowers_meadow', [('dandelion', 3), ('cornflower', 3), ('oxeye_daisy', 3), ('azure_bluet', 2), ('poppy', 2)], 40, 6); patch('flowers_field', [('poppy', 4), ('cornflower', 2), ('dandelion', 2)], 24, 5)
-patch('flowers_white', [('oxeye_daisy', 4), ('azure_bluet', 4), ('white_tulip', 2), ('lily_of_the_valley', 1)], 36, 6); patch('grass_mix', [('grass', 6), ('fern', 1)], 40, 7)
-patch('reeds', [('tall_grass[half=lower]', 3), ('large_fern[half=lower]', 1)], 60, 6); patch('leaflitter', [('dead_bush', 1), ('grass', 3)], 14, 6); patch('mushrooms', [('red_mushroom', 1), ('brown_mushroom', 2)], 20, 5)
+N = 'natures_spirit:'      # cỏ hoa của mod Nature's Spirit trộn với loại sẵn có
+patch('flowers_meadow', [(N+'bluebell', 3), (N+'anemone', 2), (N+'yellow_wildflower', 3), (N+'purple_wildflower', 2), ('oxeye_daisy', 2), ('cornflower', 1), ('poppy', 1), (N+'foxglove[half=lower]', 1), (N+'lavender[half=lower]', 1)], 40, 6)
+patch('flowers_field', [('poppy', 4), ('cornflower', 2), (N+'yellow_wildflower', 3), (N+'oat_grass', 4), (N+'tall_oat_grass[half=lower]', 3)], 28, 5)
+patch('flowers_white', [('oxeye_daisy', 3), ('azure_bluet', 2), ('white_tulip', 1), (N+'white_heather', 3), (N+'purple_heather', 2), (N+'dwarf_blossoms', 1)], 36, 6)
+patch('grass_mix', [('short_grass', 6), ('fern', 1), (N+'melic_grass', 2), (N+'lush_fern', 1), (N+'tall_melic_grass[half=lower]', 1)], 40, 7)
+patch('reeds', [(N+'cattail[half=lower]', 3), (N+'sedge_grass', 3), (N+'tall_sedge_grass[half=lower]', 2)], 60, 6)
+patch('leaflitter', [(N+'flaxen_fern', 2), (N+'scorched_grass', 1), ('dead_bush', 1), ('short_grass', 2)], 14, 6); patch('mushrooms', [('red_mushroom', 1), ('brown_mushroom', 2)], 20, 5)
 reed = lambda k: provider(f'vaeloria:{k}[facing=north]')
 put(GEN+'/configured_feature/reed_tall.json', {'type': 'minecraft:random_patch', 'config': dict(tries=70, xz_spread=6, y_spread=2, feature={'feature': {'type': 'minecraft:block_column', 'config': {'direction': 'up', 'prioritize_tip': True, 'allowed_placement': {'type': 'minecraft:matching_blocks', 'blocks': 'minecraft:air'},
-    'layers': [{'height': {'type': 'minecraft:uniform', 'value': {'min_inclusive': 1, 'max_inclusive': 3}}, 'provider': reed('reed')}, {'height': 1, 'provider': reed('reed_top')}]}},
+    'layers': [{'height': {'type': 'minecraft:uniform', 'min_inclusive': 1, 'max_inclusive': 3}, 'provider': reed('reed')}, {'height': 1, 'provider': reed('reed_top')}]}},
     'placement': [{'type': 'minecraft:block_predicate_filter', 'predicate': {'type': 'minecraft:all_of', 'predicates': [{'type': 'minecraft:matching_blocks', 'blocks': 'minecraft:air'}, {'type': 'minecraft:matching_blocks', 'offset': [0, -1, 0], 'blocks': ['minecraft:grass_block', 'minecraft:mud', 'minecraft:dirt', 'minecraft:gravel', 'minecraft:sand', 'minecraft:clay']}]}}]})})
 def place(name, feature, count=None, rarity=None, under='grass', noise=None):
     m = []
@@ -141,7 +146,5 @@ for b in IDS:
     if b in COLD: steps[10] = ['minecraft:freeze_top_layer']
     put(GEN+f'/biome/{b}.json', dict(has_precipitation=b not in DRY, temperature=-.5 if b in COLD else 1.6 if b in DRY else .7, downfall=.1 if b in DRY else .6, effects=fx, carvers={}, features=steps, spawn_costs={},
         creature_spawn_probability=.06 if animals else 0, spawners={**{k: [] for k in ['monster', 'ambient', 'axolotls', 'underground_water_creature', 'water_creature', 'water_ambient', 'misc']}, 'creature': [dict(type=mc(a), weight=8, minCount=2, maxCount=3) for a in animals]}))
-# không đưa công trình vanilla vào thế giới
-for s in sorted(os.listdir(ROOT+'/minecraft/worldgen/structure_set')):
-    put(ROOT+'/minecraft/worldgen/structure_set/'+s, dict(structures=[], placement={'type': 'minecraft:random_spread', 'salt': 1, 'spacing': 4000, 'separation': 1}))
+# công trình của game gốc bị loại khỏi lục địa trong mixin/ChunkGeneratorMixin.java
 print(len(IDS), 'biome,', len(os.listdir(GEN+'/placed_feature')), 'feature')

@@ -2,7 +2,12 @@
 # Toàn bộ bản đồ được vẽ ở KHUNG GỐC, Aurelia nằm phía đông. Khi ghi file cho game, orient.py xoay cả thế giới một phần tư vòng
 # (đông thành nam) để đúng lore: Aurelia phía nam, Kazenori đông, Qasir tây, Skjold bắc.
 # K: (a, b, m): u là hướng ra biển, v là hướng ngang, m = -1 là lật ngang để cửa ải nằm đúng góc.
-SIZE = 3072
+# Hệ số giãn khoảng cách mỗi chiều. Muốn đổi cỡ đại lục thì chỉ sửa GIAN (nên là bội của 0,125), rồi chạy lại từ worldmap.py.
+# Mọi tọa độ viết tay trong tools/world vẫn theo bản vẽ gốc 3072; gian.py lo việc dời từng cụm tới chỗ mới, nhà cửa giữ nguyên cỡ.
+import os
+GIAN = 1 if os.environ.get('GOC') else 1.5
+GOC_SIZE = 3072
+SIZE = int(round(GOC_SIZE * GIAN))
 HALF = SIZE // 2
 SEA = 63
 K = dict(aurelia=(1, 0, 1), kazenori=(0, -1, -1), qasir=(0, 1, 1), skjold=(-1, 0, -1))

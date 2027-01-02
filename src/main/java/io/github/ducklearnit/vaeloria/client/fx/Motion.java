@@ -1,14 +1,13 @@
 package io.github.ducklearnit.vaeloria.client.fx;
 
-import static io.github.ducklearnit.vaeloria.client.fx.Frame.*;
-
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.combat.Blade;
 import io.github.ducklearnit.vaeloria.core.Cut;
 import io.github.ducklearnit.vaeloria.item.RpgWeaponBase;
 import io.github.ducklearnit.vaeloria.item.StaffItem;
 import io.github.ducklearnit.vaeloria.mob.MobKind;
 import io.github.ducklearnit.vaeloria.mob.RpgMob;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.client.RenderLivingEvent;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.client.model.PlayerModel;
@@ -18,12 +17,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RenderLivingEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
+import static io.github.ducklearnit.vaeloria.client.fx.Frame.*;
 
 /**
  * Động tác cả người của các nghề, nhìn từ ngoài: thế đứng, lấy đà, xoay hông và vai, ra đòn, theo đà, về thế.
@@ -31,7 +27,6 @@ import org.joml.Vector3f;
  * <p>Chạy sau cùng, khi game đã tạo dáng đi đứng xong, rồi trộn đè lên. Mỗi người có một dáng đang giữ, luôn trượt dần tới dáng muốn có nên không bao giờ giật.
  * Lưỡi kiếm không đi theo cổ tay cứng của game: {@link Arms} vẽ nó đúng hướng mà dáng này yêu cầu.
  */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID, value = Dist.CLIENT)
 public final class Motion {
     /** Một người đang diễn. */
     static final class Actor {
@@ -48,6 +43,10 @@ public final class Motion {
         ItemStack held = ItemStack.EMPTY;
         int style = -1;
         boolean staff;
+        /** Loại vũ khí Cung Thủ, -1 là không cầm. */
+        int hunt = -1;
+        /** Loại vũ khí Tiên Phong, -1 là không cầm. */
+        int hold = -1;
     }
 
     private static final Map<Integer, Actor> ACTORS = new HashMap<>();
@@ -57,8 +56,18 @@ public final class Motion {
     private Motion() {}
 
     @SubscribeEvent
-    public static void onDrawn(RenderLivingEvent.Post<?, ?> event) {
+    public static void onDrawn(RenderLivingEvent.Post<?> event) {
         live = null;
+    }
+
+    /** Dáng của mod đang giữ phần nào của người này không. */
+    static boolean busy(LivingEntity who) {
+        Actor a = ACTORS.get(who.getId());
+        if (a == null || Swings.ticks - a.seen > 2) {
+            return false;
+        }
+        float[] v = a.now.v;
+        return Math.max(Math.max(v[W_TORSO], v[W_LEGS]), Math.max(v[W_R], v[W_L])) > 0.01f;
     }
 
     static void tick() {
@@ -108,7 +117,7 @@ public final class Motion {
     // ---- nhát chém
 
     /** Ba mốc của mỗi nhát: lấy đà, chạm, hết đà. {@code t} từ 0 tới 1. */
-    private static Frame sweep(Cut cut, float t, int style) {
+    static Frame sweep(Cut cut, float t, int style) {
         Frame a = new Frame().put(AIM, 1), b = new Frame().put(AIM, 1), c = new Frame().put(AIM, 1);
         switch (cut) {
             case LEFT -> {
@@ -261,6 +270,12 @@ public final class Motion {
             }
             return fight && !sprint ? stance(a.style) : carry(a.style, sprint ? 1 : 0);
         }
+        if (a.hunt >= 0) {
+            return Draws.frame(who, a.hunt, partial, sprint, rate);
+        }
+        if (a.hold >= 0) {
+            return Stands.frame(who, a.hold, partial, sprint, rate);
+        }
         if (f != null && now - f.castAt < 14) {
             rate[0] = 30;
             return cast(f.castHow, (now - f.castAt) / 14);
@@ -344,6 +359,8 @@ public final class Motion {
         }
         a.style = style;
         a.staff = staff;
+        a.hunt = Bows.style(held);
+        a.hold = Bulks.style(held);
         a.held = held;
         a.seen = Swings.ticks;
         float partial = age - who.tickCount;
@@ -354,7 +371,7 @@ public final class Motion {
         boolean fresh = a.at == 0 || nanos - a.at > 1_000_000_000L;
         a.at = nanos;
         if (want == null) { // trả dần về dáng của game
-            want = a.now.copy().put(AIM, 0).put(W_LEGS, 0).put(W_TORSO, 0).put(W_R, style >= 0 || staff ? a.now.v[W_R] : 0).put(W_L, 0).put(SHEATH, 0).put(NOD, 0);
+            want = a.now.copy().put(AIM, 0).put(W_LEGS, 0).put(W_TORSO, 0).put(W_R, style >= 0 || staff || a.hunt >= 0 || a.hold >= 0 ? a.now.v[W_R] : 0).put(W_L, 0).put(SHEATH, 0).put(NOD, 0);
             if (still(who)) {
                 want.put(W_R, 0);
             }
@@ -367,7 +384,7 @@ public final class Motion {
             a.now.toward(want, 1 - (float) Math.exp(-passed * rate[0]));
         }
         pose(model, a, who, headYaw);
-        if (style >= 0 || staff) {
+        if (style >= 0 || staff || a.hunt >= 0 || a.hold >= 0) {
             live = a;
         }
     }

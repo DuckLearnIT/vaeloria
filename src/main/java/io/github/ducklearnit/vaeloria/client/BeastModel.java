@@ -64,6 +64,7 @@ final class BeastModel extends EntityModel<RpgMob> {
     @Override
     public void setupAnim(RpgMob mob, float limb, float amount, float age, float headYaw, float headPitch) {
         parts.values().forEach(ModelPart::resetPose);
+        part("crystal").visible = mob.phase() < 2;
         boolean golem = mob.kind().look == MobKind.Look.GOLEM;
         ModelPart head = part("head"), body = part("body");
         head.yRot += headYaw * Mth.DEG_TO_RAD * (golem ? 0.5f : 0.8f);
@@ -169,7 +170,7 @@ final class BeastModel extends EntityModel<RpgMob> {
     }
 
     @Override
-    public void renderToBuffer(PoseStack pose, VertexConsumer buffer, int light, int overlay, float red, float green, float blue, float alpha) {
-        root.render(pose, buffer, light, overlay, red, green, blue, alpha);
+    public void renderToBuffer(PoseStack pose, VertexConsumer buffer, int light, int overlay, int color) {
+        root.render(pose, buffer, light, overlay, color);
     }
 }

@@ -157,8 +157,7 @@ public final class Dialogues {
         }
         for (Map.Entry<String, Quests.Quest> entry : Quests.ALL.entrySet()) {
             Quests.Quest quest = entry.getValue();
-            if (npc.equals(quest.giver()) && !data.quests.containsKey(entry.getKey()) && data.level >= quest.level()
-                    && Quests.available(data, flag -> data.flags.contains("world:" + flag), entry.getKey())) {
+            if (npc.equals(quest.giver()) && Quests.offered(data, flag -> data.flags.contains("world:" + flag), entry.getKey())) {
                 return 1;
             }
         }

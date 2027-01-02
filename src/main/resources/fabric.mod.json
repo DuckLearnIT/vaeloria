@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${mod_version}",
+  "name": "Vaeloria: Dư Âm Đại Lục",
+  "description": "RPG phiêu lưu trên một lục địa vẽ sẵn. Bản này có vương quốc Aurelia: 4 khu dân cư, 88 người dân, thú dữ, lò rèn, ngựa và bản đồ.",
+  "authors": ["DuckLearnIT"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["io.github.ducklearnit.vaeloria.Vaeloria"],
+    "client": ["io.github.ducklearnit.vaeloria.client.VaeloriaClient"]
+  },
+  "mixins": ["vaeloria.mixins.json"],
+  "accessWidener": "vaeloria.accesswidener",
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "${minecraft_version}",
+    "java": ">=21",
+    "fabric-api": "*",
+    "handcrafted": "*",
+    "natures_spirit": "*"
+  }
+}

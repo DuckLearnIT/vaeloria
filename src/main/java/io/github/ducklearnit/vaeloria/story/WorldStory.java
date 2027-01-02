@@ -4,6 +4,7 @@ import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
@@ -24,10 +25,10 @@ public final class WorldStory extends SavedData {
     boolean unsent;
 
     public static WorldStory get(ServerLevel level) {
-        return level.getServer().overworld().getDataStorage().computeIfAbsent(WorldStory::load, WorldStory::new, NAME);
+        return level.getServer().overworld().getDataStorage().computeIfAbsent(new Factory<>(WorldStory::new, WorldStory::load, null), NAME);
     }
 
-    private static WorldStory load(CompoundTag tag) {
+    private static WorldStory load(CompoundTag tag, HolderLookup.Provider registries) {
         WorldStory story = new WorldStory();
         tag.getList("flags", Tag.TAG_STRING).forEach(flag -> story.flags.add(flag.getAsString()));
         CompoundTag timers = tag.getCompound("timers");
@@ -38,7 +39,7 @@ public final class WorldStory extends SavedData {
     }
 
     @Override
-    public CompoundTag save(CompoundTag tag) {
+    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         tag.putInt("version", 1);
         ListTag list = new ListTag();
         flags.forEach(flag -> list.add(StringTag.valueOf(flag)));

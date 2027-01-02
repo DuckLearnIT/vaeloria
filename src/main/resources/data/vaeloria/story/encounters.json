@@ -278,6 +278,163 @@
   "near": 30,
   "quest": "duong_kiem:4-5"
  },
+ "enc_huou_benh": {
+  "at": "enc_huou_benh",
+  "spread": 4,
+  "level": 3,
+  "mobs": [
+   "sick_stag*1"
+  ],
+  "days": 0,
+  "near": 28,
+  "quest": "dau_huou:2-3",
+  "trail": [
+   447,
+   911,
+   459,
+   919,
+   471,
+   933,
+   487,
+   941,
+   501,
+   947,
+   517,
+   949,
+   533,
+   957,
+   549,
+   959,
+   565,
+   957,
+   581,
+   951,
+   597,
+   945
+  ]
+ },
+ "enc_mh2": {
+  "at": "xom_hoang",
+  "spread": 6,
+  "level": 5,
+  "mobs": [
+   "deserter*3",
+   "deserter_archer*1"
+  ],
+  "days": 0,
+  "near": 34,
+  "quest": "mh_2:0"
+ },
+ "enc_mh3": {
+  "at": "mo_da",
+  "spread": 7,
+  "level": 9,
+  "mobs": [
+   "cultist*4"
+  ],
+  "days": 0,
+  "near": 40,
+  "quest": "mh_3:1"
+ },
+ "enc_tn3": {
+  "at": "san_1",
+  "spread": 6,
+  "level": 7,
+  "mobs": [
+   "deserter*3",
+   "deserter_archer*2"
+  ],
+  "days": 0,
+  "near": 36,
+  "quest": "tn_3:1"
+ },
+ "enc_tap": {
+  "at": "san_dau_tap",
+  "spread": 3,
+  "level": 5,
+  "mobs": [
+   "deserter*2"
+  ],
+  "days": 0,
+  "near": 20,
+  "quest": "tap_ba:0"
+ },
+ "enc_nguc": {
+  "at": "linh_ham",
+  "spread": 3,
+  "level": 6,
+  "mobs": [
+   "deserter*2",
+   "deserter_archer*1"
+  ],
+  "days": 0,
+  "near": 22,
+  "quest": "buong_ba:3"
+ },
+ "enc_nha_hat": {
+  "at": "san_khau",
+  "spread": 4,
+  "level": 6,
+  "mobs": [
+   "deserter*2",
+   "deserter_archer*1"
+  ],
+  "days": 0,
+  "near": 24,
+  "quest": "den_nghieng:4"
+ },
+ "enc_pd": {
+  "at": "phao_dai_xe",
+  "spread": 8,
+  "level": 10,
+  "mobs": [
+   "deserter*4",
+   "deserter_archer*2"
+  ],
+  "days": 0,
+  "near": 44,
+  "quest": "gio_mon:0"
+ },
+ "enc_san_1": {
+  "at": "enc_san_1",
+  "spread": 10,
+  "level": 3,
+  "mobs": [
+   "boar*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_san_2": {
+  "at": "enc_san_2",
+  "spread": 10,
+  "level": 7,
+  "mobs": [
+   "wolf*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_san_3": {
+  "at": "enc_san_3",
+  "spread": 10,
+  "level": 8,
+  "mobs": [
+   "wolf*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_san_4": {
+  "at": "enc_san_4",
+  "spread": 10,
+  "level": 5,
+  "mobs": [
+   "boar*4"
+  ],
+  "days": 1,
+  "near": 46
+ },
  "enc_maple_stag_0": {
   "at": "enc_maple_stag_0",
   "spread": 9,
@@ -290,6 +447,36 @@
  },
  "enc_maple_stag_1": {
   "at": "enc_maple_stag_1",
+  "spread": 9,
+  "level": 8,
+  "mobs": [
+   "thorn_stag"
+  ],
+  "days": 3,
+  "near": 46
+ },
+ "enc_maple_stag_2": {
+  "at": "enc_maple_stag_2",
+  "spread": 9,
+  "level": 8,
+  "mobs": [
+   "thorn_stag"
+  ],
+  "days": 3,
+  "near": 46
+ },
+ "enc_maple_stag_3": {
+  "at": "enc_maple_stag_3",
+  "spread": 9,
+  "level": 8,
+  "mobs": [
+   "thorn_stag"
+  ],
+  "days": 3,
+  "near": 46
+ },
+ "enc_maple_stag_4": {
+  "at": "enc_maple_stag_4",
   "spread": 9,
   "level": 8,
   "mobs": [
@@ -368,6 +555,96 @@
   "days": 1,
   "near": 46
  },
+ "enc_solbrook_boar_7": {
+  "at": "enc_solbrook_boar_7",
+  "spread": 9,
+  "level": 4,
+  "mobs": [
+   "boar*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_solbrook_boar_8": {
+  "at": "enc_solbrook_boar_8",
+  "spread": 9,
+  "level": 1,
+  "mobs": [
+   "boar*1"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_solbrook_boar_9": {
+  "at": "enc_solbrook_boar_9",
+  "spread": 9,
+  "level": 2,
+  "mobs": [
+   "boar*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_solbrook_boar_10": {
+  "at": "enc_solbrook_boar_10",
+  "spread": 9,
+  "level": 3,
+  "mobs": [
+   "boar*1"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_solbrook_boar_11": {
+  "at": "enc_solbrook_boar_11",
+  "spread": 9,
+  "level": 4,
+  "mobs": [
+   "boar*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_solbrook_boar_12": {
+  "at": "enc_solbrook_boar_12",
+  "spread": 9,
+  "level": 1,
+  "mobs": [
+   "boar*1"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_solbrook_boar_13": {
+  "at": "enc_solbrook_boar_13",
+  "spread": 9,
+  "level": 2,
+  "mobs": [
+   "boar*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_solbrook_boar_14": {
+  "at": "enc_solbrook_boar_14",
+  "spread": 9,
+  "level": 3,
+  "mobs": [
+   "boar*1"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_solbrook_boar_15": {
+  "at": "enc_solbrook_boar_15",
+  "spread": 9,
+  "level": 4,
+  "mobs": [
+   "boar*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
  "enc_wheat_boar_0": {
   "at": "enc_wheat_boar_0",
   "spread": 9,
@@ -420,6 +697,86 @@
  },
  "enc_wheat_boar_5": {
   "at": "enc_wheat_boar_5",
+  "spread": 9,
+  "level": 4,
+  "mobs": [
+   "boar*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_wheat_boar_6": {
+  "at": "enc_wheat_boar_6",
+  "spread": 9,
+  "level": 5,
+  "mobs": [
+   "boar*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_wheat_boar_7": {
+  "at": "enc_wheat_boar_7",
+  "spread": 9,
+  "level": 6,
+  "mobs": [
+   "boar*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_wheat_boar_8": {
+  "at": "enc_wheat_boar_8",
+  "spread": 9,
+  "level": 3,
+  "mobs": [
+   "boar*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_wheat_boar_9": {
+  "at": "enc_wheat_boar_9",
+  "spread": 9,
+  "level": 4,
+  "mobs": [
+   "boar*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_wheat_boar_10": {
+  "at": "enc_wheat_boar_10",
+  "spread": 9,
+  "level": 5,
+  "mobs": [
+   "boar*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_wheat_boar_11": {
+  "at": "enc_wheat_boar_11",
+  "spread": 9,
+  "level": 6,
+  "mobs": [
+   "boar*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_wheat_boar_12": {
+  "at": "enc_wheat_boar_12",
+  "spread": 9,
+  "level": 3,
+  "mobs": [
+   "boar*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_wheat_boar_13": {
+  "at": "enc_wheat_boar_13",
   "spread": 9,
   "level": 4,
   "mobs": [
@@ -488,6 +845,86 @@
   "days": 1,
   "near": 46
  },
+ "enc_willow_crawler_6": {
+  "at": "enc_willow_crawler_6",
+  "spread": 9,
+  "level": 6,
+  "mobs": [
+   "crawler*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_willow_crawler_7": {
+  "at": "enc_willow_crawler_7",
+  "spread": 9,
+  "level": 7,
+  "mobs": [
+   "crawler*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_willow_crawler_8": {
+  "at": "enc_willow_crawler_8",
+  "spread": 9,
+  "level": 4,
+  "mobs": [
+   "crawler*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_willow_crawler_9": {
+  "at": "enc_willow_crawler_9",
+  "spread": 9,
+  "level": 5,
+  "mobs": [
+   "crawler*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_willow_crawler_10": {
+  "at": "enc_willow_crawler_10",
+  "spread": 9,
+  "level": 6,
+  "mobs": [
+   "crawler*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_willow_crawler_11": {
+  "at": "enc_willow_crawler_11",
+  "spread": 9,
+  "level": 7,
+  "mobs": [
+   "crawler*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_willow_crawler_12": {
+  "at": "enc_willow_crawler_12",
+  "spread": 9,
+  "level": 4,
+  "mobs": [
+   "crawler*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_willow_crawler_13": {
+  "at": "enc_willow_crawler_13",
+  "spread": 9,
+  "level": 5,
+  "mobs": [
+   "crawler*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
  "enc_maple_wolf_0": {
   "at": "enc_maple_wolf_0",
   "spread": 9,
@@ -548,6 +985,86 @@
   "days": 1,
   "near": 46
  },
+ "enc_maple_wolf_6": {
+  "at": "enc_maple_wolf_6",
+  "spread": 9,
+  "level": 7,
+  "mobs": [
+   "wolf*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_maple_wolf_7": {
+  "at": "enc_maple_wolf_7",
+  "spread": 9,
+  "level": 8,
+  "mobs": [
+   "wolf*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_maple_wolf_8": {
+  "at": "enc_maple_wolf_8",
+  "spread": 9,
+  "level": 5,
+  "mobs": [
+   "wolf*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_maple_wolf_9": {
+  "at": "enc_maple_wolf_9",
+  "spread": 9,
+  "level": 6,
+  "mobs": [
+   "wolf*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_maple_wolf_10": {
+  "at": "enc_maple_wolf_10",
+  "spread": 9,
+  "level": 7,
+  "mobs": [
+   "wolf*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_maple_wolf_11": {
+  "at": "enc_maple_wolf_11",
+  "spread": 9,
+  "level": 8,
+  "mobs": [
+   "wolf*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_maple_wolf_12": {
+  "at": "enc_maple_wolf_12",
+  "spread": 9,
+  "level": 5,
+  "mobs": [
+   "wolf*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_maple_wolf_13": {
+  "at": "enc_maple_wolf_13",
+  "spread": 9,
+  "level": 6,
+  "mobs": [
+   "wolf*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
  "enc_windhill_boar_0": {
   "at": "enc_windhill_boar_0",
   "spread": 9,
@@ -592,6 +1109,66 @@
   "at": "enc_windhill_boar_4",
   "spread": 9,
   "level": 6,
+  "mobs": [
+   "boar*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_windhill_boar_5": {
+  "at": "enc_windhill_boar_5",
+  "spread": 9,
+  "level": 7,
+  "mobs": [
+   "boar*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_windhill_boar_6": {
+  "at": "enc_windhill_boar_6",
+  "spread": 9,
+  "level": 8,
+  "mobs": [
+   "boar*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_windhill_boar_7": {
+  "at": "enc_windhill_boar_7",
+  "spread": 9,
+  "level": 9,
+  "mobs": [
+   "boar*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_windhill_boar_8": {
+  "at": "enc_windhill_boar_8",
+  "spread": 9,
+  "level": 6,
+  "mobs": [
+   "boar*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_windhill_boar_9": {
+  "at": "enc_windhill_boar_9",
+  "spread": 9,
+  "level": 7,
+  "mobs": [
+   "boar*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_windhill_boar_10": {
+  "at": "enc_windhill_boar_10",
+  "spread": 9,
+  "level": 8,
   "mobs": [
    "boar*2"
   ],
@@ -668,6 +1245,96 @@
   "days": 1,
   "near": 46
  },
+ "enc_reedmarsh_crawler_7": {
+  "at": "enc_reedmarsh_crawler_7",
+  "spread": 9,
+  "level": 10,
+  "mobs": [
+   "crawler*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_reedmarsh_crawler_8": {
+  "at": "enc_reedmarsh_crawler_8",
+  "spread": 9,
+  "level": 7,
+  "mobs": [
+   "crawler*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_reedmarsh_crawler_9": {
+  "at": "enc_reedmarsh_crawler_9",
+  "spread": 9,
+  "level": 8,
+  "mobs": [
+   "crawler*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_reedmarsh_crawler_10": {
+  "at": "enc_reedmarsh_crawler_10",
+  "spread": 9,
+  "level": 9,
+  "mobs": [
+   "crawler*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_reedmarsh_crawler_11": {
+  "at": "enc_reedmarsh_crawler_11",
+  "spread": 9,
+  "level": 10,
+  "mobs": [
+   "crawler*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_reedmarsh_crawler_12": {
+  "at": "enc_reedmarsh_crawler_12",
+  "spread": 9,
+  "level": 7,
+  "mobs": [
+   "crawler*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_reedmarsh_crawler_13": {
+  "at": "enc_reedmarsh_crawler_13",
+  "spread": 9,
+  "level": 8,
+  "mobs": [
+   "crawler*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_reedmarsh_crawler_14": {
+  "at": "enc_reedmarsh_crawler_14",
+  "spread": 9,
+  "level": 9,
+  "mobs": [
+   "crawler*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_reedmarsh_crawler_15": {
+  "at": "enc_reedmarsh_crawler_15",
+  "spread": 9,
+  "level": 10,
+  "mobs": [
+   "crawler*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
  "enc_whitestone_boar_0": {
   "at": "enc_whitestone_boar_0",
   "spread": 9,
@@ -722,6 +1389,86 @@
   "at": "enc_whitestone_boar_5",
   "spread": 9,
   "level": 8,
+  "mobs": [
+   "boar*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_whitestone_boar_6": {
+  "at": "enc_whitestone_boar_6",
+  "spread": 9,
+  "level": 9,
+  "mobs": [
+   "boar*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_whitestone_boar_7": {
+  "at": "enc_whitestone_boar_7",
+  "spread": 9,
+  "level": 10,
+  "mobs": [
+   "boar*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_whitestone_boar_8": {
+  "at": "enc_whitestone_boar_8",
+  "spread": 9,
+  "level": 11,
+  "mobs": [
+   "boar*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_whitestone_boar_9": {
+  "at": "enc_whitestone_boar_9",
+  "spread": 9,
+  "level": 12,
+  "mobs": [
+   "boar*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_whitestone_boar_10": {
+  "at": "enc_whitestone_boar_10",
+  "spread": 9,
+  "level": 8,
+  "mobs": [
+   "boar*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_whitestone_boar_11": {
+  "at": "enc_whitestone_boar_11",
+  "spread": 9,
+  "level": 9,
+  "mobs": [
+   "boar*3"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_whitestone_boar_12": {
+  "at": "enc_whitestone_boar_12",
+  "spread": 9,
+  "level": 10,
+  "mobs": [
+   "boar*2"
+  ],
+  "days": 1,
+  "near": 46
+ },
+ "enc_whitestone_boar_13": {
+  "at": "enc_whitestone_boar_13",
+  "spread": 9,
+  "level": 11,
   "mobs": [
    "boar*3"
   ],

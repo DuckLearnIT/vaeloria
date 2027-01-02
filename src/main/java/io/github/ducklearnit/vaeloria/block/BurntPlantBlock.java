@@ -23,9 +23,17 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Cỏ hoa bắt lửa phép: cháy, lan sang bụi bên cạnh vài bước, còn lại gốc đen, rồi mọc lại đúng cây cũ. Khối tự nhớ mình từng là cây gì. */
 public final class BurntPlantBlock extends Block {
-    public static final Block[] PLANTS = {Blocks.GRASS, Blocks.FERN, Blocks.DEAD_BUSH, Blocks.TALL_GRASS, Blocks.LARGE_FERN, Blocks.DANDELION, Blocks.POPPY, Blocks.CORNFLOWER, Blocks.AZURE_BLUET,
-            Blocks.OXEYE_DAISY, Blocks.WHITE_TULIP, Blocks.LILY_OF_THE_VALLEY, Blocks.SUNFLOWER};
-    public static final IntegerProperty PLANT = IntegerProperty.create("plant", 0, PLANTS.length - 1);
+    /** Cỏ hoa bén lửa phép. Thứ tự nằm trong khối đã lưu nên chỉ thêm vào cuối. */
+    private static final String[] IDS = {"short_grass", "fern", "dead_bush", "tall_grass", "large_fern", "dandelion", "poppy", "cornflower", "azure_bluet", "oxeye_daisy", "white_tulip", "lily_of_the_valley", "sunflower",
+            "natures_spirit:melic_grass", "natures_spirit:tall_melic_grass", "natures_spirit:oat_grass", "natures_spirit:tall_oat_grass", "natures_spirit:sedge_grass", "natures_spirit:tall_sedge_grass",
+            "natures_spirit:scorched_grass", "natures_spirit:lush_fern", "natures_spirit:flaxen_fern", "natures_spirit:bluebell", "natures_spirit:anemone", "natures_spirit:yellow_wildflower",
+            "natures_spirit:purple_wildflower", "natures_spirit:foxglove", "natures_spirit:lavender", "natures_spirit:white_heather", "natures_spirit:purple_heather", "natures_spirit:dwarf_blossoms", "natures_spirit:tiger_lily"};
+    public static final IntegerProperty PLANT = IntegerProperty.create("plant", 0, IDS.length - 1);
+
+    /** Chỉ tìm khối khi cần tới, lúc đó mọi mod đã đăng ký xong. */
+    private static final class Plants {
+        static final Block[] ALL = java.util.Arrays.stream(IDS).map(id -> net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.parse(id))).toArray(Block[]::new);
+    }
     /** 0 vừa bén, 1 đang cháy, 2 đã thành gốc đen. */
     public static final IntegerProperty STAGE = IntegerProperty.create("stage", 0, 2);
     /** Lửa còn lan thêm được mấy bước. */
@@ -37,8 +45,8 @@ public final class BurntPlantBlock extends Block {
     }
 
     public static int plant(BlockState state) {
-        for (int i = 0; i < PLANTS.length; i++) {
-            if (state.is(PLANTS[i])) {
+        for (int i = 0; i < Plants.ALL.length; i++) {
+            if (state.is(Plants.ALL[i]) && !state.isAir()) {
                 return i;
             }
         }
@@ -50,7 +58,7 @@ public final class BurntPlantBlock extends Block {
     }
 
     public void light(ServerLevel level, BlockPos pos, int plant, int reach) {
-        if (PLANTS[plant] instanceof DoublePlantBlock && level.getBlockState(pos.above()).is(PLANTS[plant])) {
+        if (Plants.ALL[plant] instanceof DoublePlantBlock && level.getBlockState(pos.above()).is(Plants.ALL[plant])) {
             level.setBlock(pos.above(), Blocks.AIR.defaultBlockState(), 2 | 16);
         }
         level.setBlock(pos, defaultBlockState().setValue(PLANT, plant).setValue(REACH, reach), 2 | 16);
@@ -72,11 +80,11 @@ public final class BurntPlantBlock extends Block {
             }
             case 1 -> char_(state, level, pos, random);
             default -> {
-                Block plant = PLANTS[state.getValue(PLANT)];
+                Block plant = Plants.ALL[state.getValue(PLANT)];
                 if (plant instanceof DoublePlantBlock && level.getBlockState(pos.above()).isAir()) {
                     DoublePlantBlock.placeAt(level, plant.defaultBlockState(), pos, 2 | 16);
                 } else {
-                    level.setBlock(pos, (plant instanceof DoublePlantBlock ? plant == Blocks.LARGE_FERN ? Blocks.FERN : Blocks.GRASS : plant).defaultBlockState(), 2 | 16);
+                    level.setBlock(pos, (plant instanceof DoublePlantBlock ? plant == Blocks.LARGE_FERN ? Blocks.FERN : Blocks.SHORT_GRASS : plant).defaultBlockState(), 2 | 16);
                 }
             }
         }

@@ -1,15 +1,11 @@
 package io.github.ducklearnit.vaeloria.client;
 
 import com.mojang.logging.LogUtils;
-import io.github.ducklearnit.vaeloria.Vaeloria;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.TickEvent;
 import net.minecraft.client.Minecraft;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /** Đo độ mượt khi bật -Dvaeloria.meter=true: mỗi giây ghi số hình và số hạt vào log. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID, value = Dist.CLIENT)
 final class Meter {
     private static final boolean ON = Boolean.getBoolean("vaeloria.meter");
     private static long since;

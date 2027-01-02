@@ -15,7 +15,7 @@ final class GroundCover {
     private static final int SOIL = 4;
     private static final List<BlockState[]> COVERS = WorldMap.get().covers().stream()
             .map(cover -> (cover.mix() == null ? cover.bands() : cover.mix()).stream()
-                    .map(id -> BuiltInRegistries.BLOCK.get(new ResourceLocation("minecraft", id)).defaultBlockState()).toArray(BlockState[]::new))
+                    .map(id -> BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("minecraft", id)).defaultBlockState()).toArray(BlockState[]::new))
             .toList();
 
     private GroundCover() {}

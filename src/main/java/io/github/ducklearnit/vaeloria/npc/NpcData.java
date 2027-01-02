@@ -42,9 +42,40 @@ public final class NpcData {
 
     private static final Gson GSON = new Gson();
     public static final Map<String, Npc> NPCS = read("/data/vaeloria/story/npcs.json", new TypeToken<LinkedHashMap<String, Npc>>() {});
+    private static final Map<String, Npc> EVENT_NPCS = loadEventNpcs();
     private static Map<String, double[]> anchors = loadAnchors();
 
     private NpcData() {}
+
+    /** Tìm NPC làng hoặc người tạm của sự kiện ven đường (mã bắt đầu bằng {@code ev:}). */
+    public static Npc lookup(String id) {
+        if (id == null) {
+            return null;
+        }
+        Npc fixed = NPCS.get(id);
+        return fixed != null ? fixed : EVENT_NPCS.get(id);
+    }
+
+    private static Map<String, Npc> loadEventNpcs() {
+        Map<String, Npc> out = new LinkedHashMap<>();
+        try (InputStream in = NpcData.class.getResourceAsStream("/data/vaeloria/story/road_events.json")) {
+            if (in == null) {
+                return out;
+            }
+            var book = GSON.fromJson(new InputStreamReader(in, StandardCharsets.UTF_8), io.github.ducklearnit.vaeloria.story.RoadEventRules.Book.class);
+            if (book != null && book.events() != null) {
+                for (var def : book.events()) {
+                    if (def.actor() != null) {
+                        var a = def.actor();
+                        out.put("ev:" + def.id(), new Npc(a.name(), a.title(), a.skin(), a.slim(), a.scale(), "event", List.of()));
+                    }
+                }
+            }
+        } catch (IOException ignored) {
+            return out;
+        }
+        return out;
+    }
 
     /** Điểm có tên: x, y, z và hướng nhìn, hoặc null nếu chưa có. */
     public static double[] anchor(String name) {
@@ -69,12 +100,18 @@ public final class NpcData {
         String dev = System.getProperty("vaeloria.baked");
         if (dev != null) {
             try (Reader reader = Files.newBufferedReader(Path.of(dev, "anchors.json"))) {
-                return GSON.fromJson(reader, type.getType());
+                return more(GSON.fromJson(reader, type.getType()));
             } catch (IOException e) {
                 throw new UncheckedIOException(e);
             }
         }
-        return read("/data/vaeloria/world/baked/anchors.json", type);
+        return more(read("/data/vaeloria/world/baked/anchors.json", type));
+    }
+
+    /** Điểm của cốt truyện đặt ngoài trời, không thuộc công trình nào nên không nằm trong phần dựng sẵn. */
+    private static Map<String, double[]> more(Map<String, double[]> baked) {
+        read("/data/vaeloria/story/anchors.json", new TypeToken<LinkedHashMap<String, double[]>>() {}).forEach(baked::putIfAbsent);
+        return baked;
     }
 
     public static <T> T read(String path, TypeToken<T> type) {

@@ -1,25 +1,22 @@
 package io.github.ducklearnit.vaeloria.client;
 
-import io.github.ducklearnit.vaeloria.Vaeloria;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.client.ScreenInitEvent;
+import io.github.ducklearnit.vaeloria.platform.client.ToastAddEvent;
+import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.toasts.RecipeToast;
 import net.minecraft.client.gui.screens.BackupConfirmScreen;
 import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.language.I18n;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.ScreenEvent;
-import net.minecraftforge.client.event.ToastAddEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /** Bản đồ riêng làm game hiện bảng "thế giới thử nghiệm" mỗi lần tạo hoặc mở. Mod tự bấm tiếp tục giúp. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID, value = Dist.CLIENT)
 final class SkipWarning {
     private SkipWarning() {}
 
     @SubscribeEvent
-    public static void onInit(ScreenEvent.Init.Post event) {
+    public static void onInit(ScreenInitEvent event) {
         Screen screen = event.getScreen();
         String title = screen.getTitle().getString();
         boolean opening = title.equals(I18n.get("selectWorld.backupQuestion.experimental"));
@@ -38,8 +35,8 @@ final class SkipWarning {
         }
     }
 
-    private static void press(ScreenEvent.Init.Post event, int index) {
-        event.getListenersList().stream().filter(Button.class::isInstance).map(Button.class::cast).skip(index).findFirst()
+    private static void press(ScreenInitEvent event, int index) {
+        Screens.getButtons(event.getScreen()).stream().filter(Button.class::isInstance).map(Button.class::cast).skip(index).findFirst()
                 .ifPresent(button -> net.minecraft.client.Minecraft.getInstance().tell(button::onPress));
     }
 }

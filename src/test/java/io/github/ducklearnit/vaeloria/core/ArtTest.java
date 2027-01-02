@@ -11,12 +11,16 @@ class ArtTest {
     private static final List<String> STYLES = List.of("truong_kiem", "lieu_kiem", "kiem_rut_vo", "song_kiem", "dai_kiem");
 
     @Test
-    void everySwordHasEightArtsAndOneUltimate() {
+    void everyWeaponHasEightArtsAndOneUltimate() {
         for (String style : STYLES) {
             assertEquals(8, Art.of(style).size(), style);
             assertNotNull(Art.ultimate(style), style);
         }
-        assertEquals(45, Art.ALL.size());
+        for (String style : new String[] {"khien_bua", "khien_giao", "gang_sat", "xich_chuy", "riu_chien"}) {
+            assertEquals(8, Art.of(style).size(), style);
+            assertNotNull(Art.ultimate(style), style);
+        }
+        assertEquals(135, Art.ALL.size());
     }
 
     /** Hai chiêu cùng loại kiếm không trùng chuỗi, và không chuỗi nào nằm ở đuôi chuỗi khác nên không cướp của nhau. */

@@ -1,10 +1,9 @@
 package io.github.ducklearnit.vaeloria.client;
 
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.block.VeinBlock;
 import io.github.ducklearnit.vaeloria.client.fx.Swings;
-import io.github.ducklearnit.vaeloria.combat.Blade;
 import io.github.ducklearnit.vaeloria.combat.Blade.Act;
+import io.github.ducklearnit.vaeloria.combat.Blade;
 import io.github.ducklearnit.vaeloria.combat.Training;
 import io.github.ducklearnit.vaeloria.core.Art;
 import io.github.ducklearnit.vaeloria.core.CombatData;
@@ -12,6 +11,11 @@ import io.github.ducklearnit.vaeloria.core.Cut;
 import io.github.ducklearnit.vaeloria.item.RpgShield;
 import io.github.ducklearnit.vaeloria.mob.RpgMob;
 import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
+import io.github.ducklearnit.vaeloria.platform.EventPriority;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.TickEvent;
+import io.github.ducklearnit.vaeloria.platform.client.InputEvent;
+import io.github.ducklearnit.vaeloria.platform.client.MovementInputUpdateEvent;
 import java.util.List;
 import java.util.Set;
 import net.minecraft.client.Minecraft;
@@ -21,19 +25,11 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.InputEvent;
-import net.minecraftforge.client.event.MovementInputUpdateEvent;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /**
  * Tay kiếm của người chơi: đọc cú vẩy chuột quanh lúc bấm thành hướng chém hay hướng đỡ.
  * Trong lúc vẩy, camera chỉ quay theo một phần nhỏ nên tâm ngắm không văng khỏi con quái, và không bao giờ bị kéo ngược lại.
  */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID, value = Dist.CLIENT)
 final class Fence {
     /** Bấm xong mà chừng này mili giây không vẩy thì là nhát đâm. */
     private static final int DECIDE = 110;
@@ -80,7 +76,7 @@ final class Fence {
     }
 
     /** Cú bấm này dành cho khối hay người trước mặt chứ không phải để vung kiếm. */
-    private static boolean busy(LocalPlayer player, HitResult look, boolean right) {
+    static boolean busy(LocalPlayer player, HitResult look, boolean right) {
         if (look instanceof EntityHitResult hit) {
             return right && !(hit.getEntity() instanceof RpgMob);
         }
@@ -91,7 +87,7 @@ final class Fence {
         return false;
     }
 
-    private static boolean foe(LocalPlayer player) {
+    static boolean foe(LocalPlayer player) {
         return !player.level().getEntitiesOfClass(RpgMob.class, player.getBoundingBox().inflate(7), RpgMob::isAlive).isEmpty();
     }
 

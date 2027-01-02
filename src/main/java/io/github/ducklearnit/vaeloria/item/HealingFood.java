@@ -7,6 +7,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
@@ -19,7 +20,7 @@ public final class HealingFood extends LoreItem {
     private final boolean drink;
 
     public HealingFood(int percent, int useTicks, boolean drink) {
-        super(new Properties().stacksTo(16).food(new FoodProperties.Builder().nutrition(0).saturationMod(0).alwaysEat().build()));
+        super(new Properties().stacksTo(16).food(new FoodProperties.Builder().nutrition(0).saturationModifier(0).alwaysEdible().build()));
         this.percent = percent;
         this.useTicks = useTicks;
         this.drink = drink;
@@ -41,7 +42,7 @@ public final class HealingFood extends LoreItem {
     }
 
     @Override
-    public int getUseDuration(ItemStack stack) {
+    public int getUseDuration(ItemStack stack, LivingEntity user) {
         return useTicks;
     }
 
@@ -51,7 +52,7 @@ public final class HealingFood extends LoreItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Level level, List<Component> lines, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, Item.TooltipContext level, List<Component> lines, TooltipFlag flag) {
         lines.add(Component.translatable("tooltip.vaeloria.heals", percent).withStyle(ChatFormatting.GREEN));
         super.appendHoverText(stack, level, lines, flag);
     }

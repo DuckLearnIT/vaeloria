@@ -1,0 +1,335 @@
+{
+ "maohiem": {
+  "name": "Hội Mạo Hiểm",
+  "ranks": [
+   "Người ngoài",
+   "Tập sự",
+   "Hạng Đồng",
+   "Hạng Bạc",
+   "Hạng Vàng"
+  ],
+  "jobs": {
+   "lon": {
+    "name": "Lợn rừng phá ruộng",
+    "note": "Hạ 5 con lợn rừng, ở đâu cũng được.",
+    "type": "kill",
+    "target": "boar",
+    "count": 5,
+    "copper": 26,
+    "points": 3,
+    "level": 1,
+    "rank": 1
+   },
+   "lon2": {
+    "name": "Cả bầy lợn rừng",
+    "note": "Nhà nông mất hai luống khoai. Hạ 9 con.",
+    "type": "kill",
+    "target": "boar",
+    "count": 9,
+    "copper": 46,
+    "points": 5,
+    "level": 3,
+    "rank": 1
+   },
+   "cuop": {
+    "name": "Cướp đường",
+    "note": "Hạ 4 tên lính đào ngũ đi cướp.",
+    "type": "kill",
+    "target": "deserter|deserter_archer",
+    "count": 4,
+    "copper": 30,
+    "points": 4,
+    "level": 2,
+    "rank": 1
+   },
+   "cuop2": {
+    "name": "Ổ cướp",
+    "note": "Hạ 8 tên. Bọn bắn cung cũng tính.",
+    "type": "kill",
+    "target": "deserter|deserter_archer",
+    "count": 8,
+    "copper": 58,
+    "points": 7,
+    "level": 5,
+    "rank": 2
+   },
+   "soi": {
+    "name": "Sói gần làng",
+    "note": "Hạ 5 con sói trong Rừng Phong.",
+    "type": "kill",
+    "target": "wolf",
+    "count": 5,
+    "copper": 40,
+    "points": 5,
+    "level": 4,
+    "rank": 1
+   },
+   "dia": {
+    "name": "Đỉa ở bến",
+    "note": "Hạ 6 con đỉa bùn.",
+    "type": "kill",
+    "target": "crawler",
+    "count": 6,
+    "copper": 48,
+    "points": 5,
+    "level": 4,
+    "rank": 1
+   },
+   "dia2": {
+    "name": "Dọn Đầm Sậy",
+    "note": "Hạ 10 con đỉa bùn cho dân cắt sậy vào được.",
+    "type": "kill",
+    "target": "crawler",
+    "count": 10,
+    "copper": 78,
+    "points": 8,
+    "level": 7,
+    "rank": 2
+   },
+   "tro": {
+    "name": "Áo tro lảng vảng",
+    "note": "Hạ 4 tên tuần tra áo tro.",
+    "type": "kill",
+    "target": "cultist",
+    "count": 4,
+    "copper": 52,
+    "points": 6,
+    "level": 6,
+    "rank": 2
+   },
+   "to": {
+    "name": "Con to nhất",
+    "note": "Hạ một con thú chúa bất kỳ.",
+    "type": "kill",
+    "target": "stone_boar|thorn_stag|mud_toad|iron_hawk",
+    "count": 1,
+    "copper": 95,
+    "points": 12,
+    "level": 7,
+    "rank": 3
+   },
+   "tim": {
+    "name": "Người áo tím",
+    "note": "Hạ 3 tên Dệt Lại. Đừng hỏi ai trả tiền.",
+    "type": "kill",
+    "target": "reweaver",
+    "count": 3,
+    "copper": 85,
+    "points": 11,
+    "level": 9,
+    "rank": 3
+   }
+  }
+ },
+ "thuongnhan": {
+  "name": "Hội Thương Nhân",
+  "ranks": [
+   "Người ngoài",
+   "Học việc",
+   "Tay buôn",
+   "Chủ xe",
+   "Chủ kho"
+  ],
+  "jobs": {
+   "banh": {
+    "name": "Bánh cho trạm xe",
+    "note": "Nộp 6 ổ bánh mì.",
+    "type": "bring",
+    "target": "vaeloria:tilda_bread",
+    "count": 6,
+    "copper": 34,
+    "points": 3,
+    "level": 1,
+    "rank": 1
+   },
+   "sup": {
+    "name": "Bữa tối cho lính gác",
+    "note": "Nộp 4 phần món hầm.",
+    "type": "bring",
+    "target": "vaeloria:hunter_stew",
+    "count": 4,
+    "copper": 62,
+    "points": 4,
+    "level": 1,
+    "rank": 1
+   },
+   "tao": {
+    "name": "Tiệc nhỏ ở phố Đông",
+    "note": "Nộp 4 bánh táo.",
+    "type": "bring",
+    "target": "vaeloria:apple_tart",
+    "count": 4,
+    "copper": 46,
+    "points": 4,
+    "level": 1,
+    "rank": 1
+   },
+   "soi": {
+    "name": "Sợi sậy",
+    "note": "Nộp 10 bó sợi sậy.",
+    "type": "bring",
+    "target": "vaeloria:reed_fiber",
+    "count": 10,
+    "copper": 36,
+    "points": 4,
+    "level": 2,
+    "rank": 1
+   },
+   "nhua": {
+    "name": "Nhựa phong",
+    "note": "Nộp 6 cục nhựa phong.",
+    "type": "bring",
+    "target": "vaeloria:maple_resin",
+    "count": 6,
+    "copper": 56,
+    "points": 5,
+    "level": 4,
+    "rank": 1
+   },
+   "nanh": {
+    "name": "Nanh lợn rừng",
+    "note": "Nộp 8 chiếc nanh. Người ta mua về treo cửa.",
+    "type": "bring",
+    "target": "vaeloria:boar_tusk",
+    "count": 8,
+    "copper": 50,
+    "points": 5,
+    "level": 2,
+    "rank": 1
+   },
+   "thuoc": {
+    "name": "Thuốc cho quán nghỉ",
+    "note": "Nộp 5 lọ thuốc liễu.",
+    "type": "bring",
+    "target": "vaeloria:willow_tonic",
+    "count": 5,
+    "copper": 108,
+    "points": 7,
+    "level": 4,
+    "rank": 2
+   },
+   "vai": {
+    "name": "Vải xám",
+    "note": "Nộp 6 mảnh vải xám. Khách không nói để làm gì.",
+    "type": "bring",
+    "target": "vaeloria:grey_cloth",
+    "count": 6,
+    "copper": 52,
+    "points": 7,
+    "level": 6,
+    "rank": 2
+   },
+   "gac": {
+    "name": "Gạc gai",
+    "note": "Một chiếc gạc hươu còn nguyên.",
+    "type": "bring",
+    "target": "vaeloria:thorn_antler",
+    "count": 1,
+    "copper": 92,
+    "points": 11,
+    "level": 7,
+    "rank": 3
+   }
+  }
+ },
+ "thoren": {
+  "name": "Hội Thợ Rèn",
+  "ranks": [
+   "Người ngoài",
+   "Kéo bễ",
+   "Thợ phụ",
+   "Thợ chính",
+   "Thợ cả"
+  ],
+  "jobs": {
+   "sat": {
+    "name": "Sắt cho lò",
+    "note": "Nộp 8 thỏi sắt Solbrook.",
+    "type": "bring",
+    "target": "vaeloria:solbrook_iron",
+    "count": 8,
+    "copper": 72,
+    "points": 4,
+    "level": 1,
+    "rank": 1
+   },
+   "sat2": {
+    "name": "Sắt cho Cổng Bắc",
+    "note": "Nộp 14 thỏi sắt Solbrook.",
+    "type": "bring",
+    "target": "vaeloria:solbrook_iron",
+    "count": 14,
+    "copper": 130,
+    "points": 7,
+    "level": 4,
+    "rank": 2
+   },
+   "than": {
+    "name": "Than",
+    "note": "Nộp 16 cục than.",
+    "type": "bring",
+    "target": "minecraft:coal",
+    "count": 16,
+    "copper": 34,
+    "points": 3,
+    "level": 1,
+    "rank": 1
+   },
+   "vo": {
+    "name": "Vỏ cứng",
+    "note": "Nộp 8 mảnh vỏ đỉa để lót giáp.",
+    "type": "bring",
+    "target": "vaeloria:crawler_shell",
+    "count": 8,
+    "copper": 60,
+    "points": 5,
+    "level": 4,
+    "rank": 1
+   },
+   "xuong": {
+    "name": "Xương rêu",
+    "note": "Nộp 6 khúc xương rêu, nghiền làm khuôn.",
+    "type": "bring",
+    "target": "vaeloria:moss_bone",
+    "count": 6,
+    "copper": 46,
+    "points": 5,
+    "level": 4,
+    "rank": 1
+   },
+   "trang": {
+    "name": "Đá trắng đã luyện",
+    "note": "Nộp 4 thỏi đá trắng.",
+    "type": "bring",
+    "target": "vaeloria:whitestone_ingot",
+    "count": 4,
+    "copper": 82,
+    "points": 8,
+    "level": 7,
+    "rank": 2
+   },
+   "dong": {
+    "name": "Đồng thô",
+    "note": "Nộp 12 cục đồng thô.",
+    "type": "bring",
+    "target": "minecraft:raw_copper",
+    "count": 12,
+    "copper": 38,
+    "points": 4,
+    "level": 2,
+    "rank": 1
+   },
+   "lung": {
+    "name": "Lưng đá",
+    "note": "Một tấm lưng lợn đá cuội.",
+    "type": "bring",
+    "target": "vaeloria:stone_back",
+    "count": 1,
+    "copper": 90,
+    "points": 11,
+    "level": 6,
+    "rank": 3
+   }
+  }
+ }
+}

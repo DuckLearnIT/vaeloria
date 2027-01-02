@@ -2,13 +2,14 @@ package io.github.ducklearnit.vaeloria.item;
 
 import io.github.ducklearnit.vaeloria.core.Balance;
 import io.github.ducklearnit.vaeloria.core.CombatData;
+import io.github.ducklearnit.vaeloria.platform.ItemData;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.ItemStack;
 
-/** Trang bị RPG: có bậc 1 đến 4 và nấc rèn +0 đến +5 lưu trong NBT. */
+/** Trang bị RPG: có bậc 1 đến 4 và nấc rèn +0 đến +5 lưu trong {@link ItemData}. */
 public interface GearItem {
     int MAX_PLUS = 5;
     String PLUS = "vaeloria_plus";
@@ -36,11 +37,11 @@ public interface GearItem {
     }
 
     static int plus(ItemStack stack) {
-        return stack.hasTag() ? Math.min(MAX_PLUS, stack.getTag().getInt(PLUS)) : 0;
+        return Math.min(MAX_PLUS, ItemData.read(stack).getInt(PLUS));
     }
 
     static void setPlus(ItemStack stack, int plus) {
-        stack.getOrCreateTag().putInt(PLUS, plus);
+        ItemData.edit(stack, tag -> tag.putInt(PLUS, plus));
     }
 
     default void describe(ItemStack stack, List<Component> lines) {
