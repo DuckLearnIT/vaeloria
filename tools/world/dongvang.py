@@ -107,7 +107,7 @@ def coi_xay(f, kieu_='quay', khi=None, chinh=False):
     bui(4, 5, 5); bui(9, 4, 9); bui(5, 10, 8); bui(9, 14, 5); bui(5, 14, 9)
     for x, z, k in ((6, 9, bot), (8, 9, 'sack_pile')): f.p(x, 7, z, e(k, 'north')) if f.g(x, 7, z) == 'air' and f.g(x, 6, z) != 'air' else None
     if chinh: f.sign(4, 3, -1, 'north', ['Cối Gió', 'Đồng Vàng', 'xay lấy một', 'phần mười'], 'dark_oak', True); f.mark('miller2', 8, 1, 4, 180)
-    f.mark('cua', 7, 0, -2, 180); f.mark('tang2', c+round(math.cos(t1+.25)*4), 7, c+round(math.sin(t1+.25)*4), 0); f.mark('tang3', c+round(math.cos(t2+.3)*3.4), 12, c+round(math.sin(t2+.3)*3.4), 0); f.mark('ban_cong', c+dx*(q+1), 7, c+dz*(q+1), 0)
+    f.mark('coi_cua', 7, 0, -2, 180); f.mark('coi_tang2', c+round(math.cos(t1+.25)*4), 7, c+round(math.sin(t1+.25)*4), 0); f.mark('coi_tang3', c+round(math.cos(t2+.3)*3.4), 12, c+round(math.sin(t2+.3)*3.4), 0); f.mark('coi_ban_cong', c+dx*(q+1), 7, c+dz*(q+1), 0)
 def coi_quay(f): coi_xay(f, 'quay', chinh=True)
 def coi_rach(f): coi_xay(f, 'rach', 'coi_quay')
 def coi_truc(f): coi_xay(f, 'truc', 'coi_quay')
@@ -163,7 +163,7 @@ def kho_thoc(f):
     f.p(14, -4, 18, F_('desk_dark_oak', 'north')); f.p(14, -3, 18, F_('writing_set', 'north'))
     f.p(13, -4, 18, 'barrel[facing=up]'); f.p(15, -4, 17, 'chest[facing=west]'); f.p(12, -1, 17, 'lantern[hanging=true]')
     f.sign(6, 3, -1, 'north', ['Kho Thóc', 'Đồng Vàng', '', ''], 'dark_oak', True)
-    f.mark('door', 8, 1, -2, 180); f.mark('inside', 8, 1, 5, 0); f.mark('ban_do_thue', 13, -4, 16, 180)
+    f.mark('door', 8, 1, -2, 180); f.mark('inside', 8, 1, 5, 0); f.mark('barn', 8, 1, 5, 0); f.mark('ban_do_thue', 13, -4, 16, 180)
 
 # ------------------------------------------------------------------ Quán Bông Lúa (17x13)
 def quan(f):

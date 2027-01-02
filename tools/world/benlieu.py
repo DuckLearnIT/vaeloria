@@ -110,7 +110,7 @@ def quan_ben_song(f):
         f.mark(f'bed{i}', x, 6, 12, 180)
     for x in (6, 15): f.p(x, 10, 7, 'lantern[hanging=true]')
     f.sign(8, 3, -1, 'north', ['Quán Trọ', 'Bến Liễu', '', ''], 'spruce', True)
-    f.mark('innkeeper', 15, 1, 3, 180); f.mark('inn_guest', 11, 6, 3, 0); f.mark('door', 10, 1, -2, 180); f.mark('inside', 10, 1, 3, 0)
+    f.mark('innkeeper', 15, 1, 3, 180); f.mark('inn_guest', 11, 6, 3, 0); f.mark('inn_door', 10, 1, -2, 180); f.mark('inn_inside', 10, 1, 3, 0)
 
 # ------------------------------------------------------------------ Kho hàng bến sông (17x19)
 def kho_hang(f):
@@ -131,7 +131,7 @@ def kho_hang(f):
         f.p(x, 1, z, F_(k, 'north'))
     for x, z in ((2, 15), (3, 15), (13, 15)): f.p(x, 1, z, 'barrel[facing=up]')
     for x, z in ((5, 6), (11, 6), (5, 13), (11, 13)): f.p(x, 7, z, 'lantern[hanging=true]')
-    f.mark('door', 8, 1, -2, 180); f.mark('inside', 8, 1, 6, 0)
+    f.mark('door', 8, 1, -2, 180); f.mark('inside', 8, 1, 6, 0); f.mark('warehouse', 8, 1, 6, 0)
 
 # ------------------------------------------------------------------ Xưởng nhuộm (14x11)
 def xuong_nhuom(f):

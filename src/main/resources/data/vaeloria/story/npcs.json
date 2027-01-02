@@ -463,12 +463,12 @@
     "when": "!morning"
    },
    {
-    "at": "baker_bed0",
+    "at": "mill_bed1",
     "pose": "tinhmien_giuong",
     "when": "!seal_1"
    },
    {
-    "at": "baker_bed0",
+    "at": "mill_bed1",
     "pose": "ngu",
     "when": "hoi_1",
     "from": 13600,
@@ -515,12 +515,12 @@
     "when": "!morning"
    },
    {
-    "at": "baker_bed1",
+    "at": "mill_bed2",
     "pose": "tinhmien_giuong",
     "when": "!seal_1"
    },
    {
-    "at": "baker_bed1",
+    "at": "mill_bed2",
     "pose": "ngu",
     "when": "hoi_1",
     "from": 13600,
@@ -1623,7 +1623,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "truong_bed0",
+    "at": "nd6_bed1",
     "pose": "ngu",
     "from": 13574,
     "to": 23337
@@ -1649,7 +1649,7 @@
   "scale": 0.96,
   "stations": [
    {
-    "at": "nd6_bed0",
+    "at": "quan_bed2",
     "pose": "ngu",
     "from": 13711,
     "to": 23405
@@ -1738,7 +1738,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "nd2_bed2",
+    "at": "nd2_bed0",
     "pose": "ngu",
     "from": 13422,
     "to": 23261
@@ -1764,7 +1764,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "nd6_bed1",
+    "at": "nd6_bed0",
     "pose": "ngu",
     "from": 13559,
     "to": 23329
@@ -1802,7 +1802,7 @@
   "voice": "tre",
   "stations": [
    {
-    "at": "quan_bed0",
+    "at": "nd1_bed1",
     "pose": "ngu",
     "from": 13696,
     "to": 23398
@@ -1826,7 +1826,7 @@
     "when": "thoc_1 !thoc_xong"
    },
    {
-    "at": "nd2_bed0",
+    "at": "nd2_bed1",
     "pose": "ngu",
     "from": 13833,
     "to": 23466
@@ -1859,7 +1859,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "nd2_bed1",
+    "at": "truong_bed0",
     "pose": "ngu",
     "from": 13970,
     "to": 23535
@@ -1878,7 +1878,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "thue_bed0",
+    "at": "thue_bed1",
     "pose": "ngu",
     "from": 13407,
     "to": 23253
@@ -1911,7 +1911,7 @@
   "scale": 0.96,
   "stations": [
    {
-    "at": "bl_t3_bed0",
+    "at": "bl_t4_bed1",
     "pose": "ngu",
     "from": 13544,
     "to": 23322
@@ -1937,7 +1937,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "bl_d1_bed0",
+    "at": "bl_d2_bed1",
     "pose": "ngu",
     "from": 13681,
     "to": 23390
@@ -1970,7 +1970,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "thue_bed1",
+    "at": "thue_bed0",
     "pose": "ngu",
     "from": 13818,
     "to": 23459
@@ -1996,7 +1996,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "ro_bed0",
+    "at": "san4_bed0",
     "pose": "ngu",
     "from": 13955,
     "to": 23527
@@ -2015,7 +2015,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "nhuom_bed1",
+    "at": "nhuom_bed0",
     "pose": "ngu",
     "from": 13392,
     "to": 23246
@@ -2041,7 +2041,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "banh_bed1",
+    "at": "banh_bed0",
     "pose": "ngu",
     "from": 13529,
     "to": 23314
@@ -2100,7 +2100,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "bl_d1_bed1",
+    "at": "bl_d1_bed0",
     "pose": "ngu",
     "from": 13803,
     "to": 23451
@@ -2133,7 +2133,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "bl_t1_bed2",
+    "at": "bl_t1_bed0",
     "pose": "ngu",
     "from": 13940,
     "to": 23520
@@ -2160,7 +2160,7 @@
   "voice": "tre",
   "stations": [
    {
-    "at": "bl_d1_bed2",
+    "at": "bl_t4_bed0",
     "pose": "ngu",
     "from": 13377,
     "to": 23238
@@ -2180,7 +2180,7 @@
   "voice": "tre",
   "stations": [
    {
-    "at": "bl_t1_bed0",
+    "at": "bl_t1_bed1",
     "pose": "ngu",
     "from": 13514,
     "to": 23307
@@ -2218,7 +2218,7 @@
   "scale": 0.96,
   "stations": [
    {
-    "at": "bt_f11_bed1",
+    "at": "cung_bed5",
     "pose": "ngu",
     "from": 13788,
     "to": 23444
@@ -2236,7 +2236,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "bt_f4_bed0",
+    "at": "cung_bed1",
     "pose": "ngu",
     "from": 13925,
     "to": 23512
@@ -2359,7 +2359,7 @@
   "scale": 0.96,
   "stations": [
    {
-    "at": "bt_w3_bed0",
+    "at": "binh_bed0",
     "pose": "ngu",
     "from": 13484,
     "to": 23292
@@ -2378,7 +2378,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "bt_w3_bed1",
+    "at": "binh_bed1",
     "pose": "ngu",
     "from": 13621,
     "to": 23360
@@ -2396,7 +2396,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "bt_c1_bed3",
+    "at": "t3c_1_bed1",
     "pose": "ngu",
     "from": 13758,
     "to": 23429
@@ -2422,7 +2422,7 @@
   "scale": 0.96,
   "stations": [
    {
-    "at": "bt_e3_bed2",
+    "at": "t3c_1_bed2",
     "pose": "ngu",
     "from": 13895,
     "to": 23497
@@ -2455,7 +2455,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "cung_bed1",
+    "at": "cung_bed0",
     "pose": "ngu",
     "from": 13332,
     "to": 23216
@@ -2514,7 +2514,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "quantro_bed2",
+    "at": "quantro_bed1",
     "pose": "ngu",
     "from": 13606,
     "to": 23353
@@ -2533,7 +2533,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "bt_d2_bed0",
+    "at": "cung_bed2",
     "pose": "ngu",
     "from": 13743,
     "to": 23421
@@ -2566,7 +2566,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "bt_c1_bed0",
+    "at": "cung_bed3",
     "pose": "ngu",
     "from": 13880,
     "to": 23490
@@ -2592,7 +2592,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "bt_w1_bed0",
+    "at": "t3b_1_bed0",
     "pose": "ngu",
     "from": 13317,
     "to": 23208
@@ -2625,7 +2625,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "bt_w1_bed1",
+    "at": "t3a_3_bed1",
     "pose": "ngu",
     "from": 13454,
     "to": 23277
@@ -2661,7 +2661,7 @@
     "when": "xuong_mo !t:night"
    },
    {
-    "at": "bt_w1_bed2",
+    "at": "t3b_1_bed1",
     "pose": "ngu",
     "from": 13591,
     "to": 23345
@@ -2695,7 +2695,7 @@
   "voice": "tre",
   "stations": [
    {
-    "at": "bt_c1_bed1",
+    "at": "t3c_1_bed0",
     "pose": "ngu",
     "from": 13728,
     "to": 23414
@@ -2714,7 +2714,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "bt_n1_bed0",
+    "at": "t3b_1_bed2",
     "pose": "ngu",
     "from": 13865,
     "to": 23482
@@ -2733,7 +2733,7 @@
   "scale": 0.96,
   "stations": [
    {
-    "at": "nt_b2_bed0",
+    "at": "tram_bed0",
     "pose": "ngu",
     "from": 13302,
     "to": 23201
@@ -2759,7 +2759,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "nt_b2_bed1",
+    "at": "t1d_6_bed2",
     "pose": "ngu",
     "from": 13439,
     "to": 23269
@@ -2792,7 +2792,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "nt_b1_bed0",
+    "at": "t1d_6_bed0",
     "pose": "ngu",
     "from": 13576,
     "to": 23338
@@ -2818,7 +2818,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "hoi_tn_bed0",
+    "at": "t1d_1_bed2",
     "pose": "ngu",
     "from": 13713,
     "to": 23406
@@ -2851,7 +2851,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "bt_w5_bed0",
+    "at": "t1d_1_bed1",
     "pose": "ngu",
     "from": 13850,
     "to": 23475
@@ -2877,7 +2877,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "bt_w5_bed1",
+    "at": "t1d_1_bed0",
     "pose": "ngu",
     "from": 13987,
     "to": 23543
@@ -2922,7 +2922,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "nt_d1_bed0",
+    "at": "hoi_tn_bed0",
     "pose": "ngu",
     "from": 13561,
     "to": 23330
@@ -2955,7 +2955,7 @@
   "scale": 0.96,
   "stations": [
    {
-    "at": "loren_bed0",
+    "at": "t2o_1_bed0",
     "pose": "ngu",
     "from": 13698,
     "to": 23399
@@ -3008,7 +3008,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "nt_d1_bed1",
+    "at": "t2j_1_bed1",
     "pose": "ngu",
     "from": 13409,
     "to": 23254
@@ -3067,7 +3067,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "nt_d4_bed2",
+    "at": "loren_bed0",
     "pose": "ngu",
     "from": 13683,
     "to": 23391
@@ -3100,7 +3100,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "nt_d4_bed0",
+    "at": "t1e_7_bed0",
     "pose": "ngu",
     "from": 13820,
     "to": 23460
@@ -3241,7 +3241,7 @@
   "scale": 0.96,
   "stations": [
    {
-    "at": "hoc_bed0",
+    "at": "t2b_2_bed1",
     "pose": "ngu",
     "from": 13653,
     "to": 23376
@@ -3274,7 +3274,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "trai_bed1",
+    "at": "hoc_bed1",
     "pose": "ngu",
     "from": 13790,
     "to": 23445
@@ -3300,7 +3300,7 @@
   "scale": 0.96,
   "stations": [
    {
-    "at": "trai_bed3",
+    "at": "hoc_bed0",
     "pose": "ngu",
     "from": 13927,
     "to": 23513
@@ -3333,7 +3333,7 @@
   "scale": 0.96,
   "stations": [
    {
-    "at": "trai_bed5",
+    "at": "t2b_2_bed2",
     "pose": "ngu",
     "from": 13364,
     "to": 23232
@@ -3359,7 +3359,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "trai_bed0",
+    "at": "t2b_2_bed0",
     "pose": "ngu",
     "from": 13501,
     "to": 23300
@@ -3392,7 +3392,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "trai_bed2",
+    "at": "t2e_1_bed0",
     "pose": "ngu",
     "from": 13638,
     "to": 23369
@@ -3445,7 +3445,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "nt_n7_bed1",
+    "at": "t2p_3_bed2",
     "pose": "ngu",
     "from": 13349,
     "to": 23224
@@ -3478,7 +3478,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "trai_bed7",
+    "at": "t2p_3_bed0",
     "pose": "ngu",
     "from": 13486,
     "to": 23293
@@ -3504,7 +3504,7 @@
   "scale": 0.96,
   "stations": [
    {
-    "at": "nt_n8_bed0",
+    "at": "trai_bed1",
     "pose": "ngu",
     "from": 13623,
     "to": 23361
@@ -3550,7 +3550,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "trai_bed4",
+    "at": "t1d_6_bed1",
     "pose": "ngu",
     "from": 13897,
     "to": 23498
@@ -3596,7 +3596,7 @@
   "scale": 0.96,
   "stations": [
    {
-    "at": "bt_f5_bed0",
+    "at": "binh_bed8",
     "pose": "ngu",
     "from": 13471,
     "to": 23285
@@ -3690,7 +3690,7 @@
   "voice": "tre",
   "stations": [
    {
-    "at": "nt_d2_bed0",
+    "at": "t2o_1_bed2",
     "pose": "ngu",
     "from": 13456,
     "to": 23278
@@ -3709,7 +3709,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "nt_d1_bed2",
+    "at": "t2j_1_bed0",
     "pose": "ngu",
     "from": 13593,
     "to": 23346
@@ -4010,6 +4010,1590 @@
    {
     "at": "hoang_gia",
     "pose": "work"
+   }
+  ]
+ },
+ "kd_01": {
+  "name": "Binh",
+  "title": "Thợ khuân vác · Hạ Thành",
+  "skin": "dan_ba",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "cho_loi",
+    "pose": "work",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "cho_tuan",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "tram_truong",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_02": {
+  "name": "An",
+  "title": "Người đi chợ · Hạ Thành",
+  "skin": "dan_banh",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "cho_dao1",
+    "pose": "stand",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "dau_truong",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "ren_lon",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_03": {
+  "name": "Cường",
+  "title": "Thợ đá · Hạ Thành",
+  "skin": "dan_co",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "cho_dao2",
+    "pose": "work",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "tram_truong",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "grimma_cho",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_04": {
+  "name": "Chi",
+  "title": "Học đồ · Hạ Thành",
+  "skin": "dan_cu",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "cho_tuan",
+    "pose": "read",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "ren_lon",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "cho_loi",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_05": {
+  "name": "Dũng",
+  "title": "Thợ may · Hạ Thành",
+  "skin": "alba",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "dau_truong",
+    "pose": "work",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "grimma_cho",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "cho_dao1",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_06": {
+  "name": "Diễm",
+  "title": "Lính tuần · Hạ Thành",
+  "skin": "anders",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "tram_truong",
+    "pose": "stand",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "cho_loi",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "cho_dao2",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_07": {
+  "name": "Đức",
+  "title": "Nhạc công phố · Hạ Thành",
+  "skin": "bernd",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "ren_lon",
+    "pose": "stand",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "cho_dao1",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "cho_tuan",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_08": {
+  "name": "Diệp",
+  "title": "Người bán hoa · Hạ Thành",
+  "skin": "berta",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "grimma_cho",
+    "pose": "hips",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "cho_dao2",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "dau_truong",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_09": {
+  "name": "Hải",
+  "title": "Thư lại · Hạ Thành",
+  "skin": "corin",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "cho_loi",
+    "pose": "read",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "cho_tuan",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "tram_truong",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_10": {
+  "name": "Hà",
+  "title": "Thợ bánh · Hạ Thành",
+  "skin": "dan_anh",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "cho_dao1",
+    "pose": "work",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "dau_truong",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "ren_lon",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_11": {
+  "name": "Hiếu",
+  "title": "Khách bộ hành · Hạ Thành",
+  "skin": "dan_ba",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "cho_dao2",
+    "pose": "stand",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "tram_truong",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "grimma_cho",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_12": {
+  "name": "Hạnh",
+  "title": "Thương nhân · Hạ Thành",
+  "skin": "dan_banh",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "cho_tuan",
+    "pose": "hips",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "ren_lon",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "cho_loi",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_13": {
+  "name": "Hùng",
+  "title": "Thợ khuân vác · Hạ Thành",
+  "skin": "dan_co",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "dau_truong",
+    "pose": "work",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "grimma_cho",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "cho_dao1",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_14": {
+  "name": "Hoa",
+  "title": "Người đi chợ · Hạ Thành",
+  "skin": "dan_cu",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "tram_truong",
+    "pose": "stand",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "cho_loi",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "cho_dao2",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_15": {
+  "name": "Khang",
+  "title": "Thợ đá · Hạ Thành",
+  "skin": "alba",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "ren_lon",
+    "pose": "work",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "cho_dao1",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "cho_tuan",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_16": {
+  "name": "Hương",
+  "title": "Học đồ · Hạ Thành",
+  "skin": "anders",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "grimma_cho",
+    "pose": "read",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "cho_dao2",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "dau_truong",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_17": {
+  "name": "Khôi",
+  "title": "Người bán hoa · Trung Thành",
+  "skin": "bernd",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "nt_quang",
+    "pose": "hips",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "nt_rao",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "nt_tay",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_18": {
+  "name": "Lan",
+  "title": "Thư lại · Trung Thành",
+  "skin": "berta",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "nt_tre",
+    "pose": "read",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "nt_ban",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "hv_san",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_19": {
+  "name": "Lâm",
+  "title": "Thợ bánh · Trung Thành",
+  "skin": "corin",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "nt_cua",
+    "pose": "work",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "nt_tay",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "san_khau",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_20": {
+  "name": "Linh",
+  "title": "Khách bộ hành · Trung Thành",
+  "skin": "dan_anh",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "nt_rao",
+    "pose": "stand",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "hv_san",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "nt_quang",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_21": {
+  "name": "Long",
+  "title": "Thương nhân · Trung Thành",
+  "skin": "dan_ba",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "nt_ban",
+    "pose": "hips",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "san_khau",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "nt_tre",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_22": {
+  "name": "Mai",
+  "title": "Thợ khuân vác · Trung Thành",
+  "skin": "dan_banh",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "nt_tay",
+    "pose": "work",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "nt_quang",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "nt_cua",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_23": {
+  "name": "Minh",
+  "title": "Người đi chợ · Trung Thành",
+  "skin": "dan_co",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "hv_san",
+    "pose": "stand",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "nt_tre",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "nt_rao",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_24": {
+  "name": "My",
+  "title": "Thợ đá · Trung Thành",
+  "skin": "dan_cu",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "san_khau",
+    "pose": "work",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "nt_cua",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "nt_ban",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_25": {
+  "name": "Nam",
+  "title": "Học đồ · Trung Thành",
+  "skin": "alba",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "nt_quang",
+    "pose": "read",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "nt_rao",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "nt_tay",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_26": {
+  "name": "Nga",
+  "title": "Thợ may · Trung Thành",
+  "skin": "anders",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "nt_tre",
+    "pose": "work",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "nt_ban",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "hv_san",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_27": {
+  "name": "Nghĩa",
+  "title": "Lính tuần · Trung Thành",
+  "skin": "bernd",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "nt_cua",
+    "pose": "stand",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "nt_tay",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "san_khau",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_28": {
+  "name": "Ngọc",
+  "title": "Nhạc công phố · Trung Thành",
+  "skin": "berta",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "nt_rao",
+    "pose": "stand",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "hv_san",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "nt_quang",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_29": {
+  "name": "Nhân",
+  "title": "Người bán hoa · Trung Thành",
+  "skin": "corin",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "nt_ban",
+    "pose": "hips",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "san_khau",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "nt_tre",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_30": {
+  "name": "Nhi",
+  "title": "Thư lại · Trung Thành",
+  "skin": "dan_anh",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "nt_tay",
+    "pose": "read",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "nt_quang",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "nt_cua",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_31": {
+  "name": "Phong",
+  "title": "Thợ bánh · Trung Thành",
+  "skin": "dan_ba",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "hv_san",
+    "pose": "work",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "nt_tre",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "nt_rao",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_32": {
+  "name": "Oanh",
+  "title": "Khách bộ hành · Trung Thành",
+  "skin": "dan_banh",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "san_khau",
+    "pose": "stand",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "nt_cua",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "nt_ban",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_33": {
+  "name": "Phúc",
+  "title": "Thợ đá · Đỉnh Đồi",
+  "skin": "dan_co",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "bt_plaza",
+    "pose": "work",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "bt_kids",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "bt_smithy",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_34": {
+  "name": "Phương",
+  "title": "Học đồ · Đỉnh Đồi",
+  "skin": "dan_cu",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "bt_flower",
+    "pose": "read",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "bt_bard",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "vuon_ho",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_35": {
+  "name": "Quân",
+  "title": "Thợ may · Đỉnh Đồi",
+  "skin": "alba",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "bt_cloth",
+    "pose": "work",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "bt_smithy",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "vuon_ban",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_36": {
+  "name": "Quỳnh",
+  "title": "Lính tuần · Đỉnh Đồi",
+  "skin": "anders",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "bt_kids",
+    "pose": "stand",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "vuon_ho",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "bt_plaza",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_37": {
+  "name": "Quang",
+  "title": "Nhạc công phố · Đỉnh Đồi",
+  "skin": "bernd",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "bt_bard",
+    "pose": "stand",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "vuon_ban",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "bt_flower",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_38": {
+  "name": "Tâm",
+  "title": "Người bán hoa · Đỉnh Đồi",
+  "skin": "berta",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "bt_smithy",
+    "pose": "hips",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "bt_plaza",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "bt_cloth",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_39": {
+  "name": "Sơn",
+  "title": "Thư lại · Đỉnh Đồi",
+  "skin": "corin",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "vuon_ho",
+    "pose": "read",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "bt_flower",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "bt_kids",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_40": {
+  "name": "Thảo",
+  "title": "Thợ bánh · Đỉnh Đồi",
+  "skin": "dan_anh",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "vuon_ban",
+    "pose": "work",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "bt_cloth",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "bt_bard",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_41": {
+  "name": "Tài",
+  "title": "Khách bộ hành · Đỉnh Đồi",
+  "skin": "dan_ba",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "bt_plaza",
+    "pose": "stand",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "bt_kids",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "bt_smithy",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_42": {
+  "name": "Thu",
+  "title": "Thương nhân · Đỉnh Đồi",
+  "skin": "dan_banh",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "bt_flower",
+    "pose": "hips",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "bt_bard",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "vuon_ho",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_43": {
+  "name": "Thắng",
+  "title": "Thợ khuân vác · Đỉnh Đồi",
+  "skin": "dan_co",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "bt_cloth",
+    "pose": "work",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "bt_smithy",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "vuon_ban",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_44": {
+  "name": "Trang",
+  "title": "Người đi chợ · Đỉnh Đồi",
+  "skin": "dan_cu",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "bt_kids",
+    "pose": "stand",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "vuon_ho",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "bt_plaza",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_45": {
+  "name": "Thành",
+  "title": "Thợ đá · Đỉnh Đồi",
+  "skin": "alba",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "bt_bard",
+    "pose": "work",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "vuon_ban",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "bt_flower",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_46": {
+  "name": "Trinh",
+  "title": "Học đồ · Đỉnh Đồi",
+  "skin": "anders",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "bt_smithy",
+    "pose": "read",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "bt_plaza",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "bt_cloth",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_47": {
+  "name": "Thiện",
+  "title": "Thợ may · Đỉnh Đồi",
+  "skin": "bernd",
+  "slim": false,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "vuon_ho",
+    "pose": "work",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "bt_flower",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "bt_kids",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
+   }
+  ]
+ },
+ "kd_48": {
+  "name": "Vy",
+  "title": "Lính tuần · Đỉnh Đồi",
+  "skin": "berta",
+  "slim": true,
+  "scale": 1,
+  "stations": [
+   {
+    "at": "vuon_ban",
+    "pose": "stand",
+    "t": [
+     0,
+     6000
+    ]
+   },
+   {
+    "at": "bt_cloth",
+    "pose": "stand",
+    "t": [
+     6000,
+     12000
+    ]
+   },
+   {
+    "at": "bt_bard",
+    "pose": "hips",
+    "t": [
+     12000,
+     24000
+    ]
    }
   ]
  }

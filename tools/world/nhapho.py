@@ -151,4 +151,4 @@ def khach_diem(f):
         f.bed(x, 9, 14, 'south', ('light_blue', 'blue', 'white')[i]); f.mark(f'bed{i+3}', x, 9, 13, 180)
     f.p(11, 7, 9, 'lantern[hanging=true]'); f.p(11, 11, 9, 'lantern[hanging=true]')
     f.sign(9, 3, -1, 'north', ['Khách Điếm', 'Bạch Thành', '', ''], 'birch', True)
-    f.mark('innkeeper', 11, 1, 12, 180); f.mark('inn_guest', 5, 1, 5, 0); f.mark('door', 11, 1, -2, 180); f.mark('inside', 11, 1, 6, 0)
+    f.mark('innkeeper', 11, 1, 12, 180); f.mark('inn_guest', 5, 1, 5, 0); f.mark('inn_door', 11, 1, -2, 180); f.mark('inn_inside', 11, 1, 6, 0)

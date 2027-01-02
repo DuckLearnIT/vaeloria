@@ -170,5 +170,59 @@
   "type": "minecraft:bat",
   "count": 2,
   "spread": 2
+ },
+ {
+  "at": "bt_plaza",
+  "kind": "cat",
+  "count": 1,
+  "radius": 8
+ },
+ {
+  "at": "bt_flower",
+  "kind": "cat",
+  "count": 1,
+  "radius": 8
+ },
+ {
+  "at": "vuon_ho",
+  "kind": "cat",
+  "count": 1,
+  "radius": 8
+ },
+ {
+  "at": "nt_quang",
+  "kind": "cat",
+  "count": 1,
+  "radius": 8
+ },
+ {
+  "at": "nt_ban",
+  "kind": "dog",
+  "count": 1,
+  "radius": 8
+ },
+ {
+  "at": "hv_san",
+  "kind": "cat",
+  "count": 1,
+  "radius": 8
+ },
+ {
+  "at": "cho_loi",
+  "kind": "cat",
+  "count": 1,
+  "radius": 8
+ },
+ {
+  "at": "tram_truong",
+  "kind": "horse",
+  "count": 1,
+  "radius": 8
+ },
+ {
+  "at": "dau_truong",
+  "kind": "dog",
+  "count": 1,
+  "radius": 8
  }
 ]
