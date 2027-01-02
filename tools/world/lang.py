@@ -18,3 +18,75 @@ def dau_hoi(f, W, D, mai, ridge='x', nho=0, kinh=True):
         for t in (g-3, g+3):
             for y in (mai, mai+1): P(t, y, k, log(f.s.post))
         if kinh: [P(t, mai+y, k, 'glass_pane') for t in (g-1, g+1) for y in (0, 1)]
+def xuong_ren(f):
+    """Xưởng rèn mở hai mặt của bản cũ, bê nguyên. Gọi bằng một khung riêng lệch sang trái 3 ô so với nhà mới."""
+    f.foundation(9, 1, 17, 10, floor=Mix(('stone_bricks', 4), ('cobblestone', 3), ('andesite', 2), ('cracked_stone_bricks', 1)), clear=9)
+    # ---- xưởng rèn mở hai mặt
+    for x, z in ((17, 1), (17, 5), (17, 10), (13, 1)): f.box(x, 1, z, x, 4, z, log('stripped_dark_oak_log')); f.p(x, 1, z, 'chiseled_stone_bricks')
+    f.box(9, 5, 1, 17, 5, 1, log('dark_oak_log', 'x')); f.box(17, 4, 1, 17, 4, 10, log('dark_oak_log', 'z')); f.box(9, 4, 1, 17, 4, 1, log('dark_oak_log', 'x')); f.box(9, 5, 1, 17, 5, 1, 'air')
+    f.box(9, 1, 10, 17, 3, 10, RUBBLE); f.box(9, 4, 10, 17, 4, 10, log('dark_oak_log', 'x')); f.box(17, 1, 6, 17, 2, 9, RUBBLE); f.box(17, 3, 6, 17, 3, 9, 'dark_oak_fence')
+    for x in range(9, 19):   # mái thoải lợp ngói, cao phía nhà
+        yy, t = divmod(13-(x-9), 2); y = 0+yy
+        f.box(x, y, 0, x, y, 11, slab('deepslate_tile', 'top' if t else 'bottom'))
+        for zz in (0, 11): f.p(x, y, zz, slab('dark_oak', 'top' if t else 'bottom'))
+        for zz in (1, 10): f.box(x, 4 if zz == 1 else 4, zz, x, y-1, zz, RUBBLE if zz == 10 else log('dark_oak_log', 'x')) if y > 4 and x < 18 else None
+    # lò lớn và ống khói
+    f.box(11, 1, 8, 15, 1, 9, 'bricks'); f.box(11, 2, 9, 15, 3, 9, 'bricks'); f.box(12, 1, 8, 14, 1, 8, 'polished_blackstone_bricks'); f.box(12, 1, 9, 14, 1, 9, 'magma_block'); f.p(13, 1, 8, 'magma_block')
+    f.box(12, 2, 9, 14, 3, 9, 'air'); f.p(12, 2, 9, 'campfire[facing=north,lit=true]'); f.p(13, 2, 9, 'campfire[facing=north,lit=true]'); f.p(14, 2, 9, 'campfire[facing=north,lit=true]')
+    f.p(11, 2, 8, 'polished_blackstone_brick_wall'); f.p(15, 2, 8, 'polished_blackstone_brick_wall'); f.box(11, 3, 8, 15, 3, 8, stairs('brick', 'south', 'top')); f.box(11, 4, 8, 15, 4, 9, 'bricks')
+    f.box(12, 5, 9, 14, 8, 10, Mix(('bricks', 5), ('stone_bricks', 1), ('granite', 1))); f.box(12, 4, 10, 14, 7, 10, 'bricks'); f.box(12, 9, 9, 14, 12, 10, 'bricks'); f.chimney(12, 9, 13, 21, Mix(('bricks', 6), ('granite', 1), ('stone_bricks', 1)), 2, 2)
+    f.p(13, 1, 5, log('dark_oak_log')); f.p(13, 2, 5, 'anvil[facing=north]'); f.p(10, 1, 9, 'blast_furnace[facing=north,lit=true]'); f.p(9, 1, 9, 'smithing_table'); f.p(10, 1, 8, 'air')
+    f.p(16, 1, 9, 'vaeloria:trough[facing=north]'); f.p(16, 1, 7, 'grindstone[face=floor,facing=west]'); f.p(11, 1, 7, 'vaeloria:bellows[facing=north]'); f.p(9, 2, 8, 'vaeloria:hook_tools[facing=east]'); f.p(9, 2, 4, 'vaeloria:hook_tools[facing=east]'); f.p(9, 1, 3, 'vaeloria:weapon_rack[facing=east]')
+    f.p(9, 1, 6, 'vaeloria:desk_dark_oak[facing=east]'); f.p(9, 2, 6, 'vaeloria:tools_table[facing=east]'); f.p(9, 1, 7, 'barrel[facing=east]'); f.p(9, 1, 5, 'vaeloria:crate_coal[facing=east]'); f.p(16, 1, 6, 'vaeloria:crate_ore[facing=west]'); f.p(16, 1, 2, 'vaeloria:firewood[facing=west]'); f.p(16, 1, 3, 'vaeloria:crate_coal[facing=west]')
+    f.lamp(11, 5, 4, 1); f.lamp(15, 3, 3, 0)
+    # sân: đống củi, xe chở quặng
+    y = f.ground(19, 6)+1
+    for z in range(6, 10): f.box(19, y, z, 19, y+(1 if z in (7, 8) else 0), z, log('spruce_log', 'x'))
+    for z in (1, 3): f.p(19, f.ground(19, z)+1, z, 'spruce_trapdoor[facing=east,half=bottom,open=true]')
+    f.mark('garrick', 13, 1, 6.0, 180); f.mark('garrick_cot', 13, 1, 1.72, 0); f.mark('lo_ren', 13, 1, 7, 0); f.mark('mang_toi', 16, 1, 9, 0); f.mark('thanh_sat', 16, 1, 6, 0); f.mark('sau_be_than', 10, 1, 7, 270); f.mark('garrick_chan', 15, 1, 2, 180); f.mark('ben_garrick', 12.2, 1, 3.4, 180); f.mark('bua_ren', 11, 1, 6, 0); f.p(11, 1, 6, None); f.sw('bua_ren', 'garrick_ngu !p_bua', 11, 1, 6, 'air', 'vaeloria:hammer_ground[facing=north]'); f.mark('cot_ren', 17, 1, 5, 90); f.mark('forge_anvil', 13, 2, 5, 0)
+def lo_ren(f):
+    """Lò Rèn Garrick, 21x12: nhà 12x12 (quán, bếp, buồng Garrick, gác người học việc) cộng xưởng mở 9x10 ở bên phải."""
+    f.s = Style(wall=PLASTER, base=RUBBLE, post='stripped_dark_oak_log', beam='dark_oak_log', roof='deepslate_tile', roofblock='deepslate_tiles', trim='dark_oak', plank='spruce', door='dark_oak', shutter='dark_oak')
+    y2, mai = than(f, 12, 12, 6, 5, nho=1, clear=34); thang_l(f, 9, 9, 1, 3, 3, 'east', 'north')
+    mat_bang(f, 1, """
+#WWW|DD|WWW#
+#A...oo...l#
+#A...oo....D
+#.....*....#
+Wkkkkkkk...#
+Wy........x#
+#%%%%+%%%SS#
+#s..cc..*SS#
+Wq..tt...SS#
+#p..ooSSSSS#
+#u..ooSSSSS#
+#WW|D|####W#
+""", cao=5, huong={'k': 'north'}, rem='green', ten='lò rèn tầng 1')
+    mat_bang(f, y2, """
+###WW##WW###
+#m........l#
+#c..rrrr..l#
+W...rrrr..iW
+W...rrrr*..#
+#........ooW
+#........ooW
+#w......fOO#
+#Bb.....fOO#
+#n.....ffOO#
+#xz...fOOOO#
+#x....fOOOO#
+###WW|##W###
+""", goc=(0, -1), cao=4, tham=('light_gray', 'brown'), rem='green', ten='lò rèn tầng 2')
+    f.gable(0, -1, 11, 11, mai, ridge='z', steep=False)
+    for zz in (-1, 11): f.box(5, mai+1, zz, 6, mai+2, zz, 'glass_pane'); f.box(2, mai+3, zz, 9, mai+3, zz, log('dark_oak_log', 'x')); [f.box(x, mai, zz, x, mai+2, zz, log('stripped_dark_oak_log')) for x in (4, 7)]
+    # gác của bạn: thang leo sát tường tây, giường nhìn ra Cây Đèn
+    for y in range(y2, mai+1): f.p(5, y, 10, 'ladder[facing=north]')
+    f.bed(5, mai, 2, 'north', 'brown'); f.p(6, mai, 1, 'vaeloria:nightstand_dark_oak[facing=south]'); f.chest(7, mai, 1, 'south', items=[('bread', 3), ('leather', 2)]); f.p(4, mai, 8, 'cartography_table'); f.p(7, mai, 8, 'vaeloria:training_dummy[facing=north]'); f.lamp(5, mai+4, 5); f.mark('apprentice_bed', 6, mai, 4, 180)
+    [f.p(x, mai, 10, 'dark_oak_fence') for x in (4, 6)]
+    step(f, 4, 7, -1); f.p(4, 0, 12, stairs('stone_brick', 'north')); f.p(4, -1, 12, 'cobblestone')
+    for x in (1, 8): f.flowerbox(x, 2, 0, 'north', 3, BLOOM)
+    f.sign(2, 4, -1, 'north', ['Lò Rèn', 'Garrick', 'thợ rèn trưởng', 'Solbrook'], 'dark_oak', True)
+    for x in (4, 7): f.p(x, 4, -1, 'lantern[hanging=true]')
+    f.show(1, 3, 3, 'east', 'iron_sword', 1); f.show(3, 3, 5, 'north', 'iron_axe') ; f.show(10, 3, 3, 'west', 'shield'); f.show(10, 2, 4, 'west', 'iron_pickaxe')
+    f.entity(10, 1, 4, 'armor_stand', 'west', 'ShowArms:1b,NoBasePlate:1b,DisabledSlots:4144959,ArmorItems:[{id:"minecraft:iron_boots",Count:1b},{id:"minecraft:iron_leggings",Count:1b},{id:"minecraft:iron_chestplate",Count:1b},{id:"minecraft:iron_helmet",Count:1b}]')
+    f.mark('forge_door', 5, 0, -3, 180)
