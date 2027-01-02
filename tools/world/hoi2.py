@@ -399,10 +399,10 @@ def vuonthuoc(w):
     A = {}
     if w.dry: return A
     n = 0
-    for x in range(1011, 1022):
-        for z in range(-503, -488):
+    for x in range(1006, 1017):
+        for z in range(-508, -493):
             g = w.ground(x, z)
             if (x, g, z) in w.b or (x, g+1, z) in w.b and w.b[x, g+1, z].split('[')[0] not in ('grass', 'fern', 'air', 'dandelion', 'poppy'): continue
             k = h(x, 4, z)
             if (x+z*2) % 5 == 0 and k < .85: w.put(x, g, z, 'coarse_dirt'); w.sw('vuon_xanh', 'vuon_xanh', x, g+1, z, 'fern', 'blue_orchid' if k < .5 else 'cornflower'); w.sw('vuon_xanh', 'vuon_xanh', x, g+2, z, 'air', 'light[level=8]' if k < .3 else 'air'); n += 1
-    print('  vườn', n); A['vuon_elara'] = pt(w, 1016, -496); return A
+    print('  vườn', n); A['vuon_elara'] = pt(w, 1012, -500); return A

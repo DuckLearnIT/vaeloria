@@ -6,7 +6,7 @@ OUT = os.environ.get('BAKED', os.path.join(os.path.dirname(os.path.abspath(__fil
 import gian
 # Mỗi cụm dựng bằng tọa độ viết tay của riêng nó rồi dời cả cụm sang chỗ mới. Thứ tự trong cụm là thứ tự đè lên nhau.
 CUM = dict(
-    solbrook=((lang if os.environ.get('LANG_MOI') else solbrook).layout, places.layout, hoi2.vuonthuoc), dongvang=(diadanh.trai, aurelia.dongvang, hoi2.dongcan, hoi2.vetlon),
+    solbrook=(lang.layout, places.layout, hoi2.vuonthuoc), dongvang=(diadanh.trai, aurelia.dongvang, hoi2.dongcan, hoi2.vetlon),
     benlieu=(aurelia.benlieu, hoi2.ngap), cuadap=(diadanh.cuadap, hoi2.dapdo), rungphong=(diadanh.phong, hoi2.vethuou), coigio=(diadanh.coigio, hoi2.vetung),
     damsay=(diadanh.damsay, hoi2.cong, hoi2.vetcoc), moda=(diadanh.moda,), bachthanh=(aurelia.bachthanh, hoi2.hamtrang, hoi2.hocvien, hoi2.xuongduc, kinhdo.layout), deosuong=(hoi2.deosuong,))
 def dung(w, fns):
