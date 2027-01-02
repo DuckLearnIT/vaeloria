@@ -24,7 +24,7 @@ def spots(ids, n, rng, slope=5, road=(9, 60), river=9, apart=95, half=8):
         x, z = map(int, gian.toi([t[3]])[0]); r = t[4]+50; base[max(0, z-r+HALF):z+r+HALF, max(0, x-r+HALF):x+r+HALF] = False
     k = 2*half+1; rough = nho(k, lambda: maximum_filter(HM.a, k)-minimum_filter(HM.a, k)); out = []
     for limit in range(slope, slope*4, 2):      # chỗ phẳng trước, thiếu thì nhận chỗ dốc hơn
-        zz, xx = np.nonzero(base & (rough <= limit)); order = rng.permutation(len(zz))[:9000]
+        zz, xx = np.nonzero(base & (rough <= limit)); order = rng.permutation(len(zz))[:40000]
         for i in order:
             if len(out) == n: return out
             x, z = int(xx[i])-HALF, int(zz[i])-HALF

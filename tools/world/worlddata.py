@@ -48,13 +48,11 @@ add = lambda a, b: {'type': 'minecraft:add', 'argument1': a, 'argument2': b}
 mx = lambda a, b: {'type': 'minecraft:max', 'argument1': a, 'argument2': b}
 mn = lambda a, b: {'type': 'minecraft:min', 'argument1': a, 'argument2': b}
 nz = lambda n, xz, y: {'type': 'minecraft:abs', 'argument': {'type': 'minecraft:noise', 'noise': n, 'xz_scale': xz, 'y_scale': y}}
-tunnel = add(add(nz('vaeloria:cave_a', 1.0, 1.6), nz('vaeloria:cave_b', 1.0, 1.6)), -.13)
 terrain = {'type': 'vaeloria:map', 'kind': 'terrain'}
-final = mn(terrain, mx({'type': 'minecraft:interpolated', 'argument': tunnel}, {'type': 'vaeloria:map', 'kind': 'cave_limit'}))
+final = terrain      # không đào hang ngầm ngẫu nhiên dưới lục địa, chỉ giữ hầm/ngục dựng tay
 router = {k: 0.0 for k in ['barrier', 'continents', 'depth', 'erosion', 'fluid_level_spread', 'lava', 'ridges', 'temperature', 'vegetation', 'vein_gap', 'vein_ridged', 'vein_toggle']}
 router.update(fluid_level_floodedness=-1.0, initial_density_without_jaggedness=terrain, final_density=final)
-put(GEN+'/noise/cave_a.json', dict(firstOctave=-6, amplitudes=[1.0, .5])); put(GEN+'/noise/cave_b.json', dict(firstOctave=-6, amplitudes=[1.0, .5]))
-put(GEN+'/noise_settings/continent.json', dict(aquifers_enabled=True, default_block=st('stone'), default_fluid=st('water[level=0]'), disable_mob_generation=False, legacy_random_source=False,
+put(GEN+'/noise_settings/continent.json', dict(aquifers_enabled=False, default_block=st('stone'), default_fluid=st('water[level=0]'), disable_mob_generation=False, legacy_random_source=False,
     noise=dict(height=384, min_y=-64, size_horizontal=1, size_vertical=2), ore_veins_enabled=False, sea_level=SEA, spawn_target=[], noise_router=router, surface_rule=surface))
 dims = {'minecraft:overworld': {'type': 'minecraft:overworld', 'generator': {'type': 'minecraft:noise', 'settings': 'vaeloria:continent', 'biome_source': {'type': 'vaeloria:continent', 'biomes': ['vaeloria:'+i for i in IDS]}}}}
 # kiểu thế giới riêng, không đè lên kiểu Mặc định của game
