@@ -144,3 +144,51 @@ Woo.........%%%%+%%%%#
         y = f.ground(x, -4)+1; f.p(x, y, -4, 'spruce_fence'); f.p(x, y+1, -4, 'spruce_pressure_plate'); f.p(x-1, y, -4, stairs('spruce', 'west')); f.p(x+1, y, -4, stairs('spruce', 'east'))
     f.p(22, 0, 11, stairs('cobblestone', 'west')); f.box(22, min(-1, f.ground(22, 11)), 11, 22, -1, 11, 'cobblestone')
     f.mark('inn_door', 10, 0, -3, 180); f.mark('inn_them', 13, 0, -2, 180)
+def bau_lo(f, x0, zc, dinh):
+    """Bầu lò vòm gạch 5x5 áp hông nhà: miệng lò ở (x0, zc), trong có lửa, ống khói gạch đỏ tới độ cao dinh."""
+    B = Mix(('bricks', 7), ('granite', 1)); xc = x0+2
+    for a in range(-2, 3):
+        for b in range(-2, 3):
+            for y in range(min(0, f.ground(xc+a, zc+b)), 6):
+                d = math.hypot(a, b, max(0, y-2)*1.05)
+                if y <= 0 or d < 2.9: f.p(xc+a, y, zc+b, B if y <= 0 or d > 1.55 else 'air')
+    f.box(x0-1, 1, zc, x0, 2, zc, 'air'); f.p(x0-1, 1, zc, stairs('brick', 'east')); f.p(x0, 1, zc, 'bricks'); f.p(x0, 2, zc, 'air')
+    for a in (0, 1): f.p(xc+a, 1, zc, 'campfire[facing=north,lit=true]')
+    f.chimney(xc+1, zc, 5, dinh, B, 1, 1)
+def lo_banh(f):
+    """Lò Bánh Vỏ Tro, 15x12 cộng bầu lò gạch 5x5 ở hông phải: quầy trước, bàn nhào giữa, kho bột bên trái, lầu ở."""
+    f.s = OAKY(roof='brick', roofblock='bricks', trim='spruce'); y2, mai = than(f, 15, 12, 6, 5, clear=32); thang_l(f, 12, 9, 1, 3, 3, 'east', 'north', m='spruce', lan='spruce_fence')
+    mat_bang(f, 1, """
+#WWWW|DD|WWWW##
+#C....oo.....C#
+#C....oo.....M#
+W.kkkkkkk.....W
+Wi...1..*.....#
+#.....ttt.....=
+#.....ttt...SS#
+#%%%%%%...*.SS#
+#ggg..%.....SS#
+W.....+ooSSSSSW
+#ggyy.%ooSSSSS#
+##WW###D##WW###
+""", moc={'1': ('inside', 180)}, cao=5, huong={'k': 'north'}, rem='red', ten='lò bánh tầng 1')
+    mat_bang(f, y2, """
+#WW##|WWW|##WW#
+#BBn.w%.......#
+#bb...%..ccc..W
+W.....+..ttt..W
+#.rr..%.....oo#
+#%%%%%%.*...oo#
+#B.w..%....fOO#
+Wb....+....fOO#
+#n....%...ffOO#
+#Bb.n.%..fOOOO#
+#.....%u.fOOOO#
+##WW###WW##WW##
+""", cao=4, rem='cream', ten='lò bánh tầng 2')
+    top = f.gable(0, 0, 14, 11, mai, ridge='x'); dau_hoi(f, 15, 12, mai); bau_lo(f, 15, 5, top+3)
+    for x in range(1, 14):          # mái hiên vải sọc đỏ trắng
+        for z, y in ((-1, 5), (-2, 4)): f.p(x, y, z, '%s_wool' % ('red' if x % 2 else 'white')) if z == -1 else f.p(x, y, z, '%s_carpet' % ('red' if x % 2 else 'white'))
+    for x in (1, 13): f.box(x, 0, -2, x, 3, -2, 'spruce_fence')
+    step(f, 5, 8, -1); f.p(7, 0, 12, stairs('cobblestone', 'north')); f.p(7, -1, 12, 'cobblestone')
+    f.sign(4, 4, -1, 'north', ['Lò Bánh', 'Vỏ Tro', '', ''], 'oak', True); f.p(10, 4, -1, 'lantern[hanging=true]'); f.mark('door', 6, 0, -3, 180); f.mid = 6
