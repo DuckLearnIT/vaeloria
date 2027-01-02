@@ -106,12 +106,12 @@ def veg(biome, *items):
         kind = 'tree' if feat in TREES else 'grass'; base = feat.split(':')[-1]; nm = f'{base}_{str(amt).replace(".", "p")}'
         place(nm, feat, *( (amt, None) if amt >= .1 and not isinstance(amt, tuple) else (None, round(1/amt))), under=kind); VEG.setdefault(biome, []).append('vaeloria:'+nm)
 V = 'vaeloria:'; TREES = {V+t for t in trees.SPECIES} | {'bamboo_some_podzol'}
-G5 = (V+'grass_mix', 5); ROCKS = (V+'boulder', .16); WROCKS = (V+'boulder_white', .25)
-veg('solbrook', (V+'oak', .9), (V+'oak_old', .12), (V+'birch', .55), (V+'oak_small', .5), (V+'bush', 1.1), (V+'bush_flower', .15), (V+'log', .06), ROCKS, (V+'flowers_meadow', .5), ('patch_tall_grass', .6), G5)
-veg('wheat', (V+'oak_old', .035), (V+'oak_small', .1), (V+'bush', .4), ROCKS, (V+'flowers_field', .5), ('patch_tall_grass', 2), (V+'grass_mix', 8), ('patch_sunflower', .15))
-veg('willow', (V+'reed_tall', .25), (V+'willow', .5), (V+'birch', .25), (V+'oak', .2), (V+'bush', .8), (V+'log', .06), (V+'boulder', .1), (V+'flowers_meadow', .4), (V+'reeds', .8), G5, ('patch_sugar_cane', 1.5))
-veg('maple', (V+'maple_old', .5), (V+'maple', 2.6), (V+'birch', .5), (V+'bush', 1.5), (V+'log', .25), ROCKS, (V+'leaflitter', 1), (V+'mushrooms', .1), (V+'grass_mix', 3))
-veg('windhill', (V+'oak_small', .15), (V+'pine', .12), (V+'bush', .8), (V+'boulder', .4), (V+'flowers_white', .4), ('patch_tall_grass', 1), (V+'grass_mix', 7))
+G5 = (V+'grass_mix', 5); ROCKS = (V+'boulder', .08); WROCKS = (V+'boulder_white', .14)
+veg('solbrook', (V+'oak', .9), (V+'oak_old', .12), (V+'birch', .55), (V+'oak_small', .5), (V+'bush', 1.0), (V+'bush_flower', .15), (V+'log', .04), (V+'flowers_meadow', .5), ('patch_tall_grass', .6), G5)
+veg('wheat', (V+'oak_old', .035), (V+'oak_small', .1), (V+'bush', .35), (V+'flowers_field', .5), ('patch_tall_grass', 2), (V+'grass_mix', 8), ('patch_sunflower', .15))
+veg('willow', (V+'reed_tall', .25), (V+'willow', .5), (V+'birch', .25), (V+'oak', .2), (V+'bush', .7), (V+'log', .04), (V+'flowers_meadow', .4), (V+'reeds', .8), G5, ('patch_sugar_cane', 1.5))
+veg('maple', (V+'maple_old', .5), (V+'maple', 2.6), (V+'birch', .5), (V+'bush', 1.4), (V+'log', .2), ROCKS, (V+'leaflitter', 1), (V+'mushrooms', .1), (V+'grass_mix', 3))
+veg('windhill', (V+'oak_small', .15), (V+'pine', .12), (V+'bush', .7), (V+'boulder', .18), (V+'flowers_white', .4), ('patch_tall_grass', 1), (V+'grass_mix', 7))
 veg('reedmarsh', (V+'reed_tall', 8), (V+'willow', .5), (V+'dead', .15), (V+'bush', .5), (V+'log', .2), (V+'reeds', 5), (V+'mushrooms', .1), (V+'grass_mix', 4), ('patch_sugar_cane', 6), ('patch_waterlily', 2))
 veg('whitestone', (V+'birch', .8), (V+'pine', .35), (V+'oak_small', .2), (V+'bush', .8), WROCKS, (V+'flowers_white', .8), (V+'grass_mix', 4))
 veg('tea', (V+'bush_flower', 4), (V+'cherry', .15), (V+'grass_mix', 3)); veg('bamboo', ('bamboo_some_podzol', 3), (V+'grass_mix', 3)); veg('mistriver', (V+'pine', .8), (V+'cherry', .3), ROCKS, (V+'grass_mix', 4))
