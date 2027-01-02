@@ -3445,7 +3445,7 @@
   "scale": 1,
   "stations": [
    {
-    "at": "nt_n7_bed2",
+    "at": "nt_n7_bed1",
     "pose": "ngu",
     "from": 13349,
     "to": 23224

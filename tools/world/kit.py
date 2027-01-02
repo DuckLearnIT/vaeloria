@@ -65,7 +65,8 @@ class Patch(Mix):
 
 class World:
     def __init__(self): self.dry = False; self.sites = {}; self.pads = []; self.lines = []; self.phang = []; self.giu_duong = False; self.clear()
-    def clear(self): self.b = {}; self.data = {}; self.ent = []; self.vars = {}
+    def clear(self): self.b = {}; self.data = {}; self.ent = []; self.vars = {}; self.doors = []
+    def near_door(self, x, z, r=3): return any(abs(x-a) <= r and abs(z-c) <= r for a, _, c, _, _ in self.doors)
     def gop(self, o, dx, dz):
         """Nhập một cụm đã dựng ở tọa độ riêng vào thế giới chung, dời đi (dx, dz)."""
         m = lambda k: (k[0]+dx, k[1], k[2]+dz); self.b.update((m(k), v) for k, v in o.b.items()); self.data.update((m(k), v) for k, v in o.data.items())
@@ -73,6 +74,7 @@ class World:
         self.ent += [(x+dx, y, z+dz, tile(d)) for x, y, z, d in o.ent]
         for g, (wh, d) in o.vars.items(): self.vars.setdefault(g, (wh, {}))[1].update((m(k), v) for k, v in d.items())
         self.pads += [(a+dx, b+dz, c+dx, e+dz, *t) for a, b, c, e, *t in o.pads]
+        self.doors += [(a+dx, y, c+dz, ox, oz) for a, y, c, ox, oz in o.doors]
     def sw(self, group, when, x, y, z, off, on):
         """Khối đổi theo cốt truyện: bình thường là off, khi điều kiện when đúng thì thành on."""
         if self.dry: return
@@ -263,6 +265,9 @@ class Frame:
     def door(self, x, y, z, side, wood=None, hinge='left', open_=False):
         w = wood or self.s.door; f = opp(side)
         for j, hf in enumerate(('lower', 'upper')): self.p(x, y+j, z, f'{w}_door[facing={f},half={hf},hinge={hinge},open={"true" if open_ else "false"}]')
+        if not self.w.dry:
+            wx, wy, wz = self.pos(x, y, z); od = DIRS[(DIRS.index(side)+self.r) % 4]; ox, oz = VEC[od]
+            self.w.doors.append((wx, wy, wz, ox, oz))
     def double(self, x, y, z, side, wood=None):
         ax, az = (1, 0) if side in ('north', 'south') else (0, 1); l = side in ('north', 'east')
         self.door(x, y, z, side, wood, 'right' if l else 'left'); self.door(x+ax, y, z+az, side, wood, 'left' if l else 'right')

@@ -82,7 +82,7 @@ def ruin(w, x, z, r):
             elif d <= 3.4:
                 w.put(x+i, y-1, z+k, Patch(('mossy_cobblestone', 2), ('gravel', 2), ('coarse_dirt', 2), ('stone_bricks', 3), cell=2))
                 if top > 7.5: w.put(x+i, y+3, z+k, 'spruce_planks' if h(i, 3, k, x) > .12 else 'air')
-            elif d < 8 and h(x+i, 5, z+k) < .1: g = w.ground(x+i, z+k)+1; w.put(x+i, g, z+k, r.choice(['mossy_cobblestone', 'cobblestone_slab[type=bottom]', 'mossy_stone_brick_stairs[facing=east,half=bottom]']))
+            elif d < 5.5 and h(x+i, 5, z+k) < .08 and ROADD.a[z+k+HALF, x+i+HALF] > 6: g = w.ground(x+i, z+k)+1; w.put(x+i, g, z+k, r.choice(['mossy_cobblestone', 'cobblestone_slab[type=bottom]', 'mossy_stone_brick_stairs[facing=east,half=bottom]']))
     cx, cz = int(round(3*np.cos(a0))), int(round(3*np.sin(a0)))
     side = 'west' if abs(cx) >= abs(cz) and cx > 0 else 'east' if abs(cx) >= abs(cz) else 'north' if cz > 0 else 'south'; vx, vz = VEC[side]; lx, lz = -vx*3, -vz*3
     for j in range(0, 4): w.put(x+lx, y+j, z+lz, f'ladder[facing={side}]')
@@ -125,10 +125,10 @@ def layout(w):
     A = {}
     if w.dry:
         PLAN.clear(); g = np.random.default_rng(77)
-        for i, (x, z) in enumerate(spots(LAND, 18, g, 3, (6, 26), half=5, apart=130)): PLAN.append(('shelter', x, z, i))
-        for i, (x, z) in enumerate(spots(LAND, 20, g, 5, (12, 90), half=9, apart=130)): PLAN.append(('home', x, z, i))
-        for k, ids, n, sl, rd in (('lumber', ('maple', 'windhill'), 7, 5, (14, 999)), ('lumber', ('solbrook', 'wheat'), 7, 5, (14, 200)), ('resin', 'maple', 14, 9, (12, 999)), ('pale', 'whitestone', 11, 9, (15, 999)), ('iron', ('solbrook', 'wheat', 'windhill', 'willow'), 18, 9, (15, 400)),
-                                  ('camp', LAND, 25, 4, (20, 300)), ('ruin', LAND, 20, 7, (25, 500))):
+        for i, (x, z) in enumerate(spots(LAND, 18, g, 3, (9, 28), half=5, apart=140)): PLAN.append(('shelter', x, z, i))
+        for i, (x, z) in enumerate(spots(LAND, 20, g, 4, (16, 95), half=10, apart=145)): PLAN.append(('home', x, z, i))
+        for k, ids, n, sl, rd in (('lumber', ('maple', 'windhill'), 7, 4, (16, 999)), ('lumber', ('solbrook', 'wheat'), 7, 4, (16, 200)), ('resin', 'maple', 14, 7, (14, 999)), ('pale', 'whitestone', 11, 7, (16, 999)), ('iron', ('solbrook', 'wheat', 'windhill', 'willow'), 18, 7, (16, 400)),
+                                  ('camp', LAND, 25, 3, (20, 300)), ('ruin', LAND, 20, 5, (25, 500))):
             for x, z in spots(ids, n, g, sl, rd, apart=64): PLAN.append((k, x, z, sum(p[0] == k for p in PLAN)))
         for i, (x, z) in enumerate(spots('maple', 5, g, 8, (40, 999), 9, 70, 9)): PLAN.append(('mob:maple:stag', x, z, i))
         for rid, n, mobs in (('solbrook', 16, 'boar'), ('wheat', 14, 'boar'), ('willow', 14, 'crawler'), ('maple', 14, 'wolf'), ('windhill', 11, 'boar'), ('reedmarsh', 16, 'crawler'), ('whitestone', 14, 'boar')):

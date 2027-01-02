@@ -14,8 +14,6 @@ import javax.imageio.ImageIO;
 
 /** Bản đồ vẽ sẵn, đọc một lần từ các ảnh trong {@code data/vaeloria/world}. Tâm ảnh là (0, 0). */
 public final class WorldMap {
-    public static final int SIZE = 4608;
-    public static final int HALF = SIZE / 2;
     public static final int SEA_LEVEL = 63;
     private static final int OCEAN_FLOOR = 44;
     private static final String ROOT = "/data/vaeloria/world/";
@@ -30,6 +28,7 @@ public final class WorldMap {
     public record Cover(List<String> mix, List<String> bands) {}
 
     private static final class Info {
+        int size;
         List<String> biomes;
         LinkedHashMap<String, Town> towns;
         LinkedHashMap<String, Gate> gates;
@@ -38,11 +37,16 @@ public final class WorldMap {
     }
 
     private static final WorldMap INSTANCE = new WorldMap();
+    /** Cạnh lục địa tính bằng khối, tự đọc theo {@code world.json} (mặc định 4608 nếu file cũ chưa ghi). */
+    public static final int SIZE = INSTANCE.size;
+    public static final int HALF = SIZE / 2;
 
-    private final byte[] height = pixels("height.png", SIZE);
-    private final byte[] biome = pixels("biome.png", SIZE / 4);
-    private final byte[] barrier = pixels("barrier.png", SIZE / 4);
-    private final byte[] cover = pixels("cover.png", SIZE);
+    private final int size;
+    private final int half;
+    private final byte[] height;
+    private final byte[] biome;
+    private final byte[] barrier;
+    private final byte[] cover;
     private final Info info;
 
     private WorldMap() {
@@ -51,6 +55,12 @@ public final class WorldMap {
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
+        size = info.size > 0 ? info.size : 4608;
+        half = size / 2;
+        height = pixels("height.png", size);
+        biome = pixels("biome.png", size / 4);
+        barrier = pixels("barrier.png", size / 4);
+        cover = pixels("cover.png", size);
     }
 
     public static WorldMap get() {
@@ -59,12 +69,12 @@ public final class WorldMap {
 
     /** Độ cao của khối đất trên cùng. */
     public int height(int x, int z) {
-        return inside(x, z) ? height[(z + HALF) * SIZE + x + HALF] & 0xFF : OCEAN_FLOOR;
+        return inside(x, z) ? height[(z + half) * size + x + half] & 0xFF : OCEAN_FLOOR;
     }
 
     /** Số thứ tự lớp phủ, tính từ 1; 0 là đất cỏ bình thường của biome. */
     public int coverIndex(int x, int z) {
-        return inside(x, z) ? cover[(z + HALF) * SIZE + x + HALF] & 0xFF : 0;
+        return inside(x, z) ? cover[(z + half) * size + x + half] & 0xFF : 0;
     }
 
     public List<Cover> covers() {
@@ -110,12 +120,12 @@ public final class WorldMap {
         return null;
     }
 
-    private static boolean inside(int x, int z) {
-        return x >= -HALF && x < HALF && z >= -HALF && z < HALF;
+    private boolean inside(int x, int z) {
+        return x >= -half && x < half && z >= -half && z < half;
     }
 
-    private static int cell(int x, int z) {
-        return ((z + HALF) >> 2) * (SIZE / 4) + ((x + HALF) >> 2);
+    private int cell(int x, int z) {
+        return ((z + half) >> 2) * (size / 4) + ((x + half) >> 2);
     }
 
     static InputStream open(String name) throws IOException {

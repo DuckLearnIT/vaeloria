@@ -89,18 +89,18 @@ def bushy(seed, leaf, w=2.2, flower=None):
     for i in range(3): t.leafball(t.r.uniform(-w*.5, w*.5), t.r.uniform(.2, .9), t.r.uniform(-w*.5, w*.5), w*t.r.uniform(.55, .85), 1.3, .8, flower if flower and i == 1 else None)
     t.b = {k: v for k, v in t.b.items() if k[1] >= -1}; return t
 def boulder(seed, R, mats):
-    t = Tree('oak', 'oak', seed); r = t.r; ph = [r.uniform(0, 6) for _ in range(6)]; sx, sy, sz = r.uniform(.8, 1.3), r.uniform(.6, .95), r.uniform(.8, 1.3); k = math.ceil(R*1.4)
+    t = Tree('oak', 'oak', seed); r = t.r; ph = [r.uniform(0, 6) for _ in range(6)]; sx, sy, sz = r.uniform(.9, 1.25), r.uniform(.55, .8), r.uniform(.9, 1.25); k = math.ceil(R*1.35)
     for x in range(-k, k+1):
-        for y in range(-3, k+1):
+        for y in range(-4, k+1):
             for z in range(-k, k+1):
-                d = math.sqrt((x/sx)**2+(y/sy)**2+(z/sz)**2)+.35*math.sin(x*1.1+ph[0])*math.cos(z*1.3+ph[1])+.25*math.sin(y*1.7+ph[2])
+                d = math.sqrt((x/sx)**2+(max(0, y)/sy)**2+(z/sz)**2)+.25*math.sin(x*1.1+ph[0])*math.cos(z*1.3+ph[1])+.18*math.sin(y*1.5+ph[2])
                 if d < R: v = math.sin(x*.7+ph[3])+math.sin(y*.9+ph[4])+math.sin(z*.8+ph[5]); t.b[x, y, z] = mats[min(len(mats)-1, int((v+3)/6*len(mats)))]
     return t
 def log_(seed, wood='oak'):
     t = Tree(wood, 'oak', seed); n = t.r.randint(5, 9)
     for i in range(n): t.b[i-n//2, 0, 0] = f'{wood}_log[axis=x]'; (t.b.__setitem__((i-n//2, 1, 0), 'moss_carpet') if t.r.random() < .5 else None)
     return t
-STONE = ['stone', 'andesite', 'stone', 'mossy_cobblestone', 'cobblestone', 'stone']; WHITE = ['calcite', 'diorite', 'calcite', 'calcite', 'diorite']
+STONE = ['stone', 'andesite', 'stone', 'tuff', 'andesite', 'stone']; WHITE = ['calcite', 'diorite', 'calcite', 'calcite', 'diorite']
 R_ = range; NS = 'natures_spirit:'     # phong và liễu dùng khối của mod Nature's Spirit
 MAPLE = [NS+c+'_maple' for c in ('red', 'orange', 'yellow', 'orange')]
 SPECIES = {
@@ -117,8 +117,8 @@ SPECIES = {
  'dead':       [dead(s, h) for s, h in ((101, 10), (102, 12), (103, 9))],
  'bush':       [bushy(s, l) for s, l in ((111, 'oak'), (112, 'oak'), (113, 'azalea'), (114, 'oak'))],
  'bush_flower':[bushy(s, 'azalea', 2, 'flowering_azalea') for s in (121, 122, 123)],
- 'boulder':    [boulder(s, R, STONE) for s, R in ((131, 1.8), (132, 2.6), (133, 3.4), (134, 1.5), (135, 2.2))],
- 'boulder_white': [boulder(s, R, WHITE) for s, R in ((141, 1.8), (142, 2.8), (143, 3.8), (144, 2.2))],
+ 'boulder':    [boulder(s, R, STONE) for s, R in ((131, 1.4), (132, 1.8), (133, 2.2), (134, 1.3), (135, 1.7))],
+ 'boulder_white': [boulder(s, R, WHITE) for s, R in ((141, 1.4), (142, 1.9), (143, 2.3), (144, 1.7))],
  'log':        [log_(s, w) for s, w in ((151, 'oak'), (152, 'birch'), (153, 'spruce'))],
  'cherry':     [broadleaf(s, 'cherry', 'cherry', h, .9, h*.6, 1.0, (3.0, 1.7), (3, 4)) for s, h in ((161, 10), (162, 11), (163, 12))],
 }
