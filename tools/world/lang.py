@@ -277,3 +277,40 @@ Woo.....+.rr.wW
     for x in (4, 9): f.p(x, 1, -3, 'chiseled_stone_bricks'); f.box(x, 2, -3, x, 4, -3, log('stripped_dark_oak_log'))
     f.leanto(3, -4, 10, -1, 6, 'north', drop='slab'); f.p(5, 3, -1, 'vaeloria:note_wall[facing=north]')
     f.sign(3, 3, -1, 'north', ['Nhà Trưởng Làng', 'bảng săn', 'sổ làng: 38 người', ''], 'dark_oak'); f.mark('door', 6, 0, -6, 180)
+def nha_lyra(f):
+    """Nhà của Lyra sát suối, 11x10: bàn bản đồ lớn, lầu nhìn nước, hiên sau đứng trên cọc có thước đo mực nước."""
+    f.s = OAKY(wall=PLASTER2, roof='dark_prismarine', roofblock='dark_prismarine', trim='spruce', post='stripped_birch_log', beam='birch_log', plank='birch', door='birch', shutter='birch')
+    y2, mai = than(f, 11, 10, 5, 5, da=False, clear=30); thang_l(f, 8, 7, 1, 2, 3, 'east', 'north', m='spruce', lan='spruce_fence', day='birch_planks')
+    mat_bang(f, 1, """
+#WWW#D#WWW#
+#l...o...QW
+Wl.ttttt..W
+#..ttttt..#
+#m.1....SS#
+Wc...*..SS#
+#s......SS#
+#q..ooSSSS#
+#p..ooSSSS#
+##WD#WWW###
+""", moc={'1': ('lyra', 0)}, rem='blue', ten='nhà Lyra tầng 1')
+    mat_bang(f, y2, """
+##WWWWWWW##
+#m.......l#
+Wc.rrr..ooW
+W..rrr*.ooW
+#......fOO#
+#Bb....fOO#
+#n....ffOO#
+#w...fOOOO#
+#w...fOOOO#
+##WWW##WW##
+""", rem='blue', tham=('blue', 'light_blue'), ten='nhà Lyra tầng 2')
+    f.gable(0, 0, 10, 9, mai, ridge='z', steep=True)
+    for zz in (0, 9): f.box(4, mai+2, zz, 6, mai+4, zz, 'glass_pane')
+    f.box(1, 0, 10, 9, 0, 12, 'spruce_planks')
+    for x in (1, 5, 9): f.box(x, min(-1, f.ground(x, 12)), 12, x, -1, 12, log('stripped_dark_oak_log')); f.p(x, 1, 12, 'spruce_fence')
+    for x in range(1, 10): f.p(x, 1, 12, 'spruce_fence')
+    for z in (10, 11): f.p(1, 1, z, 'spruce_fence'); f.p(9, 1, z, 'spruce_fence')
+    f.p(9, 2, 12, 'lantern[hanging=false]'); f.p(7, 1, 11, 'vaeloria:stool_spruce[facing=south]'); f.p(8, 1, 11, 'vaeloria:easel_map[facing=north]')
+    for i, k in enumerate(('red_wool', 'white_wool') * 4): f.p(10, i-6, 12, k) if f.ground(10, 12) < i-6 else None      # thước đo nước sơn đỏ trắng
+    step(f, 4, 6, -1); f.sign(3, 3, -1, 'north', ['Lyra', 'vẽ bản đồ', 'đo nước thuê', ''], 'birch', True); f.p(7, 3, -1, 'lantern[hanging=true]'); f.mark('door', 5, 0, -2, 180)
