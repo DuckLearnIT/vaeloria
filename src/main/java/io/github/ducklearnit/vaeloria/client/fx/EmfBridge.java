@@ -2,25 +2,19 @@ package io.github.ducklearnit.vaeloria.client.fx;
 
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
 /**
  * Có cài Entity Model Features thì nó tính lại dáng người sau mod này và đè mất động tác. Ở đây bảo nó nghỉ trên người nào đang diễn động tác của mod.
  * Gọi qua tên hàm nên mod không cần EMF để build hay để chạy.
  */
-@Mod.EventBusSubscriber(modid = "vaeloria", value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class EmfBridge {
     private EmfBridge() {}
 
-    @SubscribeEvent
-    public static void onSetup(FMLClientSetupEvent event) {
-        if (ModList.get().isLoaded("entity_model_features")) {
-            event.enqueueWork(EmfBridge::install);
+    public static void connect() {
+        if (FabricLoader.getInstance().isModLoaded("entity_model_features")) {
+            install();
         }
     }
 

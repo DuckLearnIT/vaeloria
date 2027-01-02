@@ -1,10 +1,15 @@
 package io.github.ducklearnit.vaeloria.city;
 
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.mob.MobKind;
 import io.github.ducklearnit.vaeloria.mob.RpgMob;
 import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
 import io.github.ducklearnit.vaeloria.npc.NpcData;
+import io.github.ducklearnit.vaeloria.platform.EventPriority;
+import io.github.ducklearnit.vaeloria.platform.LivingDeathEvent;
+import io.github.ducklearnit.vaeloria.platform.PlayerEvent;
+import io.github.ducklearnit.vaeloria.platform.ServerStoppedEvent;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.TickEvent;
 import io.github.ducklearnit.vaeloria.registry.ModEntities;
 import io.github.ducklearnit.vaeloria.rpg.PlayerRpg;
 import io.github.ducklearnit.vaeloria.story.Quests;
@@ -21,16 +26,8 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.event.server.ServerStoppedEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /** Đấu Trường Đá Trắng: bốn hạng giải có ba lượt, và một sân sinh tồn đánh tới khi gục. Thua ở đây không mất đồng. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID)
 final class Arena {
     private record Cup(String name, int level, int fee, int prize, int fame, int xp, String... waves) {}
 
@@ -96,7 +93,7 @@ final class Arena {
             for (int i = Integer.parseInt(entry.split("\\*")[1]); i > 0; i--) {
                 double angle = player.getRandom().nextDouble() * Math.PI * 2;
                 Vec3 place = at.add(Math.cos(angle) * 9, 0.1, Math.sin(angle) * 9);
-                if (!player.level().noCollision(ModEntities.MOBS.get(kind).get().getAABB(place.x, place.y, place.z))) {
+                if (!player.level().noCollision(ModEntities.MOBS.get(kind).get().getSpawnAABB(place.x, place.y, place.z))) {
                     place = at.add(0, 0.1, -7 + i * 1.5);
                 }
                 RpgMob mob = new RpgMob(ModEntities.MOBS.get(kind).get(), player.serverLevel(), kind);

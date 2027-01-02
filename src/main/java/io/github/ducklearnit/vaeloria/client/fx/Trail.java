@@ -108,7 +108,7 @@ public final class Trail extends Live {
         if (player == null) {
             return;
         }
-        float partial = Minecraft.getInstance().getFrameTime(), clock = (player.tickCount + partial);
+        float partial = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(true), clock = (player.tickCount + partial);
         for (Spot spot : spots) {
             spot(b, spot, clock);
         }

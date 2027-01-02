@@ -1,9 +1,10 @@
 package io.github.ducklearnit.vaeloria.story;
 
 import com.google.gson.reflect.TypeToken;
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
 import io.github.ducklearnit.vaeloria.npc.NpcData;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.TickEvent;
 import io.github.ducklearnit.vaeloria.rpg.PlayerRpg;
 import io.github.ducklearnit.vaeloria.rpg.RpgData;
 import java.util.LinkedHashMap;
@@ -19,12 +20,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /** Máy chạy nhiệm vụ. Bước nào cũng hỏi lại sự thật của thế giới nên làm trước khi nhận vẫn tính. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID)
 public final class Quests {
     /**
      * Loại bước: talk (nói chuyện), kill (hạ quái), collect (có đủ vật phẩm), reach (tới nơi),

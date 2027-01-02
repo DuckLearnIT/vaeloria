@@ -66,8 +66,8 @@ final class FilmRole {
         pieces = cast.blocks() == null ? null : cast.blocks().stream().map(FilmRole::piece).toList();
         beast = kind.equals("mob") ? arg : null;
         if (kind.equals("hero")) {
-            skin = player.getSkinTextureLocation();
-            slim = player.getModelName().equals("slim");
+            skin = player.getSkin().texture();
+            slim = player.getSkin().model() == net.minecraft.client.resources.PlayerSkin.Model.SLIM;
             armor = player.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof RpgArmor worn ? Vaeloria.id("textures/entity/armor/" + worn.look() + ".png") : null;
         } else {
             skin = kind.equals("npc") ? Vaeloria.id("textures/entity/npc/" + arg + ".png") : Vaeloria.id("textures/fx/film_mist.png");

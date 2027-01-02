@@ -4,9 +4,12 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.BufferUploader;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.blaze3d.vertex.MeshData;
 import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import io.github.ducklearnit.vaeloria.Vaeloria;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.client.RenderLevelStageEvent;
 import io.github.ducklearnit.vaeloria.story.Films;
 import java.util.List;
 import net.minecraft.client.Camera;
@@ -15,15 +18,10 @@ import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RenderLevelStageEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 /** Sương trong cutscene: nhiều làn mỏng trôi chồng lên nhau. Vị trí tính thẳng từ giây của cảnh nên tua tới đâu cũng như nhau. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID, value = Dist.CLIENT)
 final class FilmMist {
     private static final ResourceLocation TEXTURE = Vaeloria.id("textures/fx/film_mist.png");
 
@@ -48,8 +46,7 @@ final class FilmMist {
         Vec3 eye = camera.getPosition();
         Vector3f left = camera.getLeftVector(), up = camera.getUpVector();
         float sky = Minecraft.getInstance().level.getSkyDarken(event.getPartialTick());
-        BufferBuilder out = Tesselator.getInstance().getBuilder();
-        out.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+                BufferBuilder out = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
         Matrix4f m = event.getPoseStack().last().pose();
         int seed = 1;
         for (Films.Mist mist : mists) {
@@ -86,7 +83,10 @@ final class FilmMist {
         RenderSystem.enableDepthTest();
         RenderSystem.depthMask(false);
         RenderSystem.disableCull();
-        BufferUploader.drawWithShader(out.end());
+        MeshData mesh = out.build();
+        if (mesh != null) { // không có gì để vẽ thì thôi
+            BufferUploader.drawWithShader(mesh);
+        }
         RenderSystem.enableCull();
         RenderSystem.depthMask(true);
         RenderSystem.disableBlend();
@@ -97,6 +97,6 @@ final class FilmMist {
     }
 
     private static void corner(BufferBuilder out, Matrix4f m, double x, double y, double z, Vector3f left, Vector3f up, float a, float b, float u, float v, int red, int green, int blue, int alpha) {
-        out.vertex(m, (float) x - left.x * a + up.x * b, (float) y - left.y * a + up.y * b, (float) z - left.z * a + up.z * b).uv(u, v).color(red, green, blue, alpha).endVertex();
+        out.addVertex(m, (float) x - left.x * a + up.x * b, (float) y - left.y * a + up.y * b, (float) z - left.z * a + up.z * b).setUv(u, v).setColor(red, green, blue, alpha);
     }
 }

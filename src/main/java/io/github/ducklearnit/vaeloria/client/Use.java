@@ -5,10 +5,17 @@ import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.block.FurnitureBlock;
 import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
 import io.github.ducklearnit.vaeloria.npc.NpcEntity;
+import io.github.ducklearnit.vaeloria.platform.EventPriority;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.TickEvent;
+import io.github.ducklearnit.vaeloria.platform.client.InputEvent;
 import io.github.ducklearnit.vaeloria.story.Flags;
 import io.github.ducklearnit.vaeloria.story.Interacts;
+import io.github.ducklearnit.vaeloria.world.Continent;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -18,10 +25,12 @@ import net.minecraft.network.protocol.game.ServerboundPlayerInputPacket;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.Boat;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.BellBlock;
@@ -43,25 +52,14 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.InputEvent;
-import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
-import net.minecraftforge.client.settings.KeyConflictContext;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
 import org.lwjgl.glfw.GLFW;
 
 /**
  * Phím thao tác (mặc định F): một phím cho nói chuyện, nhặt, đọc, mở, ngồi, lên ngựa. Mỗi lúc chỉ có một việc được chọn, là việc người chơi
  * đang nhìn vào; không có gì trước mặt thì phím này hỏi đường tới nhiệm vụ. Chuột phải vẫn dùng như cũ.
  */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID, value = Dist.CLIENT)
 final class Use {
-    static final KeyMapping KEY = new KeyMapping("key.vaeloria.use", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_F, "key.categories.vaeloria");
+    static final KeyMapping KEY = new KeyMapping("key.vaeloria.use", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_F, "key.categories.vaeloria");
 
     /** {@code verb} là việc, {@code name} là người hay vật, có thể rỗng. */
     record Act(String verb, String name, Runnable run) {}
@@ -86,26 +84,17 @@ final class Use {
         return KEY.getTranslatedKeyMessage().getString().toUpperCase(java.util.Locale.ROOT);
     }
 
-    @Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
-    static final class Setup {
-        private Setup() {}
+    static void register() {
+        KeyBindingHelper.registerKeyBinding(KEY);
+    }
 
-        @SubscribeEvent
-        public static void onKeys(RegisterKeyMappingsEvent event) {
-            event.register(KEY);
-        }
-
-        /** Game gốc để F là đổi món sang tay trái. Còn trùng phím thì dời việc đó sang H, người chơi vẫn đổi lại được trong Cài đặt. */
-        @SubscribeEvent
-        public static void onSetup(FMLClientSetupEvent event) {
-            event.enqueueWork(() -> {
-                var options = Minecraft.getInstance().options;
-                if (options.keySwapOffhand.getKey().equals(KEY.getKey())) {
-                    options.keySwapOffhand.setKey(InputConstants.Type.KEYSYM.getOrCreate(GLFW.GLFW_KEY_H));
-                    KeyMapping.resetMapping();
-                    options.save();
-                }
-            });
+    /** Game gốc để F là đổi món sang tay trái. Còn trùng phím thì dời việc đó sang H, người chơi vẫn đổi lại được trong Cài đặt. */
+    static void freeKey(Minecraft mc) {
+        KeyMapping swap = mc.options.keySwapOffhand;
+        if (KeyBindingHelper.getBoundKeyOf(swap).equals(KeyBindingHelper.getBoundKeyOf(KEY))) {
+            swap.setKey(InputConstants.Type.KEYSYM.getOrCreate(GLFW.GLFW_KEY_H));
+            KeyMapping.resetMapping();
+            mc.options.save();
         }
     }
 
@@ -119,7 +108,7 @@ final class Use {
             return;
         }
         boolean free = mc.screen == null && !player.isSpectator() && player.isAlive() && !Curtain.down;
-        point = free && !sitting(player) ? Interacts.aim(ClientState.DATA, Flags.world(mc.level, ClientState::world), player.getEyePosition(), player.getLookAngle()) : null;
+        point = free && Continent.is(mc.level) && !sitting(player) ? Interacts.aim(ClientState.DATA, Flags.world(mc.level, ClientState::world), player.getEyePosition(), player.getLookAngle()) : null;
         act = free ? choose(mc, player) : null;
         int clicks = 0;
         while (KEY.consumeClick()) { // giữ phím thì game đếm thêm lần bấm: chỉ nhận lần đầu
@@ -234,7 +223,7 @@ final class Use {
         if (block instanceof FenceGateBlock) {
             return of(state.getValue(FenceGateBlock.OPEN) ? "Đóng cổng" : "Mở cổng");
         }
-        if (state.is(BlockTags.ANVIL) || state.is(Blocks.SMITHING_TABLE)) {
+        if (Continent.is(level) && (state.is(BlockTags.ANVIL) || state.is(Blocks.SMITHING_TABLE))) {
             return of("Dùng lò rèn");
         }
         if (block instanceof FurnitureBlock furniture) {
@@ -278,15 +267,25 @@ final class Use {
         {"chair|bench|stool|couch|sofa|seat", "Ngồi"}, {"_bed$", "Nằm nghỉ"}, {"nightstand|drawer", "Mở ngăn kéo"}, {"counter", "Mở tủ bếp"}, {"desk", "Mở ngăn bàn"},
         {"cupboard|cabinet|shelf|safe", "Mở tủ"}, {"crate|basket|sack|jar|urn", "Mở"}, {"table|trim|board|cushion|sheet|pillow|plate|cup|bowl|trophy|flag|sign|candle|lamp|lantern", ""}};
 
-    /** Khối của mod khác: hỏi xem lớp của nó có tự viết việc xảy ra khi bấm vào hay không. */
+    /** Khối của mod khác: hỏi xem lớp của nó có tự viết việc xảy ra khi bấm vào hay không. Dò theo kiểu tham số vì tên hàm lúc chạy khác lúc viết. */
     private static boolean overrides(Block block) {
         try {
-            String name = ObfuscationReflectionHelper.findMethod(BlockBehaviour.class, "m_6227_", BlockState.class, Level.class, BlockPos.class, Player.class, InteractionHand.class, BlockHitResult.class).getName();
-            return block.getClass().getMethod(name, BlockState.class, Level.class, BlockPos.class, Player.class, InteractionHand.class, BlockHitResult.class).getDeclaringClass() != BlockBehaviour.class;
-        } catch (ReflectiveOperationException | RuntimeException e) {
+            for (Class<?> type = block.getClass(); type != null && type != BlockBehaviour.class; type = type.getSuperclass()) {
+                for (var method : type.getDeclaredMethods()) {
+                    Class<?>[] takes = method.getParameterTypes();
+                    if (method.getReturnType() == InteractionResult.class && Arrays.equals(takes, BARE) || method.getReturnType() == ItemInteractionResult.class && Arrays.equals(takes, HOLDING)) {
+                        return true;
+                    }
+                }
+            }
+        } catch (RuntimeException | LinkageError e) {
             return false;
         }
+        return false;
     }
+
+    private static final Class<?>[] BARE = {BlockState.class, Level.class, BlockPos.class, Player.class, BlockHitResult.class};
+    private static final Class<?>[] HOLDING = {ItemStack.class, BlockState.class, Level.class, BlockPos.class, Player.class, InteractionHand.class, BlockHitResult.class};
 
     // ---- chuột phải
 

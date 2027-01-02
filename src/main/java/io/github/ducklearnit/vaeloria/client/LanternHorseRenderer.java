@@ -49,6 +49,6 @@ final class LanternHorseRenderer extends MobRenderer<LanternHorse, HorseModel<La
 
     @Override
     public ResourceLocation getTextureLocation(LanternHorse horse) {
-        return new ResourceLocation("textures/entity/horse/horse_chestnut.png");
+        return ResourceLocation.parse("textures/entity/horse/horse_chestnut.png");
     }
 }

@@ -1,9 +1,11 @@
 package io.github.ducklearnit.vaeloria.city;
 
+import io.github.ducklearnit.vaeloria.platform.OldData;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -56,7 +58,7 @@ public final class CityData extends SavedData {
 
     public static Person of(ServerPlayer player) {
         ServerLevel level = player.serverLevel();
-        CityData data = level.getServer().overworld().getDataStorage().computeIfAbsent(CityData::load, CityData::new, NAME);
+        CityData data = level.getServer().overworld().getDataStorage().computeIfAbsent(new Factory<>(CityData::new, CityData::load, null), NAME);
         return data.people.computeIfAbsent(player.getUUID(), id -> data.new Person());
     }
 
@@ -70,7 +72,7 @@ public final class CityData extends SavedData {
         return "ngay:" + day(player) + ":" + key;
     }
 
-    private static CityData load(CompoundTag tag) {
+    private static CityData load(CompoundTag tag, HolderLookup.Provider registries) {
         CityData data = new CityData();
         CompoundTag all = tag.getCompound("people");
         for (String id : all.getAllKeys()) {
@@ -81,7 +83,7 @@ public final class CityData extends SavedData {
                 CompoundTag item = items.getCompound(i);
                 int slot = item.getByte("Slot") & 255;
                 if (slot < VAULT) {
-                    person.vault.setItem(slot, ItemStack.of(item));
+                    person.vault.setItem(slot, ItemStack.parseOptional(registries, OldData.item(item)));
                 }
             }
             CompoundTag numbers = own.getCompound("numbers"), jobs = own.getCompound("jobs");
@@ -94,7 +96,7 @@ public final class CityData extends SavedData {
     }
 
     @Override
-    public CompoundTag save(CompoundTag tag) {
+    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         tag.putInt("version", 1);
         CompoundTag all = new CompoundTag();
         people.forEach((id, person) -> {
@@ -104,7 +106,7 @@ public final class CityData extends SavedData {
                 if (!person.vault.getItem(i).isEmpty()) {
                     CompoundTag item = new CompoundTag();
                     item.putByte("Slot", (byte) i);
-                    items.add(person.vault.getItem(i).save(item));
+                    items.add(person.vault.getItem(i).save(registries, item));
                 }
             }
             person.numbers.forEach(numbers::putInt);

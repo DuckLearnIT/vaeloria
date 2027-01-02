@@ -2,12 +2,13 @@ package io.github.ducklearnit.vaeloria.item;
 
 import io.github.ducklearnit.vaeloria.core.Element;
 import io.github.ducklearnit.vaeloria.magic.Spell;
+import io.github.ducklearnit.vaeloria.platform.ItemData;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.Level;
 
 /** Trượng phép ráp từ thân, lõi và đầu. Phép lớn làm trượng nứt; gãy thì không vẽ được cho tới khi sửa. */
 public final class StaffItem extends RpgWeaponBase {
@@ -70,19 +71,8 @@ public final class StaffItem extends RpgWeaponBase {
         super("truong_phep", tier, quality, 1.5f);
     }
 
-    /** Trượng có hình dựng riêng, xem client/fx/Staffs. */
-    @Override
-    public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
-        consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
-            @Override
-            public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
-                return io.github.ducklearnit.vaeloria.client.fx.Staffs.get();
-            }
-        });
-    }
-
     public static int part(ItemStack stack, String key, int count) {
-        return stack.hasTag() && stack.getTag().contains(PARTS) ? Math.floorMod(stack.getTag().getCompound(PARTS).getInt(key), count) : 0;
+        return Math.floorMod(ItemData.read(stack).getCompound(PARTS).getInt(key), count);
     }
 
     public static Shaft shaft(ItemStack stack) {
@@ -98,9 +88,9 @@ public final class StaffItem extends RpgWeaponBase {
     }
 
     public static void fit(ItemStack stack, String slot, int index) {
-        stack.getOrCreateTagElement(PARTS).putInt(slot, index);
+        ItemData.edit(stack, PARTS, tag -> tag.putInt(slot, index));
         if (slot.equals("shaft")) {
-            stack.getOrCreateTagElement(PARTS).putInt("worn", 0);
+            ItemData.edit(stack, PARTS, tag -> tag.putInt("worn", 0));
         }
     }
 
@@ -109,7 +99,7 @@ public final class StaffItem extends RpgWeaponBase {
     }
 
     public static int worn(ItemStack stack) {
-        return stack.hasTag() ? stack.getTag().getCompound(PARTS).getInt("worn") : 0;
+        return ItemData.read(stack).getCompound(PARTS).getInt("worn");
     }
 
     public static boolean broken(ItemStack stack) {
@@ -126,28 +116,28 @@ public final class StaffItem extends RpgWeaponBase {
         if (amount <= 0 || broken(stack)) {
             return false;
         }
-        stack.getOrCreateTagElement(PARTS).putInt("worn", Math.min(strong(stack), worn(stack) + amount));
+        ItemData.edit(stack, PARTS, tag -> tag.putInt("worn", Math.min(strong(stack), worn(stack) + amount)));
         return broken(stack);
     }
 
     public static void mend(ItemStack stack, float part) {
-        stack.getOrCreateTagElement(PARTS).putInt("worn", Math.max(0, Math.round(worn(stack) - strong(stack) * part)));
+        ItemData.edit(stack, PARTS, tag -> tag.putInt("worn", Math.max(0, Math.round(worn(stack) - strong(stack) * part))));
     }
 
     public static String engraved(ItemStack stack) {
-        return stack.hasTag() ? stack.getTag().getCompound(PARTS).getString("kept") : "";
+        return ItemData.read(stack).getCompound(PARTS).getString("kept");
     }
 
     public static void engrave(ItemStack stack, String spell) {
-        stack.getOrCreateTagElement(PARTS).putString("kept", spell);
+        ItemData.edit(stack, PARTS, tag -> tag.putString("kept", spell));
     }
 
     public static long restUntil(ItemStack stack) {
-        return stack.hasTag() ? stack.getTag().getCompound(PARTS).getLong("rest") : 0;
+        return ItemData.read(stack).getCompound(PARTS).getLong("rest");
     }
 
     public static void rest(ItemStack stack, long until) {
-        stack.getOrCreateTagElement(PARTS).putLong("rest", until);
+        ItemData.edit(stack, PARTS, tag -> tag.putLong("rest", until));
     }
 
     public static int mana(ItemStack stack) {
@@ -188,7 +178,7 @@ public final class StaffItem extends RpgWeaponBase {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Level level, List<Component> lines, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, Item.TooltipContext level, List<Component> lines, TooltipFlag flag) {
         super.appendHoverText(stack, level, lines, flag);
         lines.add(Component.literal(shaft(stack).title + "  ·  " + core(stack).title + "  ·  " + head(stack).title).withStyle(ChatFormatting.AQUA));
         if (!engraved(stack).isEmpty() && Spell.ALL.containsKey(engraved(stack))) {

@@ -74,9 +74,13 @@ final class BladeBookScreen extends Screen {
         return over;
     }
 
+    /** Nền đã vẽ trong {@link #render}; để game vẽ nữa thì nó che mất bảng. */
+    @Override
+    public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partial) {}
+
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
-        renderBackground(g);
+        renderTransparentBackground(g);
         Ui.panel(g, left, top, wide, tall);
         spots.clear();
         g.drawString(font, "Nhiệm vụ", left + 12, top + 10, Ui.MUTED);

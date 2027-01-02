@@ -1,7 +1,6 @@
 package io.github.ducklearnit.vaeloria.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.combat.PlayerCombat;
 import io.github.ducklearnit.vaeloria.combat.Training;
 import io.github.ducklearnit.vaeloria.core.Balance;
@@ -9,6 +8,7 @@ import io.github.ducklearnit.vaeloria.core.CombatData;
 import io.github.ducklearnit.vaeloria.magic.Magic;
 import io.github.ducklearnit.vaeloria.mob.RpgMob;
 import io.github.ducklearnit.vaeloria.rpg.RpgData;
+import io.github.ducklearnit.vaeloria.world.Continent;
 import io.github.ducklearnit.vaeloria.world.WorldMap;
 import java.util.Iterator;
 import net.minecraft.client.Minecraft;
@@ -18,15 +18,8 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RenderGuiOverlayEvent;
-import net.minecraftforge.client.gui.overlay.ForgeGui;
-import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /** Máu, thể lực, Vân, thanh boss, tên vùng. Phần chỉ dẫn nhiệm vụ nằm ở {@link QuestHud}. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID, value = Dist.CLIENT)
 final class Hud {
     private static float shownHealth = -1;
     private static String region = "";
@@ -36,17 +29,7 @@ final class Hud {
 
     private Hud() {}
 
-    /** Ẩn máu, giáp, đói và kinh nghiệm của game gốc. */
-    @SubscribeEvent
-    public static void onVanilla(RenderGuiOverlayEvent.Pre event) {
-        var id = event.getOverlay().id();
-        if (id.equals(VanillaGuiOverlay.PLAYER_HEALTH.id()) || id.equals(VanillaGuiOverlay.ARMOR_LEVEL.id()) || id.equals(VanillaGuiOverlay.FOOD_LEVEL.id())
-                || id.equals(VanillaGuiOverlay.EXPERIENCE_BAR.id()) || id.equals(VanillaGuiOverlay.MOUNT_HEALTH.id()) || id.equals(VanillaGuiOverlay.JUMP_BAR.id())) {
-            event.setCanceled(true);
-        }
-    }
-
-    static void render(ForgeGui gui, GuiGraphics g, float partial, int width, int height) {
+    static void render(GuiGraphics g, float partial, int width, int height) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
         if (player == null || mc.options.hideGui) {
@@ -205,6 +188,9 @@ final class Hud {
     }
 
     private static void title(GuiGraphics g, Font font, LocalPlayer player, int width, int height) {
+        if (!Continent.is(player.level())) {
+            return;
+        }
         WorldMap map = WorldMap.get();
         int x = player.getBlockX(), z = player.getBlockZ();
         WorldMap.Town town = map.townAt(x, z, 0);

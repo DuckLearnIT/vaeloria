@@ -3,8 +3,13 @@ package io.github.ducklearnit.vaeloria.client;
 import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.client.music.Jukebox;
 import io.github.ducklearnit.vaeloria.npc.NpcData;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.TickEvent;
+import io.github.ducklearnit.vaeloria.platform.client.PlaySoundEvent;
 import io.github.ducklearnit.vaeloria.story.Flags;
+import io.github.ducklearnit.vaeloria.world.Continent;
 import io.github.ducklearnit.vaeloria.world.WorldMap;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
@@ -15,14 +20,8 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.LightLayer;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.sound.PlaySoundEvent;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /** Âm thanh nền theo nơi đứng: gió, suối, dế đêm, chim ngày, cối xay, chợ. Nhạc nằm ở {@link Jukebox}. Mọi âm ở đây đều tự tổng hợp cho mod. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID, value = Dist.CLIENT)
 final class Ambience {
     private static final Loop[] LOOPS = new Loop[7];
     private static final String[] NAMES = {"wind", "river", "crickets", "mill", "windmill", "market", "drone"};
@@ -35,7 +34,7 @@ final class Ambience {
     private static float water;
 
     /** Có mod AmbientSounds thì gió, dế và chim để mod đó lo. Mod đó không có tiếng sông suối nên tiếng nước vẫn là của mình. */
-    private static final boolean QUIET = net.minecraftforge.fml.ModList.get().isLoaded("ambientsounds");
+    private static final boolean QUIET = FabricLoader.getInstance().isModLoaded("ambientsounds");
 
     private Ambience() {}
 
@@ -65,6 +64,9 @@ final class Ambience {
         if (listener != player) { // vào thế giới khác hoặc vừa hồi sinh
             listener = player;
             java.util.Arrays.fill(LOOPS, null);
+        }
+        if (!Continent.is(mc.level)) { // thế giới thường giữ tiếng và nhạc của game gốc
+            return;
         }
         BlockPos pos = player.blockPosition();
         RandomSource random = mc.level.random;
@@ -126,7 +128,7 @@ final class Ambience {
     @SubscribeEvent
     public static void onSound(PlaySoundEvent event) {
         SoundInstance sound = event.getSound();
-        if (sound != null && Minecraft.getInstance().level != null && sound.getSource() == SoundSource.MUSIC && sound.getLocation().getNamespace().equals("minecraft")) {
+        if (sound != null && Continent.is(Minecraft.getInstance().level) && sound.getSource() == SoundSource.MUSIC && sound.getLocation().getNamespace().equals("minecraft")) {
             event.setSound(null);
         }
     }

@@ -1,13 +1,15 @@
 package io.github.ducklearnit.vaeloria.combat;
 
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.core.CombatData;
 import io.github.ducklearnit.vaeloria.core.Element;
 import io.github.ducklearnit.vaeloria.item.GearItem;
-import io.github.ducklearnit.vaeloria.magic.Magic;
 import io.github.ducklearnit.vaeloria.item.RpgShield;
+import io.github.ducklearnit.vaeloria.magic.Magic;
 import io.github.ducklearnit.vaeloria.mob.RpgMob;
 import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
+import io.github.ducklearnit.vaeloria.platform.PlayerEvent;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.TickEvent;
 import io.github.ducklearnit.vaeloria.rpg.PlayerRpg;
 import io.github.ducklearnit.vaeloria.rpg.RpgData;
 import io.github.ducklearnit.vaeloria.story.Quests;
@@ -25,13 +27,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /** Thể lực, né, đỡ, khiên và các đòn theo vũ khí của người chơi. Trạng thái chỉ sống trong phiên chơi. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID)
 public final class PlayerCombat {
     /** PARRY là chuột phải, BASIC là chuột trái của vũ khí bắn xa, SKILL là chiêu riêng. */
     public enum Move { DODGE, PARRY, HEAVY, ULTIMATE, BASIC, SKILL, LET_GO }
@@ -51,6 +48,8 @@ public final class PlayerCombat {
         public Element element = Element.FIRE;
         int restAt;
         public int safeUntil;
+        /** Lần né gần nhất mà cổ vật đã tính. */
+        public int safeSeen;
         int parryUntil;
         int parryReady;
         int combo;

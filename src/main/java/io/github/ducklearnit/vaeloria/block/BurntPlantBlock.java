@@ -24,7 +24,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /** Cỏ hoa bắt lửa phép: cháy, lan sang bụi bên cạnh vài bước, còn lại gốc đen, rồi mọc lại đúng cây cũ. Khối tự nhớ mình từng là cây gì. */
 public final class BurntPlantBlock extends Block {
     /** Cỏ hoa bén lửa phép. Thứ tự nằm trong khối đã lưu nên chỉ thêm vào cuối. */
-    private static final String[] IDS = {"grass", "fern", "dead_bush", "tall_grass", "large_fern", "dandelion", "poppy", "cornflower", "azure_bluet", "oxeye_daisy", "white_tulip", "lily_of_the_valley", "sunflower",
+    private static final String[] IDS = {"short_grass", "fern", "dead_bush", "tall_grass", "large_fern", "dandelion", "poppy", "cornflower", "azure_bluet", "oxeye_daisy", "white_tulip", "lily_of_the_valley", "sunflower",
             "natures_spirit:melic_grass", "natures_spirit:tall_melic_grass", "natures_spirit:oat_grass", "natures_spirit:tall_oat_grass", "natures_spirit:sedge_grass", "natures_spirit:tall_sedge_grass",
             "natures_spirit:scorched_grass", "natures_spirit:lush_fern", "natures_spirit:flaxen_fern", "natures_spirit:bluebell", "natures_spirit:anemone", "natures_spirit:yellow_wildflower",
             "natures_spirit:purple_wildflower", "natures_spirit:foxglove", "natures_spirit:lavender", "natures_spirit:white_heather", "natures_spirit:purple_heather", "natures_spirit:dwarf_blossoms", "natures_spirit:tiger_lily"};
@@ -32,7 +32,7 @@ public final class BurntPlantBlock extends Block {
 
     /** Chỉ tìm khối khi cần tới, lúc đó mọi mod đã đăng ký xong. */
     private static final class Plants {
-        static final Block[] ALL = java.util.Arrays.stream(IDS).map(id -> net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(new net.minecraft.resources.ResourceLocation(id))).toArray(Block[]::new);
+        static final Block[] ALL = java.util.Arrays.stream(IDS).map(id -> net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.parse(id))).toArray(Block[]::new);
     }
     /** 0 vừa bén, 1 đang cháy, 2 đã thành gốc đen. */
     public static final IntegerProperty STAGE = IntegerProperty.create("stage", 0, 2);
@@ -84,7 +84,7 @@ public final class BurntPlantBlock extends Block {
                 if (plant instanceof DoublePlantBlock && level.getBlockState(pos.above()).isAir()) {
                     DoublePlantBlock.placeAt(level, plant.defaultBlockState(), pos, 2 | 16);
                 } else {
-                    level.setBlock(pos, (plant instanceof DoublePlantBlock ? plant == Blocks.LARGE_FERN ? Blocks.FERN : Blocks.GRASS : plant).defaultBlockState(), 2 | 16);
+                    level.setBlock(pos, (plant instanceof DoublePlantBlock ? plant == Blocks.LARGE_FERN ? Blocks.FERN : Blocks.SHORT_GRASS : plant).defaultBlockState(), 2 | 16);
                 }
             }
         }

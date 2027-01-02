@@ -1,15 +1,19 @@
 package io.github.ducklearnit.vaeloria.client;
 
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.client.fx.Draws;
-import io.github.ducklearnit.vaeloria.combat.Hunt;
 import io.github.ducklearnit.vaeloria.combat.Hunt.Act;
+import io.github.ducklearnit.vaeloria.combat.Hunt;
 import io.github.ducklearnit.vaeloria.combat.Snare;
 import io.github.ducklearnit.vaeloria.core.Art;
 import io.github.ducklearnit.vaeloria.core.Breath;
 import io.github.ducklearnit.vaeloria.core.Tip;
 import io.github.ducklearnit.vaeloria.mob.RpgMob;
 import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
+import io.github.ducklearnit.vaeloria.platform.EventPriority;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.TickEvent;
+import io.github.ducklearnit.vaeloria.platform.client.InputEvent;
+import io.github.ducklearnit.vaeloria.platform.client.MovementInputUpdateEvent;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -19,16 +23,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.InputEvent;
-import net.minecraftforge.client.event.MovementInputUpdateEvent;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /** Tay cung của người chơi: giữ chuột phải để kéo, lăn chuột đổi đầu tên, chuột trái tùy vũ khí; và vòng ngắm quanh tâm màn hình. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID, value = Dist.CLIENT)
 final class Archery {
     private static boolean leftDown;
     private static boolean rightDown;

@@ -27,8 +27,7 @@ public final class Arms<T extends LivingEntity, M extends EntityModel<T>> extend
         }
         x.normalize();
         Vector3f z = new Vector3f(x).cross(y);
-        pose.mulPoseMatrix(new Matrix4f(x.x, x.y, x.z, 0, y.x, y.y, y.z, 0, z.x, z.y, z.z, 0, 0, 0, 0, 1));
-        pose.last().normal().mul(new Matrix3f(x.x, x.y, x.z, y.x, y.y, y.z, z.x, z.y, z.z));
+        pose.mulPose(new Matrix4f(x.x, x.y, x.z, 0, y.x, y.y, y.z, 0, z.x, z.y, z.z, 0, 0, 0, 0, 1));
         pose.scale(size, size, size);
     }
 

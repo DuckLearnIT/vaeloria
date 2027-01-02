@@ -4,14 +4,13 @@ import io.github.ducklearnit.vaeloria.core.Element;
 import io.github.ducklearnit.vaeloria.core.Glyph;
 import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
 import io.github.ducklearnit.vaeloria.rpg.RpgData;
+import io.github.ducklearnit.vaeloria.world.Continent;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
 import java.util.List;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
 
 /** Bản sao số liệu của người chơi để vẽ. Lớp này không đụng tới lớp máy khách nên an toàn khi nạp trên server. */
 public final class ClientState {
@@ -35,6 +34,7 @@ public final class ClientState {
 
     public static void data(CompoundTag tag) {
         DATA.load(tag);
+        Continent.seen = DATA.flags.contains(Continent.FLAG);
         van = DATA.van;
     }
 
@@ -66,11 +66,11 @@ public final class ClientState {
     }
 
     public static void show(VaeloriaNetwork.Show show) {
-        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> io.github.ducklearnit.vaeloria.client.fx.Effects.show(show));
+        io.github.ducklearnit.vaeloria.client.fx.Effects.show(show);
     }
 
     public static void swing(VaeloriaNetwork.Swing swing) {
-        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> io.github.ducklearnit.vaeloria.client.fx.Swings.show(swing));
+        io.github.ducklearnit.vaeloria.client.fx.Swings.show(swing);
     }
 
     /** Ống tên, số dao, nấc nỏ, số bẫy của chính mình. */
@@ -81,11 +81,11 @@ public final class ClientState {
     public static long artAt;
 
     public static void aim(VaeloriaNetwork.Aim aim) {
-        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> io.github.ducklearnit.vaeloria.client.fx.Draws.show(aim));
+        io.github.ducklearnit.vaeloria.client.fx.Draws.show(aim);
     }
 
     public static void stand(VaeloriaNetwork.Stand stand) {
-        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> io.github.ducklearnit.vaeloria.client.fx.Stands.show(stand));
+        io.github.ducklearnit.vaeloria.client.fx.Stands.show(stand);
     }
 
     public static void trail(VaeloriaNetwork.Trail trail) {
@@ -111,15 +111,15 @@ public final class ClientState {
     }
 
     public static void talk(VaeloriaNetwork.Talk talk) {
-        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientScreens.talk(talk));
+        ClientScreens.talk(talk);
     }
 
     public static void open(VaeloriaNetwork.Open open) {
-        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientScreens.open(open));
+        ClientScreens.open(open);
     }
 
     public static void cue(VaeloriaNetwork.Cue cue) {
-        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> Stage.cue(cue));
+        Stage.cue(cue);
     }
 
     /** Cờ cốt truyện của thế giới, theo bản sao vừa nhận. */

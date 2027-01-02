@@ -5,6 +5,9 @@ import io.github.ducklearnit.vaeloria.combat.Blade;
 import io.github.ducklearnit.vaeloria.mob.MobKind;
 import io.github.ducklearnit.vaeloria.mob.RpgMob;
 import io.github.ducklearnit.vaeloria.npc.NpcData;
+import io.github.ducklearnit.vaeloria.platform.ItemTossEvent;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.TickEvent;
 import io.github.ducklearnit.vaeloria.registry.ModEntities;
 import io.github.ducklearnit.vaeloria.rpg.PlayerRpg;
 import io.github.ducklearnit.vaeloria.rpg.RpgData;
@@ -17,13 +20,8 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.item.ItemTossEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /** Chỗ tập ở Trại Lính Đào Ngũ: mượn kiếm của nước khác, dùng thử trọn bộ chiêu, ra khỏi trại thì trả. Tháp của Kaelen cũng vậy, với đồ thợ săn. Không đổi khối nào trong thế giới. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID)
 public final class Yard {
     /** Tên nhóm của người đấu tập: hạ được cũng không có đồ hay kinh nghiệm. */
     public static final String SPAR = "yard";
@@ -68,13 +66,13 @@ public final class Yard {
         }
         data.flags.add(Blade.YARD);
         PlayerRpg.changed(player);
-        ItemStack stack = new ItemStack(BuiltInRegistries.ITEM.get(new ResourceLocation(Vaeloria.MOD_ID, item)));
+        ItemStack stack = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(Vaeloria.MOD_ID, item)));
         ItemStack held = player.getMainHandItem();
         player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, stack);
         if (!held.isEmpty() && !player.getInventory().add(held)) {
             player.drop(held, false);
         }
-        player.level().playSound(null, player.blockPosition(), SoundEvents.ARMOR_EQUIP_IRON, SoundSource.PLAYERS, 1, 1);
+        player.level().playSound(null, player.blockPosition(), SoundEvents.ARMOR_EQUIP_IRON.value(), SoundSource.PLAYERS, 1, 1);
         player.displayClientMessage(Component.literal(dam(player) ? "Quanh cửa đập thì dùng được mọi chiêu của món này. Mở Sổ khiên để xem." : tower(player) ? "Quanh tháp thì dùng được mọi chiêu của món này. Mở Sổ thợ săn để xem." : "Trong trại thì dùng được mọi chiêu của thanh này. Mở Sổ kiếm để xem."), true);
     }
 

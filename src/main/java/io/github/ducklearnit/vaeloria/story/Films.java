@@ -2,9 +2,13 @@ package io.github.ducklearnit.vaeloria.story;
 
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
 import io.github.ducklearnit.vaeloria.npc.NpcData;
+import io.github.ducklearnit.vaeloria.platform.LivingAttackEvent;
+import io.github.ducklearnit.vaeloria.platform.LivingChangeTargetEvent;
+import io.github.ducklearnit.vaeloria.platform.PlayerEvent;
+import io.github.ducklearnit.vaeloria.platform.ServerStoppedEvent;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
 import java.io.IOException;
 import java.io.Reader;
 import java.io.UncheckedIOException;
@@ -13,7 +17,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -22,19 +25,12 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.entity.living.LivingAttackEvent;
-import net.minecraftforge.event.entity.living.LivingChangeTargetEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.event.server.ServerStoppedEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /**
  * Cutscene, phía máy chủ. Một cảnh là máy quay và diễn viên gắn lên một đoạn diễn của {@link Director}, trùng tên.
  * Máy chủ giữ đồng hồ và mọi việc đổi thế giới; máy khách chỉ quay. Bỏ qua, thoát giữa chừng hay rớt mạng thì {@link Director}
  * làm nốt những việc còn lại, nên thế giới luôn kết thúc giống như khi xem hết.
  */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID)
 public final class Films {
     /** Một mốc máy quay: {@code path} là đường đi, {@code look} là đường điểm nhìn, cả hai được làm cong mượt. {@code fov}, {@code roll} đi từ số đầu tới số sau. */
     public record Shot(float t, double[][] path, double[][] look, String ease, float[] fov, float[] roll, float hand) {}

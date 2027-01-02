@@ -34,7 +34,8 @@ enum Icon {
         g.pose().scale(k, k, 1);
         RenderSystem.enableBlend();
         g.setColor(1, 1, 1, alpha);
-        g.blit(SHEET, -CELL / 2, -CELL / 2, ordinal() % 8 * CELL, ordinal() / 8 * CELL, CELL, CELL, CELL * 8, CELL * 3);
+        // Nón tầm nhìn xòe ra từ mắt người chơi: đỉnh nón ở mép dưới ô nên lấy mép đó làm tâm xoay.
+        g.blit(SHEET, -CELL / 2, this == CONE ? -CELL : -CELL / 2, ordinal() % 8 * CELL, ordinal() / 8 * CELL, CELL, CELL, CELL * 8, CELL * 3);
         g.setColor(1, 1, 1, 1);
         g.pose().popPose();
     }

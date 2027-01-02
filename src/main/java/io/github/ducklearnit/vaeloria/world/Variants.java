@@ -2,7 +2,10 @@ package io.github.ducklearnit.vaeloria.world;
 
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
-import io.github.ducklearnit.vaeloria.Vaeloria;
+import io.github.ducklearnit.vaeloria.platform.ChunkLoadEvent;
+import io.github.ducklearnit.vaeloria.platform.ServerStoppedEvent;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.TickEvent;
 import io.github.ducklearnit.vaeloria.story.Flags;
 import io.github.ducklearnit.vaeloria.story.WorldStory;
 import java.io.IOException;
@@ -19,17 +22,10 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.level.ChunkEvent;
-import net.minecraftforge.event.server.ServerStoppedEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /** Khối đổi theo cốt truyện: đèn tắt khi làng ngủ, nước rút khi van mở, cửa sập khi vào trận. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID)
 public final class Variants {
     private static final class Group {
         String when;
@@ -80,15 +76,15 @@ public final class Variants {
     }
 
     @SubscribeEvent
-    public static void onChunk(ChunkEvent.Load event) {
-        if (event.getLevel() instanceof ServerLevel level && level.dimension() == Level.OVERWORLD) {
-            LOADED.add(event.getChunk().getPos().toLong());
+    public static void onChunk(ChunkLoadEvent event) {
+        if (Continent.is(event.getLevel())) {
+            LOADED.add(event.getPos().toLong());
         }
     }
 
     @SubscribeEvent
     public static void onTick(TickEvent.LevelTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level) || level.dimension() != Level.OVERWORLD || level.getGameTime() % 4 != 0) {
+        if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level) || !Continent.is(level) || level.getGameTime() % 4 != 0) {
             return;
         }
         if (groups == null) {

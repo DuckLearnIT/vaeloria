@@ -1,9 +1,10 @@
 package io.github.ducklearnit.vaeloria.city;
 
 import com.google.gson.reflect.TypeToken;
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.mob.RpgMob;
 import io.github.ducklearnit.vaeloria.npc.NpcData;
+import io.github.ducklearnit.vaeloria.platform.LivingDeathEvent;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
 import io.github.ducklearnit.vaeloria.rpg.PlayerRpg;
 import io.github.ducklearnit.vaeloria.rpg.RpgData;
 import io.github.ducklearnit.vaeloria.story.Quests;
@@ -18,15 +19,11 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /**
  * Ba hội ở Ngoại Thành: Mạo Hiểm, Thương Nhân, Thợ Rèn. Mỗi ngày bảng việc đổi năm việc, làm xong về nhận tiền và điểm hội.
  * Đủ điểm thì phải qua bài thử (nhiệm vụ trong congtrinh.py) mới được nâng hạng; hạng là cờ người chơi "hội_số".
  */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID)
 final class Guild {
     /** {@code type}: kill (hạ quái loại target) hoặc bring (nộp món target). {@code level}: cấp tối thiểu. */
     record Job(String type, String target, String name, String note, int count, int copper, int points, int level, int rank) {}

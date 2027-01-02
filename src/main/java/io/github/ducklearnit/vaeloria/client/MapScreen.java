@@ -5,6 +5,7 @@ import io.github.ducklearnit.vaeloria.npc.NpcData;
 import io.github.ducklearnit.vaeloria.rpg.RpgData;
 import io.github.ducklearnit.vaeloria.story.Quests;
 import io.github.ducklearnit.vaeloria.story.Travel;
+import io.github.ducklearnit.vaeloria.world.Continent;
 import io.github.ducklearnit.vaeloria.world.WorldMap;
 import java.util.ArrayList;
 import java.util.List;
@@ -39,6 +40,15 @@ final class MapScreen extends Sheet {
     private double pressY;
     private boolean moved;
     private Mark picked;
+
+    /** Mở bản đồ, chỉ có nghĩa khi đang ở lục địa. */
+    static void show(net.minecraft.client.Minecraft mc) {
+        if (Continent.is(mc.level)) {
+            mc.setScreen(new MapScreen());
+        } else {
+            mc.player.displayClientMessage(Component.translatable("rule.vaeloria.no_map"), true);
+        }
+    }
 
     MapScreen() {
         this(null);

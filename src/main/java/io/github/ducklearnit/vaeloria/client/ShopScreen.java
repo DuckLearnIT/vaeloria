@@ -85,7 +85,7 @@ final class ShopScreen extends Screen {
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
-        renderBackground(g);
+        renderTransparentBackground(g);
         Ui.panel(g, left, top, WIDE, TALL);
         g.drawString(font, title, left + 12, top + 9, Ui.GOLD);
         String purse = ClientState.DATA.copper + " đồng";
@@ -158,7 +158,7 @@ final class ShopScreen extends Screen {
     }
 
     @Override
-    public boolean mouseScrolled(double x, double y, double amount) {
+    public boolean mouseScrolled(double x, double y, double sideways, double amount) {
         scroll -= (int) Math.signum(amount);
         return true;
     }

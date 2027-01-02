@@ -5,12 +5,13 @@ import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.magic.Bench;
 import io.github.ducklearnit.vaeloria.magic.Magic;
 import io.github.ducklearnit.vaeloria.magic.Spell;
 import io.github.ducklearnit.vaeloria.mob.MobKind;
 import io.github.ducklearnit.vaeloria.npc.NpcData;
+import io.github.ducklearnit.vaeloria.platform.RegisterCommandsEvent;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
 import io.github.ducklearnit.vaeloria.rpg.PlayerRpg;
 import io.github.ducklearnit.vaeloria.story.Encounters;
 import io.github.ducklearnit.vaeloria.story.Quests;
@@ -26,12 +27,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.RegisterCommandsEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /** Lệnh thử nghiệm, chỉ dành cho người có quyền cheat. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID)
 public final class RpgDebugCommand {
     private RpgDebugCommand() {}
 

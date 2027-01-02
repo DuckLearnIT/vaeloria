@@ -1,10 +1,14 @@
 package io.github.ducklearnit.vaeloria.city;
 
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.item.GearItem;
 import io.github.ducklearnit.vaeloria.mob.MobKind;
 import io.github.ducklearnit.vaeloria.mob.RpgMob;
 import io.github.ducklearnit.vaeloria.npc.NpcData;
+import io.github.ducklearnit.vaeloria.platform.EventPriority;
+import io.github.ducklearnit.vaeloria.platform.ItemData;
+import io.github.ducklearnit.vaeloria.platform.ItemTooltipEvent;
+import io.github.ducklearnit.vaeloria.platform.LivingHurtEvent;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
 import io.github.ducklearnit.vaeloria.registry.ModEntities;
 import io.github.ducklearnit.vaeloria.rpg.PlayerRpg;
 import io.github.ducklearnit.vaeloria.story.Quests;
@@ -24,14 +28,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
-import net.minecraftforge.event.entity.player.ItemTooltipEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /** Dấu Hoàng Gia: bước cuối cho món đồ đã rèn đủ năm nấc, chỉ khắc được ở Lò Rèn Hoàng Gia. Kèm chỗ gọi lính ra đấu tập ở doanh trại. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID)
 final class Masterwork {
     private static final String MARK = "vaeloria_dau";
     private static final float GAIN = 0.04f;
@@ -41,7 +39,7 @@ final class Masterwork {
     private Masterwork() {}
 
     private static boolean marked(ItemStack stack) {
-        return stack.hasTag() && stack.getTag().getBoolean(MARK);
+        return ItemData.read(stack).getBoolean(MARK);
     }
 
     private static List<ItemStack> gear(Player player) {
@@ -72,7 +70,7 @@ final class Masterwork {
             return;
         }
         COST.forEach(entry -> Quests.takeItem(player, entry));
-        stack.getOrCreateTag().putBoolean(MARK, true);
+        ItemData.edit(stack, tag -> tag.putBoolean(MARK, true));
         player.level().playSound(null, player.blockPosition(), SoundEvents.ANVIL_USE, SoundSource.PLAYERS, 1, 0.8f);
         City.toast(player, "Đã khắc Dấu Hoàng Gia", stack.getHoverName().getString());
         City.fame(player, 3);

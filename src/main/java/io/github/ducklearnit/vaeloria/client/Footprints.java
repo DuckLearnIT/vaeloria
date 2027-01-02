@@ -1,11 +1,13 @@
 package io.github.ducklearnit.vaeloria.client;
 
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.client.fx.Effects;
 import io.github.ducklearnit.vaeloria.combat.Hunt;
 import io.github.ducklearnit.vaeloria.combat.Tracks;
 import io.github.ducklearnit.vaeloria.mob.MobKind;
 import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.TickEvent;
+import io.github.ducklearnit.vaeloria.platform.client.LeaveWorldEvent;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
@@ -19,14 +21,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /** Dấu chân trên đất ở máy khách: đặt lên mặt đất, vẽ, và đọc khi người chơi nhìn kỹ. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID, value = Dist.CLIENT)
 final class Footprints {
     private static final double SIGHT = 26, CLOSE = 5.5;
     private static final String[] WAYS = {"nam", "tây nam", "tây", "tây bắc", "bắc", "đông bắc", "đông", "đông nam"};
@@ -176,7 +172,7 @@ final class Footprints {
     }
 
     @SubscribeEvent
-    public static void onLeave(ClientPlayerNetworkEvent.LoggingOut event) {
+    public static void onLeave(LeaveWorldEvent event) {
         TRAILS.clear();
         looked = null;
         shown = held = 0;

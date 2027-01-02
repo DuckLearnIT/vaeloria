@@ -464,7 +464,7 @@ final class JournalScreen extends Sheet {
             return true;
         }
         if (ClientSetup.MAP.matches(key, scan)) {
-            minecraft.setScreen(new MapScreen());
+            MapScreen.show(minecraft);
             return true;
         }
         return super.keyPressed(key, scan, modifiers);

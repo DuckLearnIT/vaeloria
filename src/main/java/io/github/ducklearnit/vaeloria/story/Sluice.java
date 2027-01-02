@@ -1,11 +1,14 @@
 package io.github.ducklearnit.vaeloria.story;
 
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.combat.Bulwark;
 import io.github.ducklearnit.vaeloria.core.Element;
 import io.github.ducklearnit.vaeloria.magic.Fx;
 import io.github.ducklearnit.vaeloria.magic.PropEntity;
 import io.github.ducklearnit.vaeloria.npc.NpcData;
+import io.github.ducklearnit.vaeloria.platform.PlayerEvent;
+import io.github.ducklearnit.vaeloria.platform.ServerStoppedEvent;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.TickEvent;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -19,19 +22,13 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.vehicle.Boat;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.server.ServerStoppedEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /**
  * Bài thử của Harek: đứng trên tảng đá giữa dòng, trước cửa đập cổ. Nước xả từng đợt kèm gỗ trôi, mỗi đợt phải chọn đúng thế chân để con thuyền sau lưng không bị cuốn.
  * Chỗ đứng tính từ mốc fx_dap và harek nên map đổi thì vẫn đúng. Không đặt hay phá khối nào.
  */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID)
 public final class Sluice {
     /** Một đợt nước: cái mắt thấy và thế chân phải chọn. */
     private enum Wave {
@@ -264,7 +261,7 @@ public final class Sluice {
     }
 
     @SubscribeEvent
-    public static void onLeave(net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) {
+    public static void onLeave(PlayerEvent.PlayerLoggedOutEvent event) {
         if (event.getEntity() instanceof ServerPlayer player && running(player)) {
             end(player, RUNS.get(player.getUUID()), false, "");
         }

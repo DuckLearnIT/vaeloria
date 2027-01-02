@@ -64,10 +64,10 @@ final class Ui {
     }
 
     private static void quad(com.mojang.blaze3d.vertex.VertexConsumer out, org.joml.Matrix4f at, int color, float x0, float y0, float x1, float y1, float nx, float ny) {
-        out.vertex(at, x0 - nx, y0 - ny, 0).color(color).endVertex();
-        out.vertex(at, x0 + nx, y0 + ny, 0).color(color).endVertex();
-        out.vertex(at, x1 + nx, y1 + ny, 0).color(color).endVertex();
-        out.vertex(at, x1 - nx, y1 - ny, 0).color(color).endVertex();
+        out.addVertex(at, x0 - nx, y0 - ny, 0).setColor(color);
+        out.addVertex(at, x0 + nx, y0 + ny, 0).setColor(color);
+        out.addVertex(at, x1 + nx, y1 + ny, 0).setColor(color);
+        out.addVertex(at, x1 - nx, y1 - ny, 0).setColor(color);
     }
 
     /** Nét phép phát sáng: quầng mờ, thân màu, lõi trắng. */

@@ -1,9 +1,10 @@
 package io.github.ducklearnit.vaeloria.client;
 
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.client.fx.Trail;
 import io.github.ducklearnit.vaeloria.mob.RpgMob;
 import io.github.ducklearnit.vaeloria.npc.NpcData;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.TickEvent;
 import io.github.ducklearnit.vaeloria.rpg.RpgData;
 import io.github.ducklearnit.vaeloria.story.Dialogues;
 import io.github.ducklearnit.vaeloria.story.Flags;
@@ -20,14 +21,9 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 import org.slf4j.Logger;
 
 /** Người dẫn đường: biết bước đang theo ở đâu, lúc nào nên hiện vệt sáng, và giữ kết quả tìm đường mới nhất. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID, value = Dist.CLIENT)
 final class Guide {
     private static final Logger LOGGER = com.mojang.logging.LogUtils.getLogger();
     private static final ExecutorService WORKER = Executors.newSingleThreadExecutor(run -> {

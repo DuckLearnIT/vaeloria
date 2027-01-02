@@ -1,15 +1,19 @@
 package io.github.ducklearnit.vaeloria.story;
 
 import com.google.gson.reflect.TypeToken;
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.combat.PlayerCombat;
 import io.github.ducklearnit.vaeloria.npc.NpcData;
 import io.github.ducklearnit.vaeloria.npc.NpcEntity;
+import io.github.ducklearnit.vaeloria.platform.EntityJoinLevelEvent;
+import io.github.ducklearnit.vaeloria.platform.PlayerEvent;
+import io.github.ducklearnit.vaeloria.platform.ServerStoppedEvent;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.TickEvent;
 import io.github.ducklearnit.vaeloria.registry.ModEntities;
 import io.github.ducklearnit.vaeloria.rpg.PlayerRpg;
+import io.github.ducklearnit.vaeloria.world.Continent;
 import io.github.ducklearnit.vaeloria.world.WorldMap;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -21,21 +25,13 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.EntityJoinLevelEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.event.server.ServerStoppedEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /**
  * Sự kiện ven đường ở Aurelia (bản thử): mỗi người tối đa 1 sự kiện gần mình, đi xa tự dọn, không ghi xuống đĩa.
  * Đọc dữ liệu từ {@code data/vaeloria/story/road_events.json}.
  */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID)
 public final class RoadEvents {
     private static final long INITIAL_GRACE = 1800; // 90 giây đầu chưa bật để mở màn gọn gàng
     private static final long MIN_COOLDOWN = 4800;  // 4 phút
@@ -69,7 +65,7 @@ public final class RoadEvents {
     @SubscribeEvent
     public static void onTick(TickEvent.LevelTickEvent event) {
         if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level)
-                || level.dimension() != Level.OVERWORLD || level.getGameTime() % 20 != 13) {
+                || !Continent.is(level) || level.getGameTime() % 20 != 13) {
             return;
         }
         long now = level.getGameTime();
@@ -104,7 +100,7 @@ public final class RoadEvents {
                 if (active.def.anomaly()) {
                     level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, active.at.x, active.at.y + 0.15, active.at.z, 2, 0.6, 0.15, 0.6, 0.01);
                     if (level.random.nextInt(3) == 0) {
-                        level.playSound(null, BlockPos.containing(active.at), SoundEvents.SOUL_ESCAPE, SoundSource.AMBIENT, 0.18f, 0.6f);
+                        level.playSound(null, BlockPos.containing(active.at), SoundEvents.SOUL_ESCAPE.value(), SoundSource.AMBIENT, 0.18f, 0.6f);
                     }
                 } else {
                     level.sendParticles(ParticleTypes.HAPPY_VILLAGER, active.at.x, active.at.y + 0.25, active.at.z, 2, 0.6, 0.15, 0.6, 0.02);

@@ -1,10 +1,12 @@
 package io.github.ducklearnit.vaeloria.client;
 
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.mob.RpgMob;
 import io.github.ducklearnit.vaeloria.npc.NpcData;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.client.RenderLevelStageEvent;
 import io.github.ducklearnit.vaeloria.rpg.RpgData;
 import io.github.ducklearnit.vaeloria.story.Quests;
+import io.github.ducklearnit.vaeloria.world.Continent;
 import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -14,15 +16,10 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RenderLevelStageEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 import org.joml.Matrix4f;
 import org.joml.Vector4f;
 
 /** Phần chỉ dẫn trên màn hình lúc chơi: la bàn, bản đồ nhỏ, việc đang theo, dấu ở đích, nhãn phím thao tác và thông báo. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID, value = Dist.CLIENT)
 final class QuestHud {
     private static final Matrix4f VIEW = new Matrix4f();
     private static Vec3 camera = Vec3.ZERO;
@@ -34,21 +31,15 @@ final class QuestHud {
 
     private QuestHud() {}
 
-    @Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
-    static final class Setup {
-        private Setup() {}
-
-        @SubscribeEvent
-        public static void onReload(net.minecraftforge.client.event.RegisterClientReloadListenersEvent event) {
-            event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener) manager -> MapArt.reset());
-        }
+    static void register() {
+        ClientHooks.onReload("map_art", manager -> MapArt.reset());
     }
 
     /** Giữ lại góc nhìn của khung hình này để đặt dấu đúng chỗ trên màn hình. */
     @SubscribeEvent
     public static void onRender(RenderLevelStageEvent event) {
         if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_PARTICLES) {
-            VIEW.set(event.getProjectionMatrix()).mul(event.getPoseStack().last().pose());
+            VIEW.set(event.getProjectionMatrix()).mul(event.getView());
             camera = event.getCamera().getPosition();
         }
     }
@@ -72,17 +63,20 @@ final class QuestHud {
         g.pose().pushPose();
         g.pose().scale(k, k, 1);
         calm = Mth.clamp(calm + (fighting() ? -0.06f : 0.03f), 0, 1);
-        if (GuideConfig.marks() && !player.isSpectator()) {
+        boolean continent = Continent.is(mc.level);
+        if (continent && GuideConfig.marks() && !player.isSpectator()) {
             marks(g, mc.font, player, data, w, h);
         }
-        compass(g, mc.font, player, data, w, partial);
+        if (continent) {
+            compass(g, mc.font, player, data, w, partial);
+        }
         int y = 10;
-        if (!mc.options.renderDebug) {
+        if (continent && !mc.getDebugOverlay().showDebugScreen()) {
             if (GuideConfig.minimap()) {
                 y = MapArt.mini(g, mc, player, data, w, k, partial);
             }
             if (GuideConfig.board()) {
-                board(g, mc.font, data, w, y + 4);
+                board(g, mc.font, data, w, y + 2);
             }
         }
         if (mc.screen == null) {
@@ -92,7 +86,7 @@ final class QuestHud {
         Ui.gather(g, () -> {
             g.pose().pushPose();
             g.pose().scale(k, k, 1);
-            notices(g, mc.font);
+            notices(g, mc.font, w);
             g.pose().popPose();
         });
     }
@@ -153,7 +147,7 @@ final class QuestHud {
         float soft = 0.35f + 0.65f * calm;
         for (RpgMob mob : Guide.foes()) {
             if (mob.isAlive() && !mob.boss()) {
-                float[] p = project(mob.getPosition(Minecraft.getInstance().getFrameTime()).add(0, mob.getBbHeight() + 0.7, 0), w, h);
+                float[] p = project(mob.getPosition(Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(true)).add(0, mob.getBbHeight() + 0.7, 0), w, h);
                 if (p != null && mob.distanceToSqr(player) > 9) {
                     g.pose().pushPose();
                     g.pose().translate(p[0], p[1], 0);
@@ -168,7 +162,7 @@ final class QuestHud {
         Quests.Quest quest = Quests.ALL.get(data.tracked);
         if (goal != null && quest != null) {
             List<Vec3> parts = Goals.parts(data, data.tracked);
-            Vec3 at = goal.who() != null ? goal.who().getPosition(Minecraft.getInstance().getFrameTime()) : goal.at();
+            Vec3 at = goal.who() != null ? goal.who().getPosition(Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(true)) : goal.at();
             boolean here = goal.kind() == Goals.Kind.FIGHT && !Guide.foes().isEmpty() && at.distanceTo(player.position()) < 26;
             if (!parts.isEmpty() && at.distanceTo(player.position()) < 40) {
                 for (Vec3 part : parts) {
@@ -242,39 +236,36 @@ final class QuestHud {
         if (grown < 1) {
             String count = stage != null && detour == null && stage.amount() > 1 ? " " + Math.min(stage.amount(), count(data, stage)) + "/" + stage.amount() : "";
             float small = Sheet.step(-1);
-            int right = (int) ((w - 7) / small), room = (int) (Math.min(224, w * 0.42f) / small), a = (int) (255 * seen * (1 - grown)) << 24;
+            int room = (int) (Math.min(224, w * 0.42f) / small), a = (int) (255 * seen * (1 - grown)) << 24;
             String text = brief(font, detour != null ? detour.name() : stage.text(), room - font.width(count) - (far.isEmpty() ? 0 : font.width(far) + 6)) + count;
             if ((a >>> 24) > 8) {
                 g.pose().pushPose();
                 g.pose().translate(0, y, 0);
                 g.pose().scale(small, small, 1);
-                int x = right;
-                if (!far.isEmpty()) {
-                    x -= font.width(far);
-                    g.drawString(font, far, x, 2, 0xB8B2A0 | (int) ((a >>> 24) * 0.7f) << 24);
-                    x -= 6;
-                }
-                x -= font.width(text);
+                int x = (int) (5 / small);
+                sign(g, quest, detour, x + 7, 6, 13, seen * (1 - grown));
+                x += 16;
                 g.drawString(font, text, x, 2, 0xFFF3DC | a);
-                sign(g, quest, detour, x - 9, 6, 13, seen * (1 - grown));
+                if (!far.isEmpty()) {
+                    g.drawString(font, far, x + font.width(text) + 6, 2, 0xB8B2A0 | (int) ((a >>> 24) * 0.7f) << 24);
+                }
                 g.pose().popPose();
             }
         }
         if (grown > 0.03f && stage != null && detour == null) {
             int a = Math.max(8, (int) (255 * grown)) << 24, room = Math.min(180, w / 3), color = quest.main() ? Ui.GOLD : Ui.TEAL;
-            int shift = Math.round((1 - grown) * 14), line = y + 2;
+            int shift = -Math.round((1 - grown) * 14), line = y + 2;
             String name = font.plainSubstrByWidth(quest.name(), room);
-            g.drawString(font, name, w - 7 - font.width(name) + shift, line, color & 0xFFFFFF | a);
-            sign(g, quest, null, w - 17 - font.width(name) + shift, line + 4, 15, grown);
+            g.drawString(font, name, 23 + shift, line, color & 0xFFFFFF | a);
+            sign(g, quest, null, 13 + shift, line + 4, 15, grown);
             for (FormattedCharSequence part : font.split(Component.literal(stage.text()), room)) {
                 line += 11;
-                g.drawString(font, part, w - 7 - font.width(part) + shift, line, 0xFFF3DC | a);
+                g.drawString(font, part, 7 + shift, line, 0xFFF3DC | a);
             }
             if (to != null && GuideConfig.trail() == GuideConfig.ASKED && Goals.metres(to) > 14 && grown >= 1) {
                 String ask = "chỉ đường";
-                int x = w - 7 - font.width(ask);
-                g.drawString(font, ask, x, line + 15, Ui.MUTED);
-                key(g, font, Use.key(), x - 5 - keyWide(font, Use.key()), line + 13);
+                key(g, font, Use.key(), 7, line + 13);
+                g.drawString(font, ask, 12 + keyWide(font, Use.key()), line + 15, Ui.MUTED);
             }
         }
     }
@@ -362,7 +353,7 @@ final class QuestHud {
 
     // ---- thông báo
 
-    private static void notices(GuiGraphics g, Font font) {
+    private static void notices(GuiGraphics g, Font font, int w) {
         long now = System.currentTimeMillis();
         ClientState.NOTICES.removeIf(notice -> now - notice.at() > 5200);
         int y = 60;
@@ -370,7 +361,7 @@ final class QuestHud {
             float age = (now - notice.at()) / 1000f;
             float slide = age < 0.3f ? 1 - age / 0.3f : age > 4.8f ? (age - 4.8f) / 0.4f : 0;
             List<FormattedCharSequence> lines = font.split(notice.detail(), 180);
-            int wide = Math.max(font.width(notice.title()), lines.stream().mapToInt(font::width).max().orElse(0)) + 20, x = -Math.round(slide * (wide + 10)) + 6;
+            int wide = Math.max(font.width(notice.title()), lines.stream().mapToInt(font::width).max().orElse(0)) + 20, x = w - 6 - wide + Math.round(slide * (wide + 10));
             int tall = 18 + lines.size() * 10;
             Ui.panel(g, x, y, wide, tall);
             g.drawString(font, notice.title(), x + 10, y + 5, Ui.GOLD);

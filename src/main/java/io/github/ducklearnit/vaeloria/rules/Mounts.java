@@ -1,12 +1,17 @@
 package io.github.ducklearnit.vaeloria.rules;
 
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.combat.PlayerCombat;
 import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
 import io.github.ducklearnit.vaeloria.npc.NpcData;
+import io.github.ducklearnit.vaeloria.platform.EntityJoinLevelEvent;
+import io.github.ducklearnit.vaeloria.platform.LivingHurtEvent;
+import io.github.ducklearnit.vaeloria.platform.PlayerEvent;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.TickEvent;
 import io.github.ducklearnit.vaeloria.rpg.PlayerRpg;
 import io.github.ducklearnit.vaeloria.story.RoadEvents;
 import io.github.ducklearnit.vaeloria.story.WorldStory;
+import io.github.ducklearnit.vaeloria.world.Continent;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -22,16 +27,8 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.horse.Horse;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.common.ForgeMod;
-import net.minecraftforge.event.entity.EntityJoinLevelEvent;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /** Ngựa riêng của người chơi: phím V gọi tới, đi xa thì tự về. Không lưu xuống đĩa nên không bao giờ nhân đôi. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID)
 public final class Mounts {
     public static final String FLAG = "horse";
     private static final String TAG = "vaeloria_mount";
@@ -90,14 +87,14 @@ public final class Mounts {
         horse.setAge(0);
         horse.setTamed(true);
         horse.setOwnerUUID(player.getUUID());
-        horse.equipSaddle(null);
+        horse.equipSaddle(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.SADDLE), null);
         horse.setCustomName(Component.literal("Ngựa Đèn"));
         horse.addTag(TAG);
         horse.setPersistenceRequired();
         horse.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(SPEED);
         horse.getAttribute(Attributes.JUMP_STRENGTH).setBaseValue(0.75);
         horse.getAttribute(Attributes.MAX_HEALTH).setBaseValue(60);
-        horse.getAttribute(ForgeMod.STEP_HEIGHT_ADDITION.get()).setBaseValue(0.25);
+        horse.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(1.25);
         horse.setHealth(60);
         return horse;
     }
@@ -141,6 +138,9 @@ public final class Mounts {
     /** Ngựa Đèn khẽ dậm chân khi lại gần khe rò sương, bóng áo tro, Giếng Cổ hay cột đá trắng trước khi gỡ Mảnh Địa Mạch. */
     private static void sense(ServerPlayer player, Horse horse) {
         ServerLevel level = player.serverLevel();
+        if (!Continent.is(level)) {
+            return;
+        }
         long now = level.getGameTime();
         if (now < SENSE_NEXT.getOrDefault(player.getUUID(), 0L)) {
             return;

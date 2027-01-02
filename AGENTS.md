@@ -1,6 +1,6 @@
 # Hướng dẫn cho AI làm việc trong repo này
 
-Vaeloria là mod RPG tiếng Việt cho Minecraft Java 1.20.1, chạy trên Forge 47.4.32, Java 17. Chủ dự án là Hoa. Hoa không lập trình: nói chuyện bằng tiếng Việt, ngắn, không dùng từ chuyên môn. Nhiều AI cùng làm một lúc, nên đọc hết file này trước khi sửa gì.
+Vaeloria là mod RPG tiếng Việt cho Minecraft Java 1.21.1, chạy trên Fabric, Java 21. Chủ dự án là Hoa. Hoa không lập trình: nói chuyện bằng tiếng Việt, ngắn, không dùng từ chuyên môn. Nhiều AI cùng làm một lúc, nên đọc hết file này trước khi sửa gì.
 
 ## 1. Luật của Hoa
 
@@ -63,13 +63,13 @@ File như `palette.txt`, `anchors.json`, `height.png`, `map.png`, `r_*.bin` hay 
 
 ## 5. Build
 
-Cần JDK 17 và JDK 25 (Gradle dùng 25 để dựng Minecraft, mod biên dịch bằng 17). Lần đầu tải khoảng vài trăm MB.
+Cần JDK 21. Lần đầu tải khoảng vài trăm MB.
 
 ```
 ./gradlew build
 ```
 
-Trên Windows dùng `gradlew.bat build`. Jar chơi được là `build/libs/vaeloria-1.20.1-<bản>.jar`. File đuôi `-dev` chỉ dùng khi lập trình, bỏ vào game sẽ lỗi.
+Trên Windows dùng `gradlew.bat build`. Jar chơi được là `build/libs/vaeloria-fabric-1.21.1-<bản>.jar`.
 
 GitHub Actions cũng build mỗi lần đẩy. Jar nằm ở cuối trang của lần chạy, mục Artifacts, tên `vaeloria`.
 
@@ -92,6 +92,7 @@ Mã Java ở `src/main/java/io/github/ducklearnit/vaeloria`. Đầu mỗi file c
 | `world` | Đọc bản đồ vẽ sẵn, đặt công trình và cây |
 | `client`, `client/fx` | Giao diện, phím, âm nền, hiệu ứng riêng. Chỉ dẫn nhiệm vụ: `Goals` biết bước này ở đâu, `Walk` tìm đường, `Guide` quyết định lúc nào hiện, `fx/Trail` vẽ vệt, `QuestHud` vẽ dấu và dòng đang ghim. `Use` là phím F |
 | `command` | Lệnh `/rpgdebug` |
+| `platform`, `mixin` | Lớp nền thay cho Forge: sự kiện, đăng ký, cấu hình, dữ liệu trên món đồ. Lớp mới có `@SubscribeEvent` phải khai tên trong `platform/Listeners`, test sẽ báo nếu quên |
 
 ## 7. File nào do script nào sinh ra
 
@@ -101,7 +102,7 @@ Mã Java ở `src/main/java/io/github/ducklearnit/vaeloria`. Đầu mỗi file c
 |---|---|
 | `tools/world/worldmap.py` | `data/vaeloria/world/`: `biome.png`, `cover.png`, `barrier.png`, `world.json` và `height.png` bản đầu |
 | `tools/world/trees.py` | `trees.bin`, `trees.txt` |
-| `tools/world/worlddata.py` | cả `data/vaeloria/worldgen/` và `data/minecraft/worldgen/` |
+| `tools/world/worlddata.py` | cả `data/vaeloria/worldgen/`, kiểu thế giới `luc_dia` và thẻ để nó hiện trong danh sách |
 | `tools/world/build.py` | `data/vaeloria/world/baked/` và `height.png` bản cuối |
 | `tools/story/story.py` | cả `data/vaeloria/story/` |
 | `tools/story/films.py` (`story.py` gọi sẵn) | `data/vaeloria/story/films.json`, từ các cảnh viết trong `canh.py`. Dời công trình hay đổi `anchors.json`, `variants.json` thì phải chạy lại |
@@ -120,7 +121,7 @@ Mã Java ở `src/main/java/io/github/ducklearnit/vaeloria`. Đầu mỗi file c
 | `tools/sound/synth.py` | `sounds/`, `sounds.json` |
 | `tools/sound/nhac.py` với `nhac.json`, `moi_truong.py` | `Vaeloria-am-thanh.zip`, gói nhạc và tiếng từng vùng của modpack. Nhạc không nằm trong repo, script tự tải và ghi nguồn từng bài |
 
-**Sửa tay được:** `combat.json`, phần còn lại của `lang/vi_vn.json` (phím, thông báo), `mods.toml`, shader, blockstate của khối đặc biệt như `spell_ice.json`, và model cỏ trong `assets/minecraft`. Tiếng Anh tự chép từ `vi_vn.json` lúc build.
+**Sửa tay được:** `combat.json`, phần còn lại của `lang/vi_vn.json` (phím, thông báo), `fabric.mod.json`, shader, blockstate của khối đặc biệt như `spell_ice.json`, và model cỏ trong `assets/minecraft`. Tiếng Anh tự chép từ `vi_vn.json` lúc build.
 
 ### Chạy lại
 
@@ -174,7 +175,7 @@ Lệnh này ghi vào JSON, nên phải chạy lại sau mỗi lần chạy `stor
 ## 9. Thử
 
 1. `./gradlew build` chạy luôn các test trong `src/test`.
-2. `./gradlew runClient` mở game có sẵn mod. Tạo thế giới mới kiểu Default, bật cheat.
+2. `./gradlew runClient -PmodsDir=<thư mục chứa jar các mod cần có>` mở game có sẵn mod. Tạo thế giới mới kiểu Lục địa Vaeloria (chọn sẵn), bật cheat.
 3. Trên Linux không màn hình có bộ script tự chơi và chụp ảnh, xem `tools/thu-game/README.md`.
 
 Lệnh hay dùng trong game:

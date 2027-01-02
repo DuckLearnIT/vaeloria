@@ -1,10 +1,14 @@
 package io.github.ducklearnit.vaeloria.client;
 
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.client.fx.Stands;
-import io.github.ducklearnit.vaeloria.combat.Bulwark;
 import io.github.ducklearnit.vaeloria.combat.Bulwark.Act;
+import io.github.ducklearnit.vaeloria.combat.Bulwark;
 import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
+import io.github.ducklearnit.vaeloria.platform.EventPriority;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.TickEvent;
+import io.github.ducklearnit.vaeloria.platform.client.InputEvent;
+import io.github.ducklearnit.vaeloria.platform.client.MovementInputUpdateEvent;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -12,16 +16,8 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.InputEvent;
-import net.minecraftforge.client.event.MovementInputUpdateEvent;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /** Tay của Tiên Phong: chuột phải giữ để thủ, phím đi chọn thế chân, chuột trái đánh, xả lực hay giữ để gồng; và vòng lực quanh tâm màn hình. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID, value = Dist.CLIENT)
 final class Brace {
     private static boolean leftDown;
     private static boolean rightDown;

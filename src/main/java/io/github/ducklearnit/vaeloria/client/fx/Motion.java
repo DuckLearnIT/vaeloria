@@ -1,14 +1,13 @@
 package io.github.ducklearnit.vaeloria.client.fx;
 
-import static io.github.ducklearnit.vaeloria.client.fx.Frame.*;
-
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.combat.Blade;
 import io.github.ducklearnit.vaeloria.core.Cut;
 import io.github.ducklearnit.vaeloria.item.RpgWeaponBase;
 import io.github.ducklearnit.vaeloria.item.StaffItem;
 import io.github.ducklearnit.vaeloria.mob.MobKind;
 import io.github.ducklearnit.vaeloria.mob.RpgMob;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.client.RenderLivingEvent;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.client.model.PlayerModel;
@@ -18,12 +17,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RenderLivingEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
+import static io.github.ducklearnit.vaeloria.client.fx.Frame.*;
 
 /**
  * Động tác cả người của các nghề, nhìn từ ngoài: thế đứng, lấy đà, xoay hông và vai, ra đòn, theo đà, về thế.
@@ -31,7 +27,6 @@ import org.joml.Vector3f;
  * <p>Chạy sau cùng, khi game đã tạo dáng đi đứng xong, rồi trộn đè lên. Mỗi người có một dáng đang giữ, luôn trượt dần tới dáng muốn có nên không bao giờ giật.
  * Lưỡi kiếm không đi theo cổ tay cứng của game: {@link Arms} vẽ nó đúng hướng mà dáng này yêu cầu.
  */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID, value = Dist.CLIENT)
 public final class Motion {
     /** Một người đang diễn. */
     static final class Actor {
@@ -61,7 +56,7 @@ public final class Motion {
     private Motion() {}
 
     @SubscribeEvent
-    public static void onDrawn(RenderLivingEvent.Post<?, ?> event) {
+    public static void onDrawn(RenderLivingEvent.Post<?> event) {
         live = null;
     }
 

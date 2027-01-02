@@ -2,6 +2,7 @@ package io.github.ducklearnit.vaeloria.item;
 
 import io.github.ducklearnit.vaeloria.combat.Edge;
 import io.github.ducklearnit.vaeloria.mob.RpgMob;
+import io.github.ducklearnit.vaeloria.platform.ItemData;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -76,7 +77,7 @@ public final class WhetstoneItem extends LoreItem {
             ItemStack blade = dullest(player);
             Edge.whet(blade, string ? 1 : 0.6f);
             if (string) { // dây mới đã vuốt sáp, mưa không làm chùng
-                blade.getOrCreateTag().putBoolean("vaeloria_wax", true);
+                ItemData.edit(blade, tag -> tag.putBoolean("vaeloria_wax", true));
             }
             player.displayClientMessage(Component.literal(blade.getHoverName().getString() + (string ? ": đã thay dây mới, có vuốt sáp" : (use == Use.HAMMER ? ": còn lành " : ": còn sắc ") + Math.round(Edge.left(blade) * 100) + "%")), true);
             stone.shrink(1);
@@ -85,7 +86,7 @@ public final class WhetstoneItem extends LoreItem {
     }
 
     @Override
-    public int getUseDuration(ItemStack stone) {
+    public int getUseDuration(ItemStack stone, LivingEntity user) {
         return TIME;
     }
 

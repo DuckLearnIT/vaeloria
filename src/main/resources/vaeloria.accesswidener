@@ -1,0 +1,9 @@
+accessWidener v2 named
+accessible method net/minecraft/client/Camera setRotation (FF)V
+accessible field net/minecraft/client/renderer/entity/LivingEntityRenderer model Lnet/minecraft/client/model/EntityModel;
+accessible field net/minecraft/client/Minecraft timer Lnet/minecraft/client/DeltaTracker$Timer;
+accessible field net/minecraft/client/DeltaTracker$Timer msPerTick F
+mutable field net/minecraft/client/DeltaTracker$Timer msPerTick F
+accessible field net/minecraft/client/model/PlayerModel slim Z
+accessible method net/minecraft/world/item/SwordItem createToolProperties ()Lnet/minecraft/world/item/component/Tool;
+accessible field net/minecraft/client/renderer/texture/SpriteContents originalImage Lcom/mojang/blaze3d/platform/NativeImage;

@@ -3,7 +3,7 @@ package io.github.ducklearnit.vaeloria.combat;
 import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
 import io.github.ducklearnit.vaeloria.story.Quests;
 import java.util.List;
-import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
@@ -34,7 +34,7 @@ public final class Care {
     }
 
     public static void cleanse(ServerPlayer target) {
-        for (MobEffect effect : target.getActiveEffects().stream().map(MobEffectInstance::getEffect).filter(e -> e.getCategory() == MobEffectCategory.HARMFUL).toList()) {
+        for (Holder<MobEffect> effect : target.getActiveEffects().stream().map(MobEffectInstance::getEffect).filter(e -> e.value().getCategory() == MobEffectCategory.HARMFUL).toList()) {
             target.removeEffect(effect);
         }
         target.clearFire();

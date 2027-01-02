@@ -3,6 +3,11 @@ package io.github.ducklearnit.vaeloria.city;
 import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.combat.PlayerCombat;
 import io.github.ducklearnit.vaeloria.item.LoreItem;
+import io.github.ducklearnit.vaeloria.platform.DeferredRegister;
+import io.github.ducklearnit.vaeloria.platform.ItemFinishEvent;
+import io.github.ducklearnit.vaeloria.platform.RegistryObject;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.TickEvent;
 import io.github.ducklearnit.vaeloria.rpg.PlayerRpg;
 import io.github.ducklearnit.vaeloria.story.Quests;
 import io.github.ducklearnit.vaeloria.story.Trade;
@@ -10,6 +15,8 @@ import java.util.List;
 import java.util.stream.Collectors;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -18,19 +25,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
 
 /** Ba cổ vật của Aurelia mà Học Viện Mạch Thuật phục chế được. Mang theo người là có tác dụng, chỉ món đầu tiên trong túi được tính. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID)
 public final class Relics {
-    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, Vaeloria.MOD_ID);
+    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(BuiltInRegistries.ITEM, Vaeloria.MOD_ID);
     static final RegistryObject<Item> EMBER = relic("ember_charm");
     static final RegistryObject<Item> RING = relic("river_ring");
     static final RegistryObject<Item> FEATHER = relic("north_feather");
@@ -48,8 +46,8 @@ public final class Relics {
         return ITEMS.register(id, () -> new LoreItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
     }
 
-    public static void register(IEventBus bus) {
-        ITEMS.register(bus);
+    public static void register() {
+        ITEMS.register();
     }
 
     private static boolean carries(Player player, RegistryObject<Item> relic) {
@@ -90,13 +88,11 @@ public final class Relics {
     // ---- tác dụng
 
     @SubscribeEvent
-    public static void onEat(LivingEntityUseItemEvent.Finish event) {
-        if (event.getEntity() instanceof ServerPlayer player && event.getItem().isEdible() && carries(player, EMBER)) {
+    public static void onEat(ItemFinishEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player && event.getItem().has(DataComponents.FOOD) && carries(player, EMBER)) {
             player.heal(player.getMaxHealth() * 0.08f);
         }
     }
-
-    private static final String SAFE = "vaeloria_relic_safe";
 
     @SubscribeEvent
     public static void onTick(TickEvent.PlayerTickEvent event) {
@@ -104,9 +100,9 @@ public final class Relics {
             return;
         }
         PlayerCombat.State state = PlayerCombat.state(player);
-        int before = player.getPersistentData().getInt(SAFE);
+        int before = state.safeSeen;
         if (state.safeUntil != before) { // vừa né
-            player.getPersistentData().putInt(SAFE, state.safeUntil);
+            state.safeSeen = state.safeUntil;
             if (state.safeUntil > before && carries(player, FEATHER)) {
                 state.stamina = Math.min(PlayerCombat.MAX_STAMINA, state.stamina + 2);
             }

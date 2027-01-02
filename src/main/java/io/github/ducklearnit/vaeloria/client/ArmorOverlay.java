@@ -30,7 +30,7 @@ final class ArmorOverlay extends RenderLayer<AbstractClientPlayer, PlayerModel<A
                 to[i].copyFrom(from[i]);
             }
             model.young = body.young;
-            renderColoredCutoutModel(model, Vaeloria.id("textures/entity/armor/" + armor.look() + ".png"), pose, buffers, light, player, 1, 1, 1);
+            renderColoredCutoutModel(model, Vaeloria.id("textures/entity/armor/" + armor.look() + ".png"), pose, buffers, light, player, -1);
         }
     }
 }

@@ -1,18 +1,18 @@
 package io.github.ducklearnit.vaeloria.client.fx;
 
-import net.minecraftforge.common.ForgeConfigSpec;
+import io.github.ducklearnit.vaeloria.platform.Settings;
 
 /** Ba nút chỉnh hiệu ứng phép, lưu theo máy người chơi. */
 public final class FxConfig {
-    public static final ForgeConfigSpec SPEC;
-    private static final ForgeConfigSpec.IntValue LEVEL;
-    private static final ForgeConfigSpec.BooleanValue SHAKE;
-    private static final ForgeConfigSpec.BooleanValue FLASH;
-    private static final ForgeConfigSpec.BooleanValue HINTS;
+    public static final Settings SPEC;
+    private static final Settings.IntValue LEVEL;
+    private static final Settings.BooleanValue SHAKE;
+    private static final Settings.BooleanValue FLASH;
+    private static final Settings.BooleanValue HINTS;
     private static final String[] LEVELS = {"Ít", "Vừa", "Đủ"};
 
     static {
-        ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
+        Settings.Builder builder = new Settings.Builder();
         LEVEL = builder.comment("Mức hiệu ứng phép: 0 ít, 1 vừa, 2 đủ").defineInRange("muc_hieu_ung", 2, 0, 2);
         SHAKE = builder.comment("Rung màn hình khi phép lớn nổ").define("rung_man_hinh", true);
         FLASH = builder.comment("Chớp sáng màn hình khi phép lớn nổ").define("chop_sang", true);

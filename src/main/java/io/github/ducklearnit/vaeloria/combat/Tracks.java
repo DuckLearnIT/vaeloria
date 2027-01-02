@@ -1,12 +1,15 @@
 package io.github.ducklearnit.vaeloria.combat;
 
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.mob.MobKind;
 import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
+import io.github.ducklearnit.vaeloria.platform.PlayerEvent;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.TickEvent;
 import io.github.ducklearnit.vaeloria.rpg.PlayerRpg;
 import io.github.ducklearnit.vaeloria.rpg.RpgData;
 import io.github.ducklearnit.vaeloria.story.Encounters;
 import io.github.ducklearnit.vaeloria.story.Quests;
+import io.github.ducklearnit.vaeloria.world.Continent;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -16,15 +19,9 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /** Dấu chân quanh ổ quái. Chỉ Cung Thủ, hoặc người đang được thợ săn nhờ tìm, mới nhìn ra. Mũi bàn chân luôn chỉ về phía con vật đang ở. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID)
 public final class Tracks {
     /** HOOF móng guốc, PAW chân có đệm, BOOT giày, SLIME vệt nhớt. */
     public enum Foot { HOOF, PAW, BOOT, SLIME }
@@ -124,7 +121,7 @@ public final class Tracks {
             return;
         }
         Set<String> sent = SENT.computeIfAbsent(player.getUUID(), k -> new HashSet<>()), now = new HashSet<>();
-        if (player.level().dimension() == Level.OVERWORLD) {
+        if (Continent.is(player.level())) {
             RpgData data = PlayerRpg.get(player);
             Encounters.wild(player, SEE, (id, encounter, at) -> {
                 if (sees(data, id)) {

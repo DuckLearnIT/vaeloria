@@ -4,12 +4,17 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.BufferUploader;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.blaze3d.vertex.MeshData;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexFormat;
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
 import io.github.ducklearnit.vaeloria.npc.NpcData;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.TickEvent;
+import io.github.ducklearnit.vaeloria.platform.client.RenderLevelStageEvent;
+import io.github.ducklearnit.vaeloria.platform.client.ViewportEvent;
+import io.github.ducklearnit.vaeloria.world.Continent;
 import io.github.ducklearnit.vaeloria.world.WorldMap;
 import java.util.ArrayList;
 import java.util.List;
@@ -25,17 +30,10 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RenderLevelStageEvent;
-import net.minecraftforge.client.event.ViewportEvent;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 /** Phần nhìn của cốt truyện: phụ đề, lời nhắc chạm, đèn trời bay lên rồi rơi, sương Tĩnh Miên, rung màn hình. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID, value = Dist.CLIENT)
 final class Stage {
     private record Line(String who, String text, int ticks) {}
 
@@ -127,6 +125,11 @@ final class Stage {
     private static void fog(Minecraft mc, LocalPlayer player) {
         float want = 0;
         dark = 0;
+        if (!Continent.is(mc.level)) {
+            mistOld = mist;
+            mist -= mist * 0.025f;
+            return;
+        }
         Vec3 plaza = NpcData.position("lantern_tree"), well = NpcData.position("gieng_co"), forge = NpcData.position("lo_ren");
         if (plaza != null && ClientState.world("mist")) {
             double far = Math.hypot(player.getX() - plaza.x, player.getZ() - plaza.z);
@@ -195,7 +198,7 @@ final class Stage {
             mc.level.addParticle(dark > 0 ? ParticleTypes.ASH : ParticleTypes.CLOUD, player.getX() + random.nextGaussian() * 9, player.getY() + random.nextDouble() * 3, player.getZ() + random.nextGaussian() * 9, 0.02, 0, 0.01);
         }
         Vec3 vein = NpcData.position("fx_vein");
-        if (vein != null && vein.distanceToSqr(player.position()) < 40 * 40) {
+        if (vein != null && Continent.is(mc.level) && vein.distanceToSqr(player.position()) < 40 * 40) {
             boolean clean = ClientState.world("w1");
             var dust = new DustParticleOptions(clean ? new Vector3f(0.45f, 0.9f, 0.95f) : new Vector3f(0.55f, 0.6f, 0.68f), 1.2f);
             for (int i = 0; i < 2; i++) {
@@ -265,13 +268,12 @@ final class Stage {
         }
         Vec3 camera = event.getCamera().getPosition();
         PoseStack pose = event.getPoseStack();
-        BufferBuilder out = Tesselator.getInstance().getBuilder();
-        RenderSystem.setShader(GameRenderer::getPositionColorShader);
+                RenderSystem.setShader(GameRenderer::getPositionColorShader);
         RenderSystem.enableDepthTest();
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableCull();
-        out.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+        BufferBuilder out = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
         float dim = 1 - 0.75f * mist;
         for (SkyLantern lantern : LANTERNS) {
             double dx = lantern.x - camera.x, dy = lantern.y - camera.y, dz = lantern.z - camera.z, far = dx * dx + dy * dy + dz * dz;
@@ -309,7 +311,10 @@ final class Stage {
             }
             pose.popPose();
         }
-        BufferUploader.drawWithShader(out.end());
+        MeshData mesh = out.build();
+        if (mesh != null) { // không có gì để vẽ thì thôi
+            BufferUploader.drawWithShader(mesh);
+        }
         RenderSystem.enableCull();
         RenderSystem.disableBlend();
     }
@@ -323,10 +328,10 @@ final class Stage {
     }
 
     private static void quad(BufferBuilder out, Matrix4f m, float x0, float y0, float z0, float x1, float y1, float z1, float x2, float y2, float z2, float x3, float y3, float z3, int low, int top) {
-        out.vertex(m, x0, y0, z0).color(low).endVertex();
-        out.vertex(m, x1, y1, z1).color(low).endVertex();
-        out.vertex(m, x2, y2, z2).color(top).endVertex();
-        out.vertex(m, x3, y3, z3).color(top).endVertex();
+        out.addVertex(m, x0, y0, z0).setColor(low);
+        out.addVertex(m, x1, y1, z1).setColor(low);
+        out.addVertex(m, x2, y2, z2).setColor(top);
+        out.addVertex(m, x3, y3, z3).setColor(top);
     }
 
     // ---- lớp phủ ----

@@ -7,8 +7,6 @@ import io.github.ducklearnit.vaeloria.registry.ModEntities;
 import java.util.HashSet;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -107,11 +105,11 @@ public final class SpellEntity extends Projectile {
     }
 
     @Override
-    protected void defineSynchedData() {
-        entityData.define(LOOK, "");
-        entityData.define(TRAIL, "");
-        entityData.define(SIZE, 1f);
-        entityData.define(ELEMENT, -1);
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        builder.define(LOOK, "");
+        builder.define(TRAIL, "");
+        builder.define(SIZE, 1f);
+        builder.define(ELEMENT, -1);
     }
 
     @Override

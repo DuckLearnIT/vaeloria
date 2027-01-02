@@ -101,14 +101,14 @@ final class FilmActorRenderer extends EntityRenderer<FilmActor> {
             for (FilmRole.Piece piece : role.pieces) {
                 pose.pushPose();
                 pose.translate(piece.x(), piece.y(), piece.z());
-                mc.getBlockRenderer().renderSingleBlock(piece.state(), pose, buffers, light, OverlayTexture.NO_OVERLAY, net.minecraftforge.client.model.data.ModelData.EMPTY, null);
+                mc.getBlockRenderer().renderSingleBlock(piece.state(), pose, buffers, light, OverlayTexture.NO_OVERLAY);
                 pose.popPose();
             }
         } else if (role.item != null) {
             mc.getItemRenderer().renderStatic(null, role.item, ItemDisplayContext.FIXED, false, pose, buffers, mc.level, light, OverlayTexture.NO_OVERLAY, 0);
         } else {
             pose.translate(-0.5, 0, -0.5);
-            mc.getBlockRenderer().renderSingleBlock(role.block, pose, buffers, light, OverlayTexture.NO_OVERLAY, net.minecraftforge.client.model.data.ModelData.EMPTY, null);
+            mc.getBlockRenderer().renderSingleBlock(role.block, pose, buffers, light, OverlayTexture.NO_OVERLAY);
         }
     }
 
@@ -129,9 +129,9 @@ final class FilmActorRenderer extends EntityRenderer<FilmActor> {
         turn(model.part("leg_fr"), p, FilmPose.RL);
         turn(model.part("leg_fl"), p, FilmPose.LL);
         ResourceLocation skin = io.github.ducklearnit.vaeloria.Vaeloria.id("textures/entity/mob/" + kind.skin + ".png");
-        model.renderToBuffer(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(skin)), light, OverlayTexture.NO_OVERLAY, 1, 1, 1, 1);
+        model.renderToBuffer(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(skin)), light, OverlayTexture.NO_OVERLAY);
         if (kind == MobKind.GUARDIAN) {
-            model.renderToBuffer(pose, buffers.getBuffer(RenderType.eyes(io.github.ducklearnit.vaeloria.Vaeloria.id("textures/entity/mob/" + kind.skin + "_glow.png"))), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 1, 1, 1, 1);
+            model.renderToBuffer(pose, buffers.getBuffer(RenderType.eyes(io.github.ducklearnit.vaeloria.Vaeloria.id("textures/entity/mob/" + kind.skin + "_glow.png"))), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
         }
     }
 

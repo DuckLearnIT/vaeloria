@@ -9,6 +9,12 @@ import io.github.ducklearnit.vaeloria.mob.BoltEntity;
 import io.github.ducklearnit.vaeloria.mob.MobKind;
 import io.github.ducklearnit.vaeloria.mob.RpgMob;
 import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
+import io.github.ducklearnit.vaeloria.platform.LivingDamageEvent;
+import io.github.ducklearnit.vaeloria.platform.LivingDeathEvent;
+import io.github.ducklearnit.vaeloria.platform.PlayerEvent;
+import io.github.ducklearnit.vaeloria.platform.ServerStoppedEvent;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.TickEvent;
 import io.github.ducklearnit.vaeloria.rpg.PlayerRpg;
 import io.github.ducklearnit.vaeloria.rpg.RpgData;
 import io.github.ducklearnit.vaeloria.story.Quests;
@@ -33,16 +39,8 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.living.LivingDamageEvent;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.event.server.ServerStoppedEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /** Lối đánh của Tiên Phong: bốn thế chân lúc đỡ, lực dồn lại từ đòn chặn được, rồi xả ra theo từng loại vũ khí. Số liệu ở holds.json. */
-@Mod.EventBusSubscriber(modid = io.github.ducklearnit.vaeloria.Vaeloria.MOD_ID)
 public final class Bulwark {
     /** GUARD, DROP: giữ và thả chuột phải. LEAN: phím đi đang giữ. PRESS, RELEASE: chuột trái, RELEASE kèm số tick đã giữ. */
     public enum Act { GUARD, DROP, LEAN, PRESS, RELEASE }
@@ -340,7 +338,7 @@ public final class Bulwark {
         s.guardAt = now;
         s.stillSince = now;
         show(player, Show.GUARD, 0);
-        sound(player, style.equals(FIST) || style.equals(AXE) ? SoundEvents.ARMOR_EQUIP_LEATHER : SoundEvents.ARMOR_EQUIP_IRON, 0.5f, style.equals(TOWER) ? 0.7f : 1);
+        sound(player, style.equals(FIST) || style.equals(AXE) ? SoundEvents.ARMOR_EQUIP_LEATHER.value() : SoundEvents.ARMOR_EQUIP_IRON.value(), 0.5f, style.equals(TOWER) ? 0.7f : 1);
         if (style.equals(HAMMER) && now - s.ranAt < 5 && art(player, s, "huc_khien")) {
             charge(player, s);
         } else if (style.equals(TOWER) && player.isCrouching() && art(player, s, "cam_khien")) {
@@ -847,7 +845,7 @@ public final class Bulwark {
         }
         int time = Math.max(3, (int) Math.round(from.distanceTo(end) / 1.7));
         show(player, Show.THROW, time);
-        sound(player, SoundEvents.TRIDENT_THROW, 1, back ? 0.7f : 0.9f);
+        sound(player, SoundEvents.TRIDENT_THROW.value(), 1, back ? 0.7f : 0.9f);
         Fx.send(player.serverLevel(), Fx.Kind.THROW, null, null, from, end, style.equals(AXE) ? 1 : 0, time, player);
         for (LivingEntity target : back ? line : line.subList(0, Math.min(1, line.size()))) {
             int delay = (int) Math.round(target.distanceTo(player) / 1.7);
@@ -913,7 +911,7 @@ public final class Bulwark {
         mob.taunt(player, 120);
         mob.foil();
         show(player, Show.GRAB, mob.getId());
-        sound(player, SoundEvents.ARMOR_EQUIP_CHAIN, 1, 0.7f);
+        sound(player, SoundEvents.ARMOR_EQUIP_CHAIN.value(), 1, 0.7f);
     }
 
     private static void carry(ServerPlayer player, State s) {
@@ -1231,7 +1229,7 @@ public final class Bulwark {
         show(player, Show.JOLT, s.lean);
         Vec3 to = mob.position().subtract(player.position()).multiply(1, 0, 1).normalize(), at = player.position().add(0, 1.15, 0).add(to.scale(0.75));
         Fx.send(player.serverLevel(), Fx.Kind.CLANG, s.load >= 3 ? Element.FIRE : null, null, at, at.add(to), perfect ? 1.9 : 1.2 + 0.3 * heavy, (int) s.load, player);
-        sound(player, style.equals(FIST) ? SoundEvents.ARMOR_EQUIP_NETHERITE : SoundEvents.SHIELD_BLOCK, 1, style.equals(TOWER) ? 0.6f : 0.85f);
+        sound(player, style.equals(FIST) ? SoundEvents.ARMOR_EQUIP_NETHERITE.value() : SoundEvents.SHIELD_BLOCK, 1, style.equals(TOWER) ? 0.6f : 0.85f);
         VaeloriaNetwork.send(player, new VaeloriaNetwork.Effect("block", player.getId(), 0));
         PlayerCombat.gainVan(player, 8);
         Quests.event(player, "block", "any");
@@ -1492,7 +1490,7 @@ public final class Bulwark {
                 PlayerCombat.ward(player, 0.5f, time + 10);
                 show(player, Show.SPIN, 3);
                 Fx.send(level, Fx.Kind.SANDEYE, null, null, player.position(), player.position(), radius, time, player);
-                sound(player, SoundEvents.TRIDENT_RIPTIDE_3, 1, 0.6f);
+                sound(player, SoundEvents.TRIDENT_RIPTIDE_3.value(), 1, 0.6f);
                 Zones.start(player, time, tick -> {
                     for (LivingEntity target : Skills.targets(player, player.position(), radius)) {
                         Vec3 to = player.position().subtract(target.position()).multiply(1, 0, 1);
@@ -1509,7 +1507,7 @@ public final class Bulwark {
                     }
                     if (tick == time - 1) {
                         show(player, Show.STOP, 1);
-                        sound(player, SoundEvents.GENERIC_EXPLODE, 0.8f, 0.8f);
+                        sound(player, SoundEvents.GENERIC_EXPLODE.value(), 0.8f, 0.8f);
                         Fx.send(level, Fx.Kind.QUAKE, null, null, player.position().add(0, 0.1, 0), player.position(), 5, 0, player);
                     }
                 });

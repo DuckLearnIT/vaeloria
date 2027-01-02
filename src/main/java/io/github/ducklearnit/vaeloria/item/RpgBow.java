@@ -21,7 +21,7 @@ public final class RpgBow extends BowItem implements GearItem {
     private final int quality;
 
     public RpgBow(String style, int tier, int quality) {
-        super(new Item.Properties().stacksTo(1).setNoRepair());
+        super(new Item.Properties().stacksTo(1));
         this.style = style;
         this.tier = tier;
         this.quality = quality;
@@ -50,7 +50,7 @@ public final class RpgBow extends BowItem implements GearItem {
 
     @Override
     public void releaseUsing(ItemStack stack, Level level, LivingEntity shooter, int left) {
-        float draw = getPowerForTime(getUseDuration(stack) - left);
+        float draw = getPowerForTime(getUseDuration(stack, shooter) - left);
         if (shooter instanceof ServerPlayer player && draw >= 0.15f) {
             PlayerCombat.loose(player, style(), draw);
         }
@@ -62,7 +62,7 @@ public final class RpgBow extends BowItem implements GearItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Level level, List<Component> lines, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, Item.TooltipContext level, List<Component> lines, TooltipFlag flag) {
         describe(stack, lines);
     }
 

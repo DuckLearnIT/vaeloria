@@ -153,7 +153,7 @@ public final class Blade {
                 if (style.equals(DRAWN) && s.sheathedAt < 0 && now >= s.busyUntil && now >= s.last + s.beat * 0.6) {
                     s.sheathedAt = now;
                     show(player, style, Cut.THRUST, 3, 0, 0, PATIENCE, "");
-                    PlayerCombat.sound(player, SoundEvents.ARMOR_EQUIP_IRON, 0.5f, 1.7f);
+                    PlayerCombat.sound(player, SoundEvents.ARMOR_EQUIP_IRON.value(), 0.5f, 1.7f);
                     Forms.resheathe(player, s);
                 }
             }

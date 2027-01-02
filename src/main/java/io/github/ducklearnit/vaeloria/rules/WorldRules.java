@@ -1,10 +1,20 @@
 package io.github.ducklearnit.vaeloria.rules;
 
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.combat.PlayerCombat;
 import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
 import io.github.ducklearnit.vaeloria.npc.NpcData;
+import io.github.ducklearnit.vaeloria.platform.AttackEntityEvent;
+import io.github.ducklearnit.vaeloria.platform.BlockEvent;
+import io.github.ducklearnit.vaeloria.platform.EventPriority;
+import io.github.ducklearnit.vaeloria.platform.ExplosionEvent;
+import io.github.ducklearnit.vaeloria.platform.PistonEvent;
+import io.github.ducklearnit.vaeloria.platform.PlayerEvent;
+import io.github.ducklearnit.vaeloria.platform.PlayerInteractEvent;
+import io.github.ducklearnit.vaeloria.platform.SpawnPositionEvent;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.TickEvent;
 import io.github.ducklearnit.vaeloria.world.BakedWorld;
+import io.github.ducklearnit.vaeloria.world.Continent;
 import io.github.ducklearnit.vaeloria.world.WorldMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -14,13 +24,13 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.decoration.HangingEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.entity.decoration.HangingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.FlintAndSteelItem;
 import net.minecraft.world.item.HoeItem;
-import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.LevelAccessor;
@@ -28,20 +38,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.player.AttackEntityEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.event.level.BlockEvent;
-import net.minecraftforge.event.level.ExplosionEvent;
-import net.minecraftforge.event.level.LevelEvent;
-import net.minecraftforge.event.level.PistonEvent;
-import net.minecraftforge.eventbus.api.Event;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /** Luật thay cho game gốc: công trình không phá được, không có đói, máu tự hồi khi yên ổn. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID)
 public final class WorldRules {
     private static final int CALM = 160;
 
@@ -65,7 +63,7 @@ public final class WorldRules {
 
     private static boolean guarded(LevelAccessor level, Entity who, BlockPos pos) {
         boolean free = who instanceof Player player && player.isCreative() && player.hasPermissions(2);
-        return !free && level instanceof net.minecraft.world.level.Level world && world.dimension() == net.minecraft.world.level.Level.OVERWORLD && locked(pos);
+        return !free && level instanceof net.minecraft.world.level.Level world && Continent.is(world) && locked(pos);
     }
 
     private static void tell(Entity who) {
@@ -85,12 +83,12 @@ public final class WorldRules {
     /** Chạy ở cả hai phía để khối trong làng không hiện vết nứt khi bị đập. */
     @SubscribeEvent
     public static void onBreakSpeed(PlayerEvent.BreakSpeed event) {
-        event.getPosition().filter(pos -> guarded(event.getEntity().level(), event.getEntity(), pos)).ifPresent(pos -> {
+        if (guarded(event.getEntity().level(), event.getEntity(), event.getPos())) {
             event.setCanceled(true);
             if (event.getEntity().tickCount % 20 == 0) {
                 tell(event.getEntity());
             }
-        });
+        }
     }
 
     @SubscribeEvent
@@ -103,13 +101,6 @@ public final class WorldRules {
     }
 
     @SubscribeEvent
-    public static void onTool(BlockEvent.BlockToolModificationEvent event) {
-        if (event.getPlayer() != null && guarded(event.getLevel(), event.getPlayer(), event.getPos())) {
-            event.setCanceled(true);
-        }
-    }
-
-    @SubscribeEvent
     public static void onTrample(BlockEvent.FarmlandTrampleEvent event) {
         if (guarded(event.getLevel(), null, event.getPos())) {
             event.setCanceled(true);
@@ -117,12 +108,14 @@ public final class WorldRules {
     }
 
     @SubscribeEvent
-    public static void onExplosion(ExplosionEvent.Detonate event) {
-        event.getAffectedBlocks().removeIf(WorldRules::locked);
+    public static void onExplosion(ExplosionEvent event) {
+        if (Continent.is(event.getLevel())) {
+            event.getAffectedBlocks().removeIf(WorldRules::locked);
+        }
     }
 
     @SubscribeEvent
-    public static void onPiston(PistonEvent.Pre event) {
+    public static void onPiston(PistonEvent event) {
         if (guarded(event.getLevel(), null, event.getPos().relative(event.getDirection(), 2))) {
             event.setCanceled(true);
         }
@@ -133,7 +126,7 @@ public final class WorldRules {
     public static void onUseBlock(PlayerInteractEvent.RightClickBlock event) {
         var item = event.getItemStack().getItem();
         BlockState state = event.getLevel().getBlockState(event.getPos());
-        if ((state.is(BlockTags.ANVIL) || state.is(Blocks.SMITHING_TABLE)) && !event.getEntity().isSecondaryUseActive()) {
+        if (Continent.is(event.getLevel()) && (state.is(BlockTags.ANVIL) || state.is(Blocks.SMITHING_TABLE)) && !event.getEntity().isSecondaryUseActive()) {
             // Đe nào cũng mở lò rèn của mod, vì đồ của mod không sửa bằng đe gốc.
             if (event.getEntity() instanceof ServerPlayer player && event.getHand() == InteractionHand.MAIN_HAND) {
                 VaeloriaNetwork.send(player, new VaeloriaNetwork.Open("forge", ""));
@@ -145,8 +138,6 @@ public final class WorldRules {
         boolean risky = item instanceof BucketItem || item instanceof FlintAndSteelItem || item instanceof HoeItem || item instanceof AxeItem || item instanceof ShovelItem
                 || state.getBlock() instanceof FlowerPotBlock || state.is(Blocks.CAKE) || refit(state, event.getItemStack());
         if (risky && guarded(event.getLevel(), event.getEntity(), event.getPos())) {
-            event.setUseItem(Event.Result.DENY);
-            event.setUseBlock(Event.Result.DENY);
             event.setCanceled(true);
             event.setCancellationResult(InteractionResult.FAIL);
         }
@@ -178,13 +169,13 @@ public final class WorldRules {
     }
 
     /** Chém hình nhân tập: khối không vỡ, chỉ tính nhịp cho bài học và rơi vài cọng rơm. */
-    @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.HIGHEST)
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onDummy(PlayerInteractEvent.LeftClickBlock event) {
         if (!dummy(event.getLevel(), event.getPos())) {
             return;
         }
         event.setCanceled(true);
-        if (event.getEntity() instanceof ServerPlayer player && event.getAction() == PlayerInteractEvent.LeftClickBlock.Action.START) {
+        if (event.getEntity() instanceof ServerPlayer player) {
             var style = PlayerCombat.style(player);
             if (style == null || style.melee()) {
                 struckDummy(player, event.getPos());
@@ -204,13 +195,6 @@ public final class WorldRules {
                     pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5, 12, 0.2, 0.3, 0.2, 0.05);
             io.github.ducklearnit.vaeloria.story.Quests.event(player, "hit", "dummy");
             io.github.ducklearnit.vaeloria.story.Quests.event(player, "hit", "dummy_" + (player.getMainHandItem().getItem() instanceof io.github.ducklearnit.vaeloria.item.GearItem gear && gear.weapon() ? gear.styleId() : "hand"));
-        }
-    }
-
-    @SubscribeEvent
-    public static void onTouch(PlayerInteractEvent.EntityInteractSpecific event) {
-        if (decor(event.getTarget()) && guarded(event.getLevel(), event.getEntity(), event.getTarget().blockPosition())) {
-            event.setCanceled(true);
         }
     }
 
@@ -237,9 +221,10 @@ public final class WorldRules {
 
     /** Thế giới mới mở đầu ở cổng làng Solbrook, giữ đồ khi chết. */
     @SubscribeEvent
-    public static void onSpawn(LevelEvent.CreateSpawnPosition event) {
+    public static void onSpawn(SpawnPositionEvent event) {
         double[] start = NpcData.anchor("start");
-        if (event.getLevel() instanceof ServerLevel level && start != null) {
+        ServerLevel level = event.getLevel();
+        if (start != null && Continent.is(level)) {
             level.setDefaultSpawnPos(BlockPos.containing(start[0], start[1], start[2]), (float) start[3]);
             GameRules rules = level.getGameRules();
             rules.getRule(GameRules.RULE_KEEPINVENTORY).set(true, level.getServer());

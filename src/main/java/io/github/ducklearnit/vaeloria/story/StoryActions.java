@@ -51,7 +51,7 @@ final class StoryActions {
             case "lend" -> { // đồ tập: ai đã có rồi thì thôi
                 if (Quests.countItem(player, "vaeloria:" + arg) == 0) {
                     Quests.give(player, "vaeloria:" + arg);
-                    player.level().playSound(null, player.blockPosition(), net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_LEATHER, net.minecraft.sounds.SoundSource.PLAYERS, 1, 1);
+                    player.level().playSound(null, player.blockPosition(), net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_LEATHER.value(), net.minecraft.sounds.SoundSource.PLAYERS, 1, 1);
                 }
             }
             case "art" -> {

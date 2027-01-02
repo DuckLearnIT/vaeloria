@@ -1,10 +1,11 @@
 package io.github.ducklearnit.vaeloria.client.fx;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.combat.Blade;
 import io.github.ducklearnit.vaeloria.core.Cut;
 import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.client.RenderHandEvent;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
@@ -14,15 +15,10 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RenderHandEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 /** Tay cầm kiếm: ai đang chém nhát nào, tới đâu, và vẽ tay kiếm ở góc nhìn thứ nhất. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID, value = Dist.CLIENT)
 public final class Swings {
     static final int TRUONG = 0;
     static final int LIEU = 1;
@@ -213,7 +209,7 @@ public final class Swings {
     static float shine(ItemStack stack) {
         Minecraft mc = Minecraft.getInstance();
         Fighter f = mc.player == null || mc.player.getMainHandItem() != stack ? null : of(mc.player);
-        return f == null ? 0 : shine(f, mc.getFrameTime());
+        return f == null ? 0 : shine(f, mc.getTimer().getGameTimeDeltaPartialTick(true));
     }
 
     static float shine(Fighter f, float partial) {
@@ -336,8 +332,7 @@ public final class Swings {
         x.normalize();
         Vector3f z = new Vector3f(x).cross(y);
         Matrix4f turn = new Matrix4f(x.x, x.y, x.z, 0, y.x, y.y, y.z, 0, z.x, z.y, z.z, 0, 0, 0, 0, 1);
-        pose.mulPoseMatrix(turn);
-        pose.last().normal().mul(new org.joml.Matrix3f(x.x, x.y, x.z, y.x, y.y, y.z, z.x, z.y, z.z));
+        pose.mulPose(turn);
     }
 
     /** Cánh tay của chính người chơi, nắm tay đặt ở {@code hand}, khuỷu hướng về vai. */
@@ -351,12 +346,11 @@ public final class Swings {
         Vector3f z = new Vector3f(x).cross(y);
         pose.pushPose();
         pose.translate(hand.x, hand.y + sink, hand.z);
-        pose.mulPoseMatrix(new Matrix4f(x.x, x.y, x.z, 0, y.x, y.y, y.z, 0, z.x, z.y, z.z, 0, 0, 0, 0, 1));
-        pose.last().normal().mul(new org.joml.Matrix3f(x.x, x.y, x.z, y.x, y.y, y.z, z.x, z.y, z.z));
+        pose.mulPose(new Matrix4f(x.x, x.y, x.z, 0, y.x, y.y, y.z, 0, z.x, z.y, z.z, 0, 0, 0, 0, 1));
         float thin = Swords.is(player.getMainHandItem()) && Blade.GREAT.equals(Blade.held(player)) ? 0.4f : 0.48f;
         pose.scale(thin, 0.8f, thin);
         pose.translate(s * 0.375, -0.68, 0);
-        com.mojang.blaze3d.systems.RenderSystem.setShaderTexture(0, player.getSkinTextureLocation());
+        com.mojang.blaze3d.systems.RenderSystem.setShaderTexture(0, player.getSkin().texture());
         if (left) {
             renderer.renderLeftHand(pose, buffers, light, player);
         } else {

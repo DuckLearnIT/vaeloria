@@ -6,6 +6,7 @@ import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
 import io.github.ducklearnit.vaeloria.npc.NpcData;
 import java.util.ArrayList;
 import java.util.List;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
@@ -37,7 +38,7 @@ final class DialogueScreen extends Sheet {
         super(Component.literal(NpcData.NPCS.containsKey(talk.npc()) ? NpcData.NPCS.get(talk.npc()).name() : ""));
         this.talk = talk;
         this.npc = NpcData.NPCS.get(talk.npc());
-        InputConstants.Key key = Use.KEY.getKey();
+        InputConstants.Key key = KeyBindingHelper.getBoundKeyOf(Use.KEY);
         held = key.getType() == InputConstants.Type.KEYSYM && key.getValue() > 0 && InputConstants.isKeyDown(net.minecraft.client.Minecraft.getInstance().getWindow().getWindow(), key.getValue());
     }
 
@@ -91,7 +92,7 @@ final class DialogueScreen extends Sheet {
         if (npc != null) { // mặt và tên nằm trên mép khung, không lấn chỗ của chữ
             g.fill(left + 9, top - 9, left + 33, top + 15, Ui.BRONZE);
             g.fillGradient(left + 10, top - 8, left + 32, top + 14, 0xFF4A5560, 0xFF262B33);
-            Ui.face(g, new ResourceLocation(Vaeloria.MOD_ID, "textures/entity/npc/" + npc.skin() + ".png"), left + 11, top - 7, 20);
+            Ui.face(g, ResourceLocation.fromNamespaceAndPath(Vaeloria.MOD_ID, "textures/entity/npc/" + npc.skin() + ".png"), left + 11, top - 7, 20);
             g.drawString(font, npc.name(), left + 39, top + 5, Ui.GOLD);
             if (npc.title() != null) {
                 g.drawString(font, npc.title(), left + 45 + font.width(npc.name()), top + 5, 0xFF8E8672);

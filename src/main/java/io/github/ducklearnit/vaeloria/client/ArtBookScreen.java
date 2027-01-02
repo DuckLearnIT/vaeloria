@@ -82,9 +82,13 @@ abstract class ArtBookScreen extends Screen {
         return y + 4;
     }
 
+    /** Nền đã vẽ trong {@link #render}; để game vẽ nữa thì nó che mất bảng. */
+    @Override
+    public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partial) {}
+
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
-        renderBackground(g);
+        renderTransparentBackground(g);
         Ui.panel(g, left, top, wide, tall);
         zones.clear();
         g.drawString(font, "Nhiệm vụ", left + 12, top + 10, Ui.MUTED);
@@ -155,7 +159,7 @@ abstract class ArtBookScreen extends Screen {
     }
 
     @Override
-    public boolean mouseScrolled(double x, double y, double by) {
+    public boolean mouseScrolled(double x, double y, double sideways, double by) {
         scroll -= (int) Math.signum(by);
         return true;
     }

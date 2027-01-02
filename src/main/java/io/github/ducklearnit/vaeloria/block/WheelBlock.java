@@ -1,5 +1,6 @@
 package io.github.ducklearnit.vaeloria.block;
 
+import com.mojang.serialization.MapCodec;
 import io.github.ducklearnit.vaeloria.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
@@ -13,7 +14,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -30,6 +30,11 @@ public final class WheelBlock extends BaseEntityBlock {
         super(properties);
         this.water = water;
         registerDefaultState(stateDefinition.any().setValue(FACING, net.minecraft.core.Direction.NORTH).setValue(TURNING, true));
+    }
+
+    @Override
+    protected MapCodec<WheelBlock> codec() {
+        return simpleCodec(look -> new WheelBlock(look, water));
     }
 
     @Override
@@ -65,11 +70,6 @@ public final class WheelBlock extends BaseEntityBlock {
 
         public Hub(BlockPos pos, BlockState state) {
             super(ModBlocks.WHEEL.get(), pos, state);
-        }
-
-        @Override
-        public AABB getRenderBoundingBox() {
-            return new AABB(getBlockPos()).inflate(9);
         }
     }
 }

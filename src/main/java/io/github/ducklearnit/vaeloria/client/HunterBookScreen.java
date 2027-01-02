@@ -14,6 +14,9 @@ import java.util.Set;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.util.Mth;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
 
 /** Sổ thợ săn: chiêu của năm loại vũ khí, và mỗi loài một trang, tự đầy dần theo những gì người chơi đã thấy và đã bắn trúng. */
 final class HunterBookScreen extends ArtBookScreen {
@@ -83,7 +86,7 @@ final class HunterBookScreen extends ArtBookScreen {
         int px = left + wide - 62, py = top + 152;
         g.fillGradient(px - 48, top + 64, px + 48, py + 8, 0x60302A20, 0xA0181612);
         float size = Math.min(70 / kind.height, 62 / (kind.width * 1.5f));
-        InventoryScreen.renderEntityInInventoryFollowsMouse(g, px, py, Math.round(size), px - mouseX, py - 50 - mouseY, model);
+        stand(g, px, py, Math.round(size), px - mouseX, py - 50 - mouseY);
         int y = top + 68;
         for (Spot spot : Spot.values()) {
             String name = name(spot, kind);
@@ -134,5 +137,22 @@ final class HunterBookScreen extends ArtBookScreen {
             case WING -> "rơi xuống đất";
             default -> kind == MobKind.SICK_STAG ? "bắn vỡ thì nó hết đau và bỏ đi" : "đau hơn khi nó đã nứt";
         };
+    }
+
+    /** Hình quái đứng trên điểm (x, y), đầu ngoảnh theo chuột. */
+    private void stand(GuiGraphics g, int x, int y, int size, float dx, float dy) {
+        float turn = (float) Math.atan(dx / 40), nod = (float) Math.atan(dy / 40);
+        Quaternionf tilt = new Quaternionf().rotationX(nod * 20 * Mth.DEG_TO_RAD), whole = new Quaternionf().rotationZ(Mth.PI).mul(tilt);
+        float body = model.yBodyRot, yaw = model.getYRot(), pitch = model.getXRot(), headOld = model.yHeadRotO, head = model.yHeadRot;
+        model.yBodyRot = 180 + turn * 20;
+        model.setYRot(180 + turn * 40);
+        model.setXRot(-nod * 20);
+        model.yHeadRot = model.yHeadRotO = model.getYRot();
+        InventoryScreen.renderEntityInInventory(g, x, y, size, new Vector3f(), whole, tilt, model);
+        model.yBodyRot = body;
+        model.setYRot(yaw);
+        model.setXRot(pitch);
+        model.yHeadRotO = headOld;
+        model.yHeadRot = head;
     }
 }

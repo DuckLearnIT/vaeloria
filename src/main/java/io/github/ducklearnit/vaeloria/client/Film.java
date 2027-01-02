@@ -1,6 +1,5 @@
 package io.github.ducklearnit.vaeloria.client;
 
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.client.fx.Effects;
 import io.github.ducklearnit.vaeloria.core.Element;
 import io.github.ducklearnit.vaeloria.magic.Fx;
@@ -8,6 +7,13 @@ import io.github.ducklearnit.vaeloria.mob.RpgMob;
 import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
 import io.github.ducklearnit.vaeloria.npc.FilmActor;
 import io.github.ducklearnit.vaeloria.npc.NpcEntity;
+import io.github.ducklearnit.vaeloria.platform.EventPriority;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.TickEvent;
+import io.github.ducklearnit.vaeloria.platform.client.RenderGuiEvent;
+import io.github.ducklearnit.vaeloria.platform.client.RenderHandEvent;
+import io.github.ducklearnit.vaeloria.platform.client.RenderLivingEvent;
+import io.github.ducklearnit.vaeloria.platform.client.ViewportEvent;
 import io.github.ducklearnit.vaeloria.registry.ModEntities;
 import io.github.ducklearnit.vaeloria.story.Films;
 import java.util.ArrayList;
@@ -24,21 +30,11 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RenderGuiEvent;
-import net.minecraftforge.client.event.RenderHandEvent;
-import net.minecraftforge.client.event.RenderLivingEvent;
-import net.minecraftforge.client.event.ViewportEvent;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /**
  * Cutscene, phía máy khách: máy quay, diễn viên, ai lên hình ai không. Người chơi thật đứng yên ở chỗ cũ, chỉ con mắt được dời đi.
  * Đồng hồ chạy theo máy khách và được kéo nhẹ về đồng hồ của máy chủ, nên hình và các việc trong thế giới luôn khớp.
  */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID, value = Dist.CLIENT)
 final class Film {
     /** Số tick màn tối dần rồi sáng dần ở hai đầu cảnh. */
     private static final int CUT = 8;
@@ -177,7 +173,7 @@ final class Film {
             ROLES.put(entry.getKey(), role);
             role.place(at / 20f, ROLES);
             actor.setPos(role.at);
-            mc.level.putNonPlayerEntity(actor.getId(), actor);
+            mc.level.addEntity(actor);
         }
         if (film.music() != null) {
             Ambience.score(film.music());
@@ -243,8 +239,7 @@ final class Film {
     /** Dựng video trên máy yếu: cả game chạy chậm lại {@code times} lần rồi tua nhanh khi ghép phim. Chỉ dùng với -Dvaeloria.slow. */
     private static void slow(int times) {
         if (SLOW > 1) {
-            net.minecraftforge.fml.util.ObfuscationReflectionHelper.setPrivateValue(net.minecraft.client.Timer.class,
-                    net.minecraftforge.fml.util.ObfuscationReflectionHelper.getPrivateValue(Minecraft.class, Minecraft.getInstance(), "f_90991_"), 50f * times, "f_92521_");
+            Minecraft.getInstance().timer.msPerTick = 50f * times;
         }
     }
 
@@ -381,7 +376,7 @@ final class Film {
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
-    public static void onLiving(RenderLivingEvent.Pre<?, ?> event) {
+    public static void onLiving(RenderLivingEvent.Pre<?> event) {
         if (filming && film != null && offstage(event.getEntity())) {
             event.setCanceled(true);
         }
@@ -405,7 +400,7 @@ final class Film {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onGuiDone(RenderGuiEvent.Post event) {
         if (film == null && outro > 0) {
-            veil(event.getGuiGraphics(), event.getWindow().getGuiScaledWidth(), event.getWindow().getGuiScaledHeight(), event.getPartialTick());
+            veil(event.getGuiGraphics(), event.getGuiGraphics().guiWidth(), event.getGuiGraphics().guiHeight(), event.getPartialTick());
         }
     }
 

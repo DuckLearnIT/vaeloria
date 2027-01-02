@@ -1,11 +1,13 @@
 package io.github.ducklearnit.vaeloria.magic;
 
-import io.github.ducklearnit.vaeloria.Vaeloria;
-import io.github.ducklearnit.vaeloria.core.Balance;
 import io.github.ducklearnit.vaeloria.combat.Damage;
+import io.github.ducklearnit.vaeloria.combat.SpellEntity;
+import io.github.ducklearnit.vaeloria.core.Balance;
 import io.github.ducklearnit.vaeloria.mob.MobKind;
 import io.github.ducklearnit.vaeloria.mob.RpgMob;
-import io.github.ducklearnit.vaeloria.combat.SpellEntity;
+import io.github.ducklearnit.vaeloria.platform.LivingDeathEvent;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.TickEvent;
 import io.github.ducklearnit.vaeloria.registry.ModEntities;
 import io.github.ducklearnit.vaeloria.rpg.PlayerRpg;
 import java.util.ArrayDeque;
@@ -19,12 +21,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /** Đo phép bằng lệnh /rpgdebug: bắn từng phép vào bia sống, và cho máy tự đánh để so với kiếm. Kết quả ghi vào nhật ký game. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID)
 public final class Bench {
     private interface Job {
         boolean tick();
@@ -37,7 +35,6 @@ public final class Bench {
     private static final org.slf4j.Logger LOG = com.mojang.logging.LogUtils.getLogger();
     private static final Deque<Job> JOBS = new ArrayDeque<>();
     private static final int SPEED = 24;
-    private static final java.lang.reflect.Method TICK = net.minecraftforge.fml.util.ObfuscationReflectionHelper.findMethod(net.minecraft.server.MinecraftServer.class, "m_5705_", java.util.function.BooleanSupplier.class);
     private static boolean inside;
     private static long clock;
     private static double worst;
@@ -64,10 +61,8 @@ public final class Bench {
             inside = true;
             try {
                 for (int i = 1; i < SPEED && !JOBS.isEmpty(); i++) {
-                    TICK.invoke(event.getServer(), (java.util.function.BooleanSupplier) () -> true);
+                    event.getServer().tickServer(() -> true);
                 }
-            } catch (ReflectiveOperationException e) {
-                throw new IllegalStateException(e);
             } finally {
                 inside = false;
             }
@@ -84,8 +79,7 @@ public final class Bench {
         mob.setPos(at);
         mob.setPersistenceRequired();
         if (idle) {
-            mob.goalSelector.removeAllGoals(g -> true);
-            mob.targetSelector.removeAllGoals(g -> true);
+            mob.numb();
             mob.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1);
         }
         level.addFreshEntity(mob);
@@ -95,7 +89,7 @@ public final class Bench {
     /** Thả quái ngang cấp trước mặt để đánh bằng tay, ghi lại hạ hết bao lâu. */
     public static void wild(ServerPlayer player, MobKind kind, int count) {
         for (int i = 0; i < Math.max(1, count); i++) {
-            spawn(player.serverLevel(), kind, PlayerRpg.get(player).level, player.position().add((i - (count - 1) / 2.0) * 2, 0, 10), false).getPersistentData().putLong("vaeloria_bench", player.level().getGameTime());
+            spawn(player.serverLevel(), kind, PlayerRpg.get(player).level, player.position().add((i - (count - 1) / 2.0) * 2, 0, 10), false).benchAt = player.level().getGameTime();
         }
     }
 
@@ -109,13 +103,13 @@ public final class Bench {
     }
 
     @SubscribeEvent
-    public static void onDeath(net.minecraftforge.event.entity.living.LivingDeathEvent event) {
+    public static void onDeath(LivingDeathEvent event) {
         if (!JOBS.isEmpty() && event.getEntity() instanceof ServerPlayer player) { // đang đo thì người không chết, máu mất đã được cộng riêng
             player.setHealth(1);
             event.setCanceled(true);
             return;
         }
-        long since = event.getEntity().getPersistentData().getLong("vaeloria_bench");
+        long since = event.getEntity() instanceof RpgMob mob ? mob.benchAt : 0;
         if (since > 0) {
             LOG.info(String.format(Locale.ROOT, "TAY %s %.1f", event.getEntity().getType().toShortString(), (event.getEntity().level().getGameTime() - since) / 20f));
         }

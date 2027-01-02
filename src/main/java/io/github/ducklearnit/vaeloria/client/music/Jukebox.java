@@ -1,6 +1,6 @@
 package io.github.ducklearnit.vaeloria.client.music;
 
-import io.github.ducklearnit.vaeloria.Vaeloria;
+import io.github.ducklearnit.vaeloria.client.ClientHooks;
 import io.github.ducklearnit.vaeloria.core.Balance;
 import io.github.ducklearnit.vaeloria.mob.RpgMob;
 import java.util.ArrayDeque;
@@ -13,14 +13,9 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -252,7 +247,7 @@ public final class Jukebox {
         private boolean leaving;
 
         Voice(String id, Score.Track track, boolean loop) {
-            super(SoundEvent.createVariableRangeEvent(new ResourceLocation(track.sound())), SoundSource.MUSIC, SoundInstance.createUnseededRandom());
+            super(SoundEvent.createVariableRangeEvent(ResourceLocation.parse(track.sound())), SoundSource.MUSIC, SoundInstance.createUnseededRandom());
             this.id = id;
             loud = track.volume();
             looping = loop;
@@ -288,13 +283,7 @@ public final class Jukebox {
         }
     }
 
-    @Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
-    static final class Setup {
-        private Setup() {}
-
-        @SubscribeEvent
-        public static void onListeners(RegisterClientReloadListenersEvent event) {
-            event.registerReloadListener((ResourceManagerReloadListener) Score::load);
-        }
+    public static void register() {
+        ClientHooks.onReload("music", Score::load);
     }
 }

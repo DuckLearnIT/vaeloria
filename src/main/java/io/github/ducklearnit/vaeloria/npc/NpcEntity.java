@@ -18,13 +18,14 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.OpenDoorGoal;
 import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.level.pathfinder.Path;
+import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.Vec3;
 
 /** Một nhân vật có chỗ theo giờ và theo cốt truyện, tự đi bộ giữa các chỗ. Không lưu ra đĩa: {@link NpcManager} luôn đặt lại theo danh sách. */
@@ -58,14 +59,14 @@ public final class NpcEntity extends PathfinderMob {
         super(type, level);
         setInvulnerable(true);
         setPersistenceRequired();
-        setMaxUpStep(1);
+        getAttribute(Attributes.STEP_HEIGHT).setBaseValue(1);
         if (getNavigation() instanceof GroundPathNavigation ground) {
             ground.setCanOpenDoors(true);
             ground.setMaxVisitedNodesMultiplier(4);
         }
-        setPathfindingMalus(BlockPathTypes.WATER, 16);
-        setPathfindingMalus(BlockPathTypes.DANGER_FIRE, 16);
-        setPathfindingMalus(BlockPathTypes.DAMAGE_FIRE, -1);
+        setPathfindingMalus(PathType.WATER, 16);
+        setPathfindingMalus(PathType.DANGER_FIRE, 16);
+        setPathfindingMalus(PathType.DAMAGE_FIRE, -1);
     }
 
     @Override
@@ -221,13 +222,13 @@ public final class NpcEntity extends PathfinderMob {
     }
 
     @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        entityData.define(ID, "");
-        entityData.define(STANCE, "");
-        entityData.define(BUBBLE, "");
-        entityData.define(SHELTER, false);
-        entityData.define(CHATTING, false);
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(ID, "");
+        builder.define(STANCE, "");
+        builder.define(BUBBLE, "");
+        builder.define(SHELTER, false);
+        builder.define(CHATTING, false);
     }
 
     @Override
@@ -394,7 +395,7 @@ public final class NpcEntity extends PathfinderMob {
     }
 
     @Override
-    public boolean canBeLeashed(Player player) {
+    public boolean canBeLeashed() {
         return false;
     }
 

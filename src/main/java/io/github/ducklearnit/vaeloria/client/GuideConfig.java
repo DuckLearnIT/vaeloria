@@ -1,24 +1,24 @@
 package io.github.ducklearnit.vaeloria.client;
 
-import net.minecraftforge.common.ForgeConfigSpec;
+import io.github.ducklearnit.vaeloria.platform.Settings;
 
 /** Các nút chỉnh cỡ chữ và chỉ dẫn nhiệm vụ, lưu theo máy người chơi. Đổi trong sổ tay, thẻ Tùy chỉnh. */
 public final class GuideConfig {
-    public static final ForgeConfigSpec SPEC;
+    public static final Settings SPEC;
     public static final String FILE = "vaeloria-giao-dien.toml";
-    private static final ForgeConfigSpec.IntValue TEXT;
-    private static final ForgeConfigSpec.IntValue TRAIL;
-    private static final ForgeConfigSpec.BooleanValue MARKS;
-    private static final ForgeConfigSpec.BooleanValue GLOW;
-    private static final ForgeConfigSpec.BooleanValue BOARD;
-    private static final ForgeConfigSpec.BooleanValue MINIMAP;
+    private static final Settings.IntValue TEXT;
+    private static final Settings.IntValue TRAIL;
+    private static final Settings.BooleanValue MARKS;
+    private static final Settings.BooleanValue GLOW;
+    private static final Settings.BooleanValue BOARD;
+    private static final Settings.BooleanValue MINIMAP;
     static final int COUNT = 6;
     static final int NEVER = 0;
     static final int ASKED = 1;
     static final int ALWAYS = 2;
 
     static {
-        ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
+        Settings.Builder builder = new Settings.Builder();
         TEXT = builder.comment("Cỡ chữ của khung thoại, sổ tay, bản đồ: 0 nhỏ, 1 vừa, 2 lớn").defineInRange("co_chu", 1, 0, 2);
         TRAIL = builder.comment("Vệt dẫn đường: 0 tắt, 1 khi cần, 2 luôn hiện").defineInRange("vet_dan_duong", ASKED, NEVER, ALWAYS);
         MARKS = builder.comment("Dấu trên người và chỗ của nhiệm vụ").define("dau_nhiem_vu", true);
@@ -38,7 +38,7 @@ public final class GuideConfig {
         return SPEC.isLoaded() ? TRAIL.get() : ASKED;
     }
 
-    private static boolean on(ForgeConfigSpec.BooleanValue value) {
+    private static boolean on(Settings.BooleanValue value) {
         return !SPEC.isLoaded() || value.get();
     }
 
@@ -66,7 +66,7 @@ public final class GuideConfig {
             case 2 -> new String[] {"Dấu nhiệm vụ", marks() ? "Bật" : "Tắt", "Dấu kèm số mét trên đầu người, đồ vật cần tới."};
             case 3 -> new String[] {"Vật phát sáng", glow() ? "Bật" : "Tắt", "Ánh sáng nhẹ ở đồ nhặt được và giấy tờ đọc được."};
             case 4 -> new String[] {"Việc đang ghim", board() ? "Bật" : "Tắt", "Một dòng nhỏ dưới bản đồ nhỏ, báo việc cần làm."};
-            default -> new String[] {"Bản đồ nhỏ", minimap() ? "Bật" : "Tắt", "Ở góc phải phía trên."};
+            default -> new String[] {"Bản đồ nhỏ", minimap() ? "Bật" : "Tắt", "Ở góc trái phía trên."};
         };
     }
 

@@ -10,7 +10,6 @@ import io.github.ducklearnit.vaeloria.core.Element;
 import io.github.ducklearnit.vaeloria.magic.PropEntity;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
-import org.joml.Vector3f;
 
 /** Hiệu ứng kéo dài, sống cùng vòng phép do máy chủ giữ: vùng xoáy, mưa, áo phép, tường, bẫy, trói, và vòng báo trước cú giáng. */
 public final class Auras {

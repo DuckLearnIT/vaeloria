@@ -1,14 +1,15 @@
 package io.github.ducklearnit.vaeloria.magic;
 
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.combat.PlayerCombat;
 import io.github.ducklearnit.vaeloria.combat.Skills;
-import io.github.ducklearnit.vaeloria.combat.SpellEntity;
 import io.github.ducklearnit.vaeloria.combat.SpellEntity.Flight;
+import io.github.ducklearnit.vaeloria.combat.SpellEntity;
 import io.github.ducklearnit.vaeloria.combat.Strike;
 import io.github.ducklearnit.vaeloria.core.Element;
 import io.github.ducklearnit.vaeloria.mob.BoltEntity;
 import io.github.ducklearnit.vaeloria.mob.RpgMob;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.TickEvent;
 import io.github.ducklearnit.vaeloria.rules.WorldRules;
 import io.github.ducklearnit.vaeloria.story.Quests;
 import java.util.ArrayList;
@@ -21,31 +22,21 @@ import java.util.Set;
 import java.util.function.Consumer;
 import java.util.function.IntPredicate;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.DustParticleOptions;
-import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import org.joml.Vector3f;
 
 /**
  * Các cách ra phép. Mỗi phép trong spells.json ghép một hay nhiều cách ở đây bằng tên.
  * Không cách nào đặt hay phá khối thật: tường, gai, cột đều là {@link PropEntity} nên hết giờ hoặc thoát game là tự hết.
  */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID)
 public final class Ops {
     interface Op {
         /** @return false nếu không ra được, mana sẽ trả lại */
@@ -211,7 +202,7 @@ public final class Ops {
 
     /** Mặt đất đứng được gần {@code at} nhất theo chiều dọc. */
     private static Vec3 floor(ServerLevel level, Vec3 at) {
-        BlockHitResult hit = level.clip(new ClipContext(at.add(0, 2.2, 0), at.add(0, -6, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.WATER, null));
+        BlockHitResult hit = level.clip(new ClipContext(at.add(0, 2.2, 0), at.add(0, -6, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.WATER, net.minecraft.world.phys.shapes.CollisionContext.empty()));
         return hit.getType() == HitResult.Type.MISS ? at : hit.getLocation();
     }
 

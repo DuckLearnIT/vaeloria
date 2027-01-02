@@ -2,18 +2,14 @@ package io.github.ducklearnit.vaeloria.client;
 
 import com.mojang.brigadier.arguments.DoubleArgumentType;
 import com.mojang.brigadier.context.CommandContext;
-import io.github.ducklearnit.vaeloria.Vaeloria;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.client.RegisterClientCommandsEvent;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
+import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.client.Minecraft;
-import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.Commands;
 import net.minecraft.world.entity.decoration.ArmorStand;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RegisterClientCommandsEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /** Máy quay đứng riêng để quay video thử: /mayquay x y z ngang dọc, /mayquay để tắt. Chỉ có khi chạy với -Dvaeloria.quay=true. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID, value = Dist.CLIENT)
 public final class FilmCamera {
     private FilmCamera() {
     }
@@ -24,9 +20,9 @@ public final class FilmCamera {
             return;
         }
         var number = DoubleArgumentType.doubleArg();
-        event.getDispatcher().register(Commands.literal("mayquay").executes(c -> off())
-                .then(Commands.argument("x", number).then(Commands.argument("y", number).then(Commands.argument("z", number)
-                        .then(Commands.argument("ngang", number).then(Commands.argument("doc", number).executes(FilmCamera::on)))))));
+        event.getDispatcher().register(ClientCommandManager.literal("mayquay").executes(c -> off())
+                .then(ClientCommandManager.argument("x", number).then(ClientCommandManager.argument("y", number).then(ClientCommandManager.argument("z", number)
+                        .then(ClientCommandManager.argument("ngang", number).then(ClientCommandManager.argument("doc", number).executes(FilmCamera::on)))))));
     }
 
     private static int off() {
@@ -35,7 +31,7 @@ public final class FilmCamera {
         return 1;
     }
 
-    private static int on(CommandContext<CommandSourceStack> c) {
+    private static int on(CommandContext<FabricClientCommandSource> c) {
         Minecraft mc = Minecraft.getInstance();
         ArmorStand stand = new ArmorStand(mc.level, of(c, "x"), of(c, "y"), of(c, "z"));
         stand.setPos(of(c, "x"), of(c, "y") - stand.getEyeHeight(), of(c, "z"));
@@ -48,7 +44,7 @@ public final class FilmCamera {
         return 1;
     }
 
-    private static double of(CommandContext<CommandSourceStack> c, String name) {
+    private static double of(CommandContext<FabricClientCommandSource> c, String name) {
         return DoubleArgumentType.getDouble(c, name);
     }
 }

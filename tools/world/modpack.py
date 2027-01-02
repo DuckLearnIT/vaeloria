@@ -94,7 +94,7 @@ def write(d, pal, b, rest, var):
             o.append(struct.pack('>hhi', cx, cz, len(runs))); o += [struct.pack('>BhhH', *r) for r in runs]; o.append(tail)
         open(f'{d}/{f}', 'wb').write(gzip.compress(b''.join(o), 9, mtime=0))
     assert not cols, 'khối nằm ngoài các chunk có sẵn'
-    open(d+'/palette.txt', 'w').write('\n'.join(pal))
+    open(d+'/palette.txt', 'w').write('\n'.join('short_grass' if p == 'grass' else p for p in pal))  # 1.20.3 trở đi cỏ thấp đổi tên
 
 def run(d=OUT):
     pal, b, rest, var = read(d)

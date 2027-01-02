@@ -69,6 +69,8 @@ public class RpgMob extends Monster {
     private final Set<UUID> struck = new HashSet<>();
     /** Nhóm quái sinh ra con này, để dọn và tính hạ cả nhóm. */
     public String encounter = "";
+    /** Máy đo thả con này lúc nào, 0 là không đo. */
+    public long benchAt;
     private int lostTicks;
     private Player taunter;
     private int tauntUntil;
@@ -80,7 +82,7 @@ public class RpgMob extends Monster {
         super(type, level);
         this.kind = kind;
         xpReward = 0;
-        setMaxUpStep(1.1f);
+        getAttribute(Attributes.STEP_HEIGHT).setBaseValue(1.1);
         if (kind.hand != null) {
             String id = kind.hand.contains(":") ? kind.hand : "minecraft:" + kind.hand;
             setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.tryParse(id))));
@@ -90,6 +92,12 @@ public class RpgMob extends Monster {
                 setDropChance(EquipmentSlot.OFFHAND, 0);
             }
         }
+    }
+
+    /** Bỏ hết ý định, đứng yên cho máy đo đánh. */
+    public void numb() {
+        goalSelector.removeAllGoals(goal -> true);
+        targetSelector.removeAllGoals(goal -> true);
     }
 
     public static AttributeSupplier.Builder attributes(MobKind kind) {
@@ -190,7 +198,7 @@ public class RpgMob extends Monster {
             setItemSlot(EquipmentSlot.MAINHAND, lost);
             setDropChance(EquipmentSlot.MAINHAND, 0);
             cooldown = Math.max(cooldown, 8);
-            playSound(SoundEvents.ARMOR_EQUIP_IRON, 0.8f, 1.2f);
+            playSound(SoundEvents.ARMOR_EQUIP_IRON.value(), 0.8f, 1.2f);
         }
     }
 
@@ -271,15 +279,15 @@ public class RpgMob extends Monster {
     }
 
     @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        entityData.define(LEVEL, 1);
-        entityData.define(MOVE, 0);
-        entityData.define(STUN, 0);
-        entityData.define(DRAWN, 0);
-        entityData.define(SIDE, 0);
-        entityData.define(OPEN, 0);
-        entityData.define(PHASE, 1);
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(LEVEL, 1);
+        builder.define(MOVE, 0);
+        builder.define(STUN, 0);
+        builder.define(DRAWN, 0);
+        builder.define(SIDE, 0);
+        builder.define(OPEN, 0);
+        builder.define(PHASE, 1);
     }
 
     @Override
@@ -608,7 +616,7 @@ public class RpgMob extends Monster {
                 hitAround(move, move.range(), 0.35);
             }
             case BURST -> {
-                playSound(SoundEvents.GENERIC_EXPLODE, 0.8f, 0.7f);
+                playSound(SoundEvents.GENERIC_EXPLODE.value(), 0.8f, 0.7f);
                 if (kind.draws(move) && target != null && distanceTo(target) > move.range()) { // đứng ngoài vòng thì thương băng bay tới
                     for (int i = -1; i < 2; i++) {
                         BoltEntity.shoot(this, target, move, i * 9);
@@ -631,7 +639,7 @@ public class RpgMob extends Monster {
                 }
             }
             case WAVE -> {
-                playSound(SoundEvents.GENERIC_EXPLODE, 1.2f, 0.5f);
+                playSound(SoundEvents.GENERIC_EXPLODE.value(), 1.2f, 0.5f);
                 hitAround(move, 1.6, -1);
             }
             case RAIN -> playSound(SoundEvents.RAVAGER_ROAR, 1, 0.5f);

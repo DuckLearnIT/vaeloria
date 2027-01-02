@@ -163,14 +163,14 @@ public final class Shaft extends Projectile {
     }
 
     @Override
-    protected void defineSynchedData() {
-        entityData.define(LOOK, 0);
-        entityData.define(TIP, 0);
-        entityData.define(MODE, FLY);
-        entityData.define(HOST, -1);
-        entityData.define(SPOT, new Vector3f());
-        entityData.define(WAY, new Vector3f());
-        entityData.define(GLOW, 0);
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        builder.define(LOOK, 0);
+        builder.define(TIP, 0);
+        builder.define(MODE, FLY);
+        builder.define(HOST, -1);
+        builder.define(SPOT, new Vector3f());
+        builder.define(WAY, new Vector3f());
+        builder.define(GLOW, 0);
     }
 
     @Override
@@ -226,7 +226,7 @@ public final class Shaft extends Projectile {
 
     /** Gói tin vị trí của mũi tên đang bay tới trễ vài nhịp, nghe theo thì mũi tên giật lùi. */
     @Override
-    public void lerpTo(double x, double y, double z, float yaw, float pitch, int steps, boolean teleport) {
+    public void lerpTo(double x, double y, double z, float yaw, float pitch, int steps) {
         if (!flying() || distanceToSqr(x, y, z) > 100) {
             setPos(x, y, z);
             if (!flying()) {

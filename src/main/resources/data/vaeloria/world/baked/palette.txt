@@ -570,7 +570,7 @@ cherry_wood[axis=x]
 cherry_leaves[persistent=true]
 azalea_leaves[persistent=true]
 flowering_azalea_leaves[persistent=true]
-grass
+short_grass
 fern
 waxed_weathered_copper
 waxed_exposed_copper

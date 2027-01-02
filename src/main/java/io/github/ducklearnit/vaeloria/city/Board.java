@@ -1,16 +1,18 @@
 package io.github.ducklearnit.vaeloria.city;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.function.Consumer;
 import net.minecraft.ChatFormatting;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.StringTag;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Unit;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Inventory;
@@ -21,6 +23,8 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.component.ItemLore;
 
 /**
  * Bảng chọn vẽ bằng khung rương ba hàng: mỗi ô là một việc bấm được, không lấy ra được món nào.
@@ -99,15 +103,16 @@ final class Board extends ChestMenu {
     // ---- ô
 
     static ItemStack icon(ItemStack stack, String name, ChatFormatting color, String... lines) {
-        stack.setHoverName(Component.literal(name).withStyle(Style.EMPTY.withItalic(false).withColor(color)));
-        ListTag lore = new ListTag();
+        stack.set(DataComponents.CUSTOM_NAME, Component.literal(name).withStyle(Style.EMPTY.withItalic(false).withColor(color)));
+        List<Component> lore = new ArrayList<>();
         for (String line : lines) {
             if (line != null) {
-                lore.add(StringTag.valueOf(Component.Serializer.toJson(Component.literal(line).withStyle(Style.EMPTY.withItalic(false).withColor(ChatFormatting.GRAY)))));
+                lore.add(Component.literal(line).withStyle(Style.EMPTY.withItalic(false).withColor(ChatFormatting.GRAY)));
             }
         }
-        stack.getOrCreateTagElement("display").put("Lore", lore);
-        stack.getOrCreateTag().putInt("HideFlags", 127);
+        stack.set(DataComponents.LORE, new ItemLore(lore));
+        stack.set(DataComponents.HIDE_ADDITIONAL_TOOLTIP, Unit.INSTANCE);
+        stack.set(DataComponents.ATTRIBUTE_MODIFIERS, stack.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY).withTooltip(false));
         return stack;
     }
 

@@ -1,23 +1,20 @@
 package io.github.ducklearnit.vaeloria.client;
 
 import com.mojang.logging.LogUtils;
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.npc.NpcData;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.TickEvent;
+import io.github.ducklearnit.vaeloria.platform.client.RegisterClientCommandsEvent;
 import io.github.ducklearnit.vaeloria.story.Quests;
 import java.util.List;
-import net.minecraft.commands.Commands;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RegisterClientCommandsEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 import org.slf4j.Logger;
 
 /**
  * Máy kiểm vệt dẫn đường, chỉ có khi mở game với -Dvaeloria.meter=true. Lệnh /kiemduong đi thử bằng máy từ bước này sang bước kế của mọi
  * nhiệm vụ trên bản đồ vẽ sẵn, ghi vào log bước nào không tới được, phải bơi hay phải nhảy xuống cao.
  */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID, value = Dist.CLIENT)
 final class RouteCheck {
     private static final Logger LOGGER = LogUtils.getLogger();
 
@@ -26,13 +23,13 @@ final class RouteCheck {
     @SubscribeEvent
     public static void onCommands(RegisterClientCommandsEvent event) {
         if (Boolean.getBoolean("vaeloria.meter")) {
-            event.getDispatcher().register(Commands.literal("kiemduong").executes(context -> {
+            event.getDispatcher().register(ClientCommandManager.literal("kiemduong").executes(context -> {
                 Thread thread = new Thread(RouteCheck::run, "vaeloria-kiem-duong");
                 thread.setDaemon(true);
                 thread.start();
                 return 1;
             }));
-            event.getDispatcher().register(Commands.literal("diduong").executes(context -> {
+            event.getDispatcher().register(ClientCommandManager.literal("diduong").executes(context -> {
                 walking = true;
                 still = tries = 0;
                 return 1;
@@ -109,9 +106,9 @@ final class RouteCheck {
 
     /** Ghi nhãn phím thao tác và màn hình đang mở mỗi khi đổi, để script chơi thử đọc được mà không phải nhìn ảnh. */
     @SubscribeEvent
-    public static void onTick(net.minecraftforge.event.TickEvent.ClientTickEvent event) {
+    public static void onTick(TickEvent.ClientTickEvent event) {
         var mc = net.minecraft.client.Minecraft.getInstance();
-        if (event.phase != net.minecraftforge.event.TickEvent.Phase.END || mc.player == null || !Boolean.getBoolean("vaeloria.meter")) {
+        if (event.phase != TickEvent.Phase.END || mc.player == null || !Boolean.getBoolean("vaeloria.meter")) {
             return;
         }
         Use.Act act = Use.act();

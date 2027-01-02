@@ -1,24 +1,20 @@
 package io.github.ducklearnit.vaeloria.city;
 
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
 import io.github.ducklearnit.vaeloria.npc.NpcData;
+import io.github.ducklearnit.vaeloria.platform.LivingDeathEvent;
+import io.github.ducklearnit.vaeloria.platform.PlayerEvent;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
 import io.github.ducklearnit.vaeloria.rpg.PlayerRpg;
 import io.github.ducklearnit.vaeloria.rpg.RpgData;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /** Dịch vụ của các công trình ở Aurelia. Hội thoại gọi vào bằng động từ: ket, doi, daugia, hoi, dau, xe, chua, covat, khac, tap, danh, tra. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID)
 public final class City {
     private static final int[] FAME = {20, 60, 150};
     private static final String[] TITLES = {"Người được nhắc tên", "Khách quen của kinh đô", "Bạn của Bạch Thành"};
@@ -106,7 +102,7 @@ public final class City {
         CityData.Person person = CityData.of(player);
         switch (arg) {
             case "tay" -> { // tẩy uế: gỡ mọi thứ xấu đang dính
-                player.getActiveEffects().stream().map(MobEffectInstance::getEffect).filter(e -> !e.isBeneficial()).toList().forEach((MobEffect e) -> player.removeEffect(e));
+                player.getActiveEffects().stream().map(MobEffectInstance::getEffect).filter(e -> !e.value().isBeneficial()).toList().forEach(player::removeEffect);
                 player.clearFire();
                 player.heal(player.getMaxHealth() * 0.5f);
                 say(player, "Nước mát chảy qua tay. Người nhẹ hẳn.");

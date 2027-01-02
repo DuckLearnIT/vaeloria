@@ -83,10 +83,10 @@ public final class Snare extends Entity {
     }
 
     @Override
-    protected void defineSynchedData() {
-        entityData.define(KIND, 0);
-        entityData.define(SPRUNG, -1);
-        entityData.define(TALL, 0f);
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        builder.define(KIND, 0);
+        builder.define(SPRUNG, -1);
+        builder.define(TALL, 0f);
     }
 
     @Override

@@ -1,28 +1,24 @@
 package io.github.ducklearnit.vaeloria.client.fx;
 
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.core.Element;
 import io.github.ducklearnit.vaeloria.magic.Fx;
 import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
-import java.io.IOException;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.TickEvent;
+import io.github.ducklearnit.vaeloria.platform.client.RenderLevelStageEvent;
+import io.github.ducklearnit.vaeloria.platform.client.ViewportEvent;
 import java.util.ArrayList;
 import java.util.List;
+import net.fabricmc.fabric.api.client.rendering.v1.CoreShaderRegistrationCallback;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RegisterShadersEvent;
-import net.minecraftforge.client.event.RenderLevelStageEvent;
-import net.minecraftforge.client.event.ViewportEvent;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /** Sân khấu của mọi hiệu ứng phép: giữ các mảnh đang bay, các màn đang diễn, và vẽ tất cả trong một lần mỗi khung hình. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID, value = Dist.CLIENT)
 public final class Effects {
     static final RandomSource RANDOM = RandomSource.create();
     private static final Brush BRUSH = new Brush();
@@ -36,14 +32,8 @@ public final class Effects {
 
     private Effects() {}
 
-    @Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
-    static final class Setup {
-        private Setup() {}
-
-        @SubscribeEvent
-        public static void onShaders(RegisterShadersEvent event) throws IOException {
-            event.registerShader(new ShaderInstance(event.getResourceProvider(), Vaeloria.id("fx"), com.mojang.blaze3d.vertex.DefaultVertexFormat.PARTICLE), done -> Brush.shader = done);
-        }
+    public static void register() {
+        CoreShaderRegistrationCallback.EVENT.register(context -> context.register(Vaeloria.id("fx"), DefaultVertexFormat.PARTICLE, done -> Brush.shader = done));
     }
 
     // ---- mức hiệu ứng

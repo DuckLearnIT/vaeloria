@@ -43,7 +43,7 @@ final class MobRenderer<M extends EntityModel<RpgMob>> extends LivingEntityRende
 
         @Override
         public void render(PoseStack pose, MultiBufferSource buffers, int light, RpgMob mob, float limb, float amount, float partial, float age, float yaw, float pitch) {
-            getParentModel().renderToBuffer(pose, buffers.getBuffer(type), LightTexture.FULL_BRIGHT, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, 1, 1, 1, 1);
+            getParentModel().renderToBuffer(pose, buffers.getBuffer(type), LightTexture.FULL_BRIGHT, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
         }
     }
 
@@ -88,7 +88,7 @@ final class MobRenderer<M extends EntityModel<RpgMob>> extends LivingEntityRende
         pose.pushPose();
         pose.translate(0, mob.getBbHeight() + 0.45, 0);
         pose.mulPose(entityRenderDispatcher.cameraOrientation());
-        pose.scale(-0.02f, -0.02f, 0.02f);
+        pose.scale(0.02f, -0.02f, -0.02f); // từ 1.21 hướng camera xoay thêm nửa vòng quanh trục đứng
         Matrix4f matrix = pose.last().pose();
         int gap = mob.level_() - ClientState.DATA.level;
         String name = "C" + mob.level_() + "  " + mob.kind().title;
@@ -113,7 +113,7 @@ final class MobRenderer<M extends EntityModel<RpgMob>> extends LivingEntityRende
     private static void quad(MultiBufferSource buffers, Matrix4f matrix, float x0, float y0, float x1, float y1, int color, float z) {
         var buffer = buffers.getBuffer(RenderType.textBackground());
         for (float[] p : new float[][] {{x0, y0}, {x0, y1}, {x1, y1}, {x1, y0}}) {
-            buffer.vertex(matrix, p[0], p[1], z).color(color).uv2(LightTexture.FULL_BRIGHT).endVertex();
+            buffer.addVertex(matrix, p[0], p[1], z).setColor(color).setLight(LightTexture.FULL_BRIGHT);
         }
     }
 

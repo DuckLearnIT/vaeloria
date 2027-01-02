@@ -9,24 +9,23 @@ import io.github.ducklearnit.vaeloria.item.RpgBow;
 import io.github.ducklearnit.vaeloria.item.RpgShield;
 import io.github.ducklearnit.vaeloria.item.RpgWeapon;
 import io.github.ducklearnit.vaeloria.item.StaffItem;
+import io.github.ducklearnit.vaeloria.platform.DeferredRegister;
+import io.github.ducklearnit.vaeloria.platform.RegistryObject;
 import java.util.function.Supplier;
-import net.minecraft.core.registries.Registries;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
 
 public final class ModItems {
-    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, Vaeloria.MOD_ID);
+    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(BuiltInRegistries.ITEM, Vaeloria.MOD_ID);
     /** Món của các hồi sau, chưa cho hiện. */
     private static final java.util.Set<String> WAITING = java.util.Set.of("lyra_map", "mill_gear", "royal_writ", "well_record", "locket", "sluice_handle", "toy_horse",
             "deserter_cleaver", "stone_shard", "rorik_ring", "broodmother_eye", "servitor_core", "memory_shard", "yard_drawblade", "yard_twins", "yard_greatsword", "oathbreaker", "yard_knives", "yard_crossbow", "yard_trapper");
-    private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Vaeloria.MOD_ID);
+    private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(BuiltInRegistries.CREATIVE_MODE_TAB, Vaeloria.MOD_ID);
 
     public static final RegistryObject<Item> APPRENTICE_SWORD = item("apprentice_sword", () -> new RpgWeapon("truong_kiem", 1, 0, 1.7f));
     public static final RegistryObject<Item> HORSE_WHISTLE = item("horse_whistle", () -> new LoreItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
@@ -91,7 +90,7 @@ public final class ModItems {
         item("hunter_stew", () -> new HealingFood(50, 32, false));
         item("willow_tonic", () -> new HealingFood(45, 16, true));
         item("elena_tonic", () -> new HealingFood(75, 16, true));
-        TABS.register("main", () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.vaeloria"))
+        TABS.register("main", () -> FabricItemGroup.builder().title(Component.translatable("itemGroup.vaeloria"))
                 .icon(() -> new ItemStack(APPRENTICE_SWORD.get()))
                 .displayItems((parameters, output) -> ITEMS.getEntries().stream().filter(entry -> !WAITING.contains(entry.getId().getPath()))
                         .forEach(entry -> output.accept(entry.get()))).build());
@@ -103,8 +102,12 @@ public final class ModItems {
         return ITEMS.register(id, supplier);
     }
 
-    public static void register(IEventBus bus) {
-        ITEMS.register(bus);
-        TABS.register(bus);
+    public static void register() {
+        ITEMS.register();
+    }
+
+    /** Gọi sau khi mọi món đồ đã vào game, vì thẻ đồ cần tới chúng. */
+    public static void registerTabs() {
+        TABS.register();
     }
 }

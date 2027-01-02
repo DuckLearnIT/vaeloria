@@ -1,9 +1,11 @@
 package io.github.ducklearnit.vaeloria.npc;
 
 import com.google.gson.reflect.TypeToken;
-import io.github.ducklearnit.vaeloria.Vaeloria;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.TickEvent;
 import io.github.ducklearnit.vaeloria.story.Flags;
 import io.github.ducklearnit.vaeloria.story.WorldStory;
+import io.github.ducklearnit.vaeloria.world.Continent;
 import io.github.ducklearnit.vaeloria.world.WorldMap;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -15,13 +17,8 @@ import java.util.function.Predicate;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.Level;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /** Lời nói vu vơ hiện trên đầu: chào người đi qua, hai người đứng gần nói chuyện với nhau, ai đó lẩm bẩm một mình. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID)
 public final class Chatter {
     /** {@code who}: danh sách NPC hoặc giọng (trẻ con, lính, áo tro) nói được câu này, bỏ trống là ai cũng nói được. */
     private record Line(String town, String who, String when, String a, String b) {}
@@ -44,7 +41,7 @@ public final class Chatter {
 
     @SubscribeEvent
     public static void onTick(TickEvent.LevelTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level) || level.dimension() != Level.OVERWORLD || level.getGameTime() % 10 != 3) {
+        if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level) || !Continent.is(level) || level.getGameTime() % 10 != 3) {
             return;
         }
         long now = level.getGameTime();

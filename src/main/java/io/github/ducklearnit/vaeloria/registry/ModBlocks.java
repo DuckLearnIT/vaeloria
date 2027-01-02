@@ -5,24 +5,23 @@ import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.block.FurnitureBlock;
 import io.github.ducklearnit.vaeloria.block.TableBlock;
 import io.github.ducklearnit.vaeloria.block.VeinBlock;
-import io.github.ducklearnit.vaeloria.npc.NpcData;
 import io.github.ducklearnit.vaeloria.block.WheelBlock;
-import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraftforge.registries.RegistryObject;
+import io.github.ducklearnit.vaeloria.npc.NpcData;
+import io.github.ducklearnit.vaeloria.platform.DeferredRegister;
+import io.github.ducklearnit.vaeloria.platform.RegistryObject;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraft.resources.ResourceLocation;
 
 public final class ModBlocks {
-    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, Vaeloria.MOD_ID);
+    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(BuiltInRegistries.BLOCK, Vaeloria.MOD_ID);
 
     private static final Map<String, FurnitureBlock.Spec> FURNITURE =
             NpcData.read("/data/vaeloria/furniture.json", new TypeToken<LinkedHashMap<String, FurnitureBlock.Spec>>() {});
@@ -39,7 +38,7 @@ public final class ModBlocks {
     public static final RegistryObject<Block> BURNT_PLANT = BLOCKS.register("burnt_plant", () -> new io.github.ducklearnit.vaeloria.block.BurntPlantBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(-1, 3600000).noCollission().noOcclusion().randomTicks().noLootTable().sound(SoundType.GRASS)
                     .lightLevel(state -> io.github.ducklearnit.vaeloria.block.BurntPlantBlock.burning(state) ? 9 : 0)));
-    private static final DeferredRegister<BlockEntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, Vaeloria.MOD_ID);
+    private static final DeferredRegister<BlockEntityType<?>> ENTITIES = DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, Vaeloria.MOD_ID);
     public static final RegistryObject<BlockEntityType<WheelBlock.Hub>> WHEEL = ENTITIES.register("wheel", () -> BlockEntityType.Builder.of(WheelBlock.Hub::new, WATER_WHEEL.get(), WINDMILL_SAILS.get()).build(null));
 
     static {
@@ -60,11 +59,11 @@ public final class ModBlocks {
     }
 
     private static Item itemOf(String id) {
-        return ForgeRegistries.ITEMS.getValue(new ResourceLocation(Vaeloria.MOD_ID, id));
+        return BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(Vaeloria.MOD_ID, id));
     }
 
-    public static void register(IEventBus bus) {
-        BLOCKS.register(bus);
-        ENTITIES.register(bus);
+    public static void register() {
+        BLOCKS.register();
+        ENTITIES.register();
     }
 }

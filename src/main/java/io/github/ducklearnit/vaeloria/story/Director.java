@@ -1,17 +1,18 @@
 package io.github.ducklearnit.vaeloria.story;
 
 import com.google.gson.reflect.TypeToken;
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.mob.MobKind;
 import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
 import io.github.ducklearnit.vaeloria.npc.NpcData;
 import io.github.ducklearnit.vaeloria.npc.NpcEntity;
 import io.github.ducklearnit.vaeloria.npc.NpcManager;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.TickEvent;
 import io.github.ducklearnit.vaeloria.rpg.PlayerRpg;
+import io.github.ducklearnit.vaeloria.world.Continent;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
@@ -20,14 +21,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /** Dàn cảnh: những đoạn diễn chạy theo giây ngay trong thế giới, không khóa tay người chơi. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID)
 public final class Director {
     /**
      * Một việc ở giây {@code t}. {@code act}: sub (phụ đề), say (NPC {@code who} nói trên đầu), set, clear, sound, cue, time, tp, quest, puff.
@@ -90,7 +86,7 @@ public final class Director {
 
     @SubscribeEvent
     public static void onTick(TickEvent.LevelTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level) || level.dimension() != Level.OVERWORLD || level.players().isEmpty()) {
+        if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level) || !Continent.is(level) || level.players().isEmpty()) {
             return;
         }
         WorldStory story = WorldStory.get(level);

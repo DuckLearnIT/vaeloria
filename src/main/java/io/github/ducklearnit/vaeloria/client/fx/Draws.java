@@ -1,15 +1,14 @@
 package io.github.ducklearnit.vaeloria.client.fx;
 
-import static io.github.ducklearnit.vaeloria.client.fx.Frame.*;
-
 import com.mojang.blaze3d.vertex.PoseStack;
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.client.ClientState;
 import io.github.ducklearnit.vaeloria.combat.Hunt;
 import io.github.ducklearnit.vaeloria.combat.Shaft;
 import io.github.ducklearnit.vaeloria.core.Breath;
 import io.github.ducklearnit.vaeloria.core.Tip;
 import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.client.RenderHandEvent;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -22,14 +21,10 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RenderHandEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 import org.joml.Vector3f;
+import static io.github.ducklearnit.vaeloria.client.fx.Frame.*;
 
 /** Tay cung: ai đang kéo, bắn, ném, nạp hay đặt bẫy; dáng cả người, tay ở góc nhìn thứ nhất và vệt bay của tên. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID, value = Dist.CLIENT)
 public final class Draws {
     static final int LONG = 0;
     static final int SHORT = 1;

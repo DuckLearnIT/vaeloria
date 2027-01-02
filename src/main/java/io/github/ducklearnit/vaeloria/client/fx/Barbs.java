@@ -54,7 +54,7 @@ final class Barbs {
 
             @Override
             void draw(Brush b, float time, float t) {
-                Vec3 end = tied == null || tied.isRemoved() ? to : tied.getPosition(Minecraft.getInstance().getFrameTime()).add(off);
+                Vec3 end = tied == null || tied.isRemoved() ? to : tied.getPosition(Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(true)).add(off);
                 float taut = Math.min(1, time / 3), sag = (wire ? 0.01f : 0.25f) * (1 - taut) + (wire ? 0 : 0.03f) * Mth.sin(time * 1.9f) * (1 - t), fade = Math.min(1, (1 - t) * 5);
                 for (int i = 0; i < 13; i++) {
                     double k = i / 12.0;
@@ -171,7 +171,7 @@ final class Barbs {
 
             @Override
             void draw(Brush b, float time, float t) {
-                Vec3 c = who.getPosition(Minecraft.getInstance().getFrameTime());
+                Vec3 c = who.getPosition(Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(true));
                 float in = Math.min(1, time / 6);
                 for (int i = 0; i < 6; i++) {
                     float lead = time * 0.5f + i * Mth.TWO_PI / 6;

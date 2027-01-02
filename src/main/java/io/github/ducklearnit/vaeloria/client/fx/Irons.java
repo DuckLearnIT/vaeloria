@@ -1,19 +1,14 @@
 package io.github.ducklearnit.vaeloria.client.fx;
 
-import static io.github.ducklearnit.vaeloria.client.fx.Bursts.mid;
-import static io.github.ducklearnit.vaeloria.client.fx.Bursts.rnd;
-import static io.github.ducklearnit.vaeloria.client.fx.Effects.RANDOM;
-import static io.github.ducklearnit.vaeloria.client.fx.Effects.add;
-import static io.github.ducklearnit.vaeloria.client.fx.Effects.some;
-
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import io.github.ducklearnit.vaeloria.Vaeloria;
-import io.github.ducklearnit.vaeloria.combat.Bulwark;
 import io.github.ducklearnit.vaeloria.combat.Bulwark.Show;
+import io.github.ducklearnit.vaeloria.combat.Bulwark;
 import io.github.ducklearnit.vaeloria.core.Cut;
 import io.github.ducklearnit.vaeloria.core.Element;
 import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.client.RenderLevelStageEvent;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.Minecraft;
@@ -25,15 +20,15 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RenderLevelStageEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
+import static io.github.ducklearnit.vaeloria.client.fx.Bursts.mid;
+import static io.github.ducklearnit.vaeloria.client.fx.Bursts.rnd;
+import static io.github.ducklearnit.vaeloria.client.fx.Effects.RANDOM;
+import static io.github.ducklearnit.vaeloria.client.fx.Effects.add;
+import static io.github.ducklearnit.vaeloria.client.fx.Effects.some;
 
 /** Hiệu ứng của Tiên Phong: sắt chạm khiên, vật cùn nện trúng, vòng lửa lò rèn, tường khiên, giáo rìu bay và bão cát. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID, value = Dist.CLIENT)
 final class Irons {
     /** Màu vệt của từng loại vũ khí: mép ngoài, thân, đáy. */
     private static final int[][] HUES = {{0xFFF8E8, 0xE8C088, 0x9A6844}, {0xFFFFFF, 0xD0E4F4, 0x7890B0}, {0xFFF0D8, 0xF0B060, 0xA05828}, {0xFFF4DC, 0xE0C088, 0x8C7450}, {0xFFE8E0, 0xF08060, 0xA02C20}};

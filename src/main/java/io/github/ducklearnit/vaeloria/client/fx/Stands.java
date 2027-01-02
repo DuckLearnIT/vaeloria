@@ -1,15 +1,14 @@
 package io.github.ducklearnit.vaeloria.client.fx;
 
-import static io.github.ducklearnit.vaeloria.client.fx.Frame.*;
-
 import com.mojang.blaze3d.vertex.PoseStack;
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.client.ClientState;
-import io.github.ducklearnit.vaeloria.combat.Bulwark;
 import io.github.ducklearnit.vaeloria.combat.Bulwark.Show;
-import io.github.ducklearnit.vaeloria.core.Cut;
+import io.github.ducklearnit.vaeloria.combat.Bulwark;
 import io.github.ducklearnit.vaeloria.core.Art;
+import io.github.ducklearnit.vaeloria.core.Cut;
 import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.client.RenderHandEvent;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -22,14 +21,10 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RenderHandEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 import org.joml.Vector3f;
+import static io.github.ducklearnit.vaeloria.client.fx.Frame.*;
 
 /** Ai đang thủ, nện, tóm hay quay xích; dáng cả người, hai tay ở góc nhìn thứ nhất, và chùy đung đưa trên dây xích. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID, value = Dist.CLIENT)
 public final class Stands {
     static final int HAMMER = 0;
     static final int TOWER = 1;

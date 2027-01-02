@@ -5,6 +5,7 @@ import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
 import io.github.ducklearnit.vaeloria.npc.NpcData;
 import io.github.ducklearnit.vaeloria.rpg.PlayerRpg;
 import io.github.ducklearnit.vaeloria.rpg.RpgData;
+import io.github.ducklearnit.vaeloria.world.Continent;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -75,12 +76,15 @@ public final class Interacts {
     }
 
     public static void touch(ServerPlayer player, String id) {
+        if (!Continent.is(player.level())) {
+            return;
+        }
         RpgData data = PlayerRpg.get(player);
         if (id.startsWith("q:")) {
             String quest = id.substring(2);
             Quests.Stage stage = Quests.stage(data, quest);
             if (stage != null && stage.type().equals("use") && close(player, stage.target())) {
-                player.level().playSound(null, player.blockPosition(), SoundEvents.ARMOR_EQUIP_CHAIN, SoundSource.PLAYERS, 0.8f, 0.9f);
+                player.level().playSound(null, player.blockPosition(), SoundEvents.ARMOR_EQUIP_CHAIN.value(), SoundSource.PLAYERS, 0.8f, 0.9f);
                 String target = stage.target();
                 Quests.event(player, "use", target);
                 Scenes.after(player, target);

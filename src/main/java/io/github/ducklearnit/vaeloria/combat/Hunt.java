@@ -12,6 +12,12 @@ import io.github.ducklearnit.vaeloria.magic.Fx;
 import io.github.ducklearnit.vaeloria.mob.MobKind;
 import io.github.ducklearnit.vaeloria.mob.RpgMob;
 import io.github.ducklearnit.vaeloria.network.VaeloriaNetwork;
+import io.github.ducklearnit.vaeloria.platform.ItemData;
+import io.github.ducklearnit.vaeloria.platform.LivingVisibilityEvent;
+import io.github.ducklearnit.vaeloria.platform.PlayerEvent;
+import io.github.ducklearnit.vaeloria.platform.ServerStoppedEvent;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.TickEvent;
 import io.github.ducklearnit.vaeloria.rpg.PlayerRpg;
 import io.github.ducklearnit.vaeloria.rpg.RpgData;
 import io.github.ducklearnit.vaeloria.story.Quests;
@@ -44,15 +50,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.living.LivingEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.event.server.ServerStoppedEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /** Lối đánh của Cung Thủ: vòng ngắm theo hơi thở, đầu tên, chỗ trúng, dao gọi về, nỏ ba nấc và bẫy. Số liệu ở hunts.json. */
-@Mod.EventBusSubscriber(modid = io.github.ducklearnit.vaeloria.Vaeloria.MOD_ID)
 public final class Hunt {
     /** DRAW: bắt đầu giữ chuột phải. LOOSE: thả, kèm số tick đã giữ. CANCEL: bỏ. LEFT: chuột trái. TIP: chọn đầu tên hay loại bẫy. TRACK: nhìn kỹ dấu chân, tay cầm gì cũng được. */
     public enum Act { DRAW, LOOSE, CANCEL, LEFT, TIP, TRACK }
@@ -206,7 +205,7 @@ public final class Hunt {
     }
 
     private static boolean waxed(ItemStack stack) {
-        return stack.hasTag() && stack.getTag().getBoolean("vaeloria_wax");
+        return ItemData.read(stack).getBoolean("vaeloria_wax");
     }
 
     public static int steady(Player player, String style) {
@@ -279,7 +278,7 @@ public final class Hunt {
                     Fx.at(player.serverLevel(), Fx.Kind.HIT, Element.LIGHT, null, player.getEyePosition().add(player.getLookAngle().scale(0.8)), 0.5);
                 }
                 if (BOW.equals(style) || SHORT.equals(style)) {
-                    sound(player, SoundEvents.CROSSBOW_LOADING_START, 0.35f, SHORT.equals(style) ? 1.7f : 1.15f);
+                    sound(player, SoundEvents.CROSSBOW_LOADING_START.value(), 0.35f, SHORT.equals(style) ? 1.7f : 1.15f);
                 }
                 show(player, 0, Math.round(100 * haste(player, s, style)));
             }
@@ -334,7 +333,7 @@ public final class Hunt {
     }
 
     public static Item item(Tip tip) {
-        return BuiltInRegistries.ITEM.get(new ResourceLocation("vaeloria", tip.item));
+        return BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("vaeloria", tip.item));
     }
 
     public static int stock(Player player, Tip tip) {
@@ -573,7 +572,7 @@ public final class Hunt {
     }
 
     static Vec3 floor(Level level, Vec3 from, double deep) {
-        return level.clip(new ClipContext(from, from.add(0, -deep, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.WATER, null)).getLocation();
+        return level.clip(new ClipContext(from, from.add(0, -deep, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.WATER, net.minecraft.world.phys.shapes.CollisionContext.empty())).getLocation();
     }
 
     private static void kick(ServerPlayer player, State s, String style) {
@@ -642,7 +641,7 @@ public final class Hunt {
         }
         s.charged = false;
         s.readyAt = now + (fan ? 11 : 6);
-        sound(player, SoundEvents.TRIDENT_THROW, 0.5f, 1.8f);
+        sound(player, SoundEvents.TRIDENT_THROW.value(), 0.5f, 1.8f);
         if (fan) {
             announce(player, "xoe_quat");
         }
@@ -795,7 +794,7 @@ public final class Hunt {
             if (Math.abs(at - NOTCHES[i]) <= window) {
                 int to = Math.min(2, i + 1);
                 s.wound = Math.max(at, NOTCHES[to]);
-                sound(player, SoundEvents.CROSSBOW_LOADING_END, 0.9f, 1.5f);
+                sound(player, SoundEvents.CROSSBOW_LOADING_END.value(), 0.9f, 1.5f);
                 used(player, "nap_nhip");
                 show(player, 5, 1);
                 return;
@@ -923,7 +922,7 @@ public final class Hunt {
         }
         spear.glow(perfect ? 0xFFF0C0 : 0);
         spear.launch();
-        sound(player, SoundEvents.TRIDENT_THROW, 0.9f, 0.85f);
+        sound(player, SoundEvents.TRIDENT_THROW.value(), 0.9f, 0.85f);
         finish(player, s, TRAP, perfect, 9);
     }
 
@@ -973,7 +972,7 @@ public final class Hunt {
         }
         s.snares.add(Snare.put(player, kind, at, tall));
         s.readyAt = now + 12;
-        sound(player, SoundEvents.ARMOR_EQUIP_CHAIN, 0.8f, 1.1f);
+        sound(player, SoundEvents.ARMOR_EQUIP_CHAIN.value(), 0.8f, 1.1f);
         show(player, 6, s.trap);
         Quests.event(player, "trap", kind.name().toLowerCase(java.util.Locale.ROOT));
     }
@@ -1215,7 +1214,7 @@ public final class Hunt {
         shaft.fuse(delay, () -> {
             Vec3 at = shaft.position();
             Fx.at(player.serverLevel(), Fx.Kind.BLAST, Element.FIRE, null, at, radius);
-            player.level().playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 0.8f, 1.3f);
+            player.level().playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 0.8f, 1.3f);
             for (LivingEntity target : Skills.targets(player, at.add(0, -Math.min(1.5, at.y - Math.floor(at.y)), 0), radius)) {
                 hurt(player, target, power, 14, 5, 0.5, null, null);
             }
@@ -1348,7 +1347,7 @@ public final class Hunt {
     }
 
     private static boolean sees(Level level, Vec3 from, LivingEntity target) {
-        return level.clip(new ClipContext(from, target.position().add(0, target.getBbHeight() * 0.6, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, null)).getType() == HitResult.Type.MISS;
+        return level.clip(new ClipContext(from, target.position().add(0, target.getBbHeight() * 0.6, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, net.minecraft.world.phys.shapes.CollisionContext.empty())).getType() == HitResult.Type.MISS;
     }
 
     /** Dây căng kéo người tới chỗ mũi tên cắm. Ngồi xuống thì thôi kéo. */
@@ -1530,11 +1529,11 @@ public final class Hunt {
                     int n = notch(s.wound);
                     if (n > s.notch) {
                         s.notch = n;
-                        sound(player, n == 3 ? SoundEvents.CROSSBOW_LOADING_END : SoundEvents.CROSSBOW_LOADING_MIDDLE, 0.8f, 0.9f + 0.15f * n);
+                        sound(player, n == 3 ? SoundEvents.CROSSBOW_LOADING_END.value() : SoundEvents.CROSSBOW_LOADING_MIDDLE.value(), 0.8f, 0.9f + 0.15f * n);
                     }
                     if (s.notch == 3 && !s.twin && s.wound >= NOTCHES[2] + art("hai_canh").ticks("extra", 14) && usable(PlayerRpg.get(player), CROSS).contains("hai_canh")) {
                         s.twin = true;
-                        sound(player, SoundEvents.CROSSBOW_LOADING_END, 0.8f, 1.7f);
+                        sound(player, SoundEvents.CROSSBOW_LOADING_END.value(), 0.8f, 1.7f);
                     } else if (s.notch == 3 && s.wound == NOTCHES[2] + art("hai_canh").ticks("extra", 14)) {
                         art(player, "hai_canh");
                     }
@@ -1590,7 +1589,7 @@ public final class Hunt {
 
     /** Đi khẽ: ngồi trong cỏ cao, đứng dưới gió thì quái khó hay biết. */
     @SubscribeEvent
-    public static void onSeen(LivingEvent.LivingVisibilityEvent event) {
+    public static void onSeen(LivingVisibilityEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || held(player) == null || !player.isCrouching() || event.getLookingEntity() == null) {
             return;
         }
@@ -1627,7 +1626,7 @@ public final class Hunt {
                 s.windUntil = now + art.ticks("time", 120);
                 player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, art.ticks("time", 120), 1, false, false));
                 Fx.send(level, Fx.Kind.TRAIL, Element.WIND, null, player.position(), player.position(), 1, art.ticks("time", 120), player);
-                sound(player, SoundEvents.TRIDENT_RIPTIDE_1, 0.7f, 1.4f);
+                sound(player, SoundEvents.TRIDENT_RIPTIDE_1.value(), 0.7f, 1.4f);
             }
             case KNIFE -> swallows(player, s, art);
             case CROSS -> sun(player, art);
@@ -1671,7 +1670,7 @@ public final class Hunt {
                     knife.launch();
                     s.knives.add(knife);
                 }
-                sound(player, SoundEvents.TRIDENT_THROW, 0.9f, 1.5f);
+                sound(player, SoundEvents.TRIDENT_THROW.value(), 0.9f, 1.5f);
             }
         });
     }
@@ -1688,7 +1687,7 @@ public final class Hunt {
         sun.fuse(art.ticks("delay", 40), () -> {
             Vec3 at = sun.position();
             Fx.at(level, Fx.Kind.BLAST, Element.FIRE, null, at, radius);
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 1.4f, 0.9f);
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 1.4f, 0.9f);
             Vec3 low = floor(level, at, 4);
             for (LivingEntity target : Skills.targets(player, low, radius)) {
                 double off = target.position().subtract(at).horizontalDistance() / radius;

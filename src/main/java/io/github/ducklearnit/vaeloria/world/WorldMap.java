@@ -1,7 +1,6 @@
 package io.github.ducklearnit.vaeloria.world;
 
 import com.google.gson.Gson;
-import com.google.gson.JsonObject;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.InputStream;

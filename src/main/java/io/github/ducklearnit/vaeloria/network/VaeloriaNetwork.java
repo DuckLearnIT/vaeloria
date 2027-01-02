@@ -6,28 +6,43 @@ import io.github.ducklearnit.vaeloria.combat.PlayerCombat;
 import io.github.ducklearnit.vaeloria.rpg.RpgData;
 import io.github.ducklearnit.vaeloria.story.Dialogues;
 import io.github.ducklearnit.vaeloria.story.WorldStory;
+import io.github.ducklearnit.vaeloria.world.Continent;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 import java.util.function.Function;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.Minecraft;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentSerialization;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkDirection;
-import net.minecraftforge.network.NetworkRegistry;
-import net.minecraftforge.network.PacketDistributor;
-import net.minecraftforge.network.simple.SimpleChannel;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
 
 /** Kênh mạng của mod. Máy khách chỉ gửi ý định, server quyết định rồi gửi số về để vẽ. */
 public final class VaeloriaNetwork {
     /** Đổi số này khi đổi nội dung gói tin, để hai bản mod khác nhau không vào chung thế giới. */
     private static final String PROTOCOL = "8";
-    private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
-            Vaeloria.id("main"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
-    private static int nextId;
+    private static final Map<Class<?>, CustomPacketPayload.Type<Packet<?>>> TYPES = new HashMap<>();
+
+    /** Vỏ bọc chung để mọi gói tin của mod đi qua mạng của game. */
+    private record Packet<T>(Type<Packet<?>> type, T message) implements CustomPacketPayload {}
 
     public record Data(CompoundTag tag) {}
 
@@ -95,7 +110,10 @@ public final class VaeloriaNetwork {
         toClient(Data.class, (m, b) -> b.writeNbt(m.tag), b -> new Data(b.readNbt()), m -> ClientState.data(m.tag));
         toClient(Vitals.class, (m, b) -> b.writeFloat(m.stamina).writeInt(m.van).writeInt(m.skill).writeInt(m.element),
                 b -> new Vitals(b.readFloat(), b.readInt(), b.readInt(), b.readInt()), ClientState::vitals);
-        toClient(Toast.class, (m, b) -> b.writeComponent(m.title).writeComponent(m.detail), b -> new Toast(b.readComponent(), b.readComponent()), ClientState::toast);
+        toClient(Toast.class, (m, b) -> {
+            ComponentSerialization.TRUSTED_STREAM_CODEC.encode(b, m.title);
+            ComponentSerialization.TRUSTED_STREAM_CODEC.encode(b, m.detail);
+        }, b -> new Toast(ComponentSerialization.TRUSTED_STREAM_CODEC.decode(b), ComponentSerialization.TRUSTED_STREAM_CODEC.decode(b)), ClientState::toast);
         toClient(Talk.class, (m, b) -> {
             b.writeVarInt(m.entity).writeUtf(m.npc).writeUtf(m.text);
             b.writeCollection(m.options, FriendlyByteBuf::writeUtf);
@@ -194,37 +212,80 @@ public final class VaeloriaNetwork {
         toServer(Request.class, (m, b) -> b.writeUtf(m.verb).writeUtf(m.arg), b -> new Request(b.readUtf(64), b.readUtf(256)), Requests::handle);
         toServer(Action.class, (m, b) -> b.writeEnum(m.move).writeFloat(m.strafe).writeFloat(m.forward),
                 b -> new Action(b.readEnum(PlayerCombat.Move.class), b.readFloat(), b.readFloat()), (p, m) -> PlayerCombat.act(p, m.move, m.strafe, m.forward));
+        ServerPlayConnectionEvents.JOIN.register((connection, sender, server) -> welcome(connection));
     }
 
-    private static <T> void toClient(Class<T> type, BiConsumer<T, FriendlyByteBuf> encode, Function<FriendlyByteBuf, T> decode, java.util.function.Consumer<T> handle) {
-        CHANNEL.messageBuilder(type, nextId++, NetworkDirection.PLAY_TO_CLIENT).encoder(encode).decoder(decode)
-                .consumerMainThread((message, context) -> handle.accept(message)).add();
+    @SuppressWarnings("unchecked")
+    private static <T> CustomPacketPayload.Type<Packet<?>> type(Class<T> message, PayloadTypeRegistry<RegistryFriendlyByteBuf> side, BiConsumer<T, RegistryFriendlyByteBuf> encode, Function<RegistryFriendlyByteBuf, T> decode) {
+        CustomPacketPayload.Type<Packet<?>> type = new CustomPacketPayload.Type<>(Vaeloria.id("v" + PROTOCOL + "/" + message.getSimpleName().toLowerCase(Locale.ROOT)));
+        side.register(type, StreamCodec.of((buffer, packet) -> encode.accept((T) packet.message, buffer), buffer -> new Packet<>(type, decode.apply(buffer))));
+        TYPES.put(message, type);
+        return type;
     }
 
-    private static <T> void toServer(Class<T> type, BiConsumer<T, FriendlyByteBuf> encode, Function<FriendlyByteBuf, T> decode, BiConsumer<ServerPlayer, T> handle) {
-        CHANNEL.messageBuilder(type, nextId++, NetworkDirection.PLAY_TO_SERVER).encoder(encode).decoder(decode)
-                .consumerMainThread((message, context) -> {
-                    ServerPlayer player = context.get().getSender();
-                    if (player != null && player.isAlive()) {
-                        handle.accept(player, message);
-                    }
-                }).add();
+    private static <T> void toClient(Class<T> message, BiConsumer<T, RegistryFriendlyByteBuf> encode, Function<RegistryFriendlyByteBuf, T> decode, Consumer<T> handle) {
+        CustomPacketPayload.Type<Packet<?>> type = type(message, PayloadTypeRegistry.playS2C(), encode, decode);
+        if (FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT) {
+            ClientReceiver.register(type, packet -> handle.accept(message.cast(packet.message)));
+        }
+    }
+
+    private static <T> void toServer(Class<T> message, BiConsumer<T, RegistryFriendlyByteBuf> encode, Function<RegistryFriendlyByteBuf, T> decode, BiConsumer<ServerPlayer, T> handle) {
+        ServerPlayNetworking.registerGlobalReceiver(type(message, PayloadTypeRegistry.playC2S(), encode, decode), (packet, context) -> {
+            if (context.player().isAlive()) {
+                handle.accept(context.player(), message.cast(packet.message));
+            }
+        });
+    }
+
+    /** Để riêng một lớp vì máy chủ không có phần mạng của máy khách. */
+    private static final class ClientReceiver {
+        static <P extends CustomPacketPayload> void register(CustomPacketPayload.Type<P> type, Consumer<P> handle) {
+            ClientPlayNetworking.registerGlobalReceiver(type, (packet, context) -> handle.accept(packet));
+        }
+
+        static void send(CustomPacketPayload packet) {
+            if (Minecraft.getInstance().getConnection() != null) {
+                ClientPlayNetworking.send(packet);
+            }
+        }
+    }
+
+    private static CustomPacketPayload wrap(Object message) {
+        return new Packet<>(TYPES.get(message.getClass()), message);
+    }
+
+    /** Máy khách thiếu mod hoặc khác bản thì mời ra, kẻo vào rồi mà chẳng thấy gì. */
+    private static void welcome(ServerGamePacketListenerImpl connection) {
+        if (!ServerPlayNetworking.canSend(connection, TYPES.get(Data.class))) {
+            connection.disconnect(Component.literal("Bản mod Vaeloria trên máy bạn khác với máy chủ."));
+        }
     }
 
     public static void send(ServerPlayer player, Object message) {
-        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), message);
+        if (player.connection != null) {
+            ServerPlayNetworking.send(player, wrap(message));
+        }
     }
 
     public static void sendNear(net.minecraft.world.entity.Entity entity, Object message) {
-        CHANNEL.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> entity), message);
+        if (entity.level().isClientSide) {
+            return;
+        }
+        CustomPacketPayload packet = wrap(message);
+        PlayerLookup.tracking(entity).forEach(player -> ServerPlayNetworking.send(player, packet));
+        if (entity instanceof ServerPlayer self && !PlayerLookup.tracking(entity).contains(self)) {
+            ServerPlayNetworking.send(self, packet);
+        }
     }
 
     public static void sendAround(net.minecraft.server.level.ServerLevel level, net.minecraft.world.phys.Vec3 at, double range, Object message) {
-        CHANNEL.send(PacketDistributor.NEAR.with(() -> new PacketDistributor.TargetPoint(at.x, at.y, at.z, range, level.dimension())), message);
+        CustomPacketPayload packet = wrap(message);
+        PlayerLookup.around(level, at, range).forEach(player -> ServerPlayNetworking.send(player, packet));
     }
 
     public static void sendToServer(Object message) {
-        CHANNEL.sendToServer(message);
+        ClientReceiver.send(wrap(message));
     }
 
     /** Gửi tiến trình kèm cờ thế giới (thêm đầu "world:") để máy khách vẽ dấu nhiệm vụ. */
@@ -232,6 +293,9 @@ public final class VaeloriaNetwork {
         CompoundTag tag = data.save();
         ListTag flags = tag.getList("flags", Tag.TAG_STRING);
         WorldStory.get(player.serverLevel()).flags().forEach(flag -> flags.add(StringTag.valueOf("world:" + flag)));
+        if (Continent.is(player.server.overworld())) {
+            flags.add(StringTag.valueOf(Continent.FLAG));
+        }
         send(player, new Data(tag));
     }
 

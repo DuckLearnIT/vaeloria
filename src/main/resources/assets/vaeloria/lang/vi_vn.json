@@ -386,5 +386,7 @@
   "item.vaeloria.river_ring": "Nhẫn Dòng Sông",
   "item.vaeloria.river_ring.about": "Áp vào tai nghe tiếng nước. Mang theo người: gần nước thì Thể lực hồi nhanh hơn 15%.",
   "item.vaeloria.north_feather": "Lông Gió Bắc",
-  "item.vaeloria.north_feather.about": "Thả ra thì nó bay ngược gió. Mang theo người: né đỡ tốn Thể lực hơn 10%."
+  "item.vaeloria.north_feather.about": "Thả ra thì nó bay ngược gió. Mang theo người: né đỡ tốn Thể lực hơn 10%.",
+  "generator.vaeloria.luc_dia": "Lục địa Vaeloria",
+  "rule.vaeloria.no_map": "Bản đồ chỉ có ở kiểu thế giới Lục địa Vaeloria."
 }

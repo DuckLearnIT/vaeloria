@@ -103,7 +103,7 @@ abstract class Sheet extends Screen {
     }
 
     void click() {
-        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.2f));
+        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.2f));
     }
 
     /** Bấm chuột vào chỗ không có vùng nào. */
@@ -153,7 +153,7 @@ abstract class Sheet extends Screen {
     }
 
     @Override
-    public final boolean mouseScrolled(double x, double y, double amount) {
+    public final boolean mouseScrolled(double x, double y, double sideways, double amount) {
         return wheel(x / k, y / k, amount);
     }
 

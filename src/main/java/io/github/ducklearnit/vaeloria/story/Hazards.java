@@ -1,8 +1,10 @@
 package io.github.ducklearnit.vaeloria.story;
 
 import com.google.gson.reflect.TypeToken;
-import io.github.ducklearnit.vaeloria.Vaeloria;
 import io.github.ducklearnit.vaeloria.npc.NpcData;
+import io.github.ducklearnit.vaeloria.platform.SubscribeEvent;
+import io.github.ducklearnit.vaeloria.platform.TickEvent;
+import io.github.ducklearnit.vaeloria.world.Continent;
 import java.util.List;
 import java.util.function.Predicate;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -12,15 +14,10 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 import org.joml.Vector3f;
 
 /** Vùng khí độc: đứng trong đó thì mất máu dần, thắp chậu dầu gần đó là khí cháy hết. */
-@Mod.EventBusSubscriber(modid = Vaeloria.MOD_ID)
 public final class Hazards {
     /** {@code size}: nửa chiều dài, chiều cao, nửa chiều rộng tính từ điểm {@code at}. {@code when}: cờ để khí còn đó. */
     public record Zone(String at, List<Double> size, String when, String warn) {
@@ -36,7 +33,7 @@ public final class Hazards {
 
     @SubscribeEvent
     public static void onTick(TickEvent.LevelTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level) || level.dimension() != Level.OVERWORLD || level.getGameTime() % 5 != 0) {
+        if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level) || !Continent.is(level) || level.getGameTime() % 5 != 0) {
             return;
         }
         Predicate<String> flags = Flags.world(level, WorldStory.get(level)::has);
