@@ -28,7 +28,7 @@ Các quyết định khác nằm ở `docs/quyet-dinh.md`.
 | Âm thanh nền và nhạc | Claude của Hoa | `tools/sound`, `client/Ambience.java` |
 | Cutscene Hồi 1 và Hồi 2, nhánh `cutscene`. Đọc `docs/CUTSCENE.md` trước | Một AI khác của Hoa | `client/Film*.java`, `client/Curtain.java`, `npc/FilmActor.java`, `story/Films.java`, `story/Director.java`, `tools/story/films.py`, `tools/story/canh.py`, `tools/story/khoi.py`, `data/vaeloria/story/films.json`, giờ của các việc trong `plays.json` |
 | Viết lại toàn bộ thoại | Một AI khác của Hoa | chữ trong `tools/story/*.py` và `cot-truyen/` |
-| Giao diện và chỉ dẫn nhiệm vụ: bản đồ, khung thoại, sổ tay, việc đang ghim, vệt dẫn đường, phím F | Claude của Hoa, nhánh `giao-dien` | `client/`: `MapScreen`, `MapArt`, `DialogueScreen`, `JournalScreen`, `Sheet`, `Tabs`, `Icon`, `QuestHud`, `Goals`, `Guide`, `Walk`, `Use`, `Pins`, `GuideConfig`, `Curtain`, `Hud`, `RouteCheck`, `fx/Trail`; `tools/art/icons.py` |
+| Giao diện và chỉ dẫn nhiệm vụ: bản đồ, khung thoại, sổ tay, việc đang ghim, vệt dẫn đường, phím F | Claude của Hoa, nhánh `giao-dien` | `client/`: `MapScreen`, `MapArt`, `DialogueScreen`, `JournalScreen`, `Sheet`, `Tabs`, `Icon`, `QuestHud`, `Terrain`, `Goals`, `Guide`, `Walk`, `Use`, `Pins`, `GuideConfig`, `Curtain`, `Hud`, `RouteCheck`, `fx/Trail`; `tools/art/icons.py` |
 
 Đừng sửa file đang bị giữ. Cần đổi một dòng trong đó thì ghi vào pull request, đừng sửa luôn. Trước khi bắt đầu, xem các pull request đang mở để không làm trùng.
 
@@ -198,6 +198,7 @@ Lệnh hay dùng trong game:
 
 ## 10. Tài liệu
 
+- `docs/FABRIC.md`: bản Fabric 1.21.1 khác bản Forge chỗ nào, lỗi đã gặp, phần chưa thử. Đọc trước khi sửa Java hoặc gộp nhánh Forge.
 - `docs/00-ke-hoach-tong.md`: kế hoạch cả dự án.
 - `docs/phap-su.md`, `kiem-si.md`, `cung-thu.md`, `tien-phong.md`, `tri-lieu-su.md`: thiết kế 5 class đã duyệt.
 - `docs/CUTSCENE.md`: cách làm cutscene, cảnh nào xong, cảnh nào còn.
