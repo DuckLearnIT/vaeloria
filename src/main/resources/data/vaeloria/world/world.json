@@ -1,4 +1,5 @@
 {
+ "size": 6144,
  "biomes": [
   "vaeloria:solbrook",
   "vaeloria:wheat",
@@ -43,8 +44,8 @@
    "name": "Làng Solbrook",
    "kingdom": "aurelia",
    "kind": "village",
-   "x": 737,
-   "z": 1645,
+   "x": 994,
+   "z": 2202,
    "y": 68,
    "radius": 62,
    "shape": "valley"
@@ -53,8 +54,8 @@
    "name": "Làng Đồng Vàng",
    "kingdom": "aurelia",
    "kind": "village",
-   "x": 514,
-   "z": 1183,
+   "x": 689,
+   "z": 1577,
    "y": 71,
    "radius": 56,
    "shape": "valley"
@@ -63,8 +64,8 @@
    "name": "Thị trấn Bến Liễu",
    "kingdom": "aurelia",
    "kind": "town",
-   "x": 61,
-   "z": 1394,
+   "x": 84,
+   "z": 1859,
    "y": 67,
    "radius": 74,
    "shape": "valley"
@@ -73,8 +74,8 @@
    "name": "Kinh đô Bạch Thành",
    "kingdom": "aurelia",
    "kind": "capital",
-   "x": -526,
-   "z": 1071,
+   "x": -703,
+   "z": 1428,
    "y": 94,
    "radius": 118,
    "shape": "hill"
@@ -83,8 +84,8 @@
    "name": "Làng Trà Mây",
    "kingdom": "kazenori",
    "kind": "village",
-   "x": 1619,
-   "z": 704,
+   "x": 2159,
+   "z": 939,
    "y": 78,
    "radius": 56,
    "shape": "valley"
@@ -93,8 +94,8 @@
    "name": "Làng Chài Sương",
    "kingdom": "kazenori",
    "kind": "village",
-   "x": 1589,
-   "z": -89,
+   "x": 2119,
+   "z": -119,
    "y": 66,
    "radius": 56,
    "shape": "valley"
@@ -103,8 +104,8 @@
    "name": "Thị trấn Đèn Giấy",
    "kingdom": "kazenori",
    "kind": "town",
-   "x": 959,
-   "z": -449,
+   "x": 1279,
+   "z": -599,
    "y": 66,
    "radius": 74,
    "shape": "valley"
@@ -113,8 +114,8 @@
    "name": "Kinh đô Torii",
    "kingdom": "kazenori",
    "kind": "capital",
-   "x": 839,
-   "z": 254,
+   "x": 1119,
+   "z": 339,
    "y": 118,
    "radius": 118,
    "shape": "hill"
@@ -123,8 +124,8 @@
    "name": "Tiền đồn Du Mục",
    "kingdom": "qasir",
    "kind": "village",
-   "x": -1289,
-   "z": 584,
+   "x": -1719,
+   "z": 779,
    "y": 78,
    "radius": 56,
    "shape": "valley"
@@ -133,8 +134,8 @@
    "name": "Làng Chà Là",
    "kingdom": "qasir",
    "kind": "village",
-   "x": -1694,
-   "z": -14,
+   "x": -2259,
+   "z": -19,
    "y": 70,
    "radius": 56,
    "shape": "valley"
@@ -143,7 +144,7 @@
    "name": "Thị trấn Chợ Vòm",
    "kingdom": "qasir",
    "kind": "town",
-   "x": -1199,
+   "x": -1599,
    "z": 0,
    "y": 74,
    "radius": 74,
@@ -153,8 +154,8 @@
    "name": "Kinh đô Hổ Phách",
    "kingdom": "qasir",
    "kind": "capital",
-   "x": -749,
-   "z": -134,
+   "x": -999,
+   "z": -179,
    "y": 78,
    "radius": 110,
    "shape": "hill"
@@ -163,8 +164,8 @@
    "name": "Tiền đồn Thông",
    "kingdom": "skjold",
    "kind": "village",
-   "x": -644,
-   "z": -1589,
+   "x": -859,
+   "z": -2119,
    "y": 78,
    "radius": 56,
    "shape": "valley"
@@ -173,8 +174,8 @@
    "name": "Làng Suối Nóng",
    "kingdom": "skjold",
    "kind": "village",
-   "x": -569,
-   "z": -1109,
+   "x": -759,
+   "z": -1479,
    "y": 74,
    "radius": 56,
    "shape": "valley"
@@ -184,7 +185,7 @@
    "kingdom": "skjold",
    "kind": "town",
    "x": 0,
-   "z": -1679,
+   "z": -2239,
    "y": 67,
    "radius": 74,
    "shape": "valley"
@@ -193,8 +194,8 @@
    "name": "Pháo đài Lò Sưởi",
    "kingdom": "skjold",
    "kind": "capital",
-   "x": 89,
-   "z": -809,
+   "x": 119,
+   "z": -1079,
    "y": 112,
    "radius": 110,
    "shape": "hill"
@@ -203,8 +204,8 @@
    "name": "Ngoại Thành",
    "kingdom": "aurelia",
    "kind": "quarter",
-   "x": -527,
-   "z": 874,
+   "x": -704,
+   "z": 1231,
    "y": 91,
    "radius": 132,
    "shape": "valley"
@@ -215,12 +216,12 @@
    "name": "Đèo Sương",
    "points": [
     [
-     1009,
-     1262
+     1352,
+     1682
     ],
     [
-     1244,
-     1088
+     1657,
+     1453
     ]
    ],
    "opens": "kazenori"
@@ -229,12 +230,12 @@
    "name": "Đèo Cát",
    "points": [
     [
-     -1070,
-     1259
+     -1427,
+     1679
     ],
     [
-     -1249,
-     1000
+     -1665,
+     1333
     ]
    ],
    "opens": "qasir"
@@ -243,12 +244,12 @@
    "name": "Đèo Băng",
    "points": [
     [
-     -1256,
-     -962
+     -1675,
+     -1283
     ],
     [
-     -1000,
-     -1249
+     -1333,
+     -1665
     ]
    ],
    "opens": "skjold"

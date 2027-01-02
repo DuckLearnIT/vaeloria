@@ -22,10 +22,9 @@ spruce_wood[axis=x]
 spruce_leaves[persistent=true]
 azalea_leaves[persistent=true]
 flowering_azalea_leaves[persistent=true]
-mossy_cobblestone
-cobblestone
 stone
 andesite
+tuff
 calcite
 diorite
 oak_log[axis=x]
