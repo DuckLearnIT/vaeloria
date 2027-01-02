@@ -90,3 +90,57 @@ W...rrrr*..#
     f.show(1, 3, 3, 'east', 'iron_sword', 1); f.show(3, 3, 5, 'north', 'iron_axe') ; f.show(10, 3, 3, 'west', 'shield'); f.show(10, 2, 4, 'west', 'iron_pickaxe')
     f.entity(10, 1, 4, 'armor_stand', 'west', 'ShowArms:1b,NoBasePlate:1b,DisabledSlots:4144959,ArmorItems:[{id:"minecraft:iron_boots",Count:1b},{id:"minecraft:iron_leggings",Count:1b},{id:"minecraft:iron_chestplate",Count:1b},{id:"minecraft:iron_helmet",Count:1b}]')
     f.mark('forge_door', 5, 0, -3, 180)
+def quan_tro(f):
+    """Quán Trọ Đèn Lồng, 22x16: đại sảnh, quầy chữ L, bếp kín có cửa hậu và nắp hầm, lầu bốn phòng và góc đọc."""
+    f.s = OAKY(base=RUBBLE, post='stripped_spruce_log', beam='spruce_log', roof='brick', roofblock='bricks', trim='spruce', plank='spruce', door='spruce', shutter='dark_oak')
+    y2, mai = than(f, 22, 16, 6, 5, nho=1, clear=34)
+    thang_l(f, 1, 13, 1, 3, 3, 'west', 'north', m='dark_oak', lan='spruce_fence')
+    mat_bang(f, 1, '''
+##WW|WW|##DD##|WW|WW##
+#i........oo........KW
+#..ctttc..oo..kkk...K#
+#h............k.....K#
+#H......*.....k..1..KW
+#h............k.....KW
+#..ctttc.2....k..*..K#
+W.............k......#
+W............%%%%+%%%#
+#........*...%s....qp#
+#SS..ctttc...%s......#
+#SS...ccc....%.tt*...D
+#SS5j........%.tt...y#
+#SSSSSoo..3..%......y#
+#SSSSSoo.4...%gggxuyy#
+##WW###W##W##|##W##W##
+''', moc={'1': ('innkeeper', 90), '2': ('inn_guest', 180), '3': ('inn_ghe', 0, 'north'), '4': ('inn_ghe2', 180, 'north'), '5': ('inn_nhac', 90)}, cao=5, huong={'k': 'east', 'e': 'east'}, rem='red', ten='quán trọ tầng 1')
+    mat_bang(f, y2, '''
+###WW##|##WW##|##WW###
+#nB..lm%nB..lm%nB..lm#
+#.b...c%.b...c%.b...c#
+W......%......%......W
+Ww.rr..%w.rr..%w.rr..W
+#w.rr*.%w.rr*.%w.rr*.#
+#..1..a%.....a%.....a#
+#%%%%+%%%%+%%%%%%+%%%#
+#..........*.........W
+Woo.............*....W
+Woo.........%%%%+%%%%#
+#OOf..ll*ll.%m......n#
+#OOf..e..e..%c....bB.#
+#OOff..rr...%..*.....#
+#OOOOf.rr...%........#
+#OOOOf.i..i.%w.a.....#
+##WW###WW###|##WW##W##
+''', goc=(0, -1), moc={'1': ('inn_bed', 0)}, cao=4, rem='cream', ten='quán trọ tầng 2', seed=3)
+    top = f.gable(0, -1, 21, 15, mai, ridge='x', steep=False); ong_khoi(f, top+2); dau_hoi(f, 22, 16, mai, nho=1)
+    for x0 in (4, 15): cua_mai(f, x0, mai)
+    # hầm rượu: nắp trong bếp, vách sau có gạch lạ của vương đô và hơi lạnh
+    b = ham_nho(f, 14, 9, 20, 14, 19, 9); f.box(14, b, 14, 18, b+1, 14, 'vaeloria:keg[facing=north]'); f.p(20, b, 14, 'vaeloria:crate_cabbage[facing=west]'); f.p(20, b, 12, 'barrel[facing=up]'); f.p(17, -2, 11, 'lantern[hanging=true]')
+    f.box(13, b, 10, 13, b+2, 12, 'cracked_stone_bricks'); f.box(13, b+1, 11, 13, b+1, 11, 'waxed_oxidized_cut_copper'); f.p(14, b, 11, 'light_gray_carpet')
+    step(f, 9, 12, -1); f.sign(13, 4, -1, 'north', ['Quán Trọ', 'Đèn Lồng', 'súp củ cải nóng', ''], 'dark_oak', True)
+    for x in (9, 12): f.p(x, 4, -1, 'lantern[hanging=true]')
+    for x in (2, 5, 15, 18): f.flowerbox(x, 2, 0, 'north', 2, BLOOM)
+    for x in (2, 17):
+        y = f.ground(x, -4)+1; f.p(x, y, -4, 'spruce_fence'); f.p(x, y+1, -4, 'spruce_pressure_plate'); f.p(x-1, y, -4, stairs('spruce', 'west')); f.p(x+1, y, -4, stairs('spruce', 'east'))
+    f.p(22, 0, 11, stairs('cobblestone', 'west')); f.box(22, min(-1, f.ground(22, 11)), 11, 22, -1, 11, 'cobblestone')
+    f.mark('inn_door', 10, 0, -3, 180); f.mark('inn_them', 13, 0, -2, 180)
