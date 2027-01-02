@@ -290,7 +290,7 @@ def deosuong(w):
     if w.dry: w.pad(GX-9, GZ-9, GX+12, GZ+9, 86, 8); w.pad(GX-19, GZ-6, GX-9, GZ+5, w.natural(GX-15, GZ-3, GX-12, GZ+3)+1, 6, True); return A
     path(w, [(876, -660), (862, -664), (850, -667), (834, -669), (822, -680)], 6, PATH)
     OLDB = BLK; NEWB = Patch(('stone_bricks', 5), ('polished_andesite', 2), ('mossy_stone_bricks', 1.6), ('cracked_stone_bricks', 1), cell=5); f = Frame(w, 0, 0, 0); TOP = 105
-    z0 = next(z for z in range(GZ, GZ-120, -1) if min(w.ground(GX, z-k) for k in range(3)) >= TOP-1); z1 = next(z for z in range(GZ, GZ+90) if min(w.ground(GX, z+k) for k in range(3)) >= TOP-1)
+    z0 = next((z for z in range(GZ, GZ-180, -1) if min(w.ground(GX, z-k) for k in range(3)) >= TOP-1), GZ-70); z1 = next((z for z in range(GZ, GZ+180) if min(w.ground(GX, z+k) for k in range(3)) >= TOP-1), GZ+70)
     for z in range(z0-2, z1+3):
         for x in range(GX-2, GX+3):
             g = w.ground(x, z)

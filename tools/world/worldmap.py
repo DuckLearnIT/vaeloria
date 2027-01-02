@@ -1,7 +1,7 @@
 """Vẽ bản đồ Vaeloria: độ cao từng block, biome mỗi ô 4x4, đường cái. Chạy: python3 worldmap.py
 Lần đầu nó tự vẽ bản gốc 3072 (ghi .work/goc.npz), rồi vẽ bản giãn GIAN lần: bố cục lấy từ bản gốc, núi sông xói mòn lại ở cỡ mới,
 đất quanh các cụm công trình bê nguyên từ bản gốc sang."""
-import heapq, json, math, os, subprocess, sys
+import gc, heapq, json, math, os, subprocess, sys
 import numpy as np
 from PIL import Image
 from scipy import ndimage as nd
@@ -17,7 +17,9 @@ OUTD = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../src/main/
 os.makedirs(OUTD, exist_ok=True)
 S = SIZE; sh = (S, S)
 Z, X = np.mgrid[-HALF:HALF, -HALF:HALF].astype(np.float32)
-smooth = lambda e0, e1, x: (lambda t: t*t*(3-2*t))(np.clip((x-e0)/(e1-e0), 0, 1))
+def smooth(e0, e1, x):
+    t = np.clip((x - np.float32(e0)) / np.float32(e1 - e0), np.float32(0), np.float32(1)).astype(np.float32, copy=False)
+    return t * t * (np.float32(3) - np.float32(2) * t)
 G = nd.gaussian_filter
 
 if GOC:
@@ -146,13 +148,13 @@ hi = nd.gaussian_filter(nd.percentile_filter(prev[::16, ::16], 90, size=9), 2.5)
 H = resize(prev, S, 'up'); H = np.where(H > SEA, SEA+(H-SEA)*np.clip(resize((want/np.maximum(hi-SEA, 1.5)).astype(np.float32), S, 'up'), .25, 1.6), H); flow = resize(np.log1p(flow).astype(np.float32), S, 'up')
 H = H + (low-SEA-3)*smooth(4, 170, river)*inland*(1-tm)*(1-.3*ridge)          # nền vùng cao dần khi xa sông
 H += flat_*0
-H += (.02*relief+.6)*(1.3*fbm(sh, 34, 4, 27)+.5*value(sh, 9, 28))*(1-tm)*smooth(4, 30, river)
+H += (.02*relief+.6)*(1.3*fbm(sh, 34, 4, 27)+(.2+.8*cliff)*.45*value(sh, 13, 28))*(1-tm)*smooth(4, 30, river)
 is_k = G((region == INDEX['jadekarst']).astype(np.float32), 14) + .45*G((region == INDEX['mistriver']).astype(np.float32), 14)
 karst = np.clip(value(sh, 30, 23)*1.6 + .4*value(sh, 14, 24) - .25, 0, 1); H += is_k*62*smooth(.05, .42, karst)*(1-tm)*smooth(6, 30, river)
 dune = G((region == INDEX['quicksand']).astype(np.float32), 20)*(1-tm); H += dune*17*(1-np.abs(np.sin((X*.8+Z*.45)/27+3*value(sh, 120, 25))))
 H = dan(H, GOC and GOC['H'].astype(np.float32), 64, 12)
 fixedS = (tm > .97) | (river < 3) | (land < 2)
-soft = np.where(fixedS, 0, np.clip(.75-.45*cliff-.3*dune-.5*is_k, .08, 1)*inland).astype(np.float32); H = H.astype(np.float32)
+soft = np.where(fixedS, 0, np.clip(.68-.42*cliff-.3*dune-.5*is_k, .06, 1)*smooth(.08, .35, cliff+ridge*.5)*inland).astype(np.float32); H = H.astype(np.float32)
 droplets(H, soft, int(2600000*GIAN**2), 7, .30, 5.)
 # vách đá: vùng đá cứng có các lớp ngang, lớp mềm lùi vào, lớp cứng dựng đứng
 gy, gx = np.gradient(G(H, 3)); slope = np.hypot(gx, gy); st_ = 13+4*value(sh, 260, 26); q = (H+4*n1)/st_; f = q-np.floor(q); lay = st_*(np.floor(q)+.35*f+.65*smooth(.45, .9, f))-4*n1
@@ -168,22 +170,28 @@ H = np.where(land < 6, np.minimum(H, SEA-1.2 - np.clip(-land+6, 0, 110)*.24 + 1.
 bay = np.hypot((X/GIAN+1270)/190, (Z/GIAN-20)/120); H = np.where(bay < 1.6, np.minimum(H, H*smooth(.7, 1.5, bay)+50*(1-smooth(.7, 1.5, bay))), H)
 isl = fbm(sh, 90, 4, 42) - .62 - .5*smooth(1330, 1400, np.maximum(np.abs(X), np.abs(Z))/GIAN); H = np.where((land < -20) & (land > -130), np.maximum(H, 58+isl*120), H)
 edge = np.maximum(np.abs(X), np.abs(Z)); H = np.where(edge > 1408*GIAN, np.minimum(H, 44+n1*3), H)
-# lòng sông và bờ
-floodplain = SEA + 1.2 + np.clip(river, 0, None)*.09 + np.clip(river-9-9*np.clip(value(sh, 70, 54), 0, 1), 0, None)**1.3*.42
+# lòng sông và bờ (bãi bồi thoải rộng hơn để thung lũng mượt tự nhiên)
+floodplain = SEA + 1.2 + np.clip(river, 0, None)*.055 + np.clip(river-14-10*np.clip(value(sh, 70, 54), 0, 1), 0, None)**1.25*.28
 soft_bank = 1-np.clip(G(cliff, 8)*1.4-.35, 0, .8); H = np.where(river < 120, np.minimum(H, floodplain)*soft_bank+H*(1-soft_bank), H)
 H = np.where(river < 3, np.minimum(H, SEA+1.5), H); H = np.where(river < 0, np.minimum(H, SEA-1.2+np.clip(river, -9, 0)*.62), H)
 marsh = G((region == INDEX['reedmarsh']).astype(np.float32), 10) + G((region == INDEX['lanternlake']).astype(np.float32), 10)
 pool = value(sh, 34, 52)+.5*value(sh, 13, 53); H = np.where((marsh > .5) & (pool > .18) & (land > 40), np.minimum(H, SEA-.8-3*(pool-.18)), H)
 
 print('nền khu dân cư')
-def town_ground(o):
+for n_ in ('low', 'relief', 'flat_', 'crest', 'tm', 'ty', 'tf', 'n1', 'n2', 'target', 'inland', 'up', 'base0', 'prev', 'CUMM', 'HG', 'flow', 'is_k', 'karst', 'dune', 'fixedS', 'soft', 'gy', 'gx', 'slope', 'st_', 'q', 'f', 'lay', 'cm', 'tea', 'rf', 'stp', 'wp', 'beach', 'bay', 'isl', 'edge', 'floodplain', 'soft_bank', 'marsh', 'pool', 'area', 'bh', 'h', 'tg', 'kf', 'tal', 'L', 'rv', 'tq', 'tyq', 'tfq', 'cq', 'hi', 'want'): globals().pop(n_, None)
+gc.collect()
+_v48 = value(sh, 48, 61).astype(np.float32); _roll = (1.7*value(sh, 34, 62)+.8*value(sh, 15, 63)).astype(np.float32); _v40 = value(sh, 40, 64).astype(np.float32)
+def town_ground(o, u):
     """Mặt đất trong làng: thoải dần từ bờ nước lên sườn, hoặc cao dần vào giữa nếu là thành trên đồi."""
-    r = o['radius']; d = np.hypot(X-o['x'], Z-o['z']); roll = 1.7*value(sh, 34, 62)+.8*value(sh, 15, 63)
-    if o['shape'] == 'hill': return o['y'] + 15*smooth(r*1.05, r*.25, d+6*value(sh, 40, 64)) - 4 + .8*roll
-    return o['y'] - 1 + np.minimum(9, np.clip(river-13, 0, None)*.10)*smooth(0, r, np.minimum(river, d*1.4)) + roll*smooth(6, 22, river)
+    r = o['radius']; d = np.hypot(X[u]-o['x'], Z[u]-o['z']).astype(np.float32); rv_ = river[u]; rl_ = _roll[u]
+    if o['shape'] == 'hill': return (o['y'] + 15*smooth(r*1.05, r*.25, d+6*_v40[u]) - 4 + .8*rl_).astype(np.float32)
+    return (o['y'] - 1 + np.minimum(9, np.clip(rv_-13, 0, None)*.10)*smooth(0, r, np.minimum(rv_, d*1.4)) + rl_*smooth(6, 22, rv_)).astype(np.float32)
 for t, o in list(towns.items()):
     o['shape'] = 'hill' if o['kind'] == 'capital' else 'valley'
-    m = (1-smooth(o['radius']*.9, o['radius']*1.55, np.hypot(X-o['x'], Z-o['z'])+12*value(sh, 48, 61)))*smooth(3, 9, river); g_ = town_ground(o); H = H*(1-m)+g_*m; u = int(o['radius']*1.7)+24; u = (slice(o['z']+HALF-u, o['z']+HALF+u), slice(o['x']+HALF-u, o['x']+HALF+u)); o['_'] = (u, m[u].astype(np.float32), g_[u].astype(np.float32))
+    rad_ = int(o['radius']*1.7)+24; u = (slice(max(0, o['z']+HALF-rad_), min(S, o['z']+HALF+rad_)), slice(max(0, o['x']+HALF-rad_), min(S, o['x']+HALF+rad_)))
+    m = ((1-smooth(o['radius']*.9, o['radius']*1.55, np.hypot(X[u]-o['x'], Z[u]-o['z']).astype(np.float32)+12*_v48[u]))*smooth(3, 9, river[u])).astype(np.float32)
+    g_ = town_ground(o, u); H[u] = H[u]*(1-m)+g_*m; o['_'] = (u, m, g_)
+del _v48, _roll, _v40; gc.collect()
 H = np.where(H > 175, 175+66*np.tanh((H-175)/85), H); H = np.clip(H, 8, 250)
 H = dan(H.astype(np.float32), GOC and GOC['H'].astype(np.float32), 56, 10)
 NEN = np.zeros(sh, np.float32)
@@ -249,10 +257,14 @@ rh = G(Hr[near[0], near[1]], 3)
 cut = 1-smooth(4, 20, dr+2.5*value(sh, 20, 71)); dry = river > 2.5
 H = np.where(dry, H*(1-cut)+rh*cut, H)
 for o in towns.values(): u, m, g_ = o.pop('_'); m = m*smooth(o['radius']*1.05, o['radius']*.85, np.hypot(X[u]-o['x'], Z[u]-o['z'])); H[u] = H[u]*(1-m)+g_*m
-H = H + (.3*value(sh, 3.3, 91)+.25*value(sh, 7, 92))*smooth(5, 9, dr)*smooth(3, 7, river)*np.prod([smooth(o['radius']*.9, o['radius']*1.2, np.hypot(X-o['x'], Z-o['z'])) for o in towns.values()], axis=0)   # xóa vệt bậc thang đều
-H = dan(H.astype(np.float32), GOC and GOC['H'].astype(np.float32), 10)
+del near, Hr, rh, cut, dry; gc.collect()
+import smooth_terrain
+H = smooth_terrain.smooth_float(H, cliff, river, dr, land)
+H = dan(H.astype(np.float32), GOC and GOC['H'].astype(np.float32), 18)
 IH = np.floor(H+.5).astype(np.int16)
+IH = smooth_terrain.clean_bumps(IH, cliff, river, land)
 if GOC: dr = dan(dr.astype(np.float32), GOC['road'], 0)
+gc.collect()
 
 print('lớp phủ đá, sỏi, tuyết')
 Hf = G(H.astype(np.float32), 2.6); gy, gx = np.gradient(Hf); slope = np.hypot(gx, gy); curve = nd.laplace(G(H.astype(np.float32), 6))*20; nz = value(sh, 48, 81)+.3*value(sh, 17, 82)
@@ -267,6 +279,9 @@ rk = (FACE > .42) | (slope > 1.08+.1*nz-.5*hard); rk = nd.binary_opening(rk, np.
 pick((Hf > 192+16*nz) & (slope < 1.25+.5*nz), 'snow'); pick((river > -.5) & (river < 4+7*np.clip(value(sh, 26, 83), 0, 1)) & (slope < .8), 'pebble')
 pick((land < 34+14*nz) & (Hf < SEA+4.5+2*nz) & (slope < .7) & (river > 14), 'beach')
 cov = nd.median_filter(cov, 5)
+cov = smooth_terrain.clean_cover(cov, land, river, IH)
+for n_ in ('Hf', 'gy', 'gx', 'slope', 'curve', 'nz', 'below', 'rk', 'hard', 'dry_', 'rockid', 'cold', 'FACE', 'cliff', 'ridge', 'GATE'): globals().pop(n_, None)
+gc.collect()
 for o in towns.values(): cov[(np.hypot(X-o['x'], Z-o['z']) < o['radius']*.95) & (river > 5)] = 0
 cov[(dr < 3.4)] = 0; cov[(IH < SEA)] = cid('bed')
 if GOC: cov[(NEN > .6) & (IH >= SEA)] = 0; cov = dan(cov, GOC['cov'], 0)
@@ -288,6 +303,6 @@ Image.fromarray(ROT(np.clip(IH, 0, 255).astype(np.uint8))).save(OUTD+'/height.pn
 Image.fromarray(ROT(cov)).save(OUTD+'/cover.png', optimize=True)
 Image.fromarray(ROT(bq)).save(OUTD+'/biome.png', optimize=True)
 Image.fromarray(ROT((wall_q*255).astype(np.uint8))).convert('1').save(OUTD+'/barrier.png', optimize=True)
-json.dump(dict(biomes=['vaeloria:'+i for i in IDS], towns=towns, gates=passes, covers=list(COVER.values()), regions={i: dict(name=o[0], kingdom=o[1], min=o[2], max=o[3]) for i, o in {**R, **OUT, **EXTRA}.items()}), open(OUTD+'/world.json', 'w'), ensure_ascii=False, indent=1)
+json.dump(dict(size=S, biomes=['vaeloria:'+i for i in IDS], towns=towns, gates=passes, covers=list(COVER.values()), regions={i: dict(name=o[0], kingdom=o[1], min=o[2], max=o[3]) for i, o in {**R, **OUT, **EXTRA}.items()}), open(OUTD+'/world.json', 'w'), ensure_ascii=False, indent=1)
 json.dump([[a, b, np.round(p, 1).tolist()] for a, b, p in roads], open(WORK+'/roads.json', 'w'))
 print(json.dumps(towns, ensure_ascii=False)); print(passes)
