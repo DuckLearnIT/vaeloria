@@ -368,3 +368,89 @@ def coi_lon(f):
     f.bed(2, 6, 1, 'west', 'yellow'); f.bed(1, 6, 7, 'south', 'red'); f.bed(2, 6, 7, 'south', 'blue'); U.used |= {(1, 1), (2, 1), (1, 7), (1, 8), (2, 7), (2, 8)}; f.p(1, 6, 6, 'vaeloria:toy_horse[facing=east]'); f.p(4, 6, 1, 'vaeloria:nightstand_dark_oak[facing=south]'); U.lamp(6, 2)
     f.sign(4, 3, 4, 'east', ['M', '', '', ''], 'dark_oak')
     f.mark('miller', 5, 1, 5, 0)
+def cau_van(w, x0, z0, x1, z1, y=65):
+    """Cầu ván hẹp trên cọc, mặt cầu phẳng ở độ cao y, hai đầu có bậc."""
+    n = max(abs(x1-x0), abs(z1-z0)); doc = abs(x1-x0) >= abs(z1-z0)
+    for i in range(n+1):
+        x, z = round(x0+(x1-x0)*i/n), round(z0+(z1-z0)*i/n)
+        for k in (-1, 0, 1):
+            a, b = (x, z+k) if doc else (x+k, z); w.put(a, y, b, 'spruce_planks' if (i+k) % 5 else 'stripped_spruce_log[axis=%s]' % ('z' if doc else 'x'))
+            for q in range(y+1, y+4): w.put(a, q, b, 'air')
+        for k in (-2, 2):
+            a, b = (x, z+k) if doc else (x+k, z); w.put(a, y, b, 'spruce_slab[type=top]'); w.put(a, y+1, b, 'spruce_fence')
+            if i % 4 == 2: [w.put(a, q, b, 'spruce_log[axis=y]') for q in range(min(w.ground(a, b), 62), y)]; w.put(a, y+2, b, 'lantern[hanging=false]') if i % 8 == 2 else None
+def cau_ca(w, A):
+    """Sàn câu của Kaito ở bờ nam, gần nhà Kaito, và bến thuyền cong xếp bằng đá cuội."""
+    Z = -447; X = next(x for x in range(1130, 1100, -1) if RIVER[Z+HALF, x+HALF] < 1.5)+1
+    for i in range(7):
+        for k in (0, 1, 2): w.put(X+1-i, 64, Z+k, 'spruce_slab[type=bottom]')
+    for x, z in ((X-5, Z), (X-5, Z+2), (X-2, Z), (X-2, Z+2)): [w.put(x, y, z, 'spruce_log[axis=y]') for y in range(57, 65)]; w.put(x, 65, z, 'spruce_fence')
+    w.put(X-4, 65, Z+2, 'barrel[facing=up]'); w.put(X-2, 66, Z, 'lantern[hanging=false]'); A['fisher_spot'] = [X-4.5, 64.5, Z+1.5, 90]
+    for a, b in ((0, 0), (1, 1), (2, 1), (3, 1), (4, 0), (2, -1)): x, z = X+4+a, Z+7+b; w.put(x, w.ground(x, z)+1, z, 'stone_button[face=floor,facing=north,powered=false]' if (a, b) != (2, -1) else 'vaeloria:paper_lantern_dead[facing=north]')
+def hoc_da(w, A):
+    """Hốc đá sát dòng nước xiết, nơi Lyra nấp đêm Thả Đèn."""
+    Z = -519; X = next(x for x in range(1040, 1080) if RIVER[Z+HALF, x+HALF] < 2.5); R = Patch(('stone', 4), ('andesite', 3), ('mossy_cobblestone', 2), ('tuff', 1), cell=3); y0 = 64
+    for x in range(X-6, X+3):
+        for z in range(Z-5, Z+6):
+            d = ((x-X+1.5)/4.2)**2+((z-Z)/4.8)**2; top = int(5.2*(1-d)**.6+h(x//2, 1, z//2, 9)*1.3) if d < 1 else -1
+            for y in range(w.ground(x, z)+1, y0+top+1): w.put(x, y, z, R)
+    for x in range(X-3, X+4):
+        for z in (Z-1, Z, Z+1):
+            for y in range(y0, y0+3): w.put(x, y, z, 'air') if y < y0+2 or z == Z else None
+            w.put(x, y0-1 if x < X+3 else y0-2, z, R)
+    w.put(X-3, y0, Z, 'vaeloria:blankets[facing=east]'); w.put(X-2, y0, Z+1, 'lantern[hanging=false]'); w.put(X-3, y0, Z-1, 'barrel[facing=up]')
+    A['hoc_da'] = [X-.5, y0, Z+.5, 270]; A['fx_thac'] = [X+5.5, 63, Z+.5, 0]
+    for x, z, k in ((X+2, Z-6, 1), (X+5, Z+4, 2), (X+8, Z-2, 1)):     # đá ngầm làm nước xiết
+        for a in range(-k, k+1):
+            for b in range(-k, k+1):
+                if a*a+b*b <= k*k+.5: [w.put(x+a, y, z+b, R) for y in range(58, 63+(a == b == 0))]
+def san_tap(w, A):
+    """Sân tập cạnh lò rèn: ba hình nhân rơm, giá kiếm, hàng rào thấp."""
+    G = w.ground(1036, -500)
+    for x in range(1032, 1041):
+        for z in range(-505, -495): w.put(x, G, z, Patch(('coarse_dirt', 4), ('packed_mud', 2), ('dirt_path', 3), cell=3)) if h(x, 3, z) > .06 or 1033 < x < 1039 else None
+    for x, z, d in ((1034, -503, 'south'), (1037, -503, 'south'), (1039, -503, 'south')): w.put(x, G+1, z, 'vaeloria:training_dummy[facing=%s]' % d)
+    w.put(1032, G+1, -500, 'vaeloria:weapon_rack[facing=east]'); w.put(1032, G+1, -498, 'barrel[facing=up]'); w.put(1032, G+1, -502, 'hay_block[axis=y]')
+    for x in range(1031, 1041): w.put(x, G+1, -505, 'spruce_fence')
+    w.put(1031, G+2, -505, 'lantern[hanging=false]'); w.put(1040, G+2, -505, 'lantern[hanging=false]')
+    A['hinh_nhan'] = [1037.5, G+1, -502.5, 180]; A['san_tap'] = [1036.5, G+1, -499.5, 180]
+def bac_tha_den(w, A):
+    """Bậc Thả Đèn: bậc đá rộng từ quảng trường xuống mép suối, chỗ dân làng thả đèn. Đêm hội có đèn trôi sẵn ở mép nước."""
+    M = Mix(('stone_bricks', 5), ('mossy_stone_bricks', 2), ('andesite', 2), ('cracked_stone_bricks', 1)); X0 = 1071
+    for z in range(-493, -484):
+        r = next(x for x in range(1066, 1096) if RIVER[z+HALF, x+HALF] < 1)          # mép nước
+        for x in range(X0, r+1):
+            d = r-x; y = min(63+d//2, 67)
+            for q in range(min(w.ground(x, z), y), y): w.put(x, q, z, M)
+            for q in range(y+1, y+5): w.put(x, q, z, 'air')
+            w.put(x, y, z, M)
+            if d % 2 == 1 and 63+(d+1)//2 <= 67: w.put(x, y+1, z, stairs('stone_brick', 'west'))
+    for z in (-494, -484):
+        r = next(x for x in range(1066, 1096) if RIVER[z+HALF, x+HALF] < 1)
+        for x in range(X0, r, 3): y = w.ground(x, z); w.put(x, y+1, z, 'stone_brick_wall'); w.put(x, y+2, z, 'lantern[hanging=false]')
+    A['bac_den'] = [X0+.5, w.ground(X0, -489)+1, -488.5, 270]
+def ong_lo(w, A):
+    """Vệt Lạnh: đoạn ống đồng cổ lộ ra đúng chỗ suối xói, thẳng hàng từ Hầm Mộ về Bạch Thành."""
+    for i in range(0, 30):
+        z = -470+i; x = round(1136-.473*(z+528)); g = w.ground(x, z)
+        if g < 62: [w.put(x+a, g+1, z, 'waxed_oxidized_copper' if (i//3) % 2 else 'waxed_weathered_copper') for a in (0, 1)]
+        if g < 62 and i % 4 == 0: w.put(x, g+2, z, 'waxed_oxidized_cut_copper_slab[type=bottom,waterlogged=true]')
+def ruong(w, x0, z0, x1, z1):
+    """Ruộng thấp: lúa chín, rãnh nước, bù nhìn, và một vệt lúa trắng chạy thẳng theo đường ống."""
+    for x in range(x0, x1+1):
+        for z in range(z0, z1+1):
+            if RIVER[z+HALF, x+HALF] < 5: continue
+            y = w.ground(x, z); tr = abs(x-(1136-.473*(z+528))) < 1.1
+            if (z-z0) % 6 == 5: w.put(x, y, z, 'water[level=0]' if x % 5 else 'packed_mud') if all(w.ground(x+a, z+b) >= y for a, b in VEC.values()) else w.put(x, y, z, 'dirt_path')
+            else: w.put(x, y, z, 'farmland[moisture=7]'); w.put(x, y+1, z, 'vaeloria:pale_wheat[facing=north]' if tr else 'wheat[age=7]')
+    x, z = (x0+x1)//2, (z0+z1)//2; y = w.ground(x, z); w.put(x, y, z, 'dirt'); w.put(x, y+1, z, 'vaeloria:training_dummy[facing=north]')
+def cong_lang(w, A):
+    """Cổng làng bắc qua đường cái: hai trụ đá, xà gỗ, mái ngói nhỏ, biển tên và hai đèn."""
+    f = Frame(w, 1027, w.ground(1027, -453)+1, -453, 3); M = RUBBLE
+    for z in (-4, 4):
+        g = f.ground(0, z); f.box(-1, min(g, -1), z, 0, 3, z+(1 if z > 0 else -1), M)
+    for z in (-4, 4): f.box(0, 4, z, 0, 6, z, log('stripped_dark_oak_log'))
+    f.box(0, 6, -6, 0, 6, 6, log('dark_oak_log', 'z')); f.box(0, 7, -6, 0, 7, 6, 'dark_oak_planks')
+    for z in range(-6, 7): f.p(-1, 7, z, stairs('spruce', 'east')); f.p(1, 7, z, stairs('spruce', 'west')); f.p(0, 8, z, slab('spruce'))
+    for z in (-2, 2): f.p(0, 5, z, 'lantern[hanging=true]')
+    f.p(0, 5, 0, 'chain[axis=y]'); f.sign(-1, 2, -4, 'west', ['Làng Solbrook', 'lập năm 322', '38 người', 'mời vào'], 'dark_oak')
