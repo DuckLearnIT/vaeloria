@@ -1,13 +1,13 @@
 """Dựng mọi công trình rồi ghi ra data/vaeloria/world/baked. Chạy: python3 build.py"""
 import json, math, os, importlib
 from kit import *
-import solbrook, lang, places, diadanh, aurelia, hoi2, kinhdo, wild, duongxa
+import solbrook, lang, dongvang, benlieu, places, diadanh, aurelia, hoi2, kinhdo, wild, duongxa
 OUT = os.environ.get('BAKED', os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../src/main/resources/data/vaeloria/world/baked'))
 import gian
 # Mỗi cụm dựng bằng tọa độ viết tay của riêng nó rồi dời cả cụm sang chỗ mới. Thứ tự trong cụm là thứ tự đè lên nhau.
 CUM = dict(
-    solbrook=(lang.layout, places.layout, hoi2.vuonthuoc), dongvang=(diadanh.trai, aurelia.dongvang, hoi2.dongcan, hoi2.vetlon),
-    benlieu=(aurelia.benlieu, hoi2.ngap), cuadap=(diadanh.cuadap, hoi2.dapdo), rungphong=(diadanh.phong, hoi2.vethuou), coigio=(diadanh.coigio, hoi2.vetung),
+    solbrook=(lang.layout, places.layout, hoi2.vuonthuoc), dongvang=(diadanh.trai, dongvang.layout, hoi2.dongcan, hoi2.vetlon),
+    benlieu=(benlieu.layout, hoi2.ngap), cuadap=(diadanh.cuadap, hoi2.dapdo), rungphong=(diadanh.phong, hoi2.vethuou), coigio=(diadanh.coigio, hoi2.vetung),
     damsay=(diadanh.damsay, hoi2.cong, hoi2.vetcoc), moda=(diadanh.moda,), bachthanh=(aurelia.bachthanh, hoi2.hamtrang, hoi2.hocvien, hoi2.xuongduc, kinhdo.layout), deosuong=(hoi2.deosuong,))
 def dung(w, fns):
     """Chạy hai lượt: lượt đầu chỉ đo đất rồi san nền, lượt sau mới đặt khối."""
