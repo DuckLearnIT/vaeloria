@@ -559,5 +559,5 @@ def den_theo_truyen(w, A):
 def layout(w):
     """Thứ tự dưới đây là thứ tự đè lên nhau, đừng đổi."""
     A = {}
-    for buoc in (nen_va_duong, cac_nha): buoc(w, A)
+    for buoc in (nen_va_duong, cac_nha, ven_suoi): buoc(w, A)
     return A
