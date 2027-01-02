@@ -243,3 +243,37 @@ WV..*.+.ffOO#
     f.box(4, 5, -2, 7, 5, -1, slab('mangrove')); [(f.p(x, 0, -2, f.s.base), f.box(x, 1, -2, x, 4, -2, 'spruce_fence')) for x in (4, 7)]
     step(f, 5, 6, -1); f.p(7, 0, 11, stairs('cobblestone', 'north')); f.p(7, -1, 11, 'cobblestone')
     f.sign(8, 4, -1, 'north', ['Dược Sư', 'Elara', '', ''], 'spruce', True); f.p(6, 4, -1, 'lantern[hanging=true]'); f.mark('door', 5, 0, -3, 180)
+def truong_lang(f):
+    """Nhà Trưởng Làng, 15x11: bậc cao, hiên cột, phòng sổ sách và bản đồ, bếp sau, bếp hương."""
+    f.s = OAKY(wall=PLASTER2, base=RUBBLE, post='stripped_dark_oak_log', beam='dark_oak_log', roof='deepslate_tile', roofblock='deepslate_tiles'); y2, mai = than(f, 15, 11, 5, 5, clear=30); thang_l(f, 1, 8, 1, 2, 3, 'west', 'north')
+    mat_bang(f, 1, """
+#WWW##DD##WWW##
+#h....oo.%mc.l#
+#H....oo.%...lW
+#h..1.*..+.*..W
+W........%Qtt.#
+#SS......%%%%%#
+#SS.tt...+...s#
+#SS.tt.*.%..*qW
+#SSSSoo..%tt.p#
+#SSSSoo..%..yu#
+##WW###|##D#W##
+""", moc={'1': ('inside', 0)}, rem='plum', ten='trưởng làng tầng 1')
+    mat_bang(f, y2, """
+##WW###W##WWW##
+#e..rr..%nBBn.#
+W...rr..%.bb..W
+Woo.....+.rr.wW
+#oo..*..%.rr*w#
+#OOf....%%%%%%#
+#OOf..cc%a....#
+#OOff.tt+..*.lW
+#OOOOf..%Bb..m#
+#OOOOf.l%....c#
+##WW##|##WW####
+""", rem='plum', tham=('purple', 'light_gray'), ten='trưởng làng tầng 2')
+    top = f.gable(0, 0, 14, 10, mai, ridge='x'); dau_hoi(f, 15, 11, mai); ong_khoi(f, top+2)
+    f.box(4, 0, -3, 9, 0, -1, 'stone_bricks'); f.box(4, min(-1, f.ground(6, -3)), -3, 9, -1, -1, RUBBLE); step(f, 4, 9, -4)
+    for x in (4, 9): f.p(x, 1, -3, 'chiseled_stone_bricks'); f.box(x, 2, -3, x, 4, -3, log('stripped_dark_oak_log'))
+    f.leanto(3, -4, 10, -1, 6, 'north', drop='slab'); f.p(5, 3, -1, 'vaeloria:note_wall[facing=north]')
+    f.sign(3, 3, -1, 'north', ['Nhà Trưởng Làng', 'bảng săn', 'sổ làng: 38 người', ''], 'dark_oak'); f.mark('door', 6, 0, -6, 180)
